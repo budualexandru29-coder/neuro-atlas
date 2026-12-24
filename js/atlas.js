@@ -11,7 +11,21 @@ const NOD = new Map(), RADACINI = [], GR = {};
 function organizeaza() {
   META.arbore.forEach(n => { n.copii = []; n.ale = []; n.toate = []; NOD.set(n.id, n); }); META.arbore.forEach(n => (n.p ? NOD.get(n.p).copii : RADACINI).push(n));
   LISTA.forEach(s => { (GR[s.g] ??= []).push(s); let n = NOD.get(s.in); n.ale.push(s); if (!s.asc) for (; n; n = NOD.get(n.p)) n.toate.push(s); });
+  for (const [g, id] of Object.entries(INTREG)) for (const p of 'sd') { const t = S.get(id + '-' + p); t.parti = GR[g].filter(s => s !== t && s.s === p && !s.asc); t.parti.forEach(s => s.tot = t); }
+  NOD.forEach(n => n.set = new Set(n.toate.map(s => s.id)));
 }
+/* Talamusul și hipotalamusul apar ca o singură structură pe fiecare parte. Nucleii lor se văd separat în vederile lor, cu butonul „Arată nucleii”
+   sau când este ales ori izolat chiar un nucleu. `tot` duce de la nucleu la întreg, `parti` invers. */
+const INTREG = {th: 'thalamus', hy: 'hypothalamus'};
+const separat = g => st.det.has(g) || !!st.sel?.tot && st.sel.g === g || !!st.nod && st.nod.toate[0]?.g === g && st.nod.toate.every(s => s.tot);
+const exista = s => s.tot ? separat(s.g) || !!st.iso?.has(s.id) && !st.iso.has(s.tot.id) : !s.parti || s.g === 'hy' || !separat(s.g);
+const cuParti = l => l.flatMap(s => s.parti && !separat(s.g) ? [s, ...s.parti] : [s]);
+function comutaNuclei(g) {
+  const da = !separat(g); if (st.sel?.tot) { st.sel = da ? st.sel : st.sel.tot; } da ? st.det.add(g) : st.det.delete(g);
+  const T = GR[g].filter(s => s.parti); if (st.iso) T.forEach(t => { if (da ? st.iso.has(t.id) : t.parti.some(s => st.iso.has(s.id))) [t, ...t.parti].forEach(s => st.iso.add(s.id)); });
+  if (da) T.forEach(t => { if (inVedere(t) && !t.parti.some(inVedere)) arata(t.parti); }); dupaSchimbare(); st.nod ? fisaNod(st.nod) : fisa();
+}
+const butonNuclei = g => bt(separat(g) ? 'Arată ca întreg' : 'Arată nucleii', () => comutaNuclei(g), 'lat');
 const lant = id => { const r = []; for (let n = NOD.get(id); n; n = NOD.get(n.p)) r.unshift(n); return r; };
 const CORTEX = ['cxf', 'cxp', 'cxt', 'cxo', 'cxi', 'cxl'];
 const INVELIS = new Set([...CORTEX, 'cbl', 'wm', 'sk', 'me', 'tg', 'ms', 'bs']);
@@ -58,9 +72,9 @@ let murdar = true; const redeseneaza = () => { murdar = true; };
 ctl.addEventListener('change', redeseneaza);
 
 /* ---------- date ---------- */
-const S = new Map(); let LISTA = [], META, Tm, Ti;
+const S = new Map(); let LISTA = [], META, Tm, Ti; const VER = new URL(import.meta.url).search; // versiunea din index.html, ca datele să fie mereu de aceeași vârstă cu codul
 const plan = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
-const st = {gr: new Set(), op: {}, ops: new Map(), ascunse: new Set(), scoase: new Set(), pasi: [], nod: null, baza: 1, nume: true, limite: true, et: null, emi: 'sd', iso: null, sel: null, sec: {ax: '', v: {x: -3, y: -18, z: 4, c: .22}, inv: {x: false, y: false, z: false, c: false}, irm: true, et: true, doar: false}, vedere: null, nat: true};
+const st = {gr: new Set(), op: {}, ops: new Map(), ascunse: new Set(), scoase: new Set(), pasi: [], nod: null, baza: 1, nume: true, limite: true, et: null, emi: 'sd', det: new Set(), iso: null, sel: null, sec: {ax: '', v: {x: -3, y: -18, z: 4, c: .22}, inv: {x: false, y: false, z: false, c: false}, irm: true, et: true, doar: false}, vedere: null, nat: true};
 
 /* Pe o rețea slabă o cerere poate cădea; se reia de două ori înainte de a renunța. */
 async function octeti(cale, pas) {
@@ -81,7 +95,7 @@ const fisiere = new Map();
 function aduce(f) {
   if (!fisiere.has(f)) {
     total += META.marime[f] || 0; inLucru.set(f, NUMEF[f] || f); progres(); let ult = 0;
-    fisiere.set(f, octeti(`data/${f}.bin`, n => { primit += n - ult; ult = n; progres(); }).then(b => { for (const s of LISTA) if (s.f === f) construieste(s, b); })
+    fisiere.set(f, octeti(`data/${f}.bin?${META.marime[f]}`, n => { primit += n - ult; ult = n; progres(); }).then(b => { for (const s of LISTA) if (s.f === f) construieste(s, b); })
       .catch(e => { fisiere.delete(f); console.error(e); $('eticheta').hidden = true; anunta('Nu am putut încărca ' + (NUMEF[f] || f) + '. Verifică internetul și încearcă din nou.'); })
       .finally(() => { inLucru.delete(f); progres(); aplica(); }));
   }
@@ -157,26 +171,27 @@ const vizibil = s => st.iso && st.iso.has(s.id) || inVedere(s);
 const opac = s => st.ops.get(s.id) ?? st.op[s.g] ?? 1;
 /* Arată sau ascunde o listă de structuri. Ce ascunde utilizatorul este ținut minte, ca să poată fi readus. */
 function arata(list) {
+  list = cuParti(list);
   for (const g of new Set(list.map(s => s.g))) if (!st.gr.has(g)) { st.gr.add(g); GR[g].forEach(s => st.ascunse.add(s.id)); }
   list.forEach(s => { st.ascunse.delete(s.id); st.scoase.delete(s.id); if (opac(s) < .3) st.ops.set(s.id, 1); }); if (list.length && !list.some(emisfera)) st.emi = 'sd';
 }
 function ascunde(list) {
-  const v = list.filter(inVedere); if (!v.length) return; v.forEach(s => { st.ascunse.add(s.id); st.scoase.add(s.id); st.iso?.delete(s.id); }); st.pasi.push(v); if (st.iso && !st.iso.size) izoleaza(null);
+  const v = cuParti(list).filter(inVedere); if (!v.length) return; v.forEach(s => { st.ascunse.add(s.id); st.scoase.add(s.id); st.iso?.delete(s.id); }); st.pasi.push(v); if (st.iso && !st.iso.size) izoleaza(null);
   if (st.sel && !inVedere(st.sel)) { st.sel = null; fisa(); } dupaSchimbare();
 }
 function dupaSchimbare() { bara(); arbore(); aplica(); }
 function readu(tot) { const l = tot ? [...st.scoase].map(i => S.get(i)) : st.pasi.pop() || []; if (tot) { st.pasi = []; if (st.iso) izoleaza(null); } arata(l); dupaSchimbare(); fisa(); }
 function bara() {
-  st.pasi = st.pasi.map(p => p.filter(s => st.scoase.has(s.id))).filter(p => p.length); const n = st.scoase.size; $('asc-bara').hidden = !n; $('asc-t').textContent = n + (n === 1 ? ' ascunsă' : ' ascunse'); $('b-inapoi').hidden = st.pasi.length < 2;
+  st.pasi = st.pasi.map(p => p.filter(s => st.scoase.has(s.id))).filter(p => p.length); const n = [...st.scoase].filter(i => exista(S.get(i))).length; $('asc-bara').hidden = !n; $('asc-t').textContent = n + (n === 1 ? ' ascunsă' : ' ascunse'); $('b-inapoi').hidden = st.pasi.length < 2;
 }
 function aplica() {
   for (const g of st.gr) for (const f of FIS[g] || []) if (!fisiere.has(f)) aduce(f);
   const taie = st.sec.ax && (st.sec.ax === 'c' || st.sec.taiat === st.sec.ax) ? [plan] : null; // cât se încarcă imaginea, modelul rămâne întreg
   for (const s of LISTA) {
-    const m = s.m; if (!m) continue; m.visible = vizibil(s);
+    const m = s.m; if (!m) continue; m.visible = vizibil(s) && exista(s);
     if (!m.visible) continue;
     let o = opac(s); const fant = st.iso && !st.iso.has(s.id); if (fant) o = Math.min(o, m.isLine ? .025 : .06); else if (st.iso) o = 1;
-    if (st.sel && st.sel !== s && s.g === 'hy' && st.sel.g === 'hy' && o > .5) o = .42;
+    if (st.sel && st.sel !== s && INTREG[s.g] && st.sel.g === s.g && st.sel.tot && o > .5) o = .42;
     const sel = st.sel === s, inNod = !sel && st.nod && st.nod.set.has(s.id), M = m.material, tr = o < .995;
     if (M.transparent !== tr) { M.transparent = tr; M.side = tr ? THREE.FrontSide : THREE.DoubleSide; M.needsUpdate = true; } M.depthWrite = !tr || o > .6; m.renderOrder = tr ? 5 : 0;
     if (M.uniforms) { M.uniforms.op.value = o; M.uniforms.em.value = sel ? .85 : inNod ? .3 : 0; } else { M.color.set(sel ? '#74e6d3' : culoare(s)); M.opacity = o; M.emissive.set(sel || inNod ? '#1f9c86' : '#000000'); M.emissiveIntensity = sel ? .75 : inNod ? .22 : 0; }
@@ -259,15 +274,17 @@ const LIM = {x: [-72, 72], y: [-108, 76], z: [-76, 82]}, CUTIE = [[-72, 72], [-1
 const tex3 = (d, n, tip) => { const t = new THREE.Data3DTexture(d, ...n); if (tip) { t.format = THREE.RedIntegerFormat; t.type = THREE.UnsignedShortType; t.internalFormat = 'R16UI'; t.minFilter = t.magFilter = THREE.NearestFilter; } else { t.format = THREE.RedFormat; t.minFilter = t.magFilter = THREE.LinearFilter; } t.unpackAlignment = 1; t.needsUpdate = true; return t; };
 const tex2 = (d, w, h) => { const t = new THREE.DataTexture(d, w, h, THREE.RedIntegerFormat, THREE.UnsignedShortType); t.internalFormat = 'R16UI'; t.unpackAlignment = 1; t.needsUpdate = true; return t; };
 /* Planul secțiunii. Cât se mișcă cursorul arată volumul de 0,5 mm (vol), iar când se oprește, imaginea de 0,1 mm a acelui milimetru (fin). */
+const NLUT = 2048, REM = new Uint16Array(NLUT); let remT = null; // REM: ce structură se arată pentru fiecare etichetă (nucleul sau întregul lui)
 function faFelie() {
-  const lut = new Uint8Array(1024 * 4), c = new THREE.Color(); LISTA.forEach((s, i) => { if (i < 1023) { c.set(s.c).convertLinearToSRGB(); lut.set([c.r * 255, c.g * 255, c.b * 255, 255], (i + 1) * 4); } });
-  const l = new THREE.DataTexture(lut, 1024, 1); l.needsUpdate = true; const v3 = () => ({value: new THREE.Vector3()});
+  remT = tex2(REM, NLUT, 1);
+  const lut = new Uint8Array(NLUT * 4), c = new THREE.Color(); LISTA.forEach((s, i) => { if (i < NLUT - 1) { c.set(s.c).convertLinearToSRGB(); lut.set([c.r * 255, c.g * 255, c.b * 255, 255], (i + 1) * 4); } });
+  const l = new THREE.DataTexture(lut, NLUT, 1); l.needsUpdate = true; const v3 = () => ({value: new THREE.Vector3()});
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
-  felie = new THREE.Mesh(g, new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: {irm: {value: tex3(new Uint8Array(1), [1, 1, 1])}, eti: {value: tex3(new Uint16Array(1), [1, 1, 1], 1)}, lut: {value: l}, org: v3(), dim: {value: new THREE.Vector3(1, 1, 1)}, pas: {value: 1}, vol: {value: 0}, fin: {value: 0}, fi: {value: null}, fe: {value: tex2(new Uint16Array(1), 1, 1)}, fa: v3(), fb: v3(), f0: {value: new THREE.Vector2()}, et: {value: 1}, gri: {value: 1}, ton: {value: new THREE.Vector3(1, .97, .95)}, sel: {value: 0}},
+  felie = new THREE.Mesh(g, new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: {irm: {value: tex3(new Uint8Array(1), [1, 1, 1])}, eti: {value: tex3(new Uint16Array(1), [1, 1, 1], 1)}, lut: {value: l}, rem: {value: remT}, org: v3(), dim: {value: new THREE.Vector3(1, 1, 1)}, pas: {value: 1}, vol: {value: 0}, fin: {value: 0}, fi: {value: null}, fe: {value: tex2(new Uint16Array(1), 1, 1)}, fa: v3(), fb: v3(), f0: {value: new THREE.Vector2()}, et: {value: 1}, gri: {value: 1}, ton: {value: new THREE.Vector3(1, .97, .95)}, sel: {value: 0}},
     vertexShader: 'out vec3 p; void main(){ p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `precision highp float; precision highp sampler3D; precision highp usampler3D; precision highp usampler2D; uniform sampler3D irm; uniform usampler3D eti; uniform sampler2D lut,fi; uniform usampler2D fe; uniform vec3 org,dim,fa,fb; uniform vec2 f0; uniform float et,gri,sel,pas,vol,fin; uniform vec3 ton; in vec3 p; out vec4 o;
-uint L3(vec2 g,vec3 n){ ivec3 i=ivec3(floor((p-org)/pas+.5+fa*g.x+fb*g.y)); if(any(lessThan(i,ivec3(0)))||any(greaterThanEqual(i,ivec3(dim)))) return 0u; return texelFetch(eti,i,0).r; }
-uint L2(ivec2 i){ ivec2 s=textureSize(fe,0); if(any(lessThan(i,ivec2(0)))||any(greaterThanEqual(i,s))) return 0u; return texelFetch(fe,i,0).r; }
+    fragmentShader: `precision highp float; precision highp sampler3D; precision highp usampler3D; precision highp usampler2D; uniform sampler3D irm; uniform usampler3D eti; uniform sampler2D lut,fi; uniform usampler2D fe,rem; uniform vec3 org,dim,fa,fb; uniform vec2 f0; uniform float et,gri,sel,pas,vol,fin; uniform vec3 ton; in vec3 p; out vec4 o;
+uint L3(vec2 g,vec3 n){ ivec3 i=ivec3(floor((p-org)/pas+.5+fa*g.x+fb*g.y)); if(any(lessThan(i,ivec3(0)))||any(greaterThanEqual(i,ivec3(dim)))) return 0u; return texelFetch(rem,ivec2(int(texelFetch(eti,i,0).r),0),0).r; }
+uint L2(ivec2 i){ ivec2 s=textureSize(fe,0); if(any(lessThan(i,ivec2(0)))||any(greaterThanEqual(i,s))) return 0u; return texelFetch(rem,ivec2(int(texelFetch(fe,i,0).r),0),0).r; }
 void main(){ float t; uint e[9]; vec2 q=vec2(dot(p,fa)-f0.x,f0.y-dot(p,fb)); vec2 f;
  if(fin>.5){ t=texture(fi,(q/.1+.5)/vec2(textureSize(fi,0))).r; q=q/.2+.5; ivec2 i=ivec2(floor(q)); f=fract(q)-.5; for(int k=0;k<9;k++) e[k]=L2(i+ivec2(k%3-1,k/3-1)); }
  else { if(vol<.5) discard; vec3 r=((p-org)/pas+.5)/dim; if(any(lessThan(r,vec3(0.)))||any(greaterThan(r,vec3(1.)))) discard; t=texture(irm,r).r; vec3 w=(p-org)/pas+.5; f=vec2(fract(dot(w,fa)),fract(dot(w,fb)))-.5; for(int k=0;k<9;k++) e[k]=L3(vec2(k%3-1,k/3-1),r); }
@@ -294,6 +311,7 @@ function planLa(ax, v) {
 function vopsesteFelie() {
   if (!felie) return; const d = st.sec; felie.visible = !!(d.ax && d.ax !== 'c' && d.taiat === d.ax && (IRM || finA)); if (!felie.visible) return;
   FU.et.value = d.et ? 1 : 0; FU.gri.value = d.irm ? 1 : 0; st.cul ? FU.ton.value.set(.74, .585, .53) : FU.ton.value.set(1, .97, .95); FU.sel.value = st.sel ? st.sel.nr : 0;
+  let alt = !remT.gata; LISTA.forEach((s, i) => { const n = (exista(s) || !s.tot ? s : s.tot).nr; if (REM[i + 1] !== n) { REM[i + 1] = n; alt = true; } }); if (alt) { remT.gata = (remT.gata || 0) + 1; remT.needsUpdate = true; }
   if (!simplu) probeaza(); if (simplu) picteaza();
 }
 /* Proba plăcii video. Unele telefoane refuză texturile secțiunii fără să anunțe, iar felia nu se mai vede. O desenăm o dată mic, separat imaginea și etichetele,
@@ -322,7 +340,7 @@ function griFin(f) { // tonurile de gri ale secțiunii fine, citite din imagine
   const [a, b] = AXE[f.ax]; f.uv = (p, q) => [((p - CUTIE[a][0]) / .1 + .5) / f.W, ((CUTIE[b][1] - q) / .1 + .5) / f.H];
 }
 function compune(F) {
-  const {g, d, w, h, W, H} = F, r = Math.round(W / w), O = new Uint8Array(W * H * 4), [T0, T1, T2] = FU.ton.value.toArray(), et = FU.et.value, gri = FU.gri.value, sel = FU.sel.value, lut = FU.lut.value.image.data, G = Float32Array.from({length: 256}, (_, i) => (i / 255) ** 1.15 * 255), e = new Uint16Array(9);
+  const {g, w, h, W, H} = F, d = F.d.map(n => REM[n]), r = Math.round(W / w), O = new Uint8Array(W * H * 4), [T0, T1, T2] = FU.ton.value.toArray(), et = FU.et.value, gri = FU.gri.value, sel = FU.sel.value, lut = FU.lut.value.image.data, G = Float32Array.from({length: 256}, (_, i) => (i / 255) ** 1.15 * 255), e = new Uint16Array(9);
   const col = new Uint8Array(w * h); // 1 unde toți cei 9 vecini au aceeași etichetă
   for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const k = x + w * y, l = d[k]; if (d[k - 1] === l && d[k + 1] === l && d[k - w] === l && d[k + w] === l && d[k - w - 1] === l && d[k - w + 1] === l && d[k + w - 1] === l && d[k + w + 1] === l) col[k] = 1; }
   const pond = f => [.5 * (.5 - f) ** 2, .75 - f * f, .5 * (.5 + f) ** 2], P = Array.from({length: r}, (_, i) => { const q = i / r + .5; return [Math.floor(q), pond(q - Math.floor(q) - .5)]; });
@@ -345,14 +363,14 @@ function compune(F) {
 }
 function picteaza() {
   if (!felie.simpla) { felie.simpla = felie.material = new THREE.MeshBasicMaterial({side: THREE.DoubleSide, alphaTest: .5}); console.warn('Secțiunea este compusă de procesor:', simplu); if (IRM) { FU.irm.value.dispose(); FU.eti.value.dispose(); } }
-  const F = finA || felieVolum(st.sec.taiat, st.sec.vt); if (finA) griFin(F); const M = felie.simpla, ch = [st.sec.taiat, st.sec.vt, F.W, FU.et.value, FU.gri.value, FU.sel.value, FU.ton.value.x].join(); if (M.ch === ch) return; M.ch = ch;
+  const F = finA || felieVolum(st.sec.taiat, st.sec.vt); if (finA) griFin(F); const M = felie.simpla, ch = [st.sec.taiat, st.sec.vt, F.W, FU.et.value, FU.gri.value, FU.sel.value, FU.ton.value.x, remT.gata].join(); if (M.ch === ch) return; M.ch = ch;
   const t = new THREE.DataTexture(compune(F), F.W, F.H); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; if (M.map) M.map.dispose(); else M.needsUpdate = true; M.map = t;
   const [a, b] = AXE[F.ax], A = CUTIE[a], B = CUTIE[b], U = felie.geometry.attributes.uv; [[A[0], B[0]], [A[1], B[0]], [A[1], B[1]], [A[0], B[1]]].forEach((q, k) => U.setXY(k, ...F.uv(...q))); U.needsUpdate = true;
 }
 const FINE = new Map(); let finT = 0, finA = null; // secțiunile fine deja încărcate (ultimele 8) și cea afișată
 function aduceFina(ax, v) {
   const ch = ax + v; let f = FINE.get(ch); if (f) { FINE.delete(ch); FINE.set(ch, f); return f.p; }
-  f = {ax, v}; f.p = Promise.all([octeti(`data/sectiuni/${ch}.webp`).then(b => createImageBitmap(new Blob([b], {type: 'image/webp'}), {colorSpaceConversion: 'none', premultiplyAlpha: 'none'})), octeti(`data/sectiuni/${ch}.bin`)]).then(([im, b]) => {
+  f = {ax, v}; f.p = Promise.all([octeti(`data/sectiuni/${ch}.webp`).then(b => createImageBitmap(new Blob([b], {type: 'image/webp'}), {colorSpaceConversion: 'none', premultiplyAlpha: 'none'})), octeti(`data/sectiuni/${ch}.bin${VER}`)]).then(([im, b]) => {
     const u = (i) => b[i] | b[i + 1] << 8, w = u(0), h = u(2), n = u(4), d = new Uint16Array(w * h), r = new Uint8Array(w); let o = 6 + 2 * n, k = 0; const pal = Array.from({length: n}, (_, i) => u(6 + 2 * i)); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { r[x] ^= b[o++]; d[k++] = pal[r[x]]; } // fiecare rând este scris ca diferență (XOR) față de cel de deasupra
     const t = new THREE.Texture(im); t.format = THREE.RedFormat; t.flipY = false; t.unpackAlignment = 1; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; Object.assign(f, {t, e: tex2(d, w, h), d, w, h});
     while (FINE.size > 8) { const [c0, x] = FINE.entries().next().value; if (x === finA) break; FINE.delete(c0); if (FU.fi.value === x.t) { FU.fi.value = null; FU.fe.value = GOL; } x.t?.dispose(); x.t?.image.close(); x.e?.dispose(); } return f;
@@ -372,7 +390,7 @@ function incarcaIRM() {
   felieP = octeti('data/irm.json').then(b => JSON.parse(new TextDecoder().decode(b))).then(async j => {
     total += j.marime; progres(); const [X, Y, Z] = j.dim, [nx, ny, nz] = j.dim.map(k => Math.ceil(k / pas2)), n = nx * ny * nz, d = new Uint8Array(n), luat = f => { let u = 0; return octeti(f, k => { primit += k - u; u = k; progres(); }); };
     const per = j.col * j.rand, pz = document.createElement('canvas'); pz.width = j.col * X; pz.height = j.rand * Y; const cx = pz.getContext('2d', {willReadFrequently: true});
-    const fis = Array.from({length: j.fis}, (_, f) => luat(`data/irm-${f}.webp`)), pe = luat('data/etichete.bin'); pe.catch(() => {}); fis.forEach(q => q.catch(() => {}));
+    const fis = Array.from({length: j.fis}, (_, f) => luat(`data/irm-${f}.webp`)), pe = luat('data/etichete.bin' + VER); pe.catch(() => {}); fis.forEach(q => q.catch(() => {}));
     for (let f = 0; f < j.fis; f++) {
       const im = await createImageBitmap(new Blob([await fis[f]], {type: 'image/webp'}), {colorSpaceConversion: 'none'}); fis[f] = null; cx.drawImage(im, 0, 0); im.close();
       for (let q = 0; q < per && f * per + q < Z; q++) {
@@ -468,7 +486,7 @@ function sub(x, y) {
     const m = q.point.clone().applyMatrix4(Ti).toArray(); let n = -1, plin = false;
     if (finA) { const [a, b] = AXE[finA.ax], x = Math.round((m[a] - CUTIE[a][0]) / .2), y = Math.round((CUTIE[b][1] - m[b]) / .2); if (x >= 0 && y >= 0 && x < finA.w && y < finA.h) n = finA.d[x + finA.w * y]; }
     if (n <= 0 && IRM) { const [nx, ny, nz] = IRM.dim, i = m.map((v, k) => Math.round((v - IRM.org[k]) / IRM.pas)); if (i.every((v, k) => v >= 0 && v < IRM.dim[k])) { const o = i[0] + nx * (i[1] + ny * i[2]); if (n < 0) n = etichete[o]; plin = IRM.d[o] > 25; } }
-    if (n > 0 && (!h[0] || q.distance <= h[0].distance + .3)) f = LISTA[n - 1]; else if (n <= 0 && plin && h[0] && q.distance < h[0].distance) return null;
+    if (n > 0 && (!h[0] || q.distance <= h[0].distance + .3)) f = LISTA[REM[n] - 1]; else if (n <= 0 && plin && h[0] && q.distance < h[0].distance) return null;
   } }
   return f || (h[0] ? h[0].object.userData.s : null);
 }
@@ -497,7 +515,7 @@ function fisa() {
   const s = st.sel, f = $('fisa'); if (!s && st.nod) return; f.hidden = !s; if (!s) { f.replaceChildren(); return; } if (mobil.matches) panou(null);
   const pr = PRECIZIE[s.fid], per = LISTA.find(x => x !== s && x.la === s.la && x.g === s.g && x.s !== 'v' && s.s && s.s !== 'v'), l = lant(s.in), par = l[l.length - 1], org = l.findLast(n => n.o) || par;
   const but = el('div', {className: 'butoane'}, bt('Ascunde', () => ascunde([s])), bt(st.iso?.has(s.id) ? 'Arată și restul' : 'Izolează', () => { st.iso?.has(s.id) ? izoleaza(null) : izoleaza(new Set([s.id]), numeComplet(s)); fisa(); }), bt('Centrează', () => incadreaza([s], null, 1.8)));
-  if (per) but.append(bt('Partea ' + (per.s === 's' ? 'stângă' : 'dreaptă'), () => selecteaza(per)));
+  if (s.parti) but.append(butonNuclei(s.g)); if (per) but.append(bt('Partea ' + (per.s === 's' ? 'stângă' : 'dreaptă'), () => selecteaza(per)));
   const tot = el('div', {className: 'butoane'}, ...[...new Set([par, org])].map(n => bt('Ascunde tot: ' + n.nume, () => ascunde(n.toate), 'lat')));
   const dl = el('dl'); const r = (a, b) => dl.append(el('dt', {textContent: a}), el('dd', {textContent: b}));
   if (s.vol) r('Volum în sursă', s.vol.toLocaleString('ro') + ' mm³'); if (s.cnt) r('Linii de flux', String(s.cnt)); if (ENCEFAL.has(s.g)) r('Centru MNI', s.p.join(', ') + ' mm'); if (s.cp) r('Curs, pagina', s.cp.join(', ')); r('Sursă', SURSA[s.src]); r('Identificator', s.id);
@@ -506,10 +524,10 @@ function fisa() {
 }
 /* fișa unui întreg: cerebelul, un lob, hipotalamusul… */
 function fisaNod(n) {
-  st.sel = null; n.set ||= new Set(n.toate.map(s => s.id)); st.nod = n; const f = $('fisa'); f.hidden = false; if (mobil.matches) panou(null); if (!n.toate.some(inVedere)) { arata(n.toate); bara(); arbore(); }
+  st.sel = null; st.nod = n; const f = $('fisa'); f.hidden = false; if (mobil.matches) panou(null); if (!n.toate.some(inVedere)) { arata(n.toate); bara(); arbore(); }
   const li = [...n.copii.map(c => bt(c.nume, () => fisaNod(c))), ...n.ale.filter(s => !s.asc).map(s => bt(numeComplet(s), () => selecteaza(s, false)))];
   f.replaceChildren(inchide(), ...(n.p ? [drum(n.p)] : []), el('h2', {textContent: n.nume}), el('p', {className: 'la', textContent: 'Întreg format din ' + nrS(n.toate.length)}),
-    el('div', {className: 'butoane'}, bt('Ascunde tot', () => { ascunde(n.toate); st.nod = null; f.hidden = true; aplica(); dimensiune(); }), bt('Izolează', () => { izoleaza(new Set(n.set), n.nume); }), bt('Centrează', () => incadreaza(n.toate, null, 1.05))), el('h3', {textContent: 'Părți'}), el('div', {className: 'parti'}, ...li)); f.scrollTop = 0; aplica(); dimensiune();
+    el('div', {className: 'butoane'}, bt('Ascunde tot', () => { ascunde(n.toate); st.nod = null; f.hidden = true; aplica(); dimensiune(); }), bt('Izolează', () => { izoleaza(new Set(n.set), n.nume); }), bt('Centrează', () => incadreaza(n.toate, null, 1.05)), ...(INTREG[n.id] ? [butonNuclei(n.id)] : [])), el('h3', {textContent: 'Părți'}), el('div', {className: 'parti'}, ...li)); f.scrollTop = 0; aplica(); dimensiune();
 }
 
 /* ---------- panouri ---------- */
@@ -522,7 +540,7 @@ $('file').addEventListener('click', e => { const b = e.target.closest('button');
 $('file').addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; const b = [...$('file').children], i = (b.indexOf(document.activeElement) + d + b.length) % b.length; b[i].focus(); });
 
 const deschise = new Set(['encefal']);
-function comuta(l) { l.some(inVedere) ? ascunde(l) : (arata(l), st.nod = null, dupaSchimbare()); }
+function comuta(l) { if (l.length && l.every(s => s.tot)) st.det.add(l[0].g); l.some(inVedere) ? ascunde(l) : (arata(l), st.nod = null, dupaSchimbare()); }
 function rand(cheie, nume, l, info) { // un rând din listă: comutator, nume, câte se văd
   const v = l.filter(inVedere).length, on = v === 0 ? 'false' : v === l.length || l.every(s => inVedere(s) || !emisfera(s)) ? 'true' : 'mixed', des = deschise.has(cheie);
   const c = el('button', {type: 'button', className: 'com', role: 'switch', ariaChecked: String(v > 0), ariaLabel: (v ? 'Ascunde ' : 'Arată ') + nume, onclick: () => comuta(l)}, el('span')); c.dataset.s = on; c.style.setProperty('--cul', st.nat && l[0]?.ao && NATURAL[l[0].g] || l[0]?.c || '#74e6d3');
@@ -531,6 +549,7 @@ function rand(cheie, nume, l, info) { // un rând din listă: comutator, nume, c
 function ramura(n, nivel) {
   const box = el('div', {className: 'ram n' + nivel}, rand(n.id, n.nume, n.toate)); if (!deschise.has(n.id)) return box; const q = el('div', {className: 'sub'}); box.append(q);
   if (n.toate.length) { const o = el('input', {type: 'range', min: 5, max: 100, value: Math.round(opac(n.toate.find(inVedere) || n.toate[0]) * 100), ariaLabel: 'Opacitate ' + n.nume, oninput: e => { n.toate.forEach(s => st.ops.set(s.id, e.target.value / 100)); aplica(); }}); q.append(el('label', {className: 'opac'}, 'Opacitate', o)); }
+  if (INTREG[n.id]) q.append(el('div', {className: 'butoane'}, butonNuclei(n.id)));
   n.copii.forEach(c => q.append(ramura(c, nivel + 1)));
   if (n.ale.length) q.append(el('ul', {className: 'lista'}, ...n.ale.map(s => { const v = inVedere(s), c = el('button', {type: 'button', className: 'com', role: 'switch', ariaChecked: String(v), ariaLabel: (v ? 'Ascunde ' : 'Arată ') + numeComplet(s), onclick: () => comuta([s])}, el('span')); c.dataset.s = String(v); c.dataset.k = 's' + s.id; c.style.setProperty('--cul', culoare(s)); return el('li', {}, c, el('button', {type: 'button', className: 'nm' + (v ? '' : ' st'), textContent: numeComplet(s), onclick: () => selecteaza(s)})); })));
   return box;
@@ -544,10 +563,13 @@ function arbore() {
 $('b-lim').onclick = () => { st.limite = !st.limite; arbore(); aplica(); }; $('b-nume').onclick = () => { st.nume = !st.nume; arbore(); aplica(); };
 $('b-tot').onclick = () => readu(true); $('b-inapoi').onclick = () => readu(false); $('b-reset').onclick = () => { st.sec.ax = ''; st.nat = true; vedere(st.baza); };
 const CIFRE = [['Arii', /^cx/], ['Nuclei', /^(bg|am|hp|th|hy|di|bn|cn|cbn)$/], ['Căi', /^(w.|mw)$/], ['Nervi', /^(nc|p.|sy)$/], ['Vase', /^(ar|vn)$/]];
-function contor() { let n = 0; const c = CIFRE.map(() => 0); for (const s of LISTA) if (vizibil(s)) { n++; CIFRE.forEach(([, r], i) => r.test(s.g) && c[i]++); } $('cifre').replaceChildren(...CIFRE.map(([t], i) => el('div', {}, el('dt', {textContent: t}), el('dd', {textContent: c[i], className: c[i] ? '' : 'z'})))); $('nr-viz').textContent = n.toLocaleString('ro'); $('nr-tot').textContent = LISTA.length.toLocaleString('ro'); }
+function contor() { let n = 0; const c = CIFRE.map(() => 0); for (const s of LISTA) if (vizibil(s) && exista(s)) { n++; CIFRE.forEach(([, r], i) => r.test(s.g) && c[i]++); } $('cifre').replaceChildren(...CIFRE.map(([t], i) => el('div', {}, el('dt', {textContent: t}), el('dd', {textContent: c[i], className: c[i] ? '' : 'z'})))); $('nr-viz').textContent = n.toLocaleString('ro'); $('nr-tot').textContent = LISTA.length.toLocaleString('ro'); }
 
 /* ---------- etichete cu nume lângă structuri ---------- */
 let ETI = []; const SVGN = 'http://www.w3.org/2000/svg';
+/* Etichetele nucleilor talamici folosesc prescurtările din manuale; numele întreg este în fișă. */
+const TALAMIC = [['pars-magnocellularis', 'VA magnocelular'], ['ventralis-anterior', 'VA'], ['lateralis-pars-anterior', 'VL anterior'], ['lateralis-pars-posterior', 'VL posterior'], ['posterolateralis', 'VPL'], ['posteromedialis', 'VPM'], ['pars-lateralis', 'MD lateral'], ['pars-medialis', 'MD medial'], ['lateralis-posterior', 'LP'], ['lateralis-dorsalis', 'LD'], ['pulvinaris-anterior', 'Pulvinar anterior'], ['pulvinaris-inferior', 'Pulvinar inferior'], ['pulvinaris-lateralis', 'Pulvinar lateral'], ['pulvinaris-medialis', 'Pulvinar medial'], ['geniculatum-laterale', 'Geniculat lateral'], ['geniculatum-mediale', 'Geniculat medial']];
+const numeEticheta = s => s.g !== 'th' ? scurt(s.ro) : TALAMIC.find(([k]) => s.id.includes(k))?.[1] || scurt(s.ro.replace(/^Nucleu (?=[a-z])/, ''));
 const scurt = t => (t = t.replace(/\s*\(.*?\)/g, '').replace(/^Nucleul (hipotalamic )?/, '').replace(/^Aria hipotalamică /, 'Aria ').replace(/^Substanța albă a cerebelului$/, 'Arborele vieții'), t[0].toUpperCase() + t.slice(1));
 function ancora(s) { // punctul de pe structură de care se leagă eticheta
   if (s.anc) return s.anc; const c = new THREE.Vector3(s.b[0] + s.b[3] / 2, s.b[1] + s.b[4] / 2, s.b[2] + s.b[5] / 2), g = !st.repere?.includes(s.id) && s.m?.geometry; if (!g) return {p: c}; const P = g.attributes.position.array, N = g.attributes.normal, A = g.attributes.ao; let b = 1e9, k = 0;
@@ -557,11 +579,11 @@ function ancora(s) { // punctul de pe structură de care se leagă eticheta
 }
 let cheieE = '';
 function alegeEtichete() {
-  let l = []; if (st.nume) { if (st.nod) l = st.nod.toate.filter(s => vizibil(s) && !s.ln); else if (st.et) l = LISTA.filter(s => s.m && vizibil(s) && !s.ln && st.et(s)); if (!st.nod && st.repere && st.sec.ax === 'x') l = l.concat(st.repere.map(i => S.get(i))); }
+  let l = []; if (st.nume) { if (st.nod) l = st.nod.toate.filter(s => vizibil(s) && exista(s) && !s.ln); else if (st.et) l = LISTA.filter(s => s.m && vizibil(s) && exista(s) && !s.ln && st.et(s)); if (!st.nod && st.repere && st.sec.ax === 'x') l = l.concat(st.repere.map(i => S.get(i))); }
   const max = mobil.matches ? 14 : 24; if (l.length > max) l = l.map(s => [s, s.b[3] * s.b[4] * s.b[5]]).sort((a, b) => b[1] - a[1]).slice(0, max).map(x => x[0]); l = l.filter(s => s.m && opac(s) > .15 || st.repere?.includes(s.id));
   const med = st.nume && inMaduva() && MAD.fata.visible && !st.nod ? eticheteMaduva() : null; if (med) l = med.map(e => e.s); $('mad-cap').hidden = !med;
   const ch = (med ? 'c' + MAD.i + semne() : '') + l.map(s => s.id).join(); if (ch === cheieE) return; cheieE = ch; const sv = $('linii'); sv.replaceChildren();
-  $('nume').replaceChildren(...(ETI = l.map((s, i) => { const M = med && med[i], b = bt(M ? NUMET[M.k] : scurt(s.ro), () => selecteaza(s, false)), g = document.createElementNS(SVGN, 'polyline'), c = document.createElementNS(SVGN, 'circle'); c.setAttribute('r', 2.5); sv.append(g, c); b.title = numeComplet(s); b.style.setProperty('--cul', culoare(s)); if (M) { b.className = 'med ' + (M.sen ? 'sen' : 'mot'); g.setAttribute('class', M.sen ? 'sen' : 'mot'); } return {s, b, g, c, l: 0, anc: M && {p: M.p, n: null}, parte: M ? +M.sen : null}; })).map(e => e.b)); ETI.forEach(e => { e.w = e.b.offsetWidth; e.h = e.b.offsetHeight; });
+  $('nume').replaceChildren(...(ETI = l.map((s, i) => { const M = med && med[i], b = bt(M ? NUMET[M.k] : numeEticheta(s), () => selecteaza(s, false)), g = document.createElementNS(SVGN, 'polyline'), c = document.createElementNS(SVGN, 'circle'); c.setAttribute('r', 2.5); sv.append(g, c); b.title = numeComplet(s); b.style.setProperty('--cul', culoare(s)); if (M) { b.className = 'med ' + (M.sen ? 'sen' : 'mot'); g.setAttribute('class', M.sen ? 'sen' : 'mot'); } return {s, b, g, c, l: 0, anc: M && {p: M.p, n: null}, parte: M ? +M.sen : null}; })).map(e => e.b)); ETI.forEach(e => { e.w = e.b.offsetWidth; e.h = e.b.offsetHeight; });
 }
 const pv = new THREE.Vector3(), pn = new THREE.Vector3();
 function coloaneMaduva(col, x0, x1, y0, y1, cx, z) { // numele stau pe margini, ca într-o planșă: motor la stânga, senzorial la dreapta
@@ -613,9 +635,10 @@ const VEDERI = [
   ['Ansamblu deschis', 'Emisfera dreaptă, cu nucleii și ventriculii la vedere', {gr: [...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 'hy', 've', 'bs', 'cbl', 'wm', 'nc', 'ms', 'pr'], emi: 'd', dir: V3(.86, .16, .5), pe: ['cxf', 'cxo', 'cxp', 'cbl', 'bs'], fara: s => s.g === 'wm' && s.s !== 'd'}],
   ['Suprafața encefalului', 'Girusuri, șanțuri, cerebel, trunchi', {gr: [...CORTEX, 'cbl', 'bs'], dir: V3(.92, .22, .34), pe: ['cxf', 'cxo', 'cxt', 'bs'], z: .8}],
   ['Substanța albă și cerebelul', 'Fără scoarță: coroana radiată, arborele vieții', {gr: ['wm', 'cbn', 'bs', 'cbl'], emi: 'sd', dir: V3(.9, .25, .4), pe: ['wm', 'bs'], z: .8, fara: s => s.g === 'cbl' && !/arbor-vitae/.test(s.id)}],
-  ['Nuclei bazali și talamus', 'Prin cortexul transparent', {gr: [...CORTEX, 'bg', 'th', 'di', 'hy', 'bn'], op: {cx: .08}, dir: V3(.6, .28, .75), pe: ['bg', 'th', 'bn'], fara: s => s.id.startsWith('nucleus-olivaris')}],
+  ['Nucleii bazali', 'Cu talamusul, prin cortexul transparent', {gr: [...CORTEX, 'bg', 'th', 'di', 'hy', 'bn'], op: {cx: .08}, dir: V3(.6, .28, .75), pe: ['bg', 'th', 'bn'], fara: s => s.id.startsWith('nucleus-olivaris')}],
   ['Sistemul limbic', 'Hipocamp, amigdală, fornix, cingulum', {gr: [...CORTEX, 'hp', 'am', 'th', 'di', 'hy', 'wa', 'bg', 'wc'], op: {cx: .07}, dir: V3(.85, .25, .45), pe: ['hp', 'am', 'th'], iso: s => LIMBIC.test(s.id) || s.g === 'hp' || s.g === 'am', f: 1.7}],
-  ['Hipotalamusul', 'Nucleii din stânga, așezați în fața secțiunii mediane reale', {gr: ['hy', 'di'], sec: ['x', 3], et0: false, ops: {'hypothalamus-s': .2, 'area-hypothalamica-lateralis-s': .3, adenohypophysis: .55, neurohypophysis: .55}, cul: {di: '#d9a48f', hy: '#d8a894'}, dir: V3(.97, .1, .24), pe: ['hy'], z: 1.35, et: s => s.g === 'hy' && !/^hypothalamus/.test(s.id) || /^(neurohypophysis|adenohypophysis)$/.test(s.id), repere: ['chiasma-opticum', 'commissura-anterior'], fara: s => s.g === 'hy' && s.s !== 's' || s.g === 'di' && !/hypophysis/.test(s.id)}],
+  ['Talamusul', 'Nucleii din stânga, colorați pe grupuri', {gr: ['th'], det: ['th'], sec: ['x', 3], et0: false, cul: {}, dir: V3(.8, .5, .22), pe: ['th'], z: 1.45, et: s => !!s.tot && s.g === 'th' && s.vol > 40, fara: s => s.g === 'th' && s.s !== 's'}],
+  ['Hipotalamusul', 'Nucleii din stânga, așezați în fața secțiunii mediane reale', {gr: ['hy', 'di'], det: ['hy'], sec: ['x', 3], et0: false, ops: {'hypothalamus-s': .2, 'area-hypothalamica-lateralis-s': .3, adenohypophysis: .55, neurohypophysis: .55}, cul: {di: '#d9a48f', hy: '#d8a894'}, dir: V3(.97, .1, .24), pe: ['hy'], z: 1.35, et: s => s.g === 'hy' && !/^hypothalamus/.test(s.id) || /^(neurohypophysis|adenohypophysis)$/.test(s.id), repere: ['chiasma-opticum', 'commissura-anterior'], fara: s => s.g === 'hy' && s.s !== 's' || s.g === 'di' && !/hypophysis/.test(s.id)}],
   ['Căile substanței albe', 'Proiecție, asociație, comisuri', {gr: ['wp', 'wa', 'wc', 'wk', 'bs'], op: {bs: .25}, dir: V3(.8, .25, .55), pe: ['wp', 'wa', 'wc']}],
   ['Ventriculii', 'Cavitățile și plexul coroid', {gr: [...CORTEX, 've', 'bs', 'cbl'], op: {cx: .07, bs: .16, cbl: .08}, dir: V3(.75, .3, .6), pe: ['ve'], sari: 'canalis-centralis', f: 1.1}],
   ['Trunchi și nervi cranieni', 'Nucleii III-XII și emergențele', {gr: ['bs', 'bn', 'cn', 'nc', 'th'], op: {bs: .4, th: .35}, dir: V3(.35, -.1, .93), pe: ['bs', 'th'], f: 1.35}],
@@ -627,7 +650,7 @@ const VEDERI = [
 ];
 function vederi() { $('vederi').replaceChildren(...VEDERI.map(([n, d], i) => el('button', {type: 'button', title: d, ariaPressed: String(st.baza === i), onclick: () => vedere(i)}, el('b', {textContent: n}), el('small', {textContent: d})))); $('vederi').children[st.baza]?.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
 function vedere(i, faraPanou) {
-  const v = VEDERI[i][2]; st.vedere = i; st.gr = new Set(v.gr); st.op = {}; st.ops = new Map(Object.entries(v.ops || {})); st.baza = i; st.nod = null; st.scoase.clear(); st.pasi = []; bara(); st.et = v.et || null; st.cul = v.cul || null; st.ascunse.clear(); LISTA.forEach(s => s.asc && st.ascunse.add(s.id)); if (v.fara) LISTA.forEach(s => v.fara(s) && st.ascunse.add(s.id)); if (!v.gr.includes('mg')) st.ascunse.add('canalis-centralis'); st.emi = v.emi || 'sd'; st.sel = null; st.iso = null; $('iso-bara').hidden = true; fisa();
+  const v = VEDERI[i][2]; st.vedere = i; st.gr = new Set(v.gr); st.op = {}; st.ops = new Map(Object.entries(v.ops || {})); st.baza = i; st.det = new Set(v.det || []); st.nod = null; st.scoase.clear(); st.pasi = []; bara(); st.et = v.et || null; st.cul = v.cul || null; st.ascunse.clear(); LISTA.forEach(s => s.asc && st.ascunse.add(s.id)); if (v.fara) LISTA.forEach(s => v.fara(s) && st.ascunse.add(s.id)); if (!v.gr.includes('mg')) st.ascunse.add('canalis-centralis'); st.emi = v.emi || 'sd'; st.sel = null; st.iso = null; $('iso-bara').hidden = true; fisa();
   for (const [k, o] of Object.entries(v.op || {})) (k === 'cx' ? CORTEX : [k]).forEach(g => st.op[g] = o);
   st.sec.ax = ''; st.repere = v.repere || null; if (v.sec) { st.sec.ax = v.sec[0]; st.sec.v[v.sec[0]] = v.sec[1]; st.sec.inv[v.sec[0]] = !!v.inv; st.sec.irm = true; $('c-irm').checked = true; } st.sec.et = v.et0 ?? true; $('c-et').checked = st.sec.et; if (v.iso) izoleaza(new Set(LISTA.filter(v.iso).map(s => s.id)), 'sistemul limbic');
   if (mobil.matches && !faraPanou) panou(null); vederi(); arbore(); sectiune();
@@ -676,7 +699,7 @@ addEventListener('hashchange', dinHash);
 
 /* ---------- pornire ---------- */
 try {
-  const j = await (await fetch('data/atlas.json')).json(); META = j.meta; LISTA = j.structuri;
+  const j = await (await fetch('data/atlas.json' + VER)).json(); META = j.meta; LISTA = j.structuri;
   const t = META.T; Tm = new THREE.Matrix4().set(...t.slice(0, 4), ...t.slice(4, 8), ...t.slice(8, 12), 0, 0, 0, 1); Ti = Tm.clone().invert();
   LISTA.forEach((s, i) => { s.nr = i + 1; S.set(s.id, s); s.cheie = norm(s.ro + ' ' + s.la + ' ' + (LAT[s.s] || '') + ' ' + s.id); (FIS[s.g] ??= new Set()).add(s.f); if (s.g === 'ms') SEG.push({nume: s.la.split(' ').pop(), sus: s.b[1] + s.b[4], jos: s.b[1], mij: s.b[1] + s.b[4] / 2}); }); SEG.sort((a, b) => b.mij - a.mij); organizeaza();
   dimensiune(); cam.position.set(400, 1700, 500); ctl.target.set(0, 1620, -20); panou(mobil.matches ? null : 'vederi'); vedere(0, true); zbor && (zbor.t = -1e4); requestAnimationFrame(cadru); dinHash();

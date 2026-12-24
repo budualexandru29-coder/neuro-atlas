@@ -54,7 +54,7 @@ for l,ro,la in N:
 tw=gaussian_filter(G,1.2)>60
 for s_,q in(('r',1),('l',-1)):
     h=COR&(x*q>-.3)[:,None,None];h=ed(~h)<=2.6;h=~(ed(h)<=2.0)&h;med=(x*q>=.1)[:,None,None] # inchidere de 2,6 mm, cu 0,6 mm de tesut in jur
-    h&=med&tw;c,n=label(h);z_=np.bincount(c.ravel());z_[0]=0;h=c==z_.argmax();v,f,n_,vl=forma(h,.55,1.,.06);out.append(dict(src='U',key='HYc',side=s_,ro='Hipotalamus (țesutul dintre nuclei)',la='Hypothalamus',g='hy',v=v,f=f,n=n_,fid='S',vol=round(vl)));print('corp',s_,round(vl),len(f))
+    h&=med&tw;c,n=label(h);z_=np.bincount(c.ravel());z_[0]=0;h=c==z_.argmax();v,f,n_,vl=forma(h,.55,1.,.06);out.append(dict(src='U',key='HYc',side=s_,ro='Hipotalamus',la='Hypothalamus',g='hy',v=v,f=f,n=n_,fid='S',vol=round(vl)));print('corp',s_,round(vl),len(f))
 # tija hipofizei din modelul corpului se oprea la ~2 mm sub tuber cinereum: partea de sus este prelungita pana la el, glanda ramane in sa
 for r in pickle.load(open(W+'out/b_z.pkl','rb')):
     if r['la'] in('Adenohypophysis','Neurohypophysis'):

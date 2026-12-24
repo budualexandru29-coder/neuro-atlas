@@ -152,7 +152,7 @@ sinus-cavernosus|De o parte și de alta a șeii turcești; conține carotida int
 sinus-rectus|Primește vena cerebrală mare și sinusul sagital inferior.
 sinus-sigmoideus|Continuă sinusul transvers și se varsă în vena jugulară internă, la foramenul jugular.
 plexus-choroideus-ventriculi-lateralis|Secretă lichidul cefalorahidian.
-hypothalamus|Formează podeaua și partea inferioară a pereților ventriculului III. Nucleii lui sunt structuri separate în acest atlas.
+hypothalamus|Formează podeaua și partea inferioară a pereților ventriculului III. Controlează hormonii, temperatura, foamea, setea și somnul. Nucleii lui se văd separat în vederea „Hipotalamusul” sau cu butonul „Arată nucleii”.
 nucleus-preopticus-medialis|Participă la termoreglare, somn și comportamentul reproductiv. În aria preoptică se află o parte din neuronii care eliberează GnRH.
 nucleus-suprachiasmaticus|Ceasul circadian principal. Primește lumina direct de la retină prin tractul retinohipotalamic și comandă indirect secreția de melatonină a epifizei.
 nucleus-supraopticus|Neuroni magnocelulari care produc mai ales vasopresină, dar și oxitocină, transportate prin axoni până în neurohipofiză.
@@ -167,3 +167,4 @@ nucleus-tuberomammillaris|Sursa de histamină a creierului; menține starea de v
 nucleus-posterior-hypothalami|Implicat în conservarea căldurii, în starea de veghe și în activarea simpatică.
 corpus-mammillare|Primește fornixul și trimite tractul mamilotalamic spre nucleul talamic anterior (circuitul Papez). Este afectat în sindromul Wernicke-Korsakoff, prin deficit de tiamină.
 stria-diagonalis|Conține neuroni colinergici care proiectează mai ales spre hipocamp.
+thalamus|Stația de releu a căilor senzoriale și motorii către scoarța cerebrală. Nucleii lui se văd separat în vederea „Talamusul” sau cu butonul „Arată nucleii”.

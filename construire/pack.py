@@ -4,7 +4,7 @@ import json,gzip,unicodedata,colorsys,hashlib
 OUT='/home/user/w/site/';os.makedirs(OUT+'data',exist_ok=True)
 R=[]
 vaz=set() # sursele noi (creierul ex vivo) au prioritate fata de cele vechi pentru aceeasi structura
-for p in('cortex','bs','ex','cbl2','allen','hip','sub','cbl','tracts','cord','z'):
+for p in('cortex','bs','ex','cbl2','allen','hip','sub','cbl','tracts','cord','z','tal'):
     if not os.path.exists(W+f'out/b_{p}.pkl'): continue
     q=[r for r in pickle.load(open(W+f'out/b_{p}.pkl','rb')) if (r['la'],r['side']) not in vaz]
     if p in('cortex','bs','ex','cbl2','hip'): vaz|={(r['la'],r['side']) for r in q}
@@ -17,9 +17,11 @@ RAMP={k:i for i,k in enumerate(['C','T','L','S'])}
 def slug(s):
     s=unicodedata.normalize('NFD',s);s=''.join(c for c in s if unicodedata.category(c)!='Mn').lower()
     return re.sub(r'[^a-z0-9]+','-',s).strip('-')
-HYC={'U21':'#dba645','U45':'#c4862f','U47':'#c65c41','U19':'#d98f7d','U53':'#e3bd95','U31':'#cbb79d','U23':'#b39b7d','U29':'#3f8a83','U27':'#62a18b','U37':'#9bbf9c','U25':'#ab8593','U49':'#8a5c7b','U51':'#6d87ad','U9':'#94a9cc','HYc':'#d8a894'} # o familie de culori pe regiune: anterior calde, tuberal verzi, lateral mov, posterior albastre
+HYC={'U21':'#dba645','U45':'#c4862f','U47':'#c65c41','U19':'#d98f7d','U53':'#e3bd95','U31':'#cbb79d','U23':'#b39b7d','U29':'#3f8a83','U27':'#62a18b','U37':'#9bbf9c','U25':'#ab8593','U49':'#8a5c7b','U51':'#6d87ad','U9':'#94a9cc','HYc':'#de9472','TH':'#6fa9cf',
+ # talamusul: o familie de culori pentru fiecare grup de nuclei
+ 'AV':'#d8a94a','MDm':'#c9788f','MDl':'#d99aa8','MV(Re)':'#b0647c','VA':'#5f86b8','VAmc':'#4f72a0','VLa':'#7a9fcb','VLp':'#93b4d8','VPL':'#4f9c8f','L37':'#7dbcab','LD':'#a58cc4','LP':'#8f79b5','PuA':'#7b6aa8','PuM':'#9c86c9','PuL':'#b3a0d6','PuI':'#6d5c98','L-Sg':'#8a8f9f','LGN':'#d98a55','MGN':'#c46f4a','CM':'#b9b36a','Pf':'#a39c52','CeM':'#cfc98a','CL':'#8f8a4c'} # o familie de culori pe regiune: anterior calde, tuberal verzi, lateral mov, posterior albastre
 def col(r,i,n):
-    if r['key'] in HYC: return HYC[r['key']]
+    if r['g'] in('hy','th') and r['key'] in HYC: return HYC[r['key']]
     if r['g']=='mw': # conventia didactica: senzorial (ascendent) albastru, motor (descendent) rosu, in nuante apropiate
         sen=re.search('gracilis|cuneatus|spinocerebell|lemniscus|spinoolivaris|posterolateralis',r['la'],re.I);h,s,l=((205,.72,.52) if sen else (355,.76,.5));h+=[-5,0,5][i%3];l+=[-.05,0,.05][i//3%3]
         c=colorsys.hls_to_rgb((h%360)/360,l,s);return '#%02x%02x%02x'%tuple(round(x*255) for x in c)
@@ -121,6 +123,13 @@ wa|Fibre de asociație și limbice|alba|
 wc|Fibre comisurale|alba|
 diencefal|Diencefal|encefal|1
 th|Talamus și metatalamus|diencefal|1
+th-anterior|Grupul anterior|th|
+th-medial|Grupul medial|th|
+th-ventral-motor|Grupul ventral, partea motorie|th|
+th-ventral-senzitiv|Grupul ventral, partea senzitivă|th|
+th-lateral|Grupul laterodorsal și pulvinarul|th|
+th-intralaminar|Nucleii intralaminari|th|
+th-metatalamus|Metatalamus|th|
 hy|Hipotalamus|diencefal|1
 hy-anterior|Regiunea anterioară|hy|
 hy-tuberal|Regiunea tuberală|hy|
@@ -173,6 +182,10 @@ def intreg(e):
     if g in('bs','bn','cn'): return 'ms' if i.startswith('nucleus-nervi-accessorii') and 0 else 'mezencefal' if re.match(MEZ,i) else 'punte' if re.match(PUN,i) else 'bulb'
     if g=='cbl': return 'cerebel-'+e['s']
     if i.startswith('corpus-medullare-cerebelli'): return 'cerebel-alba'
+    if g=='th':
+        for k,q in(('th-anterior','anteroventralis'),('th-medial','mediodorsalis|reuniens'),('th-ventral-motor','ventralis-(anterior|lateralis)'),('th-ventral-senzitiv','ventralis-postero'),('th-lateral','lateralis-dorsalis|lateralis-posterior|pulvinar|limitans'),('th-intralaminar','centr|parafasc'),('th-metatalamus','geniculatum')):
+            if re.search(q,i): return k
+        return 'th'
     if g=='hy':
         if re.search('preopticus|suprachiasm|supraopticus|paraventr|hypothalamica-anterior|periventr|regio-preoptica|regio-supraoptica',i): return 'hy-anterior'
         if re.search('arcuatus|ventromedialis|dorsomedialis|regio-tuberalis',i): return 'hy-tuberal'
