@@ -129,7 +129,7 @@ function matSolid(c, ao, li) {
     p.fragmentShader = p.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n if(!gl_FrontFacing) gl_FragColor.rgb = diffuse*.8 + totalEmissiveRadiance;\n if(opacity<.99){ float fr=1.-abs(dot(normal,normalize(vViewPosition))); gl_FragColor.a=min(1.,opacity*(.55+1.9*fr*fr)); }');
     if (!ao) return;
     p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying float vAo;' + (li ? 'attribute float lim; varying float vLim;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n vAo=ao;' + (li ? 'vLim=lim;' : ''));
-    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;' + (li ? 'varying float vLim; uniform float limite;' : '')).replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=mix(vec3(.17,.06,.06),vec3(1.),smoothstep(.10,.98,vAo));' + (li ? 'float dl=(1.-vLim)/max(fwidth(vLim),1e-4); diffuseColor.rgb*=mix(vec3(1.),vec3(.34,.2,.2),limite*(1.-smoothstep(.55,1.5,dl))*(1.-smoothstep(.16,.5,fwidth(vLim))));' : '')).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor=mix(.95,roughnessFactor,vAo);');
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;' + (li ? 'varying float vLim; uniform float limite;' : '')).replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=mix(vec3(.17,.06,.06),vec3(1.),smoothstep(.10,.98,vAo));' + (li ? 'float dl=(1.-vLim)/max(fwidth(vLim),1e-4); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.05,.42,.50),.8*limite*(1.-smoothstep(.6,1.6,dl))*(1.-smoothstep(.3,.75,fwidth(vLim))));' : '')).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor=mix(.95,roughnessFactor,vAo);');
   };
   m.customProgramCacheKey = () => ao ? li ? 'aol' : 'ao' : 'plin';
   return m;
@@ -281,7 +281,7 @@ function privesteSectiunea() { const d = st.sec; if (!d.ax) return; const z = pa
 let zbor = null;
 function panouLiber() { // zona liberă a ecranului, pentru centrare
   if (mobil.matches) { const h = $('panou').classList.contains('des') ? $('panou').offsetHeight : (!$('fisa').hidden ? $('fisa').offsetHeight : 40), b = $('file').offsetHeight + 12; return {x: 0, y: (h + b - 50) / 2, w: innerWidth, h: Math.max(160, innerHeight - h - b - 50)}; }
-const l = 344, r = innerWidth > 1180 || !$('fisa').hidden ? 344 : 0; return {x: (l - r) / 2, y: 12, w: Math.max(200, innerWidth - l - r), h: innerHeight - 56 - 96};
+const l = 344, r = innerWidth > 1180 || !$('fisa').hidden || st.sec.ax ? 344 : 0; return {x: (l - r) / 2, y: 12, w: Math.max(200, innerWidth - l - r), h: innerHeight - 56 - 96};
 }
 let decX = 0, decY = 0;
 function dimensiune() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; const z = panouLiber(); decX = z.x; decY = z.y; cam.setViewOffset(innerWidth, innerHeight, -decX, decY, innerWidth, innerHeight); cam.updateProjectionMatrix(); redeseneaza(); }
