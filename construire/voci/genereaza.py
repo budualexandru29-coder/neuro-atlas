@@ -3,7 +3,7 @@
     GEMINI_API_KEY=... python3 construire/voci/genereaza.py [--limita N]
 
 Cheia se citește doar din variabila de mediu și nu se scrie nicăieri. Rezultatul: date/voce/<id>.mp3 și date/voce/index.json, {id: secunde}.
-Se poate opri și relua oricând: o replică deja înregistrată nu se mai cere. Când limita zilnică este atinsă, scriptul se oprește cu ce a făcut.
+Se poate opri și relua oricând: o replică deja înregistrată nu se mai cere. Când un model își atinge limita zilnică, se trece la următorul; după ultimul, scriptul se oprește cu ce a făcut.
 Documentația: https://ai.google.dev/gemini-api/docs/speech-generation. Are nevoie de ffmpeg.
 """
 import base64, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
@@ -11,17 +11,25 @@ from concurrent.futures import ThreadPoolExecutor
 VOCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../date/voce')
 API = os.environ.get('GEMINI_API_URL', 'https://generativelanguage.googleapis.com/v1beta/interactions')
 CHEIE = os.environ.get('GEMINI_API_KEY', '').strip()
-MODELE = ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts']  # se trece la următorul doar dacă modelul nu mai există
+# fiecare model are limita lui zilnică; se trece la următorul când limita e atinsă, modelul nu mai există sau refuză cererile. Vocea (Charon) rămâne aceeași
+MODELE = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts']
 NARATOR = os.environ.get('VOCE_GEMINI') or 'Charon'
 STIL = 'Romanian narrator of a calm science documentary. Unhurried pace, clear diction of anatomical and pharmacological terms, warm and natural, no theatrics.'
 MINUTE, FIRE = float(os.environ.get('MINUTE', 45)), 3
-oprit, lacat, start = threading.Event(), threading.Lock(), time.time(); model = [0]; refuzate = [0]
+oprit, lacat, start = threading.Event(), threading.Lock(), time.time(); model = [0]; refuzate = {}; facute = {}
+
+
+def alt_model(m, motiv, c=0):
+    with lacat:
+        if model[0] != m: return
+        if m + 1 < len(MODELE): model[0] += 1; print(f'{MODELE[m]}: {motiv}. Trec la {MODELE[m + 1]}.', flush=True); return
+    opreste(f'{MODELE[m]}: {motiv}. Nu mai este alt model, restul se face la următoarea rulare.', c)
 
 
 def cere(text):
     """WAV pentru o replică sau None dacă trebuie să ne oprim."""
     asteapta = 5
-    for _ in range(8):
+    for _ in range(8 + len(MODELE)):
         if oprit.is_set(): return None
         m = model[0]
         corp = {'model': MODELE[m], 'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': text, 'annotations': [{'type': 'speech_metadata', 'style': STIL}]}]}],
@@ -29,24 +37,20 @@ def cere(text):
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(API, json.dumps(corp).encode(), {'x-goog-api-key': CHEIE, 'Content-Type': 'application/json'}), timeout=120))
             a = [c['data'] for s in r.get('steps', []) if s.get('type') == 'model_output' for c in s.get('content', []) if c.get('type') == 'audio' and c.get('data')]
+            if a: facute[MODELE[m]] = facute.get(MODELE[m], 0) + 1
             if a: return base64.b64decode(a[-1])
             motiv = 'răspuns fără sunet'
         except urllib.error.HTTPError as e:
             t = e.read().decode(errors='replace'); motiv = f'HTTP {e.code}'
             if e.code in (401, 403) or 'API_KEY_INVALID' in t or 'API key not valid' in t: opreste('Cheia nu este acceptată de Google. Verific-o în Google AI Studio.', 1); return None
-            if e.code == 404:
-                with lacat:
-                    if model[0] == m:
-                        if m + 1 == len(MODELE): threading.Thread(target=opreste, args=('Niciun model de voce din listă nu mai există.', 1)).start(); return None
-                        model[0] += 1; print('Trec la modelul', MODELE[model[0]])
-                continue
+            if e.code == 404: alt_model(m, 'modelul nu există'); continue
             if e.code == 429:
-                if re.search(r'per.?day', t, re.I): opreste('Limita zilnică Google a fost atinsă. Restul se face la următoarea rulare.'); return None
+                if re.search(r'per.?day', t, re.I): alt_model(m, 'limita zilnică este atinsă'); continue
                 if d := re.search(r'"retryDelay":\s*"(\d+)', t): asteapta = max(asteapta, int(d[1]) + 1)
             elif e.code == 400:
-                print('Cerere refuzată:', t[:300]); refuzate[0] += 1
-                if refuzate[0] > 5: opreste('Prea multe cereri refuzate, probabil s-a schimbat formatul API-ului.', 1)
-                return None
+                print('Cerere refuzată:', MODELE[m], t[:300]); refuzate[m] = refuzate.get(m, 0) + 1
+                if refuzate[m] < 3: return None
+                alt_model(m, 'refuză cererile', 1); continue
         except (OSError, ValueError) as e: motiv = type(e).__name__
         oprit.wait(asteapta); asteapta = min(70, asteapta * 2)
     print('Renunț la o replică:', motiv); return None
@@ -95,7 +99,7 @@ def main():
             gata[k] = d
             if len(gata) % 20 == 0: scrie(); print(len(gata), 'din', len(replici), flush=True)
     with ThreadPoolExecutor(FIRE) as ex: list(ex.map(una, lipsa))
-    scrie(); print(f'{len(gata)} din {len(replici)} replici, {sum(gata.values()) / 60:.1f} minute.'); return cod[0]
+    scrie(); print(f'{len(gata)} din {len(replici)} replici, {sum(gata.values()) / 60:.1f} minute.', facute); return cod[0]
 
 
 if __name__ == '__main__': sys.exit(main())

@@ -147,7 +147,7 @@ Din fișa unei structuri se deschid numai paginile care au ce arăta în ea, iar
 
 Fiecare pas rămâne pe ecran cât ia să fie citit, sau cât vorbește naratorul. Butonul cu difuzor pornește vocea; cu vocea pornită, simulatorul se oprește la sfârșitul nivelului. Textele rostite sunt în `construire/voci/replici.txt` și ajung în `date/voce/texte.json` prin `construire/voci/texte.py`. Înregistrările se fac cu Gemini, dinainte, și stau ca fișiere mp3 în `date/voce/`; site-ul nu conține nicio cheie. Până există înregistrările, textul este citit de vocea românească a dispozitivului, dacă are una.
 
-Ca să se înregistreze: se adaugă o cheie din Google AI Studio ca secret al depozitului, cu numele `GEMINI_API_KEY` (Settings, Secrets and variables, Actions). Fluxul `Voci Gemini` rulează zilnic, la orice schimbare a textelor sau pornit de mână, înregistrează doar ce lipsește și se oprește la limita zilnică Google. Același lucru se poate face local: `GEMINI_API_KEY=... python3 construire/voci/genereaza.py`.
+Ca să se înregistreze: se adaugă o cheie din Google AI Studio ca secret al depozitului, cu numele `GEMINI_API_KEY` (Settings, Secrets and variables, Actions). Fluxul `Voci Gemini` rulează zilnic, la orice schimbare a textelor sau pornit de mână, înregistrează doar ce lipsește și trece la următorul model Google când unul își atinge limita zilnică. Același lucru se poate face local: `GEMINI_API_KEY=... python3 construire/voci/genereaza.py`.
 
 ### Licențe
 
