@@ -108,13 +108,18 @@ const REGULI = [
   [/^ossa-pedis$/, os({ [M + 'guta']: 0 })], ['sk', os({ [M + 'paget']: 0 }, [B + 'osteoarticular'])], [['sv', 'so'], os()],
 ];
 const scurt = id => id.replace(/-[sd]$/, '');
-const potrivita = s => { const id = scurt(s.id); return REGULI.find(([k, r]) => (k.test ? k.test(id) : [].concat(k).includes(s.g)) && (!r.doar || r.doar.includes(s.g)))?.[1]; };
+const regula = s => { const id = scurt(s.id); return REGULI.find(([k, r]) => (k.test ? k.test(id) : [].concat(k).includes(s.g)) && (!r.doar || r.doar.includes(s.g)))?.[1]; };
 
-/* paginile care se pot deschide din structură, în ordinea importanței */
-export const pagini = s => Object.keys(potrivita(s)?.f || {});
+/* un întreg virtual (lobul, mezencefalul, ochiul) fără regulă proprie o ia pe a părții care îl reprezintă */
+const potrivita = s => regula(s) || (s.virt ? regula(s.fata) : undefined);
+
+/* paginile care se pot deschide din structură, în ordinea importanței; întregul le adaugă la sfârșit pe cele ale părților lui */
+export const pagini = s => [...new Set([s, ...(s.virt ? s.parti : [])].flatMap(x => Object.keys(potrivita(x)?.f || {})))];
 const NUMESC = new Set(['nucleu']);
 /* traseul unei pagini, pornit din structura atinsă */
 export function traseuLoc(id, s) {
+  /* pagina care ține de o singură parte a întregului coboară în acea parte */
+  if (s?.virt && !(id in (potrivita(s)?.f || {}))) s = s.parti.find(x => id in (potrivita(x)?.f || {})) || s;
   const P = traseu(id), r = s && potrivita(s), v = r?.f[id]; if (!P || v === undefined || v === 'P') return P;
   const jos = P.niveluri.filter(x => ['sinapsa', 'receptor', 'sit'].includes(x[0])); let niv, var_ = null;
   if (v === 0) { niv = P.niveluri; var_ = P.variante; } else { niv = v === 'J' ? [r.t, r.c, 'J'] : Array.isArray(v) ? [r.t, r.c, ...v] : v.n; if (niv.includes('J')) var_ = P.variante; niv = niv.flatMap(x => x === 'J' ? jos : [x]).filter(Boolean); }

@@ -10,3 +10,9 @@ test('primul nivel este țesutul structurii, nu al altei regiuni', () => { for (
 test('din talamus nu se ajunge la măduva spinării', () => { const t = S.filter(s => s.g === 'th'); assert.ok(t.length > 20); for (const s of t) { const d = new Set(pagini(s).map(k => k.split('/')[0])); assert.equal(d.size, 5, s.id); for (const k of pagini(s)) assert.equal(traseuLoc(k, s).niveluri[0][1].nume, s.ro.replace(/ \(.*\)$/, ''), `${s.id}: ${k}`); } });
 test('nucleii și scoarța au toate cele cinci discipline acolo unde există pagini', () => { for (const id of ['putamen-s', 'nucleus-caudatus-s', 'gyrus-precentralis-s', 'cornu-ammonis-regio-i-s']) assert.equal(new Set(pagini(S.find(s => s.id === id)).map(k => k.split('/')[0])).size, 5, id); });
 test('textele rostite sunt întregi', () => { for (const [t, [id, r]] of Object.entries(TEXTE)) { assert.match(id, /^[0-9a-f]{10}$/); assert.ok(r.length > 5 && !/undefined|[⁺²⁻]/.test(r), t); } });
+test('un întreg virtual oferă și paginile părților lui, iar traseul coboară în partea potrivită', () => {
+  const parti = ['mesencephalon', 'nucleus-ruber-s', 'substantia-nigra-s'].map(i => S.find(s => s.id === i)), m = { id: 'mesencephalon-totum', virt: true, ro: 'Mezencefal', g: 'bs', fata: parti[0], parti };
+  const P = pagini(m); assert.deepEqual(P.slice(0, pagini(parti[0]).length), pagini(parti[0])); assert.ok(P.includes('fiziopatologie/parkinson'));
+  for (const k of P) { assert.ok(PAG[k], k); assert.ok(traseuLoc(k, m)?.niveluri.length, k); }
+  assert.equal(traseuLoc('fiziologie/motor', m).niveluri[0][1].nume, 'Nucleu roșu');
+});
