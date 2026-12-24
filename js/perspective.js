@@ -26,8 +26,6 @@ const mobil = matchMedia('(max-width:820px),(max-height:480px)');
 let PAG = null, HARTA = null, SURSE = null, FARMA = null, LAME = null, ALLEN = {}, curent = null, deschis = false;
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-const NIV = { tesut: 'țesut', neuron: 'celulă', glie: 'glie', axon: 'axon', sinapsa: 'sinapsă', membrana: 'membrană', vas: 'capilar', senzor: 'celulă senzorială', receptor: 'moleculă', sit: 'situl de legare' };
-const iconMic = () => { const s = el('span'); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.500"/><circle cx="12" cy="12" r="1.600"/></svg>'; return s.firstChild; };
 /* ---------- date ---------- */
 async function date() {
   if (PAG) return true;
@@ -77,9 +75,8 @@ function lista(filtru = '') {
     if (!subiecte.length) continue;
     const ul = el('ul', { hidden: !f && d !== (curent ? curent.split('/')[0] : 'histologie') },
       ...subiecte.map(s => el('li', {}, (() => {
-        const b = bt(s.titlu, () => arata(s.id));
+        const b = bt(s.titlu, () => intra(s.id));
         if (s.id === curent) b.setAttribute('aria-current', 'true');
-        if (PAG[s.id]?.simulare) b.append(' ', el('b', { textContent: '• simulare' }));
         return b;
       })())));
     const cap = el('button', { type: 'button', ariaExpanded: String(!ul.hidden) },
@@ -115,15 +112,13 @@ async function arata(id) {
   if (mobil.matches) { $('pr-lista').hidden = true; $('panou').classList.remove('des'); $('fisa').hidden = true; }
   const lant = HARTA.lanturi.filter(l => l.lant.includes(id));
   const corp = [
-    el('button', { type: 'button', className: 'pr-x', textContent: '×', ariaLabel: 'Închide pagina', onclick: () => { P.hidden = true; curent = null; if (deschis) lista(); } }),
+    el('button', { type: 'button', className: 'pr-x', textContent: '×', ariaLabel: 'Închide pagina', onclick: () => ascunde() }),
     el('p', { className: 'pr-disc-n', textContent: d.nume }),
     el('h3', { textContent: c.titlu }),
     el('p', { className: 'pr-rez', textContent: c.rezumat }),
   ];
   corp[1].style.setProperty('--cul', d.cul); corp[3].style.setProperty('--cul', d.cul);
-  const dr = window.Microscop?.are(id);
-  if (dr) corp.push(el('button', { type: 'button', className: 'pr-mic-b', onclick: () => window.Microscop.deschide(id, c.titlu, c) }, iconMic(), el('span', {}, el('b', { textContent: 'Privește de aproape' }), el('small', { textContent: 'Zoom din model: ' + dr.niveluri.map(n => NIV[n[0]]).filter((x, i, a) => a.indexOf(x) === i).join(', ') }))));
-  if (c.ids?.length) {
+  if (c.ids?.length && !document.body.classList.contains('mic-on')) {
     const nume = c.structuri.join(', ');
     corp.push(el('div', { className: 'butoane' },
       bt('Arată în model', () => { const g = window.NeuroAtlas; g.arata(c.ids.filter(i => g.dupaId(i))); g.izoleaza(c.ids.filter(i => g.dupaId(i)), c.titlu); const n = c.ids.find(i => g.intreguri.get(i)); if (n) g.fisaIntreg(n); }),
@@ -160,7 +155,7 @@ async function arata(id) {
       corp.push(el('p', { className: 'pr-mic', textContent: l.tema }));
       for (const alt of l.lant) {
         if (alt === id || !PAG[alt]) continue;
-        const dd = DISC[alt.split('/')[0]], b = el('button', { type: 'button', className: 'pr-leg', onclick: () => arata(alt) }, el('em', { textContent: dd.nume }), PAG[alt].titlu);
+        const dd = DISC[alt.split('/')[0]], b = el('button', { type: 'button', className: 'pr-leg', onclick: () => intra(alt) }, el('em', { textContent: dd.nume }), PAG[alt].titlu);
         corp.push(b);
       }
     }
@@ -169,6 +164,33 @@ async function arata(id) {
   P.scrollTop = 0;
   if ($('pr-sim')) simulare(id, c.simulare, $('pr-sim'));
   if (location.hash.slice(1) !== 'p/' + id) history.replaceState(null, '', '#p/' + id);
+}
+
+/* ---------- drumul spre scenele 3D ---------- */
+/* deschide scena subiectului; textul lui stă la un buton distanță, în „Citește” */
+async function intra(id, opt = {}) {
+  await date();
+  const c = PAG[id]; if (!c) return;
+  curent = id; ascunde();
+  $('pr-lista').hidden = true; $('panou').classList.remove('des'); if (opt.structura === undefined) $('fisa').hidden = true;
+  if (location.hash.slice(1) !== 'p/' + id) history.replaceState(null, '', '#p/' + id);
+  await window.Microscop.deschide(id, c.titlu, c, opt);
+}
+async function citeste(id, laCalcul) {
+  await arata(id); document.body.classList.add('mic-text');
+  if (laCalcul) setTimeout(() => $('pr-sim')?.previousElementSibling.scrollIntoView({ block: 'start' }), 60);
+}
+function ascunde() { document.body.classList.remove('mic-text'); $('pr-pag').hidden = true; }
+/* subiectele legate de o pagină și de structura atinsă, grupate pe discipline; cele mai apropiate sunt primele */
+function lentile(id, structura) {
+  if (!PAG) return [];
+  const s = structura && window.NeuroAtlas?.dupaId(structura), c = PAG[id], scor = new Map(), pune = (k, n) => scor.set(k, Math.max(scor.get(k) || 0, n));
+  if (c) pune(id, 1e3);
+  if (s) { const L = pentruStructura(s); L.forEach((x, i) => pune(x.id, 90 - i)); for (const l of HARTA.lanturi) if (L[0] && l.lant.includes(L[0].id)) l.lant.forEach(k => { if (PAG[k] && k !== L[0].id) pune(k, 89.5); }); }
+  for (const l of HARTA.lanturi) if (id && l.lant.includes(id)) l.lant.forEach(k => { if (PAG[k]) pune(k, s ? 60 : 100); });
+  if (c && !s) for (const x of Object.values(PAG)) { const n = x.ids?.filter(i => c.ids?.includes(i)).length; if (n) pune(x.id, 20 + n / x.ids.length * 10); }
+  if (c && !s) for (const i of c.ids || []) { const o = window.NeuroAtlas?.dupaId(i); if (o) pentruStructura(o).forEach((x, k) => pune(x.id, 15 - k * .1)); }
+  return Object.entries(DISC).map(([d, m]) => ({ d, nume: m.nume, cul: m.cul, pagini: [...scor].filter(([k]) => k.startsWith(d + '/')).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => ({ id: k, titlu: PAG[k].titlu })) })).filter(x => x.pagini.length);
 }
 
 /* ---------- grafic cu linii, cu cursor și tabel ---------- */
@@ -455,33 +477,42 @@ async function allenPanou(gazda, specimen) {
 }
 
 /* ---------- legătura cu modelul 3D ---------- */
+/* paginile unei structuri: întâi cele care vorbesc numai despre ea, apoi cele despre întregul din care face parte */
 function pentruStructura(s) {
   if (!PAG || !s) return [];
-  return Object.values(PAG).filter(c => c.ids?.includes(s.id) || c.ids?.some(i => window.NeuroAtlas.intreguri.get(i)?.set?.has(s.id)));
+  const N = window.NeuroAtlas, larg = i => i === s.id ? 0 : N.intreguri.get(i)?.set?.has(s.id) ? N.intreguri.get(i).set.size : 1e9;
+  return Object.values(PAG).map(c => [Math.min(...(c.ids || []).map(larg)), c.ids?.length || 0, c]).filter(x => x[0] < 1e9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 }
-function urmareste() {
-  let ultim = null;
-  setInterval(async () => {
-    const s = window.NeuroAtlas?.stare?.sel;
-    if (s === ultim) return;
-    ultim = s;
-    const f = $('fisa'), vechi = $('pr-in-fisa');
-    vechi?.remove();
-    if (!s || f.hidden) return;
-    await date();
-    const p = pentruStructura(s);
-    if (!p.length) return;
-    const d = el('div', { id: 'pr-in-fisa' }, el('h3', { textContent: 'Perspective' }),
-      ...p.slice(0, 6).map(c => { const dd = DISC[c.id.split('/')[0]]; return el('button', { type: 'button', className: 'pr-leg', onclick: () => { comuta(true); arata(c.id); } }, el('em', { textContent: dd.nume }), c.titlu); }));
-    if (p.length > 6) d.append(el('p', { className: 'pr-mic', textContent: 'și încă ' + (p.length - 6) + ' pagini' }));
-    f.append(d);
-  }, 400);
+const coboara = (s, d) => { const L = lentile(null, s.id), x = L.find(y => y.d === d) || L[0]; if (x) intra(x.pagini[0].id, { structura: s.id }); };
+/* în fișa unei structuri: cele cinci lentile prin care se poate coborî în ea */
+function inFisa() {
+  const s = window.NeuroAtlas?.stare?.sel, f = $('fisa');
+  if (!s || f.hidden || $('pr-in-fisa') || !PAG) return;
+  const L = lentile(null, s.id); if (!L.length) return;
+  const d = el('div', { id: 'pr-in-fisa' }, el('p', { textContent: 'Coboară în structură' }), el('div', { className: 'pr-lentile' }, ...L.map(x => { const b = bt(x.nume, () => coboara(s, x.d)); b.style.setProperty('--cul', x.cul); b.title = x.pagini[0].titlu; return b; })));
+  (f.querySelector('.la') || f.querySelector('h2')).after(d);
 }
+/* zoomul din atlas nu se oprește la suprafață: cine continuă să apropie intră în țesut */
+function pragul() {
+  const { ctl, cam, sub } = window.NeuroAtlas._, cv = $('scena'), P = new Map(); let suma = 0, d0 = 0, xy = null;
+  const aproape = () => cam.position.distanceTo(ctl.target) < 13, liber = () => !document.body.classList.contains('mic-on');
+  const pil = el('button', { type: 'button', id: 'pr-prag', hidden: true }); document.body.append(pil); let tinta = null;
+  const gaseste = () => { const s = window.NeuroAtlas.stare.sel || (xy ? sub(...xy) : sub(innerWidth / 2, innerHeight / 2)); return s && pentruStructura(s).length ? s : null; };
+  const intraAici = () => { const s = gaseste() || tinta; suma = 0; if (s && liber()) coboara(s); };
+  cv.addEventListener('wheel', e => { xy = [e.clientX, e.clientY]; if (e.deltaY < 0 && aproape()) { suma += Math.min(120, -e.deltaY); if (suma > 420) intraAici(); } else suma = 0; }, { passive: true });
+  cv.addEventListener('pointerdown', e => { P.set(e.pointerId, [e.clientX, e.clientY]); d0 = 0; });
+  cv.addEventListener('pointermove', e => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size !== 2) return; const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); xy = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (!aproape()) { d0 = 0; return; } d0 ||= d; if (d > d0 * 1.45) { P.clear(); d0 = 0; intraAici(); } });
+  for (const x of ['pointerup', 'pointercancel', 'pointerleave']) cv.addEventListener(x, e => { P.delete(e.pointerId); d0 = 0; });
+  let ceas = 0; ctl.addEventListener('change', () => { if (ceas) return; ceas = setTimeout(() => { ceas = 0; const s = liber() && cam.position.distanceTo(ctl.target) < 45 && $('fisa').hidden ? gaseste() : null; tinta = s; pil.hidden = !s; if (s) pil.textContent = 'Coboară în ' + s.ro; }, 220); });
+  pil.onclick = () => { if (tinta) coboara(tinta); pil.hidden = true; };
+}
+function urmareste() { date().then(() => { inFisa(); new MutationObserver(inFisa).observe($('fisa'), { childList: true, attributes: true, attributeFilter: ['hidden'] }); pragul(); }); }
 
 /* ---------- pornire ---------- */
 construieste();
-addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('p/')) { comuta(true); arata(h.slice(2)); } });
+addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('p/')) intra(h.slice(2)); });
 const start = decodeURIComponent(location.hash.slice(1));
-if (start.startsWith('p/')) { await comuta(true); await arata(start.slice(2)); }
-if (window.NeuroAtlas) urmareste(); else addEventListener('load', urmareste);
-window.NeuroAtlasPerspective = { arata, comuta, pentruStructura, date };
+addEventListener('mic-inchis', () => { ascunde(); curent = null; if (location.hash.startsWith('#p/')) history.replaceState(null, '', location.pathname + location.search); if (deschis) { $('pr-lista').hidden = false; lista(); } else if (window.NeuroAtlas.stare.sel) $('fisa').hidden = false; });
+const porneste = async () => { urmareste(); if (start.startsWith('p/')) { while (!window.NeuroAtlas._.gata()) await new Promise(r => setTimeout(r, 120)); intra(start.slice(2)); } };
+if (window.NeuroAtlas) porneste(); else addEventListener('load', porneste);
+window.NeuroAtlasPerspective = { arata, intra, citeste, ascunde, lentile, comuta, pentruStructura, date };

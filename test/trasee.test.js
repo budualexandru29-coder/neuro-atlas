@@ -12,7 +12,7 @@ test('moleculele din trasee există, iar cele cu nivelul de legare au ligand', (
   for (const m of vazute) { const d = j(`date/molecule/${m}.json`); if (!FARA_SIT.has(m)) assert.ok(d.liganzi.some(l => l.contacte.length), m); }
 });
 test('structurile din trasee există în modelul anatomic', () => {
-  const at = j('data/atlas.json'), ids = new Set(at.structuri.map(s => s.id)), lipsa = new Set();
+  const at = j('data/atlas.json'), ids = new Set([...at.structuri, ...at.meta.arbore].map(s => s.id)), lipsa = new Set();
   for (const p of toate()) { const a = traseu(p).anat; for (const i of [...(a.ids || []), ...(a.trac || []), ...(a.context || []), ...(a.cadru || []), a.tinta, ...(a.etape || []).flatMap(e => e.ids)]) if (i && !ids.has(i) && !ids.has(i + '-s')) lipsa.add(i); }
   assert.deepEqual([...lipsa], []);
 });

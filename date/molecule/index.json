@@ -92,6 +92,14 @@
 "Nicotină"
 ]
 },
+"nach-curara": {
+"pdb": "7SMS",
+"titlu": "Receptorul nicotinic muscular (Torpedo), blocat de tubocurarină",
+"tip": "canal",
+"liganzi": [
+"Tubocurarină"
+]
+},
 "glicina-stricnina": {
 "pdb": "5CFB",
 "titlu": "Receptorul pentru glicină α3, blocat de stricnină",
@@ -507,7 +515,7 @@
 },
 "tmc1": {
 "pdb": "7USW",
-"titlu": "Complexul de mecanotransducție TMC-1 (C. elegans)",
+"titlu": "Complexul TMC-1 (C. elegans)",
 "tip": "canal",
 "liganzi": [
 "Ca²⁺"

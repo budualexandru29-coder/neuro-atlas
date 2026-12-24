@@ -135,7 +135,7 @@ Simulările rulează în pagină, din ecuații, nu din valori memorate. Teste: `
 
 ### Privește de aproape
 
-Butonul „Privește de aproape” din fiecare pagină deschide un zoom continuu care pornește din structura din model. Traseul fiecărei pagini (structuri, căi, stadii de boală, niveluri, medicamente) este în `js/microscop/trasee.js`. Scenele sunt în `tesut.js`, `neuroni.js`, `sinapsa.js` și `molecule.js`, iar `motor.js` leagă nivelurile între ele.
+Simulatoarele nu au un panou separat, ci continuă modelul 3D. Se intră în ele în trei feluri: din fișa unei structuri atinse, la „Coboară în structură”, cu câte o lentilă pentru fiecare disciplină; apropiind foarte mult camera de o structură; sau din lista Perspective. În timpul coborârii, lentilele schimbă disciplina și păstrează nivelul, iar „Citește” deschide textul paginii cu sursele. La ieșire, atlasul revine la vederea și la structurile de dinainte. Traseul fiecărei pagini (structuri, căi, stadii de boală, niveluri, medicamente) este în `js/microscop/trasee.js`. Scenele sunt în `tesut.js`, `neuroni.js`, `sinapsa.js` și `molecule.js`, iar `motor.js` leagă nivelurile între ele.
 
 - Real: receptorii și situsurile de legare (distanțele sunt măsurate în structura din PDB), neuronii care au numele reconstrucției la „Surse”, grosimea straturilor corticale, dimensiunile fantei și ale veziculelor, ordinea stadiilor Braak, impulsul (soluția Hodgkin-Huxley) și curba receptorilor din sinapsă.
 - Schematic: restul celulelor, forma terminațiilor și a țesuturilor, numărul de celule, viteza animațiilor, drumul moleculelor până la receptor. Fiecare scenă își scrie simplificările la „Surse”.

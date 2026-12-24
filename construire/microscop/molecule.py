@@ -28,6 +28,7 @@ C = {
  'nmda-memantina': ('7sad', 'Receptorul NMDA GluN1a-GluN2B cu memantină', 'canal', dict(A='GluN1', B='GluN2B', C='GluN1', D='GluN2B'), {'377': 'Memantină'}, None),
  'nach-muscular': ('7ql6', 'Receptorul nicotinic muscular (Torpedo) cu carbacol', 'canal', dict(A='α', B='β', C='δ', D='α', E='γ'), {'CCE': 'Carbacol'}, ('7qko', None, 'în repaus, fără agonist')),
  'nach-nicotina': ('5kxi', 'Receptorul nicotinic neuronal α4β2 cu nicotină', 'canal', dict(A='α4', B='β2', C='β2', D='α4', E='β2'), {'NCT': 'Nicotină'}, None),
+ 'nach-curara': ('7sms', 'Receptorul nicotinic muscular (Torpedo), blocat de tubocurarină', 'canal', dict(A='α', B='δ', C='β', D='α', E='γ'), {'TC9': 'Tubocurarină'}, None),
  'glicina-stricnina': ('5cfb', 'Receptorul pentru glicină α3, blocat de stricnină', 'canal', dict(A='α3', B='α3', C='α3', D='α3', E='α3'), {'SY9': 'Stricnină'}, None),
  '5ht3': ('6dg8', 'Receptorul 5-HT3A cu serotonină', 'canal', dict(A='5-HT3A', B='5-HT3A', C='5-HT3A', D='5-HT3A', E='5-HT3A'), {'SRO': 'Serotonină'}, None),
  'd1': ('7f0t', 'Receptorul D1 cu dopamină și proteina Gs', 'gpcr', G('F', 'A', 'B', 'D'), {'LDP': 'Dopamină'}, None),
@@ -74,7 +75,7 @@ C = {
  'conexina': ('2zw3', 'Canalul joncțional de conexină 26', 'canal', {c: 'Cx26' for c in 'ABCDEFGHIJKL'}, {}, None),
  'trpv1': ('7lpe', 'Receptorul TRPV1 deschis de capsaicină și căldură', 'canal', dict(A='TRPV1', B='TRPV1', C='TRPV1', D='TRPV1'), {'4DY': 'Capsaicină'}, None),
  'piezo1': ('7wlt', 'Canalul mecanosensibil Piezo1', 'canal', dict(A='Piezo1', C='Piezo1', E='Piezo1'), {}, None),
- 'tmc1': ('7usw', 'Complexul de mecanotransducție TMC-1 (C. elegans)', 'canal', dict(A='TMC-1', B='TMC-1', C='CALM-1', E='CALM-1', D='TMIE', F='TMIE'), {'CA': 'Ca²⁺'}, None),
+ 'tmc1': ('7usw', 'Complexul TMC-1 (C. elegans)', 'canal', dict(A='TMC-1', B='TMC-1', C='CALM-1', E='CALM-1', D='TMIE', F='TMIE'), {'CA': 'Ca²⁺'}, None),
  'girk': ('4kfm', 'Canalul de potasiu GIRK2 deschis de subunitățile βγ', 'canal', dict(A='GIRK2', C='GIRK2', F='GIRK2', J='GIRK2', B='beta', D='beta', H='beta', K='beta', G='gama', E='gama', I='gama', L='gama'), {'K': 'K⁺'}, None),
  'adenilat-ciclaza': ('6r3q', 'Adenilat-ciclaza AC9 activată de subunitatea αs', 'enzima', dict(A='AC9', B='alfa'), {'GSP': 'Analog de GTP'}, None),
  'gama-secretaza': ('6iyc', 'γ-secretaza cu fragmentul proteinei precursoare a amiloidului', 'enzima', dict(A='Nicastrină', B='Presenilină 1', C='APH-1', D='PEN-2', E='APP'), {}, None),
@@ -208,6 +209,8 @@ for mid, (pid, titlu, tip, roluri, lignume, inact) in C.items():
     if inact: d['inactiv'] = dict(pdb=inact[0].upper(), nota=inact[2], **(dict(deplasare=round(dep, 1)) if dep else {}))
     # diazepamul apare și în situri transmembranare; primul trebuie să fie situl clasic, dintre subunitățile α și γ (His102)
     if mid == 'gabaa-diazepam': d['liganzi'].sort(key=lambda l: (l['nume'] != 'Diazepam', all(c['r'] != 'His102' for c in l['contacte'])))
+    # tubocurarina se vede și în por și în membrană; aici rămân cele două situri ale acetilcolinei (Trp149)
+    if mid == 'nach-curara': d['liganzi'] = [l for l in d['liganzi'] if any(c['r'] == 'Trp149' for c in l['contacte'])]
     json.dump(d, open(f'{OUT}/{mid}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     index[mid] = dict(pdb=d['pdb'], titlu=titlu, tip=tip, liganzi=sorted({l['nume'] for l in ligs}), **({'inactiv': d['inactiv']} if inact else {}))
     print(mid, pid, len(lan), 'lanțuri', {l['cod']: len(l['contacte']) for l in ligs}, d.get('inactiv', {}).get('deplasare'), os.path.getsize(f'{OUT}/{mid}.json') // 1024, 'KB')

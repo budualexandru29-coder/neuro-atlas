@@ -1,6 +1,6 @@
 /* Proteine din Protein Data Bank, desenate ca panglici, în membrana lor.
    Axa y este perpendiculara pe membrană, cu exteriorul celulei în sus. Unitatea fișierelor: 0,1 Å. */
-import { THREE, V, CUL, MOBIL, mat, mesa, Multe, Particule, sfera, tub, uneste, muta, pas, clopot, lin, taie, sansa, intre, SUS } from './baza.js';
+import { art, THREE, V, CUL, MOBIL, mat, mesa, Multe, Particule, sfera, tub, uneste, muta, pas, clopot, lin, taie, sansa, intre, SUS } from './baza.js';
 
 const cache = new Map();
 export const VERS = new URL(import.meta.url).search;
@@ -96,7 +96,7 @@ export async function scenaReceptor(p) {
   }
   const mist = new THREE.Vector3();
   const eticFix = [];
-  const nume = { r: M.titlu.split(' cu ')[0].split(' blocat')[0].split(' deschis')[0].split(' activ')[0].split(',')[0] };
+  const nume = { r: M.titlu.split(' cu ')[0].split(' blocat')[0].split(' deschis')[0].split(' activ')[0].split(',')[0].split(' (')[0] };
   const yTop = Math.min(y1, 70) * sc;
   const scena = {
     grup: g, tinta: tint ? tint.c.clone().multiplyScalar(sc).add(corp.position) : V(), raport: sc / SCSIT, mol: M, sc, durata: !lipsaG ? 18 : 11, scara: 10 / sc, unit: 'Å',
@@ -114,14 +114,15 @@ export async function scenaReceptor(p) {
   return scena;
 
   function fazele(m = p.med) {
-    const a = agon[0]?.l.nume || p.agonist || 'Agonistul';
+    const a = art(agon[0]?.l.nume || p.agonist || 'Agonistul'), mn = m && art(m.nume);
     if (!lipsaG) { const e = p.efector === 'plc' ? 'Fosfolipaza C produce IP₃ și DAG, iar calciul crește' : p.efector === 'canal-k' ? 'βγ deschide canalul GIRK: potasiul iese, celula se hiperpolarizează' : p.familie === 'αi' ? 'αi inhibă adenilat-ciclaza: scade AMPc' : `${p.familie || 'αs'} activează adenilat-ciclaza: crește AMPc`; return [[0, `${a} se apropie de receptor`], [.13, `${a} se leagă în buzunarul receptorului`], [.22, M.inactiv?.deplasare ? `Receptorul își schimbă forma: helixul 6 se depărtează cu ${String(M.inactiv.deplasare).replace('.', ',')} Å` : 'Receptorul trece în forma activă'], [.33, 'Proteina G, cu GDP, se prinde de receptor'], [.46, 'GDP iese, GTP îi ia locul'], [.58, 'Subunitatea α se desparte de βγ'], [.7, e], [.9, 'α desface GTP în GDP și ciclul se reia']]; }
-    if (M.tip === 'gpcr' && !m) return [[0, `Fără antagonist, buzunarul este liber pentru ${a.toLowerCase()}`], [.45, 'Structura din imagine este forma blocată; forma activă, cu proteina G, se alege din listă sau din celelalte pagini']];
-    if (M.tip === 'gpcr') return [[0, `${a} și ${m?.nume || 'antagonistul'} caută același buzunar`], [.25, `${m?.nume || a} ocupă buzunarul`], [.45, 'Receptorul rămâne inactiv, proteina G nu este chemată']];
-    if (M.tip === 'transportor') return [[0, 'Substratul și sodiul se apropie'], [.25, m ? `${m.nume} ocupă situl central` : 'Substratul se leagă împreună cu sodiul'], [.5, m ? 'Transportorul este blocat, recaptarea se oprește' : 'Transportorul își schimbă deschiderea și eliberează în celulă']];
-    if (M.tip === 'enzima') return [[0, 'Substratul se apropie de situl activ'], [.3, m ? `${m.nume} ocupă situl activ` : 'Substratul este transformat'], [.55, m ? 'Substratul nu mai încape, transmițătorul se păstrează' : 'Produșii pleacă']];
+    if (M.tip === 'gpcr' && !m) return [[0, `Fără antagonist, buzunarul este liber pentru agonist`], [.45, 'Structura din imagine este forma blocată; forma activă, cu proteina G, se alege din listă sau din celelalte pagini']];
+    if (M.tip === 'gpcr') return [[0, `${a} și ${mn || 'antagonistul'} caută același buzunar`], [.25, `${mn || a} ocupă buzunarul`], [.45, 'Receptorul rămâne inactiv, proteina G nu este chemată']];
+    if (M.tip === 'transportor') return [[0, 'Substratul și sodiul se apropie'], [.25, m ? `${mn} ocupă situl central` : 'Substratul se leagă împreună cu sodiul'], [.5, m ? 'Transportorul este blocat, recaptarea se oprește' : 'Transportorul își schimbă deschiderea și eliberează în celulă']];
+    if (M.tip === 'enzima') return [[0, 'Substratul se apropie de situl activ'], [.3, m ? `${mn} ocupă situl activ` : 'Substratul este transformat'], [.55, m ? 'Substratul nu mai încape, transmițătorul se păstrează' : 'Produșii pleacă']];
+    if (m?.efect === 'inhiba') return [[0, `${a} și ${mn} caută același loc`], [.22, `${mn} ocupă locul, dar nu deschide canalul`], [.42, `${a} nu se mai poate lega, canalul rămâne închis`], [.65, `${p.ion?.nume || 'Ionii'} nu mai ${/^\d|Ioni/.test(p.ion?.nume || '') ? 'trec' : 'trece'}`]];
     const bl = m && m.efect === 'blocheaza';
-    return [[0, p.voltaj ? 'Membrana este în repaus, canalul este închis' : `${a} se apropie de situsuri`], [.18, p.voltaj ? 'Membrana se depolarizează, senzorii de voltaj se mișcă' : `${a} se leagă`], [.34, bl ? `Canalul se deschide, dar ${m.nume} astupă porul` : M.inactiv ? 'Canalul se deschide' : 'Porul este deschis'], [.45, bl ? `Trec foarte puțini ioni` : `${p.ion?.nume || 'Ionii'} ${p.ion?.dir === 1 ? 'ies din celulă' : 'intră în celulă'}`], [.86, 'Canalul se închide']];
+    return [[0, p.voltaj ? 'Membrana este în repaus, canalul este închis' : `${a} se apropie de situsuri`], [.18, p.voltaj ? 'Membrana se depolarizează, senzorii de voltaj se mișcă' : `${a} se leagă`], [.34, bl ? `Canalul se deschide, dar ${mn} astupă porul` : M.inactiv ? 'Canalul se deschide' : 'Porul este deschis'], [.45, bl ? `Trec foarte puțini ioni` : `${p.ion?.nume || 'Ionii'} ${p.ion?.dir === 1 ? 'ies din celulă' : 'intră în celulă'}`], [.86, 'Canalul se închide']];
   }
   function pasul(f, t, S) {
     const conM = p.med ? S.med : 0, ocA = S.conc;
@@ -175,7 +176,7 @@ export async function scenaSit(p) {
   const pol = cts.filter(k => k.polar.length).map(k => k.r);
   return { grup: g, tinta: null, raport: 1, durata: 10, scara: 10 / sc, unit: 'Å', titlu: `Situl de legare: ${L.nume}`, mol: M,
     nota: `Pozițiile atomilor și distanțele sunt măsurate în PDB ${M.pdb}. Liniile punctate unesc atomi polari aflați la cel mult 3,6 Å; hidrogenii nu sunt vizibili în structură.`,
-    faze: [[0, `${L.nume} intră în buzunar`], [.3, pol.length ? `Se formează contacte polare cu ${pol.slice(0, 4).join(', ')}` : 'Contactele sunt mai ales hidrofobe'], [.62, `${L.contacte.length === 16 ? 'Cel puțin 16' : L.contacte.length} resturi ating ligandul și îl țin pe loc`]],
+    faze: [[0, `${art(L.nume)} intră în buzunar`], [.3, pol.length ? `Se formează legături polare cu ${pol.slice(0, 4).join(', ')}` : 'Contactele sunt mai ales hidrofobe'], [.62, `${L.contacte.length === 16 ? 'Cel puțin 16' : L.contacte.length} aminoacizi îl ating și îl țin pe loc`]],
     etichete: () => et, pas(f, t) { const l = pas(.02, .28, f) * (1 - pas(.95, 1, f)); lg.position.copy(din).multiplyScalar(1 - l); lg.rotation.set((1 - l) * 2, (1 - l) * 3, 0); lin3.forEach((x, i) => { x.visible = f > .3 + i * .03 && f < .95; }); R.forEach(({ r }, i) => { const o = pas(.2 + i * .02, .3 + i * .02, f); r.children.forEach(m => { m.material.emissiveIntensity = .25 * clopot(.3 + i * .02, .36 + i * .02, .5 + i * .02, .6 + i * .02, f); }); }); },
   };
 }
