@@ -32,7 +32,9 @@ def cere(text):
     for _ in range(8 + len(MODELE)):
         if oprit.is_set(): return None
         m = model[0]
-        corp = {'model': MODELE[m], 'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': text, 'annotations': [{'type': 'speech_metadata', 'style': STIL}]}]}],
+        parte = {'type': 'text', 'text': text}
+        if MODELE[m].startswith('gemini-3.8'): parte['annotations'] = [{'type': 'speech_metadata', 'style': STIL}]  # modelele mai vechi nu acceptă stilul separat, iar pus în text l-ar putea citi cu voce tare
+        corp = {'model': MODELE[m], 'input': [{'type': 'user_input', 'content': [parte]}],
                 'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': NARATOR}]}}
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(API, json.dumps(corp).encode(), {'x-goog-api-key': CHEIE, 'Content-Type': 'application/json'}), timeout=120))
