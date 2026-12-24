@@ -1,0 +1,114 @@
+{
+ "fisiere": [
+  {
+   "cheie": "purkinje",
+   "fisier": "purkinje.swc",
+   "descriere": "Celulă Purkinje umană, reconstruită din țesut de autopsie (Masoli și colab., 2024)",
+   "specie": "Homo sapiens",
+   "articol": "Masoli S et al. (2024) Human Purkinje cells outperform mouse Purkinje cells in dendritic complexity and computational capacity. Commun Biol 7:5. doi:10.1038/s42003-023-05689-y",
+   "sursa": "ModelDB 267694, human_model/morphology/Human_PC.asc",
+   "url": "https://modeldb.science/267694",
+   "licenta": "CC BY-NC-SA 4.0 (fisierul LICENCE din arhiva ModelDB 267694): uz necomercial, cu citare si sub aceeasi licenta pentru versiunile modificate.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 0.9 µm"
+  },
+  {
+   "cheie": "ca1",
+   "fisier": "ca1.swc",
+   "descriere": "Neuron piramidal CA1 de șobolan (Golding și colab., 2005)",
+   "specie": "Rattus norvegicus",
+   "articol": "doi:10.1113/jphysiol.2005.086793",
+   "sursa": "NeuroMorpho.Org NMO_00886, arhiva Spruston, ri06",
+   "url": "https://neuromorpho.org/dableFiles/spruston/CNG%20version/ri06.CNG.swc",
+   "licenta": "CC BY 4.0 (https://neuromorpho.org/useterm.jsp). Se citeaza articolul original, NeuroMorpho.Org (RRID:SCR_002145) si Tecuatl C, Ljungquist B, Ascoli GA (2024) FASEB Bioadv 6:207-221.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 0.5 µm"
+  },
+  {
+   "cheie": "spinos",
+   "fisier": "spinos.swc",
+   "descriere": "Neuron spinos mediu de șoarece, cu receptor D1",
+   "specie": "Mus musculus",
+   "articol": "doi:10.1371/journal.pone.0200626",
+   "sursa": "NeuroMorpho.Org NMO_101637, arhiva Luebke, Apr26IR2e",
+   "url": "https://neuromorpho.org/dableFiles/luebke/CNG%20version/Apr26IR2e.CNG.swc",
+   "licenta": "CC BY 4.0 (https://neuromorpho.org/useterm.jsp). Se citeaza articolul original, NeuroMorpho.Org (RRID:SCR_002145) si Tecuatl C, Ljungquist B, Ascoli GA (2024) FASEB Bioadv 6:207-221.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 0.2 µm"
+  },
+  {
+   "cheie": "dopaminergic",
+   "fisier": "dopaminergic.swc",
+   "descriere": "Neuron dopaminergic de șoarece, din substanța neagră; axonul reconstruit este incomplet",
+   "specie": "Mus musculus",
+   "articol": "doi:10.1523/JNEUROSCI.1432-17.2017",
+   "sursa": "NeuroMorpho.Org NMO_104504, arhiva Henny, MYUX53R-RECONSTRUCCION-CORREGIDA-AIS-AND-SC",
+   "url": "https://neuromorpho.org/dableFiles/henny/CNG%20version/MYUX53R-RECONSTRUCCION-CORREGIDA-AIS-AND-SC.CNG.swc",
+   "licenta": "CC BY 4.0 (https://neuromorpho.org/useterm.jsp). Se citeaza articolul original, NeuroMorpho.Org (RRID:SCR_002145) si Tecuatl C, Ljungquist B, Ascoli GA (2024) FASEB Bioadv 6:207-221.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 0.4 µm"
+  },
+  {
+   "cheie": "granular",
+   "fisier": "granular.swc",
+   "descriere": "Neuron granular cerebelos uman; axonul reconstruit este incomplet",
+   "specie": "Homo sapiens",
+   "articol": "doi:10.3389/fnana.2014.00024",
+   "sursa": "NeuroMorpho.Org NMO_32570, arhiva Jacobs, 189-1-34dw",
+   "url": "https://neuromorpho.org/dableFiles/jacobs/CNG%20version/189-1-34dw.CNG.swc",
+   "licenta": "CC BY 4.0 (https://neuromorpho.org/useterm.jsp). Se citeaza articolul original, NeuroMorpho.Org (RRID:SCR_002145) si Tecuatl C, Ljungquist B, Ascoli GA (2024) FASEB Bioadv 6:207-221.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 0.1 µm"
+  },
+  {
+   "cheie": "granular-dintat",
+   "fisier": "granular-dintat.swc",
+   "descriere": "Neuron granular de șobolan, din girusul dințat (Rihn și Claiborne, 1990)",
+   "specie": "Rattus norvegicus",
+   "articol": "doi:10.1016/0165-3806(90)90071-6",
+   "sursa": "NeuroMorpho.Org NMO_00488, arhiva Claiborne, 728882",
+   "url": "https://neuromorpho.org/dableFiles/claiborne/CNG%20version/728882.CNG.swc",
+   "licenta": "CC BY 4.0 (https://neuromorpho.org/useterm.jsp). Se citeaza articolul original, NeuroMorpho.Org (RRID:SCR_002145) si Tecuatl C, Ljungquist B, Ascoli GA (2024) FASEB Bioadv 6:207-221.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 0.1 µm"
+  },
+  {
+   "cheie": "motoneuron",
+   "fisier": "motoneuron.swc",
+   "descriere": "Motoneuron α lombar de pisică (Alvarez și colab., 1998)",
+   "specie": "Felis catus",
+   "articol": "doi:10.1002/(SICI)1096-9861(19980330)393:1<69::AID-CNE7>3.0.CO;2-O; doi:10.1002/(SICI)1096-9861(19970303)379:1<150::AID-CNE10>3.0.CO;2-T",
+   "sursa": "NeuroMorpho.Org NMO_00691, arhiva Fyffe, alphaMN5",
+   "url": "https://neuromorpho.org/dableFiles/fyffe/CNG%20version/alphaMN5.CNG.swc",
+   "licenta": "CC BY 4.0 (https://neuromorpho.org/useterm.jsp). Se citeaza articolul original, NeuroMorpho.Org (RRID:SCR_002145) si Tecuatl C, Ljungquist B, Ascoli GA (2024) FASEB Bioadv 6:207-221.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 1.2 µm"
+  },
+  {
+   "cheie": "piramidal-l3",
+   "fisier": "piramidal-l3.swc",
+   "descriere": "Neuron piramidal uman din stratul 3, girus temporal mijlociu (Allen, celula 571735073)",
+   "specie": "Homo sapiens",
+   "articol": "Allen Cell Types Database, Allen Institute for Brain Science",
+   "sursa": "Allen Cell Types, specimen 571735073",
+   "url": "https://celltypes.brain-map.org/experiment/morphology/571735073",
+   "licenta": "Termenii Allen Institute: uz necomercial, cu citare; pentru uz comercial este nevoie de permisiune scrisa.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 0.6 µm"
+  },
+  {
+   "cheie": "piramidal-l5",
+   "fisier": "piramidal-l5.swc",
+   "descriere": "Neuron piramidal uman din stratul 5, girus temporal mijlociu (Allen, celula 529863215)",
+   "specie": "Homo sapiens",
+   "articol": "Allen Cell Types Database, Allen Institute for Brain Science",
+   "sursa": "Allen Cell Types, specimen 529863215",
+   "url": "https://celltypes.brain-map.org/experiment/morphology/529863215",
+   "licenta": "Termenii Allen Institute: uz necomercial, cu citare; pentru uz comercial este nevoie de permisiune scrisa.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 0.6 µm"
+  },
+  {
+   "cheie": "interneuron-aspinos",
+   "fisier": "interneuron-aspinos.swc",
+   "descriere": "Interneuron uman cu dendrite aspinoase, stratul 3 (Allen, celula 529807751)",
+   "specie": "Homo sapiens",
+   "articol": "Allen Cell Types Database, Allen Institute for Brain Science",
+   "sursa": "Allen Cell Types, specimen 529807751",
+   "url": "https://celltypes.brain-map.org/experiment/morphology/529807751",
+   "licenta": "Termenii Allen Institute: uz necomercial, cu citare; pentru uz comercial este nevoie de permisiune scrisa.",
+   "modificari": "centrat, rotit, puncte rărite cu toleranța 1.1 µm"
+  }
+ ]
+}

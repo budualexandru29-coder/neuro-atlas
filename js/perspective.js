@@ -1,6 +1,7 @@
 /* Cele cinci perspective peste modelul anatomic: histologie, fiziologie, farmacologie,
    morfopatologie, fiziopatologie. Conținutul stă în date/, aspectul în css/perspective.css.
    Simulările sunt calculate din ecuații, în sim/. */
+import './microscop/motor.js';
 import { simulatePatch, simulateAxon, HH } from '../sim/hh.js';
 import { nernst, ghk } from '../sim/ghk.js';
 import { simulateSynapse, RECEPTORS } from '../sim/synapse.js';
@@ -25,6 +26,8 @@ const mobil = matchMedia('(max-width:820px),(max-height:480px)');
 let PAG = null, HARTA = null, SURSE = null, FARMA = null, LAME = null, ALLEN = {}, curent = null, deschis = false;
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+const NIV = { tesut: 'țesut', neuron: 'celulă', glie: 'glie', axon: 'axon', sinapsa: 'sinapsă', membrana: 'membrană', vas: 'capilar', senzor: 'celulă senzorială', receptor: 'moleculă', sit: 'situl de legare' };
+const iconMic = () => { const s = el('span'); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.500"/><circle cx="12" cy="12" r="1.600"/></svg>'; return s.firstChild; };
 /* ---------- date ---------- */
 async function date() {
   if (PAG) return true;
@@ -118,6 +121,8 @@ async function arata(id) {
     el('p', { className: 'pr-rez', textContent: c.rezumat }),
   ];
   corp[1].style.setProperty('--cul', d.cul); corp[3].style.setProperty('--cul', d.cul);
+  const dr = window.Microscop?.are(id);
+  if (dr) corp.push(el('button', { type: 'button', className: 'pr-mic-b', onclick: () => window.Microscop.deschide(id, c.titlu, c) }, iconMic(), el('span', {}, el('b', { textContent: 'Privește de aproape' }), el('small', { textContent: 'Zoom din model: ' + dr.niveluri.map(n => NIV[n[0]]).filter((x, i, a) => a.indexOf(x) === i).join(', ') }))));
   if (c.ids?.length) {
     const nume = c.structuri.join(', ');
     corp.push(el('div', { className: 'butoane' },

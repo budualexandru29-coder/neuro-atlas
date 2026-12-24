@@ -17,6 +17,10 @@ Fiecare set de date își păstrează licența. Sursa fiecărei structuri este �
 | `P` | măduva spinării | [PAM50](https://github.com/spinalcordtoolbox/PAM50), De Leener și colab. 2018 | repository-ul sursă nu are fișier de licență; se citează articolul |
 | `irm-*.webp` | imaginea din secțiuni | OpenNeuro ds002179, adusă în spațiul MNI | CC0 |
 | | șablonul comun și segmentările făcute pe el | ICBM 152 Nonlinear 2009c | nota MNI de mai jos |
+| `date/molecule/` | receptori, canale, transportori, enzime | [Protein Data Bank](https://www.rcsb.org), Berman și colab. 2000; orientarea în membrană din [OPM](https://opm.phar.umich.edu), Lomize și colab. 2012. Codul PDB este scris în fiecare fișier | CC0 (PDB) |
+| `date/morfologii/` | neuroni CA1, spinos mediu, dopaminergic, motoneuron, granular (dințat și cerebelos) | [NeuroMorpho.Org](https://neuromorpho.org) (RRID:SCR_002145), Tecuatl și colab. 2024; articolul original al fiecărei celule este în `manifest.json` | CC BY 4.0 |
+| | celula Purkinje umană | Masoli și colab. 2024, prin ModelDB | CC BY-NC-SA 4.0; versiunea simplificată rămâne sub aceeași licență |
+| | neuroni piramidali și interneuron uman | Allen Cell Types Database | uz necomercial, cu citare |
 
 Cerebelul și urechea internă au licențe care nu permit folosirea comercială, deci atlasul întreg este pentru uz necomercial. Datele derivate din surse CC BY-SA se distribuie mai departe sub aceeași licență.
 

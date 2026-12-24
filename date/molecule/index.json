@@ -1,0 +1,565 @@
+{
+"sursa": "Protein Data Bank (CC0), orientate în membrană de baza OPM",
+"citare": "Berman HM et al., Nucleic Acids Res 2000;28:235-242. Lomize MA et al., Nucleic Acids Res 2012;40:D370-D376.",
+"date": {
+"gabaa-diazepam": {
+"pdb": "6X3X",
+"titlu": "Receptorul GABA-A α1β2γ2 cu GABA și diazepam",
+"tip": "canal",
+"liganzi": [
+"Diazepam",
+"GABA"
+],
+"inactiv": {
+"pdb": "6X3S",
+"nota": "blocat cu bicuculină"
+}
+},
+"gabaa-fenobarbital": {
+"pdb": "6X3W",
+"titlu": "Receptorul GABA-A cu GABA și fenobarbital",
+"tip": "canal",
+"liganzi": [
+"Fenobarbital",
+"GABA"
+],
+"inactiv": {
+"pdb": "6X3S",
+"nota": "blocat cu bicuculină"
+}
+},
+"gabaa-propofol": {
+"pdb": "6X3T",
+"titlu": "Receptorul GABA-A cu GABA și propofol",
+"tip": "canal",
+"liganzi": [
+"GABA",
+"Propofol"
+],
+"inactiv": {
+"pdb": "6X3S",
+"nota": "blocat cu bicuculină"
+}
+},
+"ampa": {
+"pdb": "5WEO",
+"titlu": "Receptorul AMPA (GluA2) deschis de glutamat",
+"tip": "canal",
+"liganzi": [
+"Ciclotiazidă",
+"Glutamat"
+],
+"inactiv": {
+"pdb": "5WEK",
+"nota": "blocat cu antagonistul ZK200775"
+}
+},
+"nmda-ketamina": {
+"pdb": "7EU7",
+"titlu": "Receptorul NMDA uman GluN1-GluN2A cu ketamină",
+"tip": "canal",
+"liganzi": [
+"Glicină",
+"Glutamat",
+"S-ketamină"
+]
+},
+"nmda-memantina": {
+"pdb": "7SAD",
+"titlu": "Receptorul NMDA GluN1a-GluN2B cu memantină",
+"tip": "canal",
+"liganzi": [
+"Memantină"
+]
+},
+"nach-muscular": {
+"pdb": "7QL6",
+"titlu": "Receptorul nicotinic muscular (Torpedo) cu carbacol",
+"tip": "canal",
+"liganzi": [
+"Carbacol"
+],
+"inactiv": {
+"pdb": "7QKO",
+"nota": "în repaus, fără agonist"
+}
+},
+"nach-nicotina": {
+"pdb": "5KXI",
+"titlu": "Receptorul nicotinic neuronal α4β2 cu nicotină",
+"tip": "canal",
+"liganzi": [
+"Nicotină"
+]
+},
+"glicina-stricnina": {
+"pdb": "5CFB",
+"titlu": "Receptorul pentru glicină α3, blocat de stricnină",
+"tip": "canal",
+"liganzi": [
+"Stricnină"
+]
+},
+"5ht3": {
+"pdb": "6DG8",
+"titlu": "Receptorul 5-HT3A cu serotonină",
+"tip": "canal",
+"liganzi": [
+"Serotonină"
+]
+},
+"d1": {
+"pdb": "7F0T",
+"titlu": "Receptorul D1 cu dopamină și proteina Gs",
+"tip": "gpcr",
+"liganzi": [
+"Dopamină"
+]
+},
+"d2": {
+"pdb": "6VMS",
+"titlu": "Receptorul D2 cu bromocriptină și proteina Gi",
+"tip": "gpcr",
+"liganzi": [
+"Bromocriptină"
+],
+"inactiv": {
+"pdb": "6CM4",
+"nota": "inactiv, cu risperidonă",
+"deplasare": 12.8
+}
+},
+"d2-risperidona": {
+"pdb": "6CM4",
+"titlu": "Receptorul D2 blocat de risperidonă",
+"tip": "gpcr",
+"liganzi": [
+"Risperidonă"
+]
+},
+"d3-pramipexol": {
+"pdb": "7CMU",
+"titlu": "Receptorul D3 cu pramipexol și proteina Gi",
+"tip": "gpcr",
+"liganzi": [
+"Pramipexol"
+]
+},
+"m1": {
+"pdb": "6OIJ",
+"titlu": "Receptorul muscarinic M1 cu iperoxo și proteina G11",
+"tip": "gpcr",
+"liganzi": [
+"Iperoxo (agonist)"
+],
+"inactiv": {
+"pdb": "5CXV",
+"nota": "inactiv, cu tiotropiu",
+"deplasare": 15.3
+}
+},
+"beta1": {
+"pdb": "7JJO",
+"titlu": "Receptorul β1 cu isoprenalină și proteina Gs",
+"tip": "gpcr",
+"liganzi": [
+"Isoprenalină"
+]
+},
+"beta2": {
+"pdb": "3SN6",
+"titlu": "Receptorul β2 activ cu proteina Gs",
+"tip": "gpcr",
+"liganzi": [
+"BI-167107 (agonist)"
+],
+"inactiv": {
+"pdb": "2RH1",
+"nota": "inactiv, cu carazolol",
+"deplasare": 14.9
+}
+},
+"beta2-propranolol": {
+"pdb": "6PS5",
+"titlu": "Receptorul β2 blocat de propranolol",
+"tip": "gpcr",
+"liganzi": [
+"Propranolol"
+]
+},
+"alfa2a": {
+"pdb": "7EJ0",
+"titlu": "Receptorul α2A cu noradrenalină și proteina Go",
+"tip": "gpcr",
+"liganzi": [
+"Noradrenalină"
+]
+},
+"5ht1a": {
+"pdb": "7E2Y",
+"titlu": "Receptorul 5-HT1A cu serotonină și proteina Gi",
+"tip": "gpcr",
+"liganzi": [
+"Serotonină"
+]
+},
+"5ht2a": {
+"pdb": "6WHA",
+"titlu": "Receptorul 5-HT2A activ cu proteina Gq",
+"tip": "gpcr",
+"liganzi": [
+"Agonist 25CN-NBOH"
+],
+"inactiv": {
+"pdb": "6A93",
+"nota": "inactiv, cu risperidonă"
+}
+},
+"5ht2a-risperidona": {
+"pdb": "6A93",
+"titlu": "Receptorul 5-HT2A blocat de risperidonă",
+"tip": "gpcr",
+"liganzi": [
+"Risperidonă"
+]
+},
+"5ht1b-ergotamina": {
+"pdb": "4IAR",
+"titlu": "Receptorul 5-HT1B cu ergotamină",
+"tip": "gpcr",
+"liganzi": [
+"Ergotamină"
+]
+},
+"mu": {
+"pdb": "6DDE",
+"titlu": "Receptorul opioid μ cu peptidul DAMGO și proteina Gi",
+"tip": "gpcr",
+"liganzi": [
+"Peptidul agonist"
+],
+"inactiv": {
+"pdb": "4DKL",
+"nota": "inactiv, cu antagonistul β-FNA",
+"deplasare": 8.7
+}
+},
+"mu-fentanil": {
+"pdb": "8EF5",
+"titlu": "Receptorul opioid μ cu fentanil și proteina Gi",
+"tip": "gpcr",
+"liganzi": [
+"Fentanil"
+],
+"inactiv": {
+"pdb": "4DKL",
+"nota": "inactiv, cu antagonistul β-FNA",
+"deplasare": 5.0
+}
+},
+"gabab": {
+"pdb": "7EB2",
+"titlu": "Receptorul GABA-B cu baclofen și proteina Gi",
+"tip": "gpcr",
+"liganzi": [
+"Baclofen",
+"Modulator BHFF"
+]
+},
+"mglu2": {
+"pdb": "7MTS",
+"titlu": "Receptorul metabotropic mGlu2 cu glutamat și proteina Gi",
+"tip": "gpcr",
+"liganzi": [
+"Glutamat",
+"Modulator alosteric"
+]
+},
+"a2a-cafeina": {
+"pdb": "5MZP",
+"titlu": "Receptorul adenozinic A2A blocat de cafeină",
+"tip": "gpcr",
+"liganzi": [
+"Cafeină"
+]
+},
+"ox2": {
+"pdb": "7L1U",
+"titlu": "Receptorul OX2 cu orexina B",
+"tip": "gpcr",
+"liganzi": [
+"Peptidul agonist"
+]
+},
+"h1": {
+"pdb": "7DFL",
+"titlu": "Receptorul H1 cu histamină și proteina Gq",
+"tip": "gpcr",
+"liganzi": [
+"Histamină"
+],
+"inactiv": {
+"pdb": "3RZE",
+"nota": "inactiv, cu doxepină",
+"deplasare": 11.8
+}
+},
+"rodopsina": {
+"pdb": "6OYA",
+"titlu": "Rodopsina activată cu transducina",
+"tip": "gpcr",
+"liganzi": [
+"Retinal all-trans"
+],
+"inactiv": {
+"pdb": "1U19",
+"nota": "la întuneric, cu 11-cis-retinal",
+"deplasare": 9.6
+}
+},
+"olfactiv": {
+"pdb": "8F76",
+"titlu": "Receptorul olfactiv OR51E2 cu propionat",
+"tip": "gpcr",
+"liganzi": [
+"Propionat"
+]
+},
+"cgrp": {
+"pdb": "6E3Y",
+"titlu": "Receptorul CGRP cu peptidul CGRP și proteina Gs",
+"tip": "gpcr",
+"liganzi": [
+"Peptidul agonist"
+]
+},
+"sert-escitalopram": {
+"pdb": "5I71",
+"titlu": "Transportorul serotoninei blocat de escitalopram",
+"tip": "transportor",
+"liganzi": [
+"Escitalopram",
+"Na⁺"
+]
+},
+"sert-paroxetina": {
+"pdb": "5I6X",
+"titlu": "Transportorul serotoninei blocat de paroxetină",
+"tip": "transportor",
+"liganzi": [
+"Cl⁻",
+"Na⁺",
+"Paroxetină"
+]
+},
+"dat-cocaina": {
+"pdb": "4XP4",
+"titlu": "Transportorul dopaminei (Drosophila) blocat de cocaină",
+"tip": "transportor",
+"liganzi": [
+"Cl⁻",
+"Cocaină",
+"Na⁺"
+]
+},
+"dat-nortriptilina": {
+"pdb": "4M48",
+"titlu": "Transportorul dopaminei (Drosophila) cu nortriptilină",
+"tip": "transportor",
+"liganzi": [
+"Cl⁻",
+"Na⁺",
+"Nortriptilină"
+]
+},
+"gat1-tiagabina": {
+"pdb": "7SK2",
+"titlu": "Transportorul GABA GAT1 blocat de tiagabină",
+"tip": "transportor",
+"liganzi": [
+"Tiagabină"
+]
+},
+"eaat1": {
+"pdb": "5LLU",
+"titlu": "Transportorul glutamatului EAAT1 cu aspartat",
+"tip": "transportor",
+"liganzi": [
+"L-aspartat",
+"Na⁺"
+]
+},
+"pompa-na-k": {
+"pdb": "7E1Z",
+"titlu": "Na⁺/K⁺-ATPaza umană cu trei ioni de sodiu",
+"tip": "transportor",
+"liganzi": [
+"Mg²⁺",
+"Na⁺"
+]
+},
+"pompa-na-k-k": {
+"pdb": "2ZXE",
+"titlu": "Na⁺/K⁺-ATPaza cu doi ioni de potasiu",
+"tip": "transportor",
+"liganzi": [
+"K⁺",
+"Mg²⁺"
+]
+},
+"glut1": {
+"pdb": "4PYP",
+"titlu": "Transportorul glucozei GLUT1",
+"tip": "transportor",
+"liganzi": [
+"Nonil-glucozid"
+]
+},
+"pgp": {
+"pdb": "3G5U",
+"titlu": "Glicoproteina P, pompa de eflux a barierei",
+"tip": "transportor",
+"liganzi": []
+},
+"aqp4": {
+"pdb": "3GD8",
+"titlu": "Aquaporina 4 umană",
+"tip": "canal",
+"liganzi": []
+},
+"nav-flecainida": {
+"pdb": "6UZ0",
+"titlu": "Canalul de sodiu Nav1.5 blocat de flecainidă în por",
+"tip": "canal",
+"liganzi": [
+"Flecainidă"
+]
+},
+"nav-ttx": {
+"pdb": "6J8I",
+"titlu": "Canalul de sodiu Nav1.7 blocat de tetrodotoxină",
+"tip": "canal",
+"liganzi": [
+"Tetrodotoxină"
+]
+},
+"kv": {
+"pdb": "2R9R",
+"titlu": "Canalul de potasiu Kv1.2-2.1",
+"tip": "canal",
+"liganzi": [
+"K⁺"
+]
+},
+"kv7-retigabina": {
+"pdb": "7CR2",
+"titlu": "Canalul Kv7.2 (KCNQ2) deschis de retigabină",
+"tip": "canal",
+"liganzi": [
+"Retigabină"
+]
+},
+"cav22": {
+"pdb": "7MIX",
+"titlu": "Canalul de calciu Cav2.2 blocat de ziconotidă",
+"tip": "canal",
+"liganzi": [
+"Ca²⁺"
+]
+},
+"cav-gabapentina": {
+"pdb": "8FD7",
+"titlu": "Canalul Cav1.2 cu gabapentină pe subunitatea α2δ",
+"tip": "canal",
+"liganzi": [
+"Ca²⁺",
+"Gabapentină"
+]
+},
+"cav3": {
+"pdb": "6KZP",
+"titlu": "Canalul de calciu de tip T Cav3.1 cu inhibitorul Z944",
+"tip": "canal",
+"liganzi": [
+"Ca²⁺",
+"Z944"
+]
+},
+"conexina": {
+"pdb": "2ZW3",
+"titlu": "Canalul joncțional de conexină 26",
+"tip": "canal",
+"liganzi": []
+},
+"trpv1": {
+"pdb": "7LPE",
+"titlu": "Receptorul TRPV1 deschis de capsaicină și căldură",
+"tip": "canal",
+"liganzi": [
+"Capsaicină"
+]
+},
+"piezo1": {
+"pdb": "7WLT",
+"titlu": "Canalul mecanosensibil Piezo1",
+"tip": "canal",
+"liganzi": []
+},
+"tmc1": {
+"pdb": "7USW",
+"titlu": "Complexul de mecanotransducție TMC-1 (C. elegans)",
+"tip": "canal",
+"liganzi": [
+"Ca²⁺"
+]
+},
+"girk": {
+"pdb": "4KFM",
+"titlu": "Canalul de potasiu GIRK2 deschis de subunitățile βγ",
+"tip": "canal",
+"liganzi": [
+"K⁺"
+]
+},
+"adenilat-ciclaza": {
+"pdb": "6R3Q",
+"titlu": "Adenilat-ciclaza AC9 activată de subunitatea αs",
+"tip": "enzima",
+"liganzi": [
+"Analog de GTP"
+]
+},
+"gama-secretaza": {
+"pdb": "6IYC",
+"titlu": "γ-secretaza cu fragmentul proteinei precursoare a amiloidului",
+"tip": "enzima",
+"liganzi": []
+},
+"ache-donepezil": {
+"pdb": "4EY7",
+"titlu": "Acetilcolinesteraza umană cu donepezil",
+"tip": "enzima",
+"liganzi": [
+"Donepezil"
+]
+},
+"maob-safinamida": {
+"pdb": "2V5Z",
+"titlu": "Monoaminoxidaza B cu safinamidă",
+"tip": "enzima",
+"liganzi": [
+"FAD",
+"Safinamidă"
+]
+},
+"maob-selegilina": {
+"pdb": "2BYB",
+"titlu": "Monoaminoxidaza B inhibată de selegilină",
+"tip": "enzima",
+"liganzi": [
+"FAD",
+"Selegilină (deprenil)"
+]
+}
+}
+}
