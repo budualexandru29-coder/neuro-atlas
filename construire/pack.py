@@ -20,6 +20,9 @@ def slug(s):
 HYC={'U21':'#dba645','U45':'#c4862f','U47':'#c65c41','U19':'#d98f7d','U53':'#e3bd95','U31':'#cbb79d','U23':'#b39b7d','U29':'#3f8a83','U27':'#62a18b','U37':'#9bbf9c','U25':'#ab8593','U49':'#8a5c7b','U51':'#6d87ad','U9':'#94a9cc','HYc':'#d8a894'} # o familie de culori pe regiune: anterior calde, tuberal verzi, lateral mov, posterior albastre
 def col(r,i,n):
     if r['key'] in HYC: return HYC[r['key']]
+    if r['g']=='mw': # conventia didactica: senzorial (ascendent) albastru, motor (descendent) rosu, in nuante apropiate
+        sen=re.search('gracilis|cuneatus|spinocerebell|lemniscus|spinoolivaris|posterolateralis',r['la'],re.I);h,s,l=((205,.72,.52) if sen else (355,.76,.5));h+=[-5,0,5][i%3];l+=[-.05,0,.05][i//3%3]
+        c=colorsys.hls_to_rgb((h%360)/360,l,s);return '#%02x%02x%02x'%tuple(round(x*255) for x in c)
     h,s,l=BASE[r['g']]
     if r['g'].startswith('cx'):
         k=int(hashlib.md5(r['key'].encode()).hexdigest(),16);h+=k%17-8;l+=((k>>8)%9-4)/100

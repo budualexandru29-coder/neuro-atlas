@@ -60,7 +60,7 @@ Culorile, fonturile și dimensiunile comune sunt variabile CSS la începutul fi�
 | `data/*.bin` | geometria, IRM-ul și etichetele |
 | `construire/` | scripturile Python care au produs datele din surse |
 
-Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă. Creierul ex vivo, în ordine: `ex_conv`, `ex_seg`, `ex_ter`, `ex_seg2`, `ex_norm`, `ex_norm2` (corectarea luminozității inegale a scanării), `ex_pial` A și B (scoarța și șanțurile), `ex_mesh3` L și R (suprafața netedă), `ex_lab` L și R, `ex_cx`, `ex_bs`, `ex_fix`, `ex_suit`, `ex_cbl`, `ex_cbl2` (nucleul dințat), `ex_cbl3` A, C, W2, S, M și `ex_cbl4` (cerebelul cu folii), `ex_sub`, `ex_allen`, apoi `neu0`, `b_hip` (hipotalamusul), `pack` și `vols2`. `rnd`, `vz` și `vc` desenează imagini de verificare.
+Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă. Creierul ex vivo, în ordine: `ex_conv`, `ex_seg`, `ex_ter`, `ex_seg2`, `ex_norm`, `ex_norm2` (corectarea luminozității inegale a scanării), `ex_pial` A, `ex_alba` (scoate insulele false de scoarță din centrul oval), `ex_pial` B (scoarța și șanțurile), `ex_mesh3` L și R (suprafața netedă), `ex_lab` L și R, `ex_cx`, `ex_bs`, `ex_fix`, `ex_suit`, `ex_cbl`, `ex_cbl2` (nucleul dințat), `ex_cbl3` A, C, W2, S, M și `ex_cbl4` (cerebelul cu folii), `ex_sub`, `ex_allen`, apoi `neu0`, `b_hip` (hipotalamusul), `pack`, `vols2`, iar pentru secțiuni `hd_conv`, `hd_baza`, `hd_scrie` și `m_sect`. `rnd`, `vz` și `vc` desenează imagini de verificare.
 
 ## Cât de sigură este fiecare formă
 
@@ -94,7 +94,14 @@ Fiecare `.bin` este comprimat gzip. Un șir de n valori pe 16 biți se scrie ca 
 4. dacă există `ao`, un șir de `nv` octeți cu diferențele luminii: cât de adânc în șanț este fiecare vârf. Dacă există și `li`, bitul cel mai mic este 1 la vârfurile de pe granița cu altă arie;
 5. la suprafețe, trei șiruri de câte `nt` valori: i0 ca diferență față de triunghiul precedent, i1 − i0, i2 − i0. Când `w` este 4, fiecare valoare are patru octeți, separați la fel.
 
-Imaginea din secțiuni are voxeli de 0,5 mm. `irm.json` dă dimensiunile (`dim`: x, y, z), poziția în MNI a primului voxel (`org`), mărimea voxelului (`pas`) și mozaicul: fiecare `irm-N.webp` conține `col` × `rand` felii orizontale, de jos în sus. `etichete.bin` dă, pentru fiecare voxel, numărul de ordine al structurii în `atlas.json` (de la 1; 0 înseamnă nimic), deci trebuie refăcut cu `construire/vols2.py` dacă ordinea listei se schimbă.
+Secțiunile au două trepte:
+
+- **Volumul de 0,5 mm**, arătat cât timp se mișcă cursorul. `irm.json` dă dimensiunile (`dim`: x, y, z), poziția în MNI a primului voxel (`org`), mărimea voxelului (`pas`) și mozaicul: fiecare `irm-N.webp` conține `col` × `rand` felii orizontale, de jos în sus. `etichete.bin` dă, pentru fiecare voxel, numărul de ordine al structurii în `atlas.json` (de la 1; 0 înseamnă nimic). Se reface cu `construire/vols2.py`.
+- **Secțiunile fine**, din scanarea originală de 100 µm: `data/sectiuni/x-3.webp` este planul sagital x = -3 mm (MNI), la 0,1 mm pe pixel, iar `x-3.bin` structurile de pe el, la 0,2 mm. Există câte una pentru fiecare milimetru din x, y și z și se încarcă doar cea la care se oprește cursorul. Formatul `.bin` (gzip): lățime, înălțime, numărul de structuri și lista numerelor lor, toate pe 16 biți, apoi un octet pe pixel, ca diferență XOR față de rândul de deasupra. Se refac cu `hd_conv`, `hd_baza` și `hd_scrie`.
+
+Dacă ordinea listei din `atlas.json` se schimbă, trebuie refăcute amândouă.
+
+`maduva-sectiuni.json` are contururile măduvei la 158 de niveluri (`y` = înălțimea în corp), pentru o jumătate, în sutimi de milimetru: `c` conturul, `g` substanța cenușie, `gz` cornul anterior, zona intermediară și cornul posterior, `i` cornul lateral, `t` tracturile (cheile sunt numerele din PAM50, plus `L` Lissauer și `P` spinocerebelos posterior), `lin` și `lit` împărțirea pe segmente, `w` peretele. Se reface cu `construire/m_sect.py`. Tracturile senzoriale sunt albastre, cele motorii roșii, și în modelul 3D.
 
 ## Surse și licențe
 

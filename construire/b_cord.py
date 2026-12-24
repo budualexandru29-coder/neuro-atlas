@@ -14,7 +14,7 @@ print([round(x) for x in disc])
 D,A=L('template/PAM50_label_disc.nii.gz');dz={int(D[tuple(p)]):ap(A,p)[2] for p in np.argwhere(D>0)}
 zk=[-70.]+[dz[i] for i in range(3,22)]           # C2/C3 = eticheta 3 ... L1/L2 = 21
 top=mni([[0,-43,-70]])[0];yk=[top[1]]+disc
-o=np.argsort(zk);z2y=PchipInterpolator(np.array(zk)[o],np.array(yk)[o]);print(list(zip([round(x) for x in zk],[round(float(y)) for y in yk])))
+o=np.argsort(zk);z2y=PchipInterpolator(np.array(zk)[o],np.array(yk)[o]);np.save(W+'out/z2y.npy',np.array([np.array(zk)[o],np.array(yk)[o]]));print(list(zip([round(x) for x in zk],[round(float(y)) for y in yk])))
 # linia centrala: bulb (IRM) -> maduva Z-Anatomy
 C=N['White matter of spinal cord'][0];ys=np.arange(1062,1532,6.);cz=[];cw=[]
 for y in ys:
