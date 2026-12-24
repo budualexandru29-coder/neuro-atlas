@@ -481,7 +481,7 @@ async function allenPanou(gazda, specimen) {
 /* paginile unei structuri: întâi cele care vorbesc numai despre ea, apoi cele despre întregul din care face parte */
 function pentruStructura(s) {
   if (!PAG || !s) return [];
-  const N = window.NeuroAtlas, larg = i => i === s.id ? 0 : N.intreguri.get(i)?.set?.has(s.id) ? N.intreguri.get(i).set.size : 1e9;
+  const N = window.NeuroAtlas, larg = i => i === s.id ? 0 : s.parti?.some(x => x.id === i) ? 1 : N.intreguri.get(i)?.set?.has(s.id) ? N.intreguri.get(i).set.size : 1e9;
   return Object.values(PAG).map(c => [Math.min(...(c.ids || []).map(larg)), c.ids?.length || 0, c]).filter(x => x[0] < 1e9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 }
 const coboara = (s, d) => { const L = lentile(null, s.id), x = L.find(y => y.d === d) || L[0]; if (x) intra(x.pagini[0].id, { structura: s.id }); };

@@ -4,7 +4,7 @@ import { THREE, V, Particule, pas, taie, lin } from './baza.js';
 
 const A = () => window.NeuroAtlas, GRI = new THREE.Color('#8a93ad');
 /* 'x' devine x-s și x-d dacă ele există; un grup sau un întreg devine lista lui */
-export function ids(L) { const o = new Set(); for (const k of L || []) { if (A().dupaId(k)) o.add(k); else if (A().dupaId(k + '-s') || A().dupaId(k + '-d')) { for (const s of ['-s', '-d']) if (A().dupaId(k + s)) o.add(k + s); } else for (const x of A().intreguri.get(k)?.toate || []) o.add(typeof x === 'string' ? x : x.id); } return [...o]; }
+export function ids(L) { const o = new Set(); for (const k of L || []) { const w = A().dupaId(k); if (w?.virt) w.parti.forEach(x => o.add(x.id)); else if (w) o.add(k); else if (A().dupaId(k + '-s') || A().dupaId(k + '-d')) { for (const s of ['-s', '-d']) if (A().dupaId(k + s)) o.add(k + s); } else for (const x of A().intreguri.get(k)?.toate || []) o.add(typeof x === 'string' ? x : x.id); } return [...o]; }
 
 export class Anatomie {
   constructor(c, faraMiscare) { this.c = c; this.g = new THREE.Group(); this.fara = faraMiscare; const _ = A()._; this._ = _; _.scena.add(this.g); this.et = []; this.tot = []; this.puls = []; }

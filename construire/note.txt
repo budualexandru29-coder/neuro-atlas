@@ -169,3 +169,4 @@ corpus-mammillare|Primește fornixul și trimite tractul mamilotalamic spre nucl
 stria-diagonalis|Conține neuroni colinergici care proiectează mai ales spre hipocamp.
 thalamus|Stația de releu a căilor senzoriale și motorii către scoarța cerebrală. Nucleii lui se văd separat în vederea „Talamusul” sau cu butonul „Arată nucleii”.
 hippocampus|Formează amintirile noi, despre fapte și evenimente, și harta spațiului. Segmentele lui se văd separat în vederile „Hipocampul” și „Hipocampul în secțiune” sau cu butonul „Arată segmentele”.
+corpus-amygdaloideum|Leagă ce simți și ce vezi de emoție, mai ales de frică, și întărește amintirile cu încărcătură emoțională. Nucleii ei se văd separat în vederea „Amigdala” sau cu butonul „Arată nucleii”.

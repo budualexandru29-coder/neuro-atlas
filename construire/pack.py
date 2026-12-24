@@ -21,9 +21,11 @@ HYC={'U21':'#dba645','U45':'#c4862f','U47':'#c65c41','U19':'#d98f7d','U53':'#e3b
  # talamusul: o familie de culori pentru fiecare grup de nuclei
  'AV':'#d8a94a','MDm':'#c9788f','MDl':'#d99aa8','MV(Re)':'#b0647c','VA':'#5f86b8','VAmc':'#4f72a0','VLa':'#7a9fcb','VLp':'#93b4d8','VPL':'#4f9c8f','L37':'#7dbcab','LD':'#a58cc4','LP':'#8f79b5','PuA':'#7b6aa8','PuM':'#9c86c9','PuL':'#b3a0d6','PuI':'#6d5c98','L-Sg':'#8a8f9f','LGN':'#d98a55','MGN':'#c46f4a','CM':'#b9b36a','Pf':'#a39c52','CeM':'#cfc98a','CL':'#8f8a4c',
  # hipocampul: cornul lui Ammon in albastru-verde, girusul dintat auriu, complexul subicular roz
- 'HP':'#6fbf95','237,238':'#5f93c4','239,240':'#58a6a6','241,242':'#8fc0a0','243,244':'#d9a441','235,236':'#c9788f','233,234':'#dba0ae','203':'#b0647c','212':'#e8dcc0','211':'#8f79b5','226':'#8a9bb0'} # o familie de culori pe regiune: anterior calde, tuberal verzi, lateral mov, posterior albastre
+ 'HP':'#6fbf95','237,238':'#5f93c4','239,240':'#58a6a6','241,242':'#8fc0a0','243,244':'#d9a441','235,236':'#c9788f','233,234':'#dba0ae','203':'#b0647c','212':'#e8dcc0','211':'#8f79b5','226':'#8a9bb0',
+ # amigdala: grupul bazolateral roz, cel centromedial auriu, cel cortical violet
+ 'AM':'#cc6687','7001':'#d0607f','7003':'#dc8aa0','7008':'#b64c72','7015':'#e8adb9','7005':'#d9a441','7006':'#c08a35','7007':'#9a7cc4','7009':'#7f67ab','7010':'#b7a0d8'} # o familie de culori pe regiune: anterior calde, tuberal verzi, lateral mov, posterior albastre
 def col(r,i,n):
-    if r['g'] in('hy','th','hp') and r['key'] in HYC: return HYC[r['key']]
+    if r['g'] in('hy','th','hp','am') and r['key'] in HYC: return HYC[r['key']]
     if r['g']=='mw': # conventia didactica: senzorial (ascendent) albastru, motor (descendent) rosu, in nuante apropiate
         sen=re.search('gracilis|cuneatus|spinocerebell|lemniscus|spinoolivaris|posterolateralis',r['la'],re.I);h,s,l=((205,.72,.52) if sen else (355,.76,.5));h+=[-5,0,5][i%3];l+=[-.05,0,.05][i//3%3]
         c=colorsys.hls_to_rgb((h%360)/360,l,s);return '#%02x%02x%02x'%tuple(round(x*255) for x in c)
@@ -116,13 +118,25 @@ cxo|Lobul occipital|cortex|
 cxi|Insula|cortex|
 cxl|Lobul limbic|cortex|
 bg|Nucleii bazali și prozencefalul bazal|emisfere|1
+pallidum|Globul palid|bg|
 am|Corpul amigdalian|emisfere|1
+am-bazolateral|Grupul bazolateral|am|
+am-centromedial|Grupul centromedial|am|
+am-cortical|Grupul cortical|am|
 hp|Formațiunea hipocampică|emisfere|1
 alba|Substanța albă a emisferelor|emisfere|1
 wm|Masa de substanță albă|alba|
 wp|Fibre de proiecție|alba|
+corticostriate|Fibrele corticostriate|wp|
+radiatii-talamice|Radiațiile talamice|wp|
+corticopontine|Fibrele corticopontine|wp|
 wa|Fibre de asociație și limbice|alba|
+cingulum|Cingulum|wa|
+fls|Fasciculul longitudinal superior|wa|
+fornixul|Fornixul|wa|
 wc|Fibre comisurale|alba|
+calos|Corpul calos|wc|
+comisura-anterioara|Comisura anterioară|wc|
 diencefal|Diencefal|encefal|1
 th|Talamus și metatalamus|diencefal|1
 th-anterior|Grupul anterior|th|
@@ -151,6 +165,7 @@ cerebel-v|Vermis|cerebel|
 cerebel-alba|Arborele vieții|cerebel|
 cbn|Nucleii cerebelului|cerebel|
 wk|Pedunculii și căile cerebelului|cerebel|
+dentatorubro|Tractul dentatorubrotalamic|wk|
 ve|Ventriculii și plexul coroid|encefal|1
 maduva|Măduva spinării||1
 ms|Segmente medulare|maduva|
@@ -184,6 +199,9 @@ def intreg(e):
     if g in('bs','bn','cn'): return 'ms' if i.startswith('nucleus-nervi-accessorii') and 0 else 'mezencefal' if re.match(MEZ,i) else 'punte' if re.match(PUN,i) else 'bulb'
     if g=='cbl': return 'cerebel-'+e['s']
     if i.startswith('corpus-medullare-cerebelli'): return 'cerebel-alba'
+    for k,q in(('pallidum','^globus-pallidus'),('corticostriate','^fibrae-corticostriatae'),('radiatii-talamice','^radiatio-thalami'),('corticopontine','^tractus-(fronto|parieto|occipito)pontinus'),('cingulum','^cingulum-'),('fls','^fasciculus-longitudinalis-superior'),('fornixul','^(fornix$|fibrae-fornicis)'),('calos','^(corpus-callosum|forceps|radiatio-corporis-callosi|tapetum)'),('comisura-anterioara','^(commissura-anterior$|fibrae-commissurae-anterioris)'),('dentatorubro','^tractus-dentatorubro')):
+        if g!='mw' and re.search(q,i): return k
+    if g=='am': return 'am' if i.startswith('corpus-') else 'am-centromedial' if re.search('centralis|medialis-[sd]$',i) and 'basalis' not in i else 'am-cortical' if re.search('corticalis|cortico|anterior',i) else 'am-bazolateral'
     if g=='th':
         for k,q in(('th-anterior','anteroventralis'),('th-medial','mediodorsalis|reuniens'),('th-ventral-motor','ventralis-(anterior|lateralis)'),('th-ventral-senzitiv','ventralis-postero'),('th-lateral','lateralis-dorsalis|lateralis-posterior|pulvinar|limitans'),('th-intralaminar','centr|parafasc'),('th-metatalamus','geniculatum')):
             if re.search(q,i): return k
