@@ -68,7 +68,8 @@ def opreste(mesaj, c=0):
 def mp3(wav, cale):
     """Taie liniștea de la capete, aduce volumul la același nivel și întoarce durata."""
     taie = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.15,areverse,loudnorm=I=-18:TP=-2'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '-', '-af', taie, '-ac', '1', '-ar', '24000', '-b:a', '48k', '-f', 'mp3', cale + '.tmp'], input=wav, check=True)
+    brut = [] if wav[:4] == b'RIFF' else ['-f', 's16le', '-ar', '24000', '-ac', '1']  # modelele mai vechi trimit sunetul fără antet
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *brut, '-i', '-', '-af', taie, '-ac', '1', '-ar', '24000', '-b:a', '48k', '-f', 'mp3', cale + '.tmp'], input=wav, check=True)
     d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', cale + '.tmp'], capture_output=True, text=True, check=True).stdout); return round(d, 2)
 
 
@@ -90,7 +91,7 @@ def main():
         for incercare in range(2):
             if not (w := cere(replici[k])): return
             try: d = mp3(w, cale)
-            except (subprocess.CalledProcessError, ValueError): continue
+            except (subprocess.CalledProcessError, ValueError): opreste('Sunetul primit nu poate fi convertit; mă opresc ca să nu consum limita zilnică.', 1); return
             if .4 * asteptat < d < 2.5 * asteptat + 2: break  # o înregistrare trunchiată sau cu text în plus se cere din nou
         else:
             print('Durată neobișnuită, las pentru altă rulare:', replici[k][:60])
