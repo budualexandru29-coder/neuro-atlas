@@ -65,6 +65,11 @@ def opreste(mesaj, c=0):
         oprit.set(); cod[0] = c; print(mesaj)
 
 
+def pastreaza(k, wav):
+    """O generare se plătește, deci sunetul care nu ajunge în atlas se păstrează; fluxul din GitHub îl oferă la descărcare."""
+    d = os.environ.get('BRUT', '/tmp/voci-brut'); os.makedirs(d, exist_ok=True); open(f'{d}/{k}-{time.time_ns()}.' + ('wav' if wav[:4] == b'RIFF' else 'pcm'), 'wb').write(wav)
+
+
 def mp3(wav, cale):
     """Taie liniștea de la capete, aduce volumul la același nivel și întoarce durata."""
     taie = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.15,areverse,loudnorm=I=-18:TP=-2'
@@ -91,7 +96,8 @@ def main():
         for incercare in range(2):
             if not (w := cere(replici[k])): return
             try: d = mp3(w, cale)
-            except (subprocess.CalledProcessError, ValueError): opreste('Sunetul primit nu poate fi convertit; mă opresc ca să nu consum limita zilnică.', 1); return
+            except (subprocess.CalledProcessError, ValueError): pastreaza(k, w); opreste('Sunetul primit nu poate fi convertit; mă opresc ca să nu consum limita zilnică.', 1); return
+            if not .4 * asteptat < d < 2.5 * asteptat + 2: pastreaza(k, w)
             if .4 * asteptat < d < 2.5 * asteptat + 2: break  # o înregistrare trunchiată sau cu text în plus se cere din nou
         else:
             print('Durată neobișnuită, las pentru altă rulare:', replici[k][:60])

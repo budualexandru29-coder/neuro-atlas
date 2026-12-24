@@ -22,6 +22,7 @@ jobs:
       - name: Înregistrează replicile care lipsesc
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRUT: ${{ runner.temp }}/brut
         run: |
           if [ -n "$GEMINI_API_KEY" ] && ! command -v ffmpeg >/dev/null; then sudo apt-get update -q && sudo apt-get install -qy ffmpeg; fi
           python3 construire/voci/genereaza.py
@@ -39,3 +40,10 @@ jobs:
           git push -q origin HEAD:main
           # o salvare făcută din Actions nu republică singură site-ul
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+      # generările costă: ce nu a ajuns în main rămâne de descărcat din pagina rulării
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sunet-neconvertit, path: '${{ runner.temp }}/brut', if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: voci-nesalvate, path: date/voce, if-no-files-found: ignore }
