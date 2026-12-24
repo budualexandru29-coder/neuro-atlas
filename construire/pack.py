@@ -17,7 +17,7 @@ RAMP={k:i for i,k in enumerate(['C','T','L','S'])}
 def slug(s):
     s=unicodedata.normalize('NFD',s);s=''.join(c for c in s if unicodedata.category(c)!='Mn').lower()
     return re.sub(r'[^a-z0-9]+','-',s).strip('-')
-HYC={'U19':'#c77dff','U47':'#ff5d8f','U45':'#4cc9f0','U21':'#ffd166','U53':'#7fb069','U31':'#9aa5b1','U23':'#d9c2ff','U29':'#f3722c','U27':'#43aa8b','U37':'#90be6d','U25':'#8d6e63','U49':'#e63946','U51':'#577590','U9':'#f4a6a0'} # nucleii hipotalamusului: vecinii au culori clar diferite
+HYC={'U21':'#dba645','U45':'#c4862f','U47':'#c65c41','U19':'#d98f7d','U53':'#e3bd95','U31':'#cbb79d','U23':'#b39b7d','U29':'#3f8a83','U27':'#62a18b','U37':'#9bbf9c','U25':'#ab8593','U49':'#8a5c7b','U51':'#6d87ad','U9':'#94a9cc','HYc':'#d8a894'} # o familie de culori pe regiune: anterior calde, tuberal verzi, lateral mov, posterior albastre
 def col(r,i,n):
     if r['key'] in HYC: return HYC[r['key']]
     h,s,l=BASE[r['g']]
@@ -66,7 +66,10 @@ for r in R:
         B+=b''.join(split(zz_(d[:,c])&np.uint64(65535),2) for c in range(3))
         if n is not None:
             nn=np.clip(np.round(n[o]*127),-127,127).astype(np.int64);B+=b''.join((np.diff(nn[:,c],prepend=0)&255).astype(np.uint8).tobytes() for c in range(3));e['nn']=1
-        if r.get('ao') is not None: qa=np.round(np.clip(r['ao'][u][o],0,1)*255).astype(np.int64);B+=(np.diff(qa,prepend=0)&255).astype(np.uint8).tobytes();e['ao']=1
+        if r.get('ao') is not None: qa=np.round(np.clip(r['ao'][u][o],0,1)*255).astype(np.int64);
+        if r.get('ao') is not None and r['g'][:2] in('cx','cb'):
+            ed_=np.sort(np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]],1);uu,ct=np.unique(ed_[:,0]*len(v)+ed_[:,1],return_counts=True);b1=uu[ct==1];li=np.zeros(len(v),np.int64);li[b1//len(v)]=1;li[b1%len(v)]=1;qa=(qa&~1)|li;e['li']=1
+        if r.get('ao') is not None: B+=(np.diff(qa,prepend=0)&255).astype(np.uint8).tobytes();e['ao']=1
         w=2 if len(v)<65536 else 4
         if w==4: e['w']=4
         B+=split(np.diff(f[:,0],prepend=0),w)+split(f[:,1]-f[:,0],w)+split(f[:,2]-f[:,0],w)
@@ -94,13 +97,97 @@ if os.path.exists(W+'scripts/note.txt'):
         b=re.sub(r'-[sdv]$','',e['id']) if e['s'] else e['id']
         if b in nt: e['n']=nt[b];used.add(b)
     print('note nefolosite',set(nt)-used,'cu nota',sum('n' in e for e in S))
+# ---------- intregul din care face parte fiecare structura ----------
+# (id, nume, parinte, organ): organ=1 marcheaza nivelul oferit direct la "Ascunde intregul"
+ARBORE=[l.split('|') for l in """encefal|Encefal||
+emisfere|Emisferele cerebrale|encefal|1
+cortex|Scoarța cerebrală|emisfere|1
+cxf|Lobul frontal|cortex|
+cxp|Lobul parietal|cortex|
+cxt|Lobul temporal|cortex|
+cxo|Lobul occipital|cortex|
+cxi|Insula|cortex|
+cxl|Lobul limbic|cortex|
+bg|Nucleii bazali și prozencefalul bazal|emisfere|1
+am|Corpul amigdalian|emisfere|1
+hp|Formațiunea hipocampică|emisfere|1
+alba|Substanța albă a emisferelor|emisfere|1
+wm|Masa de substanță albă|alba|
+wp|Fibre de proiecție|alba|
+wa|Fibre de asociație și limbice|alba|
+wc|Fibre comisurale|alba|
+diencefal|Diencefal|encefal|1
+th|Talamus și metatalamus|diencefal|1
+hy|Hipotalamus|diencefal|1
+hy-anterior|Regiunea anterioară|hy|
+hy-tuberal|Regiunea tuberală|hy|
+hy-lateral|Regiunea laterală|hy|
+hy-posterior|Regiunea posterioară|hy|
+hipofiza|Hipofiza|diencefal|1
+epitalamus|Epitalamus|diencefal|1
+subtalamus|Subtalamus|diencefal|1
+trunchi|Trunchiul cerebral|encefal|1
+mezencefal|Mezencefal|trunchi|1
+punte|Punte|trunchi|1
+bulb|Bulb rahidian|trunchi|1
+cerebel|Cerebel|encefal|1
+cerebel-s|Emisfera cerebeloasă stângă|cerebel|
+cerebel-d|Emisfera cerebeloasă dreaptă|cerebel|
+cerebel-v|Vermis|cerebel|
+cerebel-alba|Arborele vieții|cerebel|
+cbn|Nucleii cerebelului|cerebel|
+wk|Pedunculii și căile cerebelului|cerebel|
+ve|Ventriculii și plexul coroid|encefal|1
+maduva|Măduva spinării||1
+ms|Segmente medulare|maduva|
+mg|Substanța cenușie|maduva|
+mw|Substanța albă (tracturi)|maduva|
+snp|Sistemul nervos periferic||
+nc|Nervii cranieni|snp|1
+ns|Nervii spinali|snp|1
+pr|Rădăcini și ganglioni|ns|
+pb|Plexul brahial|ns|
+pi|Nervii intercostali|ns|
+pl|Plexul lombar|ns|
+ps|Plexul sacral|ns|
+sy|Trunchiul și nervii simpatici|snp|1
+me|Meningele||1
+vase|Vasele de sânge||1
+ar|Artere|vase|1
+vn|Vene și sinusuri durale|vase|1
+simt|Organele de simț||
+ey|Ochiul|simt|1
+er|Urechea|simt|1
+schelet|Scheletul||1
+sk|Craniul|schelet|1
+sv|Coloana vertebrală|schelet|1
+so|Restul scheletului|schelet|
+tg|Suprafața corpului||1""".split('\n')]
+MEZ=r'^(mesencephalon|basis-pedunculi|area-pretectalis|substantia-nigra|nucleus-ruber|area-tegmentalis|nucleus-tegmentalis-pedunc|colliculus|nucleus-raphes-dorsalis|substantia-grisea|nucleus-nervi-oculo|nucleus-accessorius-nervi-oculo|nucleus-nervi-troch)'
+PUN=r'^(pons|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis)'
+def intreg(e):
+    i,g=e['id'],e['g']
+    if g in('bs','bn','cn'): return 'ms' if i.startswith('nucleus-nervi-accessorii') and 0 else 'mezencefal' if re.match(MEZ,i) else 'punte' if re.match(PUN,i) else 'bulb'
+    if g=='cbl': return 'cerebel-'+e['s']
+    if i.startswith('corpus-medullare-cerebelli'): return 'cerebel-alba'
+    if g=='hy':
+        if re.search('preopticus|suprachiasm|supraopticus|paraventr|hypothalamica-anterior|periventr|regio-preoptica|regio-supraoptica',i): return 'hy-anterior'
+        if re.search('arcuatus|ventromedialis|dorsomedialis|regio-tuberalis',i): return 'hy-tuberal'
+        if re.search('lateralis|tuberomam',i): return 'hy-lateral'
+        return 'hy' if re.match('hypothalamus-[sd]$',i) else 'hy-posterior'
+    if g=='di': return 'hy' if i=='hypothalamus' else 'hipofiza' if 'hypophysis' in i else 'subtalamus' if re.match('zona-inc|nucleus-subth',i) else 'epitalamus' if re.match('haben|stria-med|glandula',i) else 'diencefal'
+    return g
+nod={a[0] for a in ARBORE}
+for e in S: e['in']=intreg(e);assert e['in'] in nod,e
+from collections import Counter
+print('intreguri',len(ARBORE),{a[0]:n for a in ARBORE if (n:=sum(e['in']==a[0] for e in S))})
 sz={}
 for k,b in bufs.items():
     z=gzip.compress(bytes(b),9,mtime=0);open(OUT+f'data/{k}.bin','wb').write(z);sz[k]=len(z)
 json.dump({k:v for k,v in sz.items()},open(W+'out/sz.json','w'))
 yy,zz=pickle.load(open(W+'out/cen.pkl','rb'))
 segs=[(e['id'],e['ro'],e['b'][1],e['b'][1]+e['b'][4]) for e in S if e['g']=='ms']
-meta=dict(versiune=1,T=[round(float(x),6) for x in T[:3].ravel()],marime=sz,ax=[[round(float(a),1),round(float(b),2)] for a,b in zip(yy[::5],zz[::5])])
+meta=dict(versiune=2,arbore=[dict(id=a[0],nume=a[1],p=a[2],o=int(a[3] or 0)) for a in ARBORE],T=[round(float(x),6) for x in T[:3].ravel()],marime=sz,ax=[[round(float(a),1),round(float(b),2)] for a,b in zip(yy[::5],zz[::5])])
 with open(OUT+'data/atlas.json','w',encoding='utf8') as fo:
     fo.write('{"meta":'+json.dumps(meta,ensure_ascii=False,separators=(',',':'))+',\n"structuri":[\n'+',\n'.join(json.dumps(e,ensure_ascii=False,separators=(',',':')) for e in S)+'\n]}\n')
 print(len(S),'structuri',tot,'triunghiuri');print({k:round(v/1e6,2) for k,v in sz.items()},round(sum(sz.values())/1e6,1),'MB json',os.path.getsize(OUT+'data/atlas.json')//1000,'KB');print('cu pagini',sum('cp' in e for e in S))

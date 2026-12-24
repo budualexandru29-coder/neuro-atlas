@@ -30,7 +30,15 @@ N=[(19,'Nucleul preoptic medial','Nucleus preopticus medialis'),(47,'Nucleul sup
 (27,'Nucleul ventromedial','Nucleus ventromedialis hypothalami'),(37,'Nucleul dorsomedial','Nucleus dorsomedialis hypothalami'),(25,'Aria hipotalamică laterală','Area hypothalamica lateralis'),(49,'Nucleul tuberomamilar','Nucleus tuberomammillaris'),
 (51,'Nucleul hipotalamic posterior','Nucleus posterior hypothalami'),(9,'Corp mamilar','Corpus mammillare'),(3,'Bandeleta diagonală (Broca)','Stria diagonalis')]
 from scipy.ndimage import label
-import csv
+import csv,edt as edt_
+ed=lambda b:edt_.edt(np.ascontiguousarray(b),parallel=4)*H
+def forma(m,sig,frac,tri=.035,it=20,up=2):
+    "suprafata neteda dintr-o masca: camp netezit, prag ales ca volumul sa fie frac din cel initial, normale din camp"
+    q=np.argwhere(m);lo=np.maximum(q.min(0)-12,0);hi=np.minimum(q.max(0)+13,m.shape);c=m[tuple(slice(a,b) for a,b in zip(lo,hi))]
+    sd=np.clip(ed(c)-ed(~c),-1.5,1.5);g=gaussian_filter(zoom(sd.astype(np.float32),up,order=1,grid_mode=True,mode='nearest'),sig/H*up);n=int(c.sum()*up**3*frac);th=np.partition(g.ravel(),-n)[-n]
+    v,f,_,_=marching_cubes(g,th);v=taubin(v,f,it);u_=ap(A,(v+.5)/up-.5+lo);v=mni(u_);ar=np.linalg.norm(np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]),axis=1).sum()/2;v,f=simp(v,f,max(900,ar/tri));f=orient(v,f);n=vnorm(v,f)
+    return v,f,n,float(c.sum()*H**3)
+COR=np.zeros(L.shape,bool) # tot tesutul hipotalamusului
 PUB={} # volumul mediu publicat, pe parti (spatiul nativ, nu MNI)
 for c in csv.reader(open(W+'neu/Average_left_right_hemispheric_hypothalamic_volumes.csv',encoding='utf8')):
     if len(c)>7 and c[7].replace('.','').isdigit(): PUB[c[2]]=(float(c[5]),float(c[7]))
@@ -39,10 +47,16 @@ for l,ro,la in N:
     for s,k,q in(('r',l,1),('l',l+1,-1)):
         a=warp(k);m=(a>.5)&tes&((x*q>-.3)[:,None,None]);c,n=label(m)
         if n>1: z_=np.bincount(c.ravel());z_[0]=0;m=np.isin(c,np.where(z_>.15*z_.max())[0])
-        vp=PUB[AB[l]][0 if s=='l' else 1];v,f,vl=mesh(m,A,mni,.05,up=2,sig=1.5 if vp>9 else 1.1,it=14);v0=float((L==k).sum()*H**3)
-        out.append(dict(src='U',key='U%d'%l,side=s,ro=ro,la=la,g='bg' if l==3 else 'hy',v=v,f=orient(v,f),n=None,fid='A' if vp<20 else 'S',vol=vp));p=ap(Ti,v);print(s,la,'publicat',vp,'atlas',round(v0,1),'aici',round(vl,1),len(f),p.mean(0).round(1))
+        if l!=3: COR|=m
+        vp=PUB[AB[l]][0 if s=='l' else 1];v0=float((L==k).sum()*H**3);thin=l in(21,31,23,29,47,45);v,f,n_,vl=forma(m,.34 if vp<9 else .42 if thin else .6,.86 if l!=3 else 1.)
+        out.append(dict(src='U',key='U%d'%l,side=s,ro=ro,la=la,g='bg' if l==3 else 'hy',v=v,f=f,n=n_,fid='A' if vp<20 else 'S',vol=vp));p=ap(Ti,v);print(s,la,'publicat',vp,'atlas',round(v0,1),'aici',round(vl,1),len(f),p.mean(0).round(1))
+# corpul hipotalamusului: tesutul real dintre si din jurul nucleilor, cu peretele ventriculului III, tuber cinereum si corpii mamilari
+tw=gaussian_filter(G,1.2)>60
+for s_,q in(('r',1),('l',-1)):
+    h=COR&(x*q>-.3)[:,None,None];h=ed(~h)<=2.6;h=~(ed(h)<=2.0)&h;med=(x*q>=.1)[:,None,None] # inchidere de 2,6 mm, cu 0,6 mm de tesut in jur
+    h&=med&tw;c,n=label(h);z_=np.bincount(c.ravel());z_[0]=0;h=c==z_.argmax();v,f,n_,vl=forma(h,.55,1.,.06);out.append(dict(src='U',key='HYc',side=s_,ro='Hipotalamus (țesutul dintre nuclei)',la='Hypothalamus',g='hy',v=v,f=f,n=n_,fid='S',vol=round(vl)));print('corp',s_,round(vl),len(f))
 # tija hipofizei din modelul corpului se oprea la ~2 mm sub tuber cinereum: partea de sus este prelungita pana la el, glanda ramane in sa
 for r in pickle.load(open(W+'out/b_z.pkl','rb')):
     if r['la'] in('Adenohypophysis','Neurohypophysis'):
-        p=ap(Ti,np.asarray(r['v'],float));t=np.clip((p[:,2]+30)/9.3,0,1);p[:,2]+=2.4*t*t*(3-2*t);p[:,1]+=.6*t*t*(3-2*t);r=dict(r,v=ap(T,p));r['n']=None if r.get('n') is None else vnorm(r['v'],r['f'])*np.sign((vnorm(r['v'],r['f'])*r['n']).sum());out.append(r)
+        p=ap(Ti,np.asarray(r['v'],float));t=np.clip((p[:,2]+30)/9.3,0,1);p[:,2]+=2.4*t*t*(3-2*t);p[:,1]+=.6*t*t*(3-2*t);r=dict(r,v=ap(T,p));r['n']=vnorm(r['v'],r['f'])*np.sign((vnorm(r['v'],r['f'])*r['n']).sum()) if r.get('n') is not None else None;out.append(r)
 pickle.dump(out,open(W+'out/b_hip.pkl','wb'))

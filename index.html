@@ -3,57 +3,69 @@
 <head>
 <meta charset="utf-8">
 <title>Atlas 3D al sistemului nervos</title>
-<meta name="claude:search" content="Atlas anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rotești modelul, aprinzi sau stingi straturi (cortex, nuclei, căi, trunchi, măduvă, nervi, vase, schelet), cauți o structură, tai modelul în secțiuni cu IRM și citești relații, sursă și grad de precizie. Fundal închis, culori de țesut, asemănător cu un atlas de disecție digital.">
+<meta name="claude:search" content="Atlas anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rotești modelul, aprinzi sau stingi straturi (cortex, nuclei, căi, trunchi, măduvă, nervi, vase, schelet), cauți o structură, tai modelul în secțiuni cu IRM și citești relații, sursă și grad de precizie. Modelul ocupă tot ecranul, cu panouri de tablou de bord pe fundal aproape negru.">
 <meta name="description" content="Atlas 3D interactiv al sistemului nervos uman, construit din baze de date deschise.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:wght@600&display=swap">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/atlas.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
 <canvas id="scena" tabindex="0" aria-label="Model 3D al sistemului nervos. Trage pentru a roti, ciupește sau folosește rotița pentru a apropia, atinge o structură pentru detalii."></canvas>
+<svg id="linii" aria-hidden="true"></svg><div id="nume"></div>
 <header>
   <h1>Atlas 3D al sistemului nervos</h1>
-  <button id="b-surse" type="button">Surse și limite</button>
+  <p id="stare"><b id="nr-viz">0</b> din <span id="nr-tot">0</span> vizibile</p>
+  <button id="b-reset" type="button" title="Readuce structurile ascunse, culorile și poziția vederii curente" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg><span>Resetează</span></button>
+  <button id="b-surse" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></svg><span>Surse</span></button>
 </header>
 <div id="orientare" aria-hidden="true"><b id="o-st"></b><b id="o-dr"></b><b id="o-su"></b><b id="o-jo"></b></div>
+<div id="scara" aria-hidden="true"><span id="scara-t"></span></div>
 <div id="eticheta" hidden></div>
 <div id="incarca" role="status"><span id="incarca-t">Se încarcă atlasul…</span><i><b id="incarca-b"></b></i></div>
 <nav id="file" role="tablist" aria-label="Panouri">
-  <button type="button" role="tab" data-f="vederi" id="t-vederi">Vederi</button>
-  <button type="button" role="tab" data-f="straturi" id="t-straturi">Straturi</button>
-  <button type="button" role="tab" data-f="sectiune" id="t-sectiune">Secțiune</button>
-  <button type="button" role="tab" data-f="cauta" id="t-cauta">Caută</button>
+  <button type="button" role="tab" data-f="vederi" id="t-vederi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Vederi</span></button>
+  <button type="button" role="tab" data-f="straturi" id="t-straturi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16 9.5 5 9.5-5"/></svg><span>Straturi</span></button>
+  <button type="button" role="tab" data-f="sectiune" id="t-sectiune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"/><path d="M9 5a7 7 0 1 0 0 14z"/><path d="M15 5a7 7 0 0 1 0 14" stroke-dasharray="2.5 2.5"/></svg><span>Secțiune</span></button>
+  <button type="button" role="tab" data-f="cauta" id="t-cauta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg><span>Caută</span></button>
 </nav>
 <aside id="panou" aria-label="Comenzi">
-  <section id="p-vederi" role="tabpanel" aria-labelledby="t-vederi"><div id="vederi"></div></section>
-  <section id="p-straturi" role="tabpanel" aria-labelledby="t-straturi" hidden>
-    <div class="rand"><span id="l-cx">Cortex afișat</span><div class="seg" id="emisfere" role="group" aria-labelledby="l-cx"><button type="button" data-e="s">stânga</button><button type="button" data-e="sd">ambele</button><button type="button" data-e="d">dreapta</button></div></div>
-    <div class="rand"><span id="l-cu">Culori</span><div class="seg" id="culori" role="group" aria-labelledby="l-cu"><button type="button" data-n="1">naturale</button><button type="button" data-n="0">pe arii</button></div></div>
+  <section id="p-vederi" aria-label="Vederi"><div id="vederi"></div></section>
+  <section id="p-straturi" aria-labelledby="h-str" hidden>
+    <h2 id="h-str">Straturi</h2>
+    <dl id="cifre"></dl>
     <div id="arbore"></div>
+    <div class="rand"><span id="l-cx">Emisfera</span><div class="seg" id="emisfere" role="group" aria-labelledby="l-cx"><button type="button" data-e="s">stângă</button><button type="button" data-e="sd">ambele</button><button type="button" data-e="d">dreaptă</button></div></div>
   </section>
-  <section id="p-sectiune" role="tabpanel" aria-labelledby="t-sectiune" hidden>
+  <section id="p-sectiune" aria-labelledby="h-sec" hidden>
+    <h2 id="h-sec">Secțiune</h2>
     <div class="seg lat" id="axe" role="group" aria-label="Planul secțiunii"><button type="button" data-a="">Fără</button><button type="button" data-a="x">Sagital</button><button type="button" data-a="y">Coronal</button><button type="button" data-a="z">Axial</button><button type="button" data-a="c">Măduvă</button></div>
     <div id="sec-corp" hidden>
       <label for="poz"><span>Poziție</span><output id="poz-t" for="poz"></output></label>
       <input type="range" id="poz" min="0" max="1000" value="500">
       <div class="butoane"><button type="button" id="b-priveste">Privește secțiunea</button><button type="button" id="b-intoarce">Întoarce partea tăiată</button></div>
       <div id="sec-irm">
-        <label class="bifa"><input type="checkbox" id="c-irm" checked> Imaginea IRM pe planul de secțiune</label>
+        <label class="bifa"><input type="checkbox" id="c-irm" checked> Imaginea IRM pe plan</label>
         <label class="bifa"><input type="checkbox" id="c-et" checked> Structuri colorate peste IRM</label>
       </div>
-      <label class="bifa"><input type="checkbox" id="c-inv"> Taie doar învelișurile, păstrează nucleii și căile întregi</label>
+      <label class="bifa"><input type="checkbox" id="c-inv"> Taie doar învelișurile</label>
       <p class="nota" id="sec-nota"></p>
     </div>
   </section>
-  <section id="p-cauta" role="tabpanel" aria-labelledby="t-cauta" hidden>
+  <section id="p-cauta" role="search" aria-label="Căutare" hidden>
     <label for="q" class="ascuns">Caută o structură</label>
-    <input type="search" id="q" placeholder="Română sau latină, ex. nucleu roșu" autocomplete="off">
-    <ul id="rez"></ul>
+    <input type="search" id="q" placeholder="Caută: nucleu roșu, cerebel, vagus…" autocomplete="off">
+    <ul id="rez" hidden></ul>
   </section>
 </aside>
 <article id="fisa" aria-live="polite" hidden></article>
-<div id="iso-bara" hidden><span></span><button type="button" id="b-iso-x">Arată tot</button></div>
+<div id="rapid"><div class="seg ic" id="culori" role="group" aria-label="Culori"><button type="button" data-n="1" title="Culori naturale" aria-label="Culori naturale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.6 4 6 7 6 10.5a6 6 0 0 1-12 0C6 10 8.400 7 12 3z"/></svg></button><button type="button" data-n="0" title="Fiecare arie cu altă culoare" aria-label="Fiecare arie cu altă culoare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.7-1.700.4-2.800 2-2.800H18a3 3 0 0 0 3-3C21 7.500 17 3 12 3z"/><circle cx="8" cy="10" r=".8"/><circle cx="12" cy="7.500" r=".8"/><circle cx="16" cy="10" r=".8"/></svg></button></div>
+<div class="seg ic" role="group" aria-label="Afișare"><button type="button" id="b-nume" title="Etichete cu nume" aria-label="Etichete cu nume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9l6 7-6 7H3z"/><path d="M7 12h4"/></svg></button><button type="button" id="b-lim" title="Granițe între arii" aria-label="Granițe între arii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 3 3 6 0 9s3 6 0 9"/><path d="M4 5v14M20 5v14" stroke-dasharray="2.500 2.500"/></svg></button></div></div>
+<div id="bare">
+  <div id="iso-bara" class="bara" hidden><span></span><button type="button" id="b-iso-x">Arată și restul</button></div>
+  <div id="asc-bara" class="bara" hidden><span id="asc-t"></span><button type="button" id="b-inapoi">Înapoi un pas</button><button type="button" id="b-tot" class="pr">Arată tot</button></div>
+</div>
 <dialog id="surse" aria-labelledby="surse-h"><div id="surse-c"></div></dialog>
 <noscript>Atlasul are nevoie de JavaScript și de WebGL 2.</noscript>
 <script type="module" src="js/atlas.js"></script>

@@ -1,6 +1,6 @@
 # Atlas 3D al sistemului nervos
 
-Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1038 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
+Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1040 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
 
 Este fundația anatomică a proiectului. Histologia, fiziologia, farmacologia și patologia se vor lega de structurile de aici prin identificatorii lor.
 
@@ -35,7 +35,20 @@ NeuroAtlas.selecteaza('nucleus-ruber-s')
 NeuroAtlas.izoleaza(['nucleus-ruber-s', 'nucleus-ruber-d'], 'nucleii roșii')
 NeuroAtlas.izoleaza(null)               // arată tot
 NeuroAtlas.vedere(3)                    // vederile predefinite, de la 0
+NeuroAtlas.intreguri.get('cerebel')     // un întreg: nume, copii (subîntreguri), ale (structuri directe), toate (toate structurile)
+NeuroAtlas.lant('cerebel-s')            // drumul de sus în jos: Encefal, Cerebel, Emisfera cerebeloasă stângă
+NeuroAtlas.fisaIntreg('cerebel')        // deschide fișa întregului
+NeuroAtlas.ascunde(['pons'])            // ascunde structuri, cu posibilitate de revenire
+NeuroAtlas.readuTot()                   // readuce tot ce a fost ascuns
 ```
+
+## Întregurile
+
+Fiecare structură aparține unui întreg. `meta.arbore` din `atlas.json` conține arborele (`id`, `nume`, `p` = părintele, `o` = 1 dacă nivelul este un organ sau o parte mare, oferită la „Ascunde tot”), iar câmpul `in` al structurii spune din care face parte. De exemplu lobulul VI stâng are `in: cerebel-s`, care face parte din `cerebel`, care face parte din `encefal`.
+
+## Stilul interfeței
+
+Culorile, fonturile și dimensiunile comune sunt variabile CSS la începutul fișierului `css/atlas.css` (`--fond`, `--pan`, `--lin`, `--acc` violet, `--cy` cyan, `--avert`, `--f-date` JetBrains Mono, `--f-text` IBM Plex Sans). Piesele refolosibile sunt clasele `.seg` (butoane grupate), `.com` (comutator), `.cap` (rând de strat), `.bara`, `.butoane`, `.drum`, plus fișa `#fisa` și panourile din `#panou`.
 
 ## Ce este în fiecare folder
 
@@ -47,7 +60,7 @@ NeuroAtlas.vedere(3)                    // vederile predefinite, de la 0
 | `data/*.bin` | geometria, IRM-ul și etichetele |
 | `construire/` | scripturile Python care au produs datele din surse |
 
-Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă. Creierul ex vivo: `ex_conv`, `ex_seg`, `ex_ter`, `ex_seg2`, `ex_mesh`, `ex_lab L`, `ex_lab R`, `ex_cx`, `ex_cbl`, `ex_suit`, `ex_cbl2`, `ex_sub`, `ex_bs`, `ex_fix`, `ex_allen`, `neu0`, `b_hip`, apoi `pack` și `vols2`, în ordinea aceasta.
+Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă. Creierul ex vivo, în ordine: `ex_conv`, `ex_seg`, `ex_ter`, `ex_seg2`, `ex_norm`, `ex_norm2` (corectarea luminozității inegale a scanării), `ex_pial` A și B (scoarța și șanțurile), `ex_mesh3` L și R (suprafața netedă), `ex_lab` L și R, `ex_cx`, `ex_bs`, `ex_fix`, `ex_suit`, `ex_cbl`, `ex_cbl2` (nucleul dințat), `ex_cbl3` A, C, W2, S, M și `ex_cbl4` (cerebelul cu folii), `ex_sub`, `ex_allen`, apoi `neu0`, `b_hip` (hipotalamusul), `pack` și `vols2`. `rnd`, `vz` și `vc` desenează imagini de verificare.
 
 ## Cât de sigură este fiecare formă
 
@@ -78,7 +91,7 @@ Fiecare `.bin` este comprimat gzip. Un șir de n valori pe 16 biți se scrie ca 
 1. la căi, lungimea fiecărei linii (`ln` valori);
 2. x, apoi y, apoi z: diferențe față de vârful precedent, codate zigzag, modulo 65536; valoarea 0…65535 acoperă cutia `b`;
 3. dacă există `nn`, trei șiruri de câte `nv` octeți cu diferențele normalelor;
-4. dacă există `ao`, un șir de `nv` octeți cu diferențele luminii: cât de adânc în șanț este fiecare vârf;
+4. dacă există `ao`, un șir de `nv` octeți cu diferențele luminii: cât de adânc în șanț este fiecare vârf. Dacă există și `li`, bitul cel mai mic este 1 la vârfurile de pe granița cu altă arie;
 5. la suprafețe, trei șiruri de câte `nt` valori: i0 ca diferență față de triunghiul precedent, i1 − i0, i2 − i0. Când `w` este 4, fiecare valoare are patru octeți, separați la fel.
 
 Imaginea din secțiuni are voxeli de 0,5 mm. `irm.json` dă dimensiunile (`dim`: x, y, z), poziția în MNI a primului voxel (`org`), mărimea voxelului (`pas`) și mozaicul: fiecare `irm-N.webp` conține `col` × `rand` felii orizontale, de jos în sus. `etichete.bin` dă, pentru fiecare voxel, numărul de ordine al structurii în `atlas.json` (de la 1; 0 înseamnă nimic), deci trebuie refăcut cu `construire/vols2.py` dacă ordinea listei se schimbă.
