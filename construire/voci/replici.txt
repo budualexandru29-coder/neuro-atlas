@@ -1,0 +1,303 @@
+# textul de pe ecran | ce spune naratorul. Pașii care lipsesc de aici sunt compuși de texte.py, după tipare.
+Potențialul de acțiune ajunge în terminație|Potențialul de acțiune ajunge în terminația axonului. De aici, semnalul electric trebuie transformat într-unul chimic.
+Canalele de calciu se deschid și calciul intră|Depolarizarea deschide canalele de calciu. Calciul intră exact lângă veziculele andocate, iar el este semnalul de eliberare.
+Veziculele andocate fuzionează cu membrana|Calciul se leagă de sinaptotagmină, iar proteinele SNARE lipesc vezicula de membrană. Transmițătorul este vărsat în fantă.
+Receptorii cuplați cu proteina G pornesc semnalul în celulă|Receptorii cuplați cu proteina G nu sunt canale. Ei pornesc un semnal chimic în celulă, mai lent, dar mai lung.
+Transmițătorul este recaptat în terminație|Transportorii aduc transmițătorul înapoi în terminație. Așa se încheie semnalul, iar molecula poate fi folosită din nou.
+Veziculele se refac prin endocitoză|Membrana veziculelor este recuperată prin endocitoză, iar veziculele se umplu din nou cu transmițător.
+Astrocitul recaptează transmițătorul|Astrocitul recaptează glutamatul și îl transformă în glutamină, pe care o trimite înapoi neuronului.
+Acetilcolinesteraza desface transmițătorul|Acetilcolinesteraza desface acetilcolina în colină și acetat. Doar colina este recaptată.
+Intră Na⁺: celula se depolarizează|Prin receptorii deschiși intră sodiu. Celula se depolarizează și se apropie de prag: este un potențial postsinaptic excitator.
+Intră Cl⁻: celula se hiperpolarizează|Prin receptorii deschiși intră clor. Celula se îndepărtează de prag: este un potențial postsinaptic inhibitor.
+Fără proteine SNARE întregi, veziculele nu fuzionează|Toxina a tăiat o proteină SNARE. Calciul intră, dar veziculele nu mai pot fuziona, iar transmițătorul nu se eliberează.
+Se eliberează mai puțin transmițător|Pentru că intră mai puțin calciu, fuzionează mai puține vezicule și se eliberează mai puțin transmițător.
+Blocant de sodiu: ajung mai puține impulsuri la terminație|Blocantul de sodiu oprește descărcările rapide ale axonului, așa că ajung mai puține impulsuri la terminație.
+Gabapentina reduce calciul care intră în terminație|Gabapentina se leagă de subunitatea alfa doi delta a canalelor de calciu, iar în terminație intră mai puțin calciu.
+Se deschid canale de potasiu: neuronul durerii tace|Receptorul opioid deschide canale de potasiu. Potasiul iese, neuronul durerii se hiperpolarizează și tace.
+Selegilina blochează MAO-B: dopamina recaptată nu mai este degradată|Selegilina blochează ireversibil monoaminoxidaza B. Dopamina recaptată nu mai este degradată, deci rămâne mai multă de folosit.
+Safinamida blochează MAO-B: dopamina recaptată nu mai este degradată|Safinamida blochează reversibil monoaminoxidaza B. Dopamina recaptată nu mai este degradată, deci rămâne mai multă de folosit.
+Donepezilul blochează acetilcolinesteraza: acetilcolina rămâne mai mult în fantă|Donepezilul blochează reversibil acetilcolinesteraza. Acetilcolina rămâne mai mult în fantă și compensează parțial neuronii colinergici pierduți.
+Curarizantul ocupă receptorii: semnalul trece mai slab sau deloc|Curarizantul ocupă receptorii nicotinici fără să îi deschidă. Mușchiul nu mai primește comanda și se relaxează.
+Sinapsele depolarizează dendritele|Mii de sinapse aduc semnale pe dendrite. Fiecare schimbă potențialul membranei doar cu puțin.
+Potențialele postsinaptice se adună la corpul celular|Potențialele mici se răspândesc spre corpul celular și se adună, în timp și în spațiu.
+La segmentul inițial se atinge pragul: pornește potențialul de acțiune|Segmentul inițial al axonului are cele mai multe canale de sodiu. Aici se atinge pragul și pornește potențialul de acțiune, după legea tot sau nimic.
+Impulsul coboară pe axon și urcă, mai slab, în dendrite|Impulsul coboară pe axon. O parte se întoarce, mai slab, în dendrite, iar sinapsele află astfel că neuronul a descărcat.
+Urmează hiperpolarizarea și revenirea la repaus|Potasiul iese din celulă și membrana trece pentru scurt timp sub potențialul de repaus, apoi revine. În perioada refractară neuronul răspunde mai greu.
+Neuronul primește excitație peste măsură|Neuronul primește prea multă excitație și prea puțină inhibiție.
+Descarcă în salve, sincron cu vecinii|El descarcă în salve, în același timp cu vecinii lui. Sincronizarea este semnul crizei epileptice.
+Potasiul crește în afara celulei și ține excitația|Potasiul se adună în afara celulelor și le ține depolarizate, așa că descărcarea se întreține singură.
+Substratul și sodiul se apropie|Transportorul folosește gradientul de sodiu ca sursă de energie. Sodiul și substratul se apropie împreună.
+Substratul se leagă împreună cu sodiul|Substratul se leagă în mijlocul transportorului, împreună cu sodiul.
+Transportorul își schimbă deschiderea și eliberează în celulă|Transportorul se închide spre exterior și se deschide spre celulă, unde își eliberează încărcătura.
+Transportorul este blocat, recaptarea se oprește|Cu situl central ocupat, transportorul rămâne blocat. Recaptarea se oprește și transmițătorul se adună în fantă.
+Substratul se apropie de situl activ|Substratul coboară spre situl activ al enzimei, aflat în adâncul proteinei.
+Substratul este transformat|Enzima transformă substratul.
+Produșii pleacă|Produșii pleacă, iar enzima este gata pentru următoarea moleculă.
+Substratul nu mai încape, transmițătorul se păstrează|Substratul nu mai are loc în situl activ. Transmițătorul nu mai este desfăcut și se păstrează.
+Receptorul trece în forma activă|Agonistul stabilizează forma activă a receptorului, iar partea dinspre celulă se deschide pentru proteina G.
+Proteina G, cu GDP, se prinde de receptor|Proteina G, care ține o moleculă de GDP, se prinde de receptorul activ.
+GDP iese, GTP îi ia locul|Receptorul o ajută să elibereze GDP. Locul rămas liber este ocupat de GTP: acesta este comutatorul care pornește proteina G.
+Subunitatea α se desparte de βγ|Subunitatea alfa, cu GTP, se desparte de perechea beta gama. De acum, ambele pot transmite semnalul mai departe.
+αs activează adenilat-ciclaza: crește AMPc|Alfa s activează adenilat-ciclaza, care transformă ATP în AMP ciclic. Crește AMP-ul ciclic și se activează proteinkinaza A.
+αolf activează adenilat-ciclaza: crește AMPc|Alfa olf, ruda lui alfa s din mucoasa olfactivă, activează adenilat-ciclaza și crește AMP-ul ciclic.
+αi inhibă adenilat-ciclaza: scade AMPc|Alfa i frânează adenilat-ciclaza. Scade AMP-ul ciclic, iar activitatea celulei se reduce.
+βγ deschide canalul GIRK: potasiul iese, celula se hiperpolarizează|Perechea beta gama deschide canalul de potasiu GIRK. Potasiul iese și celula se hiperpolarizează.
+Fosfolipaza C produce IP₃ și DAG, iar calciul crește|Alfa q activează fosfolipaza C, care produce doi mesageri: IP3 și diacilglicerol. IP3 eliberează calciul din reticulul endoplasmic.
+α desface GTP în GDP și ciclul se reia|Subunitatea alfa desface singură GTP în GDP. Se întoarce la beta gama, iar ciclul poate începe din nou.
+Receptorul rămâne inactiv, proteina G nu este chemată|Buzunarul este ocupat, dar receptorul nu se activează. Proteina G nu este chemată, iar semnalul lipsește.
+Fără antagonist, buzunarul este liber pentru agonist|Fără antagonist, buzunarul este liber și agonistul se poate lega.
+Structura din imagine este forma blocată; forma activă, cu proteina G, se alege din listă sau din celelalte pagini|Structura pe care o vezi este forma blocată. Forma activă, cu proteina G, o găsești în listă sau în celelalte pagini.
+Canalul se deschide|Agonistul schimbă forma receptorului, iar porul din mijloc se deschide.
+Porul este deschis|Porul din mijlocul canalului este deschis.
+Canalul se închide|Agonistul se desprinde și canalul se închide.
+Cl⁻ intră în celulă|Clorul intră în celulă după gradientul lui, iar membrana este ținută departe de prag.
+Na⁺ intră în celulă|Sodiul intră în celulă și o depolarizează.
+Ca²⁺ intră în celulă|Calciul intră în celulă. El poartă sarcină electrică, dar este și mesager chimic.
+K⁺ iese din celulă|Potasiul iese din celulă, iar interiorul devine mai negativ.
+Trec foarte puțini ioni|Cu porul astupat, trec foarte puțini ioni.
+Cl⁻ nu mai trece|Clorul nu mai trece, iar neuronul pierde o frână importantă. Așa apar spasmele din intoxicația cu stricnină.
+Na⁺ nu mai trece|Sodiul nu mai trece, placa motorie nu se mai depolarizează, iar fibra musculară rămâne relaxată.
+Membrana este în repaus, canalul este închis|Membrana este în repaus, iar poarta canalului este închisă.
+Membrana se depolarizează, senzorii de voltaj se mișcă|Membrana se depolarizează. Senzorii de voltaj, segmente cu sarcini pozitive, se deplasează spre exterior și trag de poartă.
+Contactele sunt mai ales hidrofobe|Aici contactele sunt mai ales hidrofobe: părțile fără sarcină ale moleculei se lipesc de pereții fără sarcină ai buzunarului.
+Informația de la talamus ajunge în stratul IV|Informația de la talamus ajunge în stratul patru, stratul granular intern, care este poarta de intrare a scoarței senzitive.
+Trece în straturile II și III, care leagă ariile între ele|De aici urcă în straturile doi și trei. Neuronii lor trimit axoni spre alte arii și spre cealaltă emisferă.
+Ajunge în stratul V, care trimite axoni spre centrii subcorticali|Apoi ajunge în stratul cinci. Neuronii lui piramidali mari trimit axoni spre striat, trunchi și măduvă.
+Fluxul de sânge scade|Un vas se închide și fluxul de sânge scade. Neuronii nu au rezerve de oxigen și de glucoză.
+În miez, neuronii pierd ATP și mor în câteva minute|În miezul infarctului, neuronii rămân fără ATP. Pompele se opresc, celula se umflă și moare în câteva minute.
+În penumbră, neuronii tac, dar pot fi salvați dacă vasul se redeschide|În jur se află penumbra. Neuronii tac, dar trăiesc încă și pot fi salvați dacă vasul se redeschide la timp.
+În veghe, neuronii descarcă desincronizat|În veghe, fiecare neuron descarcă în ritmul lui. Pe electroencefalogramă undele sunt mici și rapide.
+În somnul lent, coloana descarcă la unison: unde lente|În somnul lent, neuronii descarcă și tac împreună. Pe electroencefalogramă apar unde delta, mari și lente.
+Un focar descarcă în salve|Un grup mic de neuroni, focarul epileptic, începe să descarce în salve.
+Descărcarea cuprinde neuronii vecini|Inhibiția din jur cedează, iar descărcarea cuprinde neuronii vecini.
+Activitatea devine sincronă pe toată coloana|Toată coloana descarcă la unison, iar de aici criza se poate răspândi în alte arii.
+Fibrele Aδ și C intră prin rădăcina posterioară|Fibrele A delta aduc durerea rapidă, ascuțită. Fibrele C aduc durerea lentă, arzătoare. Ambele intră prin rădăcina posterioară.
+Fac sinapsă în cornul posterior; fibrele Aβ pot închide poarta|Ele fac sinapsă în cornul posterior. Fibrele A beta, ale tactului, pot închide poarta durerii: de aceea ajută să freci locul lovit.
+Neuronul al doilea încrucișează linia mediană și urcă în tractul spinotalamic|Al doilea neuron trece de partea opusă prin comisura albă și urcă spre talamus în tractul spinotalamic.
+Fac sinapsă în cornul posterior cu neuronul al doilea|Ele fac sinapsă în cornul posterior cu al doilea neuron al căii.
+Axonul lui trece de partea opusă și urcă în tractul spinotalamic|Axonul lui trece de partea opusă și urcă spre talamus. De aceea, o leziune de o parte a măduvei șterge durerea din partea cealaltă.
+Fibrele viscerale și cele cutanate intră în același segment|Fibrele care vin de la un organ intern și cele care vin de la piele intră în același segment al măduvei.
+Ajung pe același neuron din cornul posterior|Ele ajung pe același neuron din cornul posterior, care nu poate spune de unde vine semnalul.
+Creierul așază durerea în zona de piele corespunzătoare|Creierul așază durerea în zona de piele corespunzătoare. Așa doare brațul stâng în infarctul miocardic.
+Impulsul senzitiv intră prin rădăcina posterioară|Întinderea mușchiului pornește un impuls, care intră în măduvă prin rădăcina posterioară.
+Ajunge direct pe motoneuron: reflex monosinaptic|El ajunge direct pe motoneuron, cu o singură sinapsă. Acesta este reflexul monosinaptic, ca reflexul rotulian.
+Motoneuronul trimite comanda prin rădăcina anterioară, spre mușchi|Motoneuronul alfa trimite comanda prin rădăcina anterioară, iar mușchiul întins se contractă.
+Substanța cenușie periapeductală trimite comanda în jos|Substanța cenușie periapeductală, din mezencefal, trimite în jos o comandă care frânează durerea.
+Rafeul eliberează serotonină, tegmentul noradrenalină|Comanda trece prin nucleii rafeului, care eliberează serotonină în măduvă, și prin tegmentul pontin, care eliberează noradrenalină.
+Interneuronii cu encefaline închid poarta durerii|În cornul posterior, interneuronii cu encefaline închid poarta durerii. Pe aceiași receptori lucrează și morfina.
+Hematiile trec una câte una prin capilar|Capilarul cerebral este atât de îngust, încât hematiile trec una câte una.
+Oxigenul trece liber prin endoteliu, glucoza trece prin GLUT1|Oxigenul și dioxidul de carbon trec liber prin endoteliu. Glucoza are nevoie de un transportor, GLUT1.
+Joncțiunile strânse opresc moleculele mari și polare|Între celulele endoteliale, joncțiunile strânse opresc moleculele mari și pe cele polare. Aceasta este bariera hematoencefalică.
+Un tromb închide vasul|Un tromb sau un embol închide vasul.
+Hematiile se opresc, oxigenul nu mai ajunge la țesut|Hematiile se opresc în spatele lui, iar oxigenul și glucoza nu mai ajung la țesut.
+Pompa Na⁺/K⁺ cedează, astrocitele se umflă: edem citotoxic|Fără ATP, pompa de sodiu și potasiu se oprește. Sodiul și apa intră în celule, iar ele se umflă: este edemul citotoxic.
+Joncțiunile strânse se rup: edem vasogen|După câteva ore, joncțiunile strânse cedează. Plasma iese în țesut: este edemul vasogen.
+Presiunea mare slăbește peretele vasului|Presiunea mare, timp de ani, slăbește peretele arterelor mici.
+Peretele se rupe și sângele iese în parenchim|Peretele se rupe și sângele iese în parenchim.
+Hematomul apasă țesutul din jur|Hematomul crește și apasă țesutul din jur, iar presiunea din craniu urcă.
+Joncțiunile strânse se deschid|Joncțiunile strânse dintre celulele endoteliale se deschid.
+Plasma trece în interstițiu: edem vasogen|Plasma, cu proteinele ei, trece între celule: este edemul vasogen, care se întinde mai ales în substanța albă.
+Astrocitele preiau apa prin aquaporina 4 și se umflă|Astrocitele preiau apa prin aquaporina patru și se umflă.
+Cortexul entorinal trimite calea perforantă la girusul dințat|Cortexul entorinal este poarta de intrare. El trimite calea perforantă la celulele granulare din girusul dințat.
+Fibrele mușchioase duc semnalul la CA3|Axonii celulelor granulare, numiți fibre mușchioase, duc semnalul la neuronii piramidali din CA3.
+Colateralele Schaffer îl duc la CA1|Din CA3, colateralele Schaffer duc semnalul la CA1. Aici a fost studiată cel mai bine potențarea de lungă durată.
+CA1 trimite spre subicul și înapoi spre cortex|CA1 trimite spre subicul și de acolo înapoi spre cortex. Circuitul fixează amintirile noi.
+Descărcarea pornește în CA3, unde neuronii se excită între ei|Descărcarea pornește adesea în CA3, unde neuronii se excită unii pe alții.
+Trece în CA1 și subicul|De aici trece în CA1 și în subicul.
+Se generalizează prin cortexul entorinal|Prin cortexul entorinal, descărcarea ajunge în restul lobului temporal și se poate generaliza.
+Tau apare întâi în regiunea transentorinală|Proteina tau se adună întâi în neuronii din regiunea transentorinală, cu ani înainte de primele simptome.
+Coboară în CA1 pe calea perforantă|Leziunile apar apoi în CA1, de-a lungul conexiunilor cu hipocampul.
+Calea perforantă se degradează, memoria nouă nu se mai fixează|Calea perforantă se degradează. Hipocampul rămâne izolat de cortex, iar amintirile noi nu se mai fixează.
+CA1 pierde neuroni și hipocampul se atrofiază|CA1 pierde neuroni, iar hipocampul se micșorează. Atrofia se vede la rezonanța magnetică.
+Lumina trece prin toată retina până la fotoreceptori|Lumina vine din partea opusă. Ea trece prin toate straturile retinei până la fotoreceptori.
+Bastonașele și conurile transformă lumina în semnal|Bastonașele văd în lumină slabă. Conurile văd culorile și detaliile. Ambele transformă lumina în semnal.
+Bipolarele ON și OFF duc semnalul mai departe|Celulele bipolare duc semnalul mai departe. Unele răspund când lumina se aprinde, altele când se stinge.
+Celulele ganglionare trimit impulsuri în nervul optic|Celulele ganglionare sunt primele din retină care trimit impulsuri la distanță. Axonii lor formează nervul optic.
+La întuneric, GMPc ține canalele deschise: celula eliberează glutamat|La întuneric, GMP-ul ciclic ține canalele deschise. Bastonașul este depolarizat și eliberează glutamat tot timpul.
+Un foton lovește rodopsina din disc|Un singur foton este de ajuns ca să activeze o moleculă de rodopsină din disc.
+Transducina activează fosfodiesteraza, GMPc scade|Rodopsina activează transducina, iar ea pornește fosfodiesteraza, care desface GMP-ul ciclic.
+Canalele se închid: celula se hiperpolarizează|Fără GMP ciclic, canalele se închid. Bastonașul se hiperpolarizează, invers față de majoritatea receptorilor.
+Scade eliberarea de glutamat|Terminația eliberează mai puțin glutamat. Pentru celulele bipolare, această scădere este semnalul de lumină.
+Fiecare fascicul este învelit de perinerv|Nervul este învelit de epinerv, fiecare fascicul de perinerv, iar fiecare fibră de endonerv.
+Fibrele groase mielinizate conduc repede: Aα, Aβ|Fibrele groase și mielinizate conduc cel mai repede. A alfa duc comanda motorie, A beta duc tactul.
+Fibrele subțiri conduc lent: Aδ și C|Fibrele subțiri conduc mai lent. A delta sunt puțin mielinizate, iar fibrele C nu au mielină deloc.
+Teaca de mielină este atacată sau degenerează|Teaca de mielină este atacată sau degenerează.
+Fibrele groase conduc tot mai lent|Fibrele groase, care depind cel mai mult de mielină, conduc tot mai lent.
+Apar slăbiciunea și amorțeala|Apar slăbiciunea și amorțeala, de obicei întâi la picioare, unde axonii sunt cei mai lungi.
+Pielea este apăsată|Pielea este apăsată.
+Membrana se întinde și canalele Piezo se deschid|Membrana terminației se întinde, iar canalele Piezo se deschid mecanic.
+Terminația se depolarizează|Intră ioni pozitivi și apare potențialul de receptor, cu atât mai mare cu cât apăsarea este mai puternică.
+Impulsurile pleacă pe fibra Aβ|Dacă se atinge pragul, impulsurile pleacă pe fibra A beta spre măduvă.
+Membrana este relaxată, brațele canalului sunt curbate|Când membrana este relaxată, cele trei brațe ale canalului sunt curbate, ca o elice.
+Presiunea întinde membrana|Presiunea întinde membrana și brațele se aplatizează.
+Porul se deschide|Mișcarea brațelor deschide porul din centru.
+Ca²⁺ și Na⁺ intră în terminație|Calciul și sodiul intră în terminație și o depolarizează.
+Leziunea eliberează bradikinină, prostaglandine și H⁺|Țesutul lezat eliberează bradikinină, prostaglandine și ioni de hidrogen.
+Mediatorii sensibilizează canalul TRPV1|Mediatorii coboară pragul canalului TRPV1. Zona devine dureroasă și la stimuli slabi.
+Terminația liberă se depolarizează|Terminația nervoasă liberă se depolarizează.
+Impulsurile pleacă pe fibrele Aδ și C|Impulsurile pleacă pe fibrele A delta și C spre cornul posterior al măduvei.
+Plexul coroid produce LCR în continuare|Plexul coroid continuă să producă lichid cefalorahidian, în jur de o jumătate de litru pe zi.
+Lichidul nu mai trece de obstacol|Lichidul nu mai trece de obstacol.
+Ventriculul se dilată și presează țesutul|Ventriculul se dilată și presează țesutul din jur. Aceasta este hidrocefalia obstructivă.
+Plexul coroid filtrează plasma și secretă LCR|Plexul coroid filtrează plasma și secretă lichid cefalorahidian, în jur de o jumătate de litru pe zi.
+Cilii ependimului împing lichidul|Celulele ependimare căptușesc ventriculul, iar cilii lor ajută lichidul să se miște.
+LCR iese spre spațiul subarahnoidian|Prin orificiile ventriculului al patrulea, lichidul iese în spațiul subarahnoidian, unde se resoarbe în sânge.
+Celulele granulare trimit axoni în sus, care devin fibre paralele|Celulele granulare trimit axoni în sus, în stratul molecular. Acolo se despart în T și devin fibre paralele.
+Fibrele paralele excită celula Purkinje: potențiale simple|O celulă Purkinje primește zeci de mii de fibre paralele. Împreună, ele produc potențiale simple.
+Fibra agățătoare, din oliva inferioară, declanșează un potențial complex|Din oliva inferioară vine o singură fibră agățătoare. Ea declanșează un potențial complex, considerat un semnal de eroare.
+Celula Purkinje inhibă nucleii cerebeloși|Celula Purkinje eliberează GABA și inhibă nucleii cerebeloși. Este singura ieșire a scoarței cerebelului.
+Sodiul intră la nod și depolarizează membrana|La nodul Ranvier, canalele de sodiu sunt foarte dese. Sodiul intră și depolarizează membrana.
+Curentul trece rapid pe sub mielină până la nodul următor|Curentul trece foarte repede pe sub mielină până la nodul următor.
+Impulsul se reface la fiecare nod: conducere saltatorie|La fiecare nod impulsul se reface, cu aceeași amplitudine. Aceasta este conducerea saltatorie.
+Impulsul sare rapid între noduri|În fibra sănătoasă, impulsul sare rapid de la un nod la altul.
+Ajunge la segmentul fără mielină, unde curentul se pierde prin membrană|În segmentul fără mielină, curentul se pierde prin membrană înainte de nodul următor.
+Conducerea încetinește; dacă leziunea e mare, se oprește|Conducerea încetinește. Dacă leziunea este mare, impulsul se oprește.
+Blocul de conducere explică semnele clinice|Blocul de conducere explică semnele clinice, de la vedere încețoșată la slăbiciune.
+Repaus: doar canalele de scurgere conduc|În repaus, conduc mai ales canalele de scurgere pentru potasiu. De aceea potențialul stă aproape de cel de echilibru al potasiului.
+Poarta m se deschide: sodiul intră exploziv|Se deschide poarta m a canalelor de sodiu. Sodiul intră, depolarizează membrana și deschide și mai multe canale.
+Poarta h inactivează canalul de sodiu|Aproape imediat, poarta h închide canalul din interior. De aici vine perioada refractară absolută.
+Canalele de potasiu se deschid: potasiul iese și membrana se repolarizează|Canalele de potasiu se deschid mai târziu. Potasiul iese și membrana se repolarizează.
+Hiperpolarizare, apoi revenire la repaus|Canalele de potasiu se închid lent, așa că membrana se hiperpolarizează puțin, apoi revine la repaus.
+Anestezicul local intră în canalul de sodiu|Anestezicul local traversează membrana și intră în canalul de sodiu dinspre interiorul celulei.
+Membrana se depolarizează|Membrana se depolarizează, iar canalul ar trebui să se deschidă.
+Porul este ocupat, sodiul nu poate intra|Porul este însă ocupat, iar sodiul nu poate intra.
+Potențialul de acțiune nu se mai formează|Potențialul de acțiune nu se mai formează, iar durerea nu mai ajunge la creier.
+Lumina a transformat 11-cis-retinalul în all-trans-retinal|Lumina a îndreptat o legătură din molecula de retinal: din forma unsprezece cis a trecut în forma all-trans.
+Rodopsina își schimbă forma: capătul din celulă se deschide|Retinalul îndreptat împinge proteina, iar capătul rodopsinei dinspre celulă se deschide.
+Transducina, cu GDP, se prinde de receptor|Transducina, proteina G a vederii, se prinde de rodopsină.
+αt se desprinde și activează fosfodiesteraza|Subunitatea alfa t se desprinde și activează fosfodiesteraza.
+GMPc scade, canalele se închid|GMP-ul ciclic scade, iar canalele din membrana bastonașului se închid.
+GTP este desfăcut și ciclul se oprește|GTP este desfăcut, transducina se oprește, iar celula este gata pentru alt foton.
+Hipertensiunea slăbește peretele arteriolelor perforante|Hipertensiunea slăbește, în ani, peretele arteriolelor perforante, vase subțiri care pleacă direct din artera cerebrală medie.
+O arteriolă se rupe și sângele iese în țesut|O arteriolă se rupe și sângele iese în țesut.
+Hematomul crește și împinge țesutul din jur|Hematomul crește și împinge țesutul din jur, inclusiv capsula internă. Așa apare hemipareza de partea opusă.
+Neuronii din hematom mor, iar în jur apare edem|Neuronii din hematom mor, iar în zilele următoare apare edem în jur.
+Plasmocitele maligne ocupă măduva osoasă|În mielomul multiplu, plasmocitele maligne ocupă măduva osoasă.
+Cresc RANKL și activează osteoclastele|Ele cresc molecula RANK ligand, care activează osteoclastele, și frânează osteoblastele.
+Apar leziuni litice și hipercalcemie|Apar leziuni litice, dureri și fracturi, iar calciul eliberat din os crește în sânge.
+Germenii ajung în os, de obicei pe cale sanguină|Germenii ajung în os, de obicei pe cale sanguină. Cel mai des este stafilococul auriu.
+Neutrofilele și puroiul cresc presiunea în canalele osului|Neutrofilele și puroiul cresc presiunea în canalele osului și strâng vasele.
+Osul fără sânge moare și rămâne ca sechestru|Fragmentul de os rămas fără sânge moare și se numește sechestru. Antibioticul ajunge greu la el.
+Osteoclaste mari resorb osul foarte repede|În boala Paget, osteoclaste mari, cu foarte mulți nuclei, resorb osul prea repede.
+Osteoblastele răspund cu os nou, dezordonat|Osteoblastele răspund în grabă și depun os nou, dezordonat.
+Rezultă os gros, dar slab, cu linii de ciment în mozaic|Rezultă un os gros, dar slab, cu linii de ciment așezate în mozaic.
+Osteoclastele resorb osul vechi|Osteoclastele resorb osul vechi și lasă mici gropi pe trabecule.
+Osteoblastele depun os nou|Osteoblastele umplu gropile cu os nou, care apoi se mineralizează.
+Dacă resorbția întrece formarea, trabeculele se subțiază și se rup|Dacă resorbția întrece formarea, trabeculele se subțiază și se rup, iar osul devine fragil.
+Uratul depășește solubilitatea și formează cristale în formă de ac|Când uratul depășește solubilitatea, formează cristale în formă de ac, mai ales în articulațiile reci, ca degetul mare de la picior.
+Neutrofilele le înglobează și eliberează mediatori|Celulele inflamatorii înglobează cristalele și eliberează mediatori. Articulația devine roșie, caldă și foarte dureroasă.
+În timp, tofii erodează osul|După ani, depozitele de urat, numite tofi, erodează osul.
+Celulele tumorale cresc între trabecule|Celulele tumorale cresc între trabecule.
+Activează osteoclastele, osul se resoarbe|Ele activează osteoclastele, iar osul din jur se resoarbe.
+Osul slăbit se poate rupe spontan|Osul slăbit se poate rupe la un efort mic: este fractura patologică.
+Celulele tumorale se divid și se strecoară printre neuroni|Celulele glioblastomului se divid repede și se strecoară printre neuroni. De aceea tumora nu poate fi scoasă complet.
+VEGF face să crească vase noi, permeabile|Tumora eliberează factorul de creștere vasculară, VEGF. Cresc vase noi, dezordonate și permeabile.
+Centrul rămâne fără oxigen și se necrozează, cu palisade la margine|Centrul rămâne fără oxigen și se necrozează. Celulele se înșiră în palisadă la margine, un semn tipic la microscop.
+Gabapentina se leagă de subunitatea α2δ, nu în por|Gabapentina seamănă cu GABA, dar nu lucrează pe receptorii lui. Ea se leagă de subunitatea alfa doi delta a canalului de calciu.
+În timp, mai puține canale ajung în membrana terminației|În timp, mai puține canale de calciu ajung în membrana terminației.
+Intră mai puțin calciu și se eliberează mai puțin glutamat|Intră mai puțin calciu și se eliberează mai puțin glutamat. Așa scade durerea neuropată.
+Motoneuronul trimite impulsul|Un motoneuron și toate fibrele pe care le comandă formează o unitate motorie. Motoneuronul trimite impulsul.
+Impulsul ajunge la toate plăcile motorii ale unității|Impulsul ajunge aproape deodată la toate plăcile motorii ale unității.
+Transmisia eșuează la o parte din fibre|La o parte din fibre, semnalul nu mai atinge pragul și transmisia eșuează. Mușchiul obosește repede.
+Relaxare|Calciul este pompat înapoi în reticulul sarcoplasmic, iar fibrele se relaxează.
+Fibrele se contractă împreună|Toate fibrele unității se contractă împreună.
+Fără distrofină, membrana fibrei se rupe la contracție|Distrofina leagă scheletul celulei de matricea din jur. Fără ea, membrana fibrei se rupe la contracție.
+Calciul intră și fibra se necrozează|Prin rupturi intră calciu, se activează enzime care digeră fibra, iar ea se necrozează.
+Țesutul fibros și grăsimea iau locul mușchiului|Regenerarea nu mai ține pasul. Țesutul fibros și grăsimea iau locul mușchiului.
+Oligodendrocitele învelesc axonii|Oligodendrocitele învelesc axonii în mielină. O singură celulă poate înveli zeci de segmente.
+Impulsurile sar de la un nod la altul|Impulsurile sar de la un nod Ranvier la altul.
+Limfocitele T trec din venulă în țesut|În scleroza multiplă, limfocitele trec din venule în substanța albă.
+Macrofagele și microgliile iau mielina|Macrofagele și microgliile desprind și înghit mielina.
+Impulsurile se pierd în placă|În placa de demielinizare, impulsurile încetinesc sau se pierd.
+Astrocitele lasă o cicatrice|Astrocitele umplu zona și lasă o cicatrice. De aici vine numele de scleroză.
+Astrocitul înconjoară capilarul cu picioarele perivasculare|Astrocitul înconjoară capilarul cu picioarele lui perivasculare și ajută la menținerea barierei hematoencefalice.
+Oligodendrocitul învelește mai mulți axoni|Oligodendrocitul învelește mai mulți axoni deodată. În nervii periferici, celula Schwann învelește un singur segment.
+Microglia își mișcă prelungirile și supraveghează țesutul|Microglia este celula imună a creierului. Ea își mișcă permanent prelungirile și supraveghează țesutul.
+Limfocitele trec din capilar în țesut|Limfocitele trec din vas în țesut și recunosc mielina ca străină.
+Microgliile și macrofagele atacă mielina|Microgliile și macrofagele activate atacă mielina și oligodendrocitele.
+Teaca se subțiază, iar impulsul încetinește|Teaca se subțiază, iar impulsul încetinește.
+Rămân axoni descoperiți și astrocite cicatriciale|Rămân axoni descoperiți și astrocite cicatriciale. În timp, se pierd și axonii.
+Stadiile I-II: tau apare în regiunea transentorinală și entorinală, apoi în CA1|Stadiile Braak unu și doi. Proteina tau apare în regiunea transentorinală și entorinală, apoi în CA1. De obicei, persoana nu are simptome.
+Stadiul III: girusul fusiform și lingual, tot hipocampul|Stadiul trei. Leziunile cuprind girusul fusiform, girusul lingual și tot hipocampul.
+Stadiul IV: lobul temporal, până la girusul temporal mijlociu|Stadiul patru. Leziunile se întind în lobul temporal, până la girusul temporal mijlociu. Tulburările de memorie devin vizibile.
+Stadiul V: ariile de asociație frontale, parietale și occipitale|Stadiul cinci. Sunt cuprinse ariile de asociație frontale, parietale și occipitale. Sunt afectate limbajul, orientarea și planificarea.
+Stadiul VI: și ariile motorii și senzitive primare, cortexul vizual|Stadiul șase. Leziunile ajung și în ariile motorii și senzitive primare și în cortexul vizual, care fuseseră cruțate.
+Fragmentul proteinei precursoare (APP) stă în membrană|În membrană a rămas un fragment din proteina precursoare a amiloidului, tăiată deja o dată de beta secretază.
+Presenilina 1 îl ține în situl activ|Presenilina unu, partea catalitică a gama secretazei, îl prinde în situl activ.
+Taie fragmentul și eliberează amiloidul β|Enzima taie fragmentul în membrană și eliberează amiloidul beta. Forma cu patruzeci și doi de aminoacizi se agregă cel mai ușor.
+Unda sonoră mișcă membrana bazilară|Unda sonoră mișcă membrana bazilară. Sunetele înalte o mișcă la baza cohleei, cele joase la vârf.
+Stereocilii se îndoaie sub membrana tectoria|Mișcarea îndoaie stereocilii celulelor păroase sub membrana tectoria.
+Celulele externe se scurtează și amplifică mișcarea|Celulele păroase externe se scurtează și se alungesc în ritmul sunetului și amplifică mișcarea.
+Celulele interne trimit semnalul spre nervul cohlear|Celulele păroase interne sunt adevărații receptori. Ele trimit semnalul spre nervul cohlear.
+Sunetul sau mișcarea capului îndoaie stereocilii|Sunetul, în cohlee, sau mișcarea capului, în aparatul vestibular, îndoaie stereocilii.
+Tip-links se întind și deschid canalele mecanosensibile|Firele dintre vârfurile stereocililor se întind și deschid canalele mecanosensibile.
+Potasiul din endolimfă intră și depolarizează celula|Endolimfa este bogată în potasiu. Potasiul intră în celulă și o depolarizează, invers decât la neuronii obișnuiți.
+Calciul intră la bază și eliberează glutamat|La baza celulei se deschid canale de calciu, iar celula eliberează glutamat.
+Fibra nervoasă descarcă|Fibra nervului opt începe să descarce.
+Îndoirea inversă închide canalele|Îndoirea în sens invers închide canalele, iar celula se hiperpolarizează.
+Fiecare din cele patru unități are porul ei|Aquaporina patru are patru unități, fiecare cu porul ei.
+Moleculele de apă trec una câte una|Moleculele de apă trec una câte una, foarte repede.
+Ionii și protonii nu trec|Ionii și protonii nu trec. Așa, apa se mișcă fără să schimbe potențialul membranei.
+Trei ioni de sodiu se prind din interior|Trei ioni de sodiu se prind de pompă din interiorul celulei.
+ATP fosforilează pompa|Pompa desface un ATP și primește o grupare fosfat.
+Pompa se deschide spre exterior și eliberează sodiul|Ea se deschide spre exterior și eliberează sodiul.
+Doi ioni de potasiu se prind din exterior|Doi ioni de potasiu se prind din exterior.
+Fosfatul se desprinde|Gruparea fosfat se desprinde.
+Pompa se deschide spre interior și eliberează potasiul|Pompa se deschide spre interior și eliberează potasiul. Cei doi ioni intrați la trei ieșiți mențin gradientele neuronului.
+Stereocilii sunt drepți|Când stereocilii sunt drepți, doar o mică parte dintre canale este deschisă.
+Îndoirea lor trage de complexul canalului|Când se îndoaie, legătura dintre vârfuri trage de complexul canalului.
+K⁺ din endolimfă intră în celulă|Canalul se deschide, iar potasiul din endolimfă intră în celulă.
+Germenii trec bariera hematoencefalică|Germenii trec bariera hematoencefalică din sânge sau ajung aici din urechea medie și din sinusuri.
+Neutrofilele ies din vase|Neutrofilele ies din vase, iar vasele se dilată și devin permeabile.
+Țesutul din centru se necrozează și se formează un abces|Țesutul din centru se lichefiază, iar în jur se formează o capsulă. Acesta este abcesul cerebral.
+Nervul optic: scade vederea, cu durere la mișcarea ochiului|Când placa este în nervul optic, vederea scade la un ochi, cu durere la mișcarea lui. Este nevrita optică.
+Substanța albă periventriculară și corpul calos|Plăcile apar foarte des în jurul ventriculilor și în corpul calos.
+Trunchiul și pedunculii cerebeloși: diplopie, ataxie|În trunchi și în pedunculii cerebeloși, plăcile dau vedere dublă și tulburări de coordonare.
+Tractul corticospinal: slăbiciune și spasticitate|În tractul corticospinal, ele dau slăbiciune, spasticitate și semnul Babinski.
+Neuronii dopaminergici trimit axoni spre striat|Neuronii dopaminergici din substanța neagră trimit axoni spre striat. Culoarea lor închisă vine de la neuromelanină.
+α-sinucleina se adună în corpi Lewy|În boala Parkinson, proteina alfa sinucleină se pliază greșit și se adună în corpii Lewy.
+Neuronii mor, iar striatul primește mai puțină dopamină|Neuronii mor, iar striatul primește tot mai puțină dopamină. Simptomele motorii apar abia după ce s-au pierdut foarte mulți.
+Glucoza din sânge se apropie|Glucoza din sânge se apropie de transportorul GLUT1 din endoteliu.
+Se leagă în canalul central|Ea se leagă în mijlocul transportorului.
+GLUT1 se deschide spre celulă și o eliberează|GLUT1 se deschide spre celulă și o eliberează. Nu consumă ATP: glucoza merge după gradientul ei.
+Medicamentul intră din membrană în cavitatea pompei|Medicamentul intră din membrană în cavitatea glicoproteinei P.
+ATP închide partea din celulă|Se leagă ATP, iar pompa se închide spre celulă.
+Medicamentul este aruncat înapoi în sânge|Medicamentul este aruncat înapoi în sânge. De aceea multe substanțe nu ajung în creier.
+Moleculele odorante se dizolvă în mucus|Moleculele odorante se dizolvă în mucusul care acoperă epiteliul olfactiv.
+Se leagă de receptorii de pe cili|Ele se leagă de receptorii de pe cili. Fiecare neuron are un singur tip de receptor.
+Golf și AMPc deschid canalele|Proteina G olfactivă crește AMP-ul ciclic, iar canalele se deschid și celula se depolarizează.
+Neuronul trimite impulsuri spre bulbul olfactiv|Neuronul trimite impulsuri prin lama ciuruită spre bulbul olfactiv.
+Cortexul motor excită striatul|Cortexul motor trimite glutamat în striat, care este poarta de intrare a nucleilor bazali.
+Calea directă: striatul inhibă globul palid intern|Calea directă. Striatul inhibă globul palid intern, talamusul scapă de frână, iar mișcarea este ușurată.
+Calea indirectă: globul palid extern și nucleul subtalamic|Calea indirectă trece prin globul palid extern și nucleul subtalamic. Ea crește frâna pusă pe talamus și oprește mișcările nedorite.
+Dopamina din substanța neagră reglează ambele căi|Dopamina din substanța neagră stimulează calea directă prin receptori D1 și frânează calea indirectă prin receptori D2. Ambele efecte ajută mișcarea.
+Două jumătăți de canal, câte una din fiecare celulă|Canalul joncțional este format din două jumătăți, câte una din fiecare celulă.
+Ionii trec direct dintr-o celulă în alta|Ionii și moleculele mici trec direct dintr-o celulă în alta, fără transmițător.
+Celulele legate astfel se depolarizează împreună|Celulele legate astfel se depolarizează împreună. În cohlee, conexina 26 ajută la reciclarea potasiului, iar mutațiile ei dau surditate.
+Stadiul 1: nucleul dorsal al vagului și bulbul olfactiv|Stadiul unu. Alfa sinucleina apare în nucleul dorsal al vagului și în bulbul olfactiv. Pot apărea constipația și pierderea mirosului.
+Stadiul 2: tegmentul punții|Stadiul doi. Sunt cuprinși locul ceruleus și nucleii rafeului. Pot apărea tulburări de somn și de dispoziție.
+Stadiile 3-4: substanța neagră; apar tremorul, rigiditatea, bradikinezia|Stadiile trei și patru. Este cuprinsă substanța neagră. Acum apar tremorul, rigiditatea și bradikinezia.
+Stadiile 5-6: neocortexul|Stadiile cinci și șase. Leziunile ajung în neocortex și poate apărea demența.
+Receptorii din periferie pornesc impulsul|Receptorii din piele, mușchi și articulații pornesc impulsul.
+Impulsul vine pe ramura periferică până la bifurcația în T|Impulsul vine pe ramura periferică până la bifurcația în T.
+Trece mai departe pe ramura centrală, spre măduvă; corpul celular nu primește sinapse|El trece mai departe pe ramura centrală, spre măduvă. Corpul celular stă deoparte și nu primește sinapse.
+Artera cerebrală medie se închide|Se închide artera cerebrală medie, vasul prins cel mai des în accidentul vascular ischemic.
+Miezul: putamen, capsula internă, insula|Miezul infarctului cuprinde putamenul, capsula internă și insula, hrănite de ramuri fără rezervă.
+Penumbra: cortexul lateral, încă salvabil|Cortexul lateral formează penumbra. Primește puțin sânge prin colaterale și poate fi salvat dacă artera este redeschisă la timp.
+Receptorul 5-HT1B este activat: vasele meningeale se contractă|Receptorul 5-HT1B este activat, iar vasele meningeale se contractă. Așa este oprită criza de migrenă.
+Axoni noradrenergici|Axonii lor eliberează noradrenalină în aproape tot creierul și cresc atenția și starea de alertă.
+Axoni serotoninergici|Axonii lor eliberează serotonină în cortex, în sistemul limbic și în măduvă.
+Axoni spre neurohipofiză|Axonii coboară în neurohipofiză și eliberează direct în sânge vasopresină și oxitocină.
+Fibre preganglionare spre ganglionul ciliar|Fibrele preganglionare pleacă pe nervul oculomotor spre ganglionul ciliar, care comandă micșorarea pupilei.
+Fibre postganglionare|Fibrele postganglionare pleacă spre organe: inimă, vase, glande și mușchi netezi.
+Axoni spre globul palid|Neuronii spinoși trimit axoni inhibitori spre globul palid și substanța neagră.
+Axoni spre striat|Axonii urcă spre striat și eliberează dopamină.
+Axoni spre cortex|Axonii eliberează acetilcolină în cortex și susțin atenția și memoria. Acești neuroni se pierd devreme în boala Alzheimer.
+Fibre spre măduvă și periferie|Fiecare neuron are o ramură spre periferie și una spre măduvă.
+# pașii deschiși dintr-o structură anume (js/microscop/loc.js)
+Coborâm în țesutul de aici.|Aceasta este structura aleasă în model. Coborâm acum în țesutul ei.
+Neuronii descarcă ritmic|Fiecare corp celular pe care îl vezi este un neuron. Neuronii acestui nucleu descarcă în ritmul lor.
+Semnalele ajung la neuronii din acest nucleu|Semnalele din alte regiuni ajung la neuronii acestui nucleu, prin sinapse pe dendrite.
+Axonii lor duc rezultatul mai departe|Neuronii adună semnalele primite, iar axonii lor duc rezultatul mai departe.
+Talamusul primește semnalul și îl filtrează|Talamusul primește semnalul și îl filtrează. Nu tot ce ajunge aici trece mai departe.
+Neuronii talamocorticali îl trimit la scoarță|Neuronii talamocorticali trimit semnalul la scoarța cerebrală, prin capsula internă.

@@ -1,0 +1,101 @@
+"""Înregistrează vocea naratorului cu Gemini, pornind de la date/voce/texte.json.
+
+    GEMINI_API_KEY=... python3 construire/voci/genereaza.py [--limita N]
+
+Cheia se citește doar din variabila de mediu și nu se scrie nicăieri. Rezultatul: date/voce/<id>.mp3 și date/voce/index.json, {id: secunde}.
+Se poate opri și relua oricând: o replică deja înregistrată nu se mai cere. Când limita zilnică este atinsă, scriptul se oprește cu ce a făcut.
+Documentația: https://ai.google.dev/gemini-api/docs/speech-generation. Are nevoie de ffmpeg.
+"""
+import base64, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+VOCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../date/voce')
+API = os.environ.get('GEMINI_API_URL', 'https://generativelanguage.googleapis.com/v1beta/interactions')
+CHEIE = os.environ.get('GEMINI_API_KEY', '').strip()
+MODELE = ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts']  # se trece la următorul doar dacă modelul nu mai există
+NARATOR = os.environ.get('VOCE_GEMINI') or 'Charon'
+STIL = 'Romanian narrator of a calm science documentary. Unhurried pace, clear diction of anatomical and pharmacological terms, warm and natural, no theatrics.'
+MINUTE, FIRE = float(os.environ.get('MINUTE', 45)), 3
+oprit, lacat, start = threading.Event(), threading.Lock(), time.time(); model = [0]; refuzate = [0]
+
+
+def cere(text):
+    """WAV pentru o replică sau None dacă trebuie să ne oprim."""
+    asteapta = 5
+    for _ in range(8):
+        if oprit.is_set(): return None
+        m = model[0]
+        corp = {'model': MODELE[m], 'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': text, 'annotations': [{'type': 'speech_metadata', 'style': STIL}]}]}],
+                'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': NARATOR}]}}
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request(API, json.dumps(corp).encode(), {'x-goog-api-key': CHEIE, 'Content-Type': 'application/json'}), timeout=120))
+            a = [c['data'] for s in r.get('steps', []) if s.get('type') == 'model_output' for c in s.get('content', []) if c.get('type') == 'audio' and c.get('data')]
+            if a: return base64.b64decode(a[-1])
+            motiv = 'răspuns fără sunet'
+        except urllib.error.HTTPError as e:
+            t = e.read().decode(errors='replace'); motiv = f'HTTP {e.code}'
+            if e.code in (401, 403) or 'API_KEY_INVALID' in t or 'API key not valid' in t: opreste('Cheia nu este acceptată de Google. Verific-o în Google AI Studio.', 1); return None
+            if e.code == 404:
+                with lacat:
+                    if model[0] == m:
+                        if m + 1 == len(MODELE): threading.Thread(target=opreste, args=('Niciun model de voce din listă nu mai există.', 1)).start(); return None
+                        model[0] += 1; print('Trec la modelul', MODELE[model[0]])
+                continue
+            if e.code == 429:
+                if re.search(r'per.?day', t, re.I): opreste('Limita zilnică Google a fost atinsă. Restul se face la următoarea rulare.'); return None
+                if d := re.search(r'"retryDelay":\s*"(\d+)', t): asteapta = max(asteapta, int(d[1]) + 1)
+            elif e.code == 400:
+                print('Cerere refuzată:', t[:300]); refuzate[0] += 1
+                if refuzate[0] > 5: opreste('Prea multe cereri refuzate, probabil s-a schimbat formatul API-ului.', 1)
+                return None
+        except (OSError, ValueError) as e: motiv = type(e).__name__
+        oprit.wait(asteapta); asteapta = min(70, asteapta * 2)
+    print('Renunț la o replică:', motiv); return None
+
+
+cod = [0]
+def opreste(mesaj, c=0):
+    with lacat:
+        if oprit.is_set(): return
+        oprit.set(); cod[0] = c; print(mesaj)
+
+
+def mp3(wav, cale):
+    """Taie liniștea de la capete, aduce volumul la același nivel și întoarce durata."""
+    taie = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.15,areverse,loudnorm=I=-18:TP=-2'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '-', '-af', taie, '-ac', '1', '-ar', '24000', '-b:a', '48k', '-f', 'mp3', cale + '.tmp'], input=wav, check=True)
+    d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', cale + '.tmp'], capture_output=True, text=True, check=True).stdout); return round(d, 2)
+
+
+def main():
+    if not CHEIE: print('::notice::Lipsește cheia GEMINI_API_KEY. Simulatoarele folosesc vocea dispozitivului.'); return 0
+    replici = dict(json.load(open(f'{VOCE}/texte.json')).values()); fi = f'{VOCE}/index.json'; gata = json.load(open(fi)) if os.path.exists(fi) else {}
+    gata = {k: v for k, v in gata.items() if k in replici and os.path.exists(f'{VOCE}/{k}.mp3')}
+    for f in os.listdir(VOCE):
+        if f.endswith(('.mp3', '.tmp')) and f[:-4] not in gata: os.remove(f'{VOCE}/{f}')
+    lipsa = [k for k in replici if k not in gata]
+    if '--limita' in sys.argv: lipsa = lipsa[:int(sys.argv[sys.argv.index('--limita') + 1])]
+    print(f'{len(gata)} replici gata, {len(lipsa)} de înregistrat, vocea {NARATOR}.')
+
+    def scrie(): json.dump(dict(sorted(gata.items())), open(fi, 'w'), indent=0)
+
+    def una(k):
+        if time.time() - start > MINUTE * 60: opreste('Timpul rulării s-a terminat. Restul se face la următoarea rulare.')
+        asteptat, cale = len(replici[k]) / 13.5, f'{VOCE}/{k}.mp3'
+        for incercare in range(2):
+            if not (w := cere(replici[k])): return
+            try: d = mp3(w, cale)
+            except (subprocess.CalledProcessError, ValueError): continue
+            if .4 * asteptat < d < 2.5 * asteptat + 2: break  # o înregistrare trunchiată sau cu text în plus se cere din nou
+        else:
+            print('Durată neobișnuită, las pentru altă rulare:', replici[k][:60])
+            if os.path.exists(cale + '.tmp'): os.remove(cale + '.tmp')
+            return
+        os.replace(cale + '.tmp', cale)
+        with lacat:
+            gata[k] = d
+            if len(gata) % 20 == 0: scrie(); print(len(gata), 'din', len(replici), flush=True)
+    with ThreadPoolExecutor(FIRE) as ex: list(ex.map(una, lipsa))
+    scrie(); print(f'{len(gata)} din {len(replici)} replici, {sum(gata.values()) / 60:.1f} minute.'); return cod[0]
+
+
+if __name__ == '__main__': sys.exit(main())

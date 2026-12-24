@@ -140,6 +140,14 @@ Simulatoarele nu au un panou separat, ci continuă modelul 3D. Se intră în ele
 - Real: receptorii și situsurile de legare (distanțele sunt măsurate în structura din PDB), neuronii care au numele reconstrucției la „Surse”, grosimea straturilor corticale, dimensiunile fantei și ale veziculelor, ordinea stadiilor Braak, impulsul (soluția Hodgkin-Huxley) și curba receptorilor din sinapsă.
 - Schematic: restul celulelor, forma terminațiilor și a țesuturilor, numărul de celule, viteza animațiilor, drumul moleculelor până la receptor. Fiecare scenă își scrie simplificările la „Surse”.
 
+Din fișa unei structuri se deschid numai paginile care au ce arăta în ea, iar primul nivel este întotdeauna țesutul ei: din talamus se intră în talamus, nu în măduva spinării. Regulile sunt în `js/microscop/loc.js` și sunt verificate pentru toate structurile de `test/loc.test.js`. Din lista Perspective, pagina își spune povestea întreagă, pe tot traseul.
+
+### Ritmul și vocea
+
+Fiecare pas rămâne pe ecran cât ia să fie citit, sau cât vorbește naratorul. Butonul cu difuzor pornește vocea; cu vocea pornită, simulatorul se oprește la sfârșitul nivelului. Textele rostite sunt în `construire/voci/replici.txt` și ajung în `date/voce/texte.json` prin `construire/voci/texte.py`. Înregistrările se fac cu Gemini, dinainte, și stau ca fișiere mp3 în `date/voce/`; site-ul nu conține nicio cheie. Până există înregistrările, textul este citit de vocea românească a dispozitivului, dacă are una.
+
+Ca să se înregistreze: se adaugă o cheie din Google AI Studio ca secret al depozitului, cu numele `GEMINI_API_KEY` (Settings, Secrets and variables, Actions). Fluxul `Voci Gemini` rulează zilnic, la orice schimbare a textelor sau pornit de mână, înregistrează doar ce lipsește și se oprește la limita zilnică Google. Același lucru se poate face local: `GEMINI_API_KEY=... python3 construire/voci/genereaza.py`.
+
 ### Licențe
 
 Codul atlasului este sub aceeași licență ca restul repository-ului. Datele păstrează licențele lor: lamele au fiecare licența ei, afișată lângă imagine împreună cu autorul, sursa și modificările; o imagine CC BY-SA modificată se redistribuie sub aceeași licență; tabelele Guide to Pharmacology sunt CC BY-SA; înregistrările Allen sunt pentru uz necomercial, cu citare. Materialele de curs nu sunt incluse în repository.

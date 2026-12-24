@@ -8,7 +8,9 @@ export const taie = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const pas = (a, b, x) => { const t = taie((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 /* clopot: urcă între a și b, stă, coboară între c și d */
 /* articolul hotărât pentru nume de substanțe: Glutamat → Glutamatul, Dopamină → Dopamina */
-export const art = n => { if (/^Peptidul/.test(n)) return n; const m = /^(Analog|Agonist|Modulator|Retinal)(.*)/.exec(n); if (m) return m[1] + 'ul' + m[2]; const [, a, r] = /^(.*?)( \(.*)?$/.exec(n); return (/^(GABA|DAMGO|CGRP|FAD|PIP)|[\d⁺⁻]$|ul$|[a-z]a$/.test(a) ? a : a.replace(/ă$/, 'a').replace(/([bcdfglmnprstvxz])$/, '$1ul')) + (r || ''); };
+export const art = n => { if (/^(Peptidul|Agonistul)/.test(n)) return n; if (/ \(agonist\)$/.test(n)) return 'Agonistul ' + jos(n.slice(0, -10)); if (n === 'Anestezic local') return 'Anestezicul local'; n = n.replace(/ \(.*\)$/, ''); const m = /^(Analog|Agonist|Modulator|Retinal)(.*)/.exec(n); if (m) return m[1] + 'ul' + m[2]; const [, a, r] = /^(.*?)( \(.*)?$/.exec(n); return (/^(GABA|DAMGO|CGRP|FAD|PIP)|[\d⁺⁻]$|ul$|[a-z]a$/.test(a) ? a : a.replace(/ă$/, 'a').replace(/([bcdfglmnprstvxz])$/, '$1ul')) + (r || ''); };
+/* numele în mijlocul propoziției: „noradrenalina”, dar „GABA” și „S-ketamina” rămân neschimbate */
+export const jos = n => /^[A-Z][a-zăâîșț]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
 export const clopot = (a, b, c, d, x) => pas(a, b, x) * (1 - pas(c, d, x));
 export function sansa(s = 1) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 

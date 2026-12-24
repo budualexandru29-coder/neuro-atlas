@@ -32,8 +32,8 @@ const REC = {
 };
 export const FARA_SIT = new Set(['piezo1', 'tmc1', 'conexina', 'pgp', 'aqp4', 'pompa-na-k', 'pompa-na-k-k', 'kv', 'cav22', 'girk', 'gama-secretaza']);
 /* scurtături */
-const T = (tip, p) => ['tesut', { tip, ...p }], N = (neuron, p) => ['neuron', { neuron, ...p }], S = (tr, p) => ['sinapsa', { tr, ...p }], X = (tip, p = {}) => [tip, p];
-const R = (mol, p) => FARA_SIT.has(mol) ? [['receptor', { mol, ...REC[mol], ...p }]] : [['receptor', { mol, ...REC[mol], ...p }], ['sit', { mol, ...REC[mol], ...p }]];
+export const T = (tip, p) => ['tesut', { tip, ...p }], N = (neuron, p) => ['neuron', { neuron, ...p }], S = (tr, p) => ['sinapsa', { tr, ...p }], X = (tip, p = {}) => [tip, p];
+export const R = (mol, p) => FARA_SIT.has(mol) ? [['receptor', { mol, ...REC[mol], ...p }]] : [['receptor', { mol, ...REC[mol], ...p }], ['sit', { mol, ...REC[mol], ...p }]];
 const v = (nume, mol, sin) => ({ nume, mol, sin });
 /* o listă de substanțe între care se poate alege; schimbă molecula și ce se vede în sinapsă */
 const VAR = L => L.map(x => ({ nume: x.nume, par: { receptor: { med: undefined, ion: undefined, agonist: undefined, familie: undefined, efector: undefined, extra: undefined, faze: undefined, fix: undefined, voltaj: undefined, mol: x.mol, ...REC[x.mol] }, ...(x.sin ? { sinapsa: x.sin } : {}) } }));
@@ -66,7 +66,7 @@ const RAFE = { ids: ['nucleus-raphes-dorsalis', 'nucleus-raphes-medianus'], cul:
 const LIMB = { text: 'Hipocampul, amigdala și fornixul, în adâncul lobului temporal. Coborâm în CA1.', ids: ['cornu-ammonis-regio-i', 'gyrus-dentatus', 'nucleus-amygdalae-lateralis', 'nucleus-amygdalae-centralis', 'nucleus-accumbens'], trac: ['fibrae-fornicis', 'cingulum-pars-frontoparahippocampalis'], cul: '#a586ff', tinta: 'cornu-ammonis-regio-i', dir: [-.9, .1, .5] };
 const OSC = ids => ({ ids, cul: '#ffe0a8', text: 'Osul din model. Coborâm în țesutul spongios.' });
 
-const nig = (p = {}) => T('nucleu', { nume: 'Substanța neagră', neuron: 'dopaminergic', cul: '#c08a6a', tcul: '#ff7fb0', spre: 'Axoni spre striat', ...p }), str = (p = {}) => T('nucleu', { nume: 'Striatul', neuron: 'spinos', cul: '#6aa9d9', spre: 'Axoni spre globul palid', sam: 9, ...p }), raf = () => T('nucleu', { nume: 'Nucleii rafeului', neuron: 'proiectie', cul: '#6fbf8a', tcul: '#8dff9e', spre: 'Axoni serotoninergici', ritm: 1, neuronNume: 'Neuron serotoninergic' });
+export const nig = (p = {}) => T('nucleu', { nume: 'Substanța neagră', neuron: 'dopaminergic', cul: '#c08a6a', tcul: '#ff7fb0', spre: 'Axoni spre striat', ...p }), str = (p = {}) => T('nucleu', { nume: 'Striatul', neuron: 'spinos', cul: '#6aa9d9', spre: 'Axoni spre globul palid', sam: 9, ...p }), raf = () => T('nucleu', { nume: 'Nucleii rafeului', neuron: 'proiectie', cul: '#6fbf8a', tcul: '#8dff9e', spre: 'Axoni serotoninergici', ritm: 1, neuronNume: 'Neuron serotoninergic' });
 const mio = (p = {}) => [T('muschi', p), S('acetilcolina', { placa: 1, recNume: 'Receptori nicotinici', ...p }), ...R('nach-muscular')];
 const cx = (...r) => [T('cortex'), N('piramidal'), ...r];
 
@@ -131,7 +131,7 @@ const P = {
   'histologie/medulara': { anat: MADU, niveluri: [T('maduva'), N('motoneuron'), S('acetilcolina', { placa: 1 })] },
   'histologie/cerebel': { anat: { text: 'Fibrele punții intră prin pedunculul cerebelos mijlociu. Coborâm în scoarța cerebelului.', ids: ['lobulus-vi-cerebelli', 'lobulus-viia-crus-i-cerebelli'], trac: ['pedunculus-cerebellaris-medius'], tcul: '#8dffcf', dir: [-.4, .3, -1] }, niveluri: [T('cerebel'), N('purkinje'), S('glutamat'), ...R('ampa')] },
   'histologie/ganglion-veg': { anat: { text: 'Lanțul simpatic, de o parte și de alta a coloanei. Coborâm într-un ganglion.', ids: ['ganglia-trunci-sympathici', 'truncus-sympathicus'], cul: '#ffd75e', departe: .5 }, niveluri: [T('nucleu', { nume: 'Ganglionul vegetativ', neuron: 'vegetativ', cul: '#c08ad0', satelite: 1, spre: 'Fibre postganglionare' }), N('vegetativ'), S('acetilcolina'), ...R('nach-nicotina')] },
-  'histologie/ganglion-spinal': { anat: { ids: ['ganglia-spinalia'], context: ['radices-posteriores-nervorum-spinalium', 'radices-anteriores-nervorum-spinalium'], cul: '#ffb454', departe: .4 }, niveluri: [T('nucleu', { nume: 'Ganglionul spinal', neuron: 'pseudounipolar', cul: '#d98fb4', satelite: 1, spre: 'Fibre spre măduvă și periferie', lat: 900 }), N('pseudounipolar'), X('membrana')] },
+  'histologie/ganglion-spinal': { anat: { text: 'Ganglionii spinali, pe rădăcinile posterioare ale nervilor spinali. Coborâm într-unul.', ids: ['ganglia-spinalia'], context: ['radices-posteriores-nervorum-spinalium', 'radices-anteriores-nervorum-spinalium'], cul: '#ffb454', departe: .4 }, niveluri: [T('nucleu', { nume: 'Ganglionul spinal', neuron: 'pseudounipolar', cul: '#d98fb4', satelite: 1, spre: 'Fibre spre măduvă și periferie', lat: 900 }), N('pseudounipolar'), X('membrana')] },
   'histologie/nerv': { anat: nn, niveluri: [T('nerv'), X('axon', { sistem: 'snp' }), X('membrana')] },
   'histologie/sinapsa-em': { anat: SCM, niveluri: cx(S('glutamat'), ...R('ampa')), variante: VAR([v('Gray 1: asimetrică, excitatorie', 'ampa', { tr: 'glutamat' }), v('Gray 2: simetrică, inhibitorie', 'gabaa-diazepam', { tr: 'gaba' })]) },
   'histologie/cortex': { anat: SCM, niveluri: [T('cortex'), N('piramidal-l5'), S('glutamat')] },

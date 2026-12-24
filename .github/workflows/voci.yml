@@ -1,0 +1,40 @@
+# Înregistrează vocile naratorului cu Gemini și le pune în date/voce/. Cheia stă în secretul GEMINI_API_KEY al depozitului și nu ajunge în site.
+name: Voci Gemini
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [date/voce/texte.json, construire/voci/genereaza.py]
+  schedule:
+    - cron: '20 8 * * *' # după ce se resetează limita zilnică Google; dacă nu lipsește nimic, se termină imediat
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: voci
+jobs:
+  voci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Înregistrează replicile care lipsesc
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ] && ! command -v ffmpeg >/dev/null; then sudo apt-get update -q && sudo apt-get install -qy ffmpeg; fi
+          python3 construire/voci/genereaza.py
+      - name: Salvează în main
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A date/voce
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Voci: înregistrări noi pentru narator'
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          # o salvare făcută din Actions nu republică singură site-ul
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true

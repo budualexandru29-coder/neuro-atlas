@@ -186,8 +186,9 @@ function lentile(id, structura) {
   if (!PAG) return [];
   const s = structura && window.NeuroAtlas?.dupaId(structura), c = PAG[id], scor = new Map(), pune = (k, n) => scor.set(k, Math.max(scor.get(k) || 0, n));
   if (c) pune(id, 1e3);
-  if (s) { const L = pentruStructura(s); L.forEach((x, i) => pune(x.id, 90 - i)); for (const l of HARTA.lanturi) if (L[0] && l.lant.includes(L[0].id)) l.lant.forEach(k => { if (PAG[k] && k !== L[0].id) pune(k, 89.5); }); }
-  for (const l of HARTA.lanturi) if (id && l.lant.includes(id)) l.lant.forEach(k => { if (PAG[k]) pune(k, s ? 60 : 100); });
+  /* din model se ajunge doar la paginile care au ce arăta în acel loc */
+  if (s) window.Microscop?.pagini(s).filter(k => PAG[k]).forEach((k, i) => pune(k, 90 - i));
+  for (const l of HARTA.lanturi) if (id && !s && l.lant.includes(id)) l.lant.forEach(k => { if (PAG[k]) pune(k, 100); });
   if (c && !s) for (const x of Object.values(PAG)) { const n = x.ids?.filter(i => c.ids?.includes(i)).length; if (n) pune(x.id, 20 + n / x.ids.length * 10); }
   if (c && !s) for (const i of c.ids || []) { const o = window.NeuroAtlas?.dupaId(i); if (o) pentruStructura(o).forEach((x, k) => pune(x.id, 15 - k * .1)); }
   return Object.entries(DISC).map(([d, m]) => ({ d, nume: m.nume, cul: m.cul, pagini: [...scor].filter(([k]) => k.startsWith(d + '/')).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => ({ id: k, titlu: PAG[k].titlu })) })).filter(x => x.pagini.length);
@@ -497,7 +498,7 @@ function pragul() {
   const { ctl, cam, sub } = window.NeuroAtlas._, cv = $('scena'), P = new Map(); let suma = 0, d0 = 0, xy = null;
   const aproape = () => cam.position.distanceTo(ctl.target) < 13, liber = () => !document.body.classList.contains('mic-on');
   const pil = el('button', { type: 'button', id: 'pr-prag', hidden: true }); document.body.append(pil); let tinta = null;
-  const gaseste = () => { const s = window.NeuroAtlas.stare.sel || (xy ? sub(...xy) : sub(innerWidth / 2, innerHeight / 2)); return s && pentruStructura(s).length ? s : null; };
+  const gaseste = () => { const s = window.NeuroAtlas.stare.sel || (xy ? sub(...xy) : sub(innerWidth / 2, innerHeight / 2)); return s && window.Microscop?.pagini(s).length ? s : null; };
   const intraAici = () => { const s = gaseste() || tinta; suma = 0; if (s && liber()) coboara(s); };
   cv.addEventListener('wheel', e => { xy = [e.clientX, e.clientY]; if (e.deltaY < 0 && aproape()) { suma += Math.min(120, -e.deltaY); if (suma > 420) intraAici(); } else suma = 0; }, { passive: true });
   cv.addEventListener('pointerdown', e => { P.set(e.pointerId, [e.clientX, e.clientY]); d0 = 0; });

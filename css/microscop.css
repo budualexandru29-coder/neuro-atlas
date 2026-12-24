@@ -24,6 +24,7 @@ body.mic-on>header,body.mic-on>#panou,body.mic-on>#file,body.mic-on>#fisa,body.m
 #mic-tit{margin:0;font:600 19px/1.2 var(--f-text);text-transform:none;letter-spacing:0;text-wrap:balance;text-shadow:0 1px 8px #05070d}
 #mic-niv{background:none;border:0;padding:4px 0 8px;min-height:32px;color:#c3cbdc;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mic-x{background:none;border:0;width:40px;min-height:44px;padding:0;display:grid;place-items:center;flex:none}
+#mic-voce{flex:none;width:36px;height:36px;padding:6px;background:none;border:0;border-radius:50%;color:inherit;opacity:.75}#mic-voce svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#mic-voce .und{display:none}#mic-voce[aria-pressed=true]{opacity:1;background:var(--lin2)}#mic-voce[aria-pressed=true] .und{display:inline}#mic-voce[aria-pressed=true] .nu{display:none}
 #mic-text{flex:none;background:none;border:0;border-bottom:1px solid var(--lin2);border-radius:0;min-height:36px;padding:0 2px}
 #mic-lent{position:absolute;left:0;right:0;top:calc(max(8px,env(safe-area-inset-top)) + 66px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 var(--marg)}
 #mic-lent:empty{height:0}
