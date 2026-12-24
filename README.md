@@ -1,6 +1,6 @@
 # Atlas 3D al sistemului nervos
 
-Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1042 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
+Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1044 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
 
 Este fundația anatomică a proiectului. Histologia, fiziologia, farmacologia și patologia se vor lega de structurile de aici prin identificatorii lor.
 
@@ -98,7 +98,7 @@ Secțiunile au două trepte:
 
 - **Volumul de 0,5 mm**, arătat cât timp se mișcă cursorul. `irm.json` dă dimensiunile (`dim`: x, y, z), poziția în MNI a primului voxel (`org`), mărimea voxelului (`pas`) și mozaicul: fiecare `irm-N.webp` conține `col` × `rand` felii orizontale, de jos în sus. `etichete.bin` dă, pentru fiecare voxel, numărul de ordine al structurii în `atlas.json` (de la 1; 0 înseamnă nimic). Se reface cu `construire/vols2.py`.
 - **Secțiunile fine**, din scanarea originală de 100 µm: `data/sectiuni/x-3.webp` este planul sagital x = -3 mm (MNI), la 0,1 mm pe pixel, iar `x-3.bin` structurile de pe el, la 0,2 mm. Există câte una pentru fiecare milimetru din x, y și z și se încarcă doar cea la care se oprește cursorul. Formatul `.bin` (gzip): lățime, înălțime, numărul de structuri și lista numerelor lor, toate pe 16 biți, apoi un octet pe pixel, ca diferență XOR față de rândul de deasupra. Se refac cu `hd_conv`, `hd_baza` și `hd_scrie`. Modelul se taie abia după ce imaginea planului este gata. Dacă placa video nu poate desena secțiunea, `js/atlas.js` o compune cu procesorul, cu același aspect; `?simplu` la sfârșitul adresei cere direct varianta aceasta. La o schimbare de cod se schimbă și `?v=` din `index.html`, ca telefoanele să nu păstreze fișierele vechi.
-- **Talamusul și hipotalamusul** apar implicit ca o singură structură pe fiecare parte (`thalamus-s/-d`, `hypothalamus-s/-d`), și în 3D, și în secțiuni. Hărțile de etichete păstrează nucleii; `js/atlas.js` îi unește la afișare. Nucleii se văd separat în vederile „Talamusul” și „Hipotalamusul”, cu butonul „Arată nucleii” sau când este ales un nucleu. Suprafața talamusului este făcută de `construire/b_tal.py`, iar golurile dintre nuclei sunt completate în secțiuni de `construire/hd_tal.py`, rulat ultimul.
+- **Talamusul, hipotalamusul și hipocampul** apar implicit ca o singură structură pe fiecare parte (`thalamus-s/-d`, `hypothalamus-s/-d`, `hippocampus-s/-d`), și în 3D, și în secțiuni. Hărțile de etichete păstrează părțile; `js/atlas.js` le unește la afișare. Nucleii și segmentele se văd separat în vederile lor, cu butonul „Arată nucleii” sau „Arată segmentele”, ori când este aleasă o parte. Suprafețele talamusului și hipocampului sunt făcute de `construire/b_tal.py`, iar golurile dintre părți sunt completate în secțiuni de `construire/hd_tal.py`, rulat ultimul.
 
 Dacă ordinea listei din `atlas.json` se schimbă, trebuie refăcute amândouă.
 

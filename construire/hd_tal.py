@@ -1,4 +1,4 @@
-# Adauga talamusul intreg in hartile de etichete: umple golurile dintre nucleii lui (sectiunile fine si volumul de 0,5 mm). Se ruleaza dupa pack.py, hd_scrie.py si vols2.py
+# Adauga talamusul si hipocampul intreg in hartile de etichete: umple golurile dintre partile lor (sectiunile fine si volumul de 0,5 mm). Se ruleaza dupa pack.py, hd_scrie.py si vols2.py
 import sys;sys.path.insert(0,'/home/user/w/scripts')
 from hd_scrie import taietura
 from common import *
@@ -6,8 +6,8 @@ import json,gzip,glob
 from PIL import Image
 from multiprocessing import Pool
 D=W+'site/data/';S=json.load(open(D+'atlas.json'))['structuri'];NR={s['id']:i+1 for i,s in enumerate(S)}
-TAL=[(NR['thalamus-'+('s' if r['side']=='l' else 'd')],ap(Ti,r['v']).astype(np.float32),np.asarray(r['f'],np.int32)) for r in pickle.load(open(W+'out/b_tal.pkl','rb'))]
-LIB=np.array([0]+[NR['substantia-alba-hemispherii-cerebri-'+c] for c in 'sd']);CUT=[(-72,72),(-108,77),(-70,83)];AX=dict(x=(1,2),y=(0,2),z=(0,1))
+TAL=[(NR[r['la'].lower()+'-'+('s' if r['side']=='l' else 'd')],ap(Ti,r['v']).astype(np.float32),np.asarray(r['f'],np.int32)) for r in pickle.load(open(W+'out/b_tal.pkl','rb'))]
+LIB=np.array([0]+[NR['substantia-alba-hemispherii-cerebri-'+c] for c in 'sd']+[NR[s['id']] for s in S if s['g'] in('cxt','cxl')]);CUT=[(-72,72),(-108,77),(-70,83)];AX=dict(x=(1,2),y=(0,2),z=(0,1))
 def una(t):
     ax,v=t;i='xyz'.index(ax);a,b=AX[ax]
     if not any(P[:,i].min()<=v<=P[:,i].max() for _,P,_ in TAL): return 0

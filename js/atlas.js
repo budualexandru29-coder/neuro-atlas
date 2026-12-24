@@ -14,9 +14,9 @@ function organizeaza() {
   for (const [g, id] of Object.entries(INTREG)) for (const p of 'sd') { const t = S.get(id + '-' + p); t.parti = GR[g].filter(s => s !== t && s.s === p && !s.asc); t.parti.forEach(s => s.tot = t); }
   NOD.forEach(n => n.set = new Set(n.toate.map(s => s.id)));
 }
-/* Talamusul și hipotalamusul apar ca o singură structură pe fiecare parte. Nucleii lor se văd separat în vederile lor, cu butonul „Arată nucleii”
+/* Talamusul, hipotalamusul și hipocampul apar ca o singură structură pe fiecare parte. Nucleii sau segmentele se văd separat în vederile lor, cu butonul „Arată nucleii”
    sau când este ales ori izolat chiar un nucleu. `tot` duce de la nucleu la întreg, `parti` invers. */
-const INTREG = {th: 'thalamus', hy: 'hypothalamus'};
+const INTREG = {th: 'thalamus', hy: 'hypothalamus', hp: 'hippocampus'}, PARTILE = {hp: 'segmentele'};
 const separat = g => st.det.has(g) || !!st.sel?.tot && st.sel.g === g || !!st.nod && st.nod.toate[0]?.g === g && st.nod.toate.every(s => s.tot);
 const exista = s => s.tot ? separat(s.g) || !!st.iso?.has(s.id) && !st.iso.has(s.tot.id) : !s.parti || s.g === 'hy' || !separat(s.g);
 const cuParti = l => l.flatMap(s => s.parti && !separat(s.g) ? [s, ...s.parti] : [s]);
@@ -25,7 +25,7 @@ function comutaNuclei(g) {
   const T = GR[g].filter(s => s.parti); if (st.iso) T.forEach(t => { if (da ? st.iso.has(t.id) : t.parti.some(s => st.iso.has(s.id))) [t, ...t.parti].forEach(s => st.iso.add(s.id)); });
   if (da) T.forEach(t => { if (inVedere(t) && !t.parti.some(inVedere)) arata(t.parti); }); dupaSchimbare(); st.nod ? fisaNod(st.nod) : fisa();
 }
-const butonNuclei = g => bt(separat(g) ? 'Arată ca întreg' : 'Arată nucleii', () => comutaNuclei(g), 'lat');
+const butonNuclei = g => bt(separat(g) ? 'Arată ca întreg' : 'Arată ' + (PARTILE[g] || 'nucleii'), () => comutaNuclei(g), 'lat');
 const lant = id => { const r = []; for (let n = NOD.get(id); n; n = NOD.get(n.p)) r.unshift(n); return r; };
 const CORTEX = ['cxf', 'cxp', 'cxt', 'cxo', 'cxi', 'cxl'];
 const INVELIS = new Set([...CORTEX, 'cbl', 'wm', 'sk', 'me', 'tg', 'ms', 'bs']);
@@ -569,7 +569,8 @@ function contor() { let n = 0; const c = CIFRE.map(() => 0); for (const s of LIS
 let ETI = []; const SVGN = 'http://www.w3.org/2000/svg';
 /* Etichetele nucleilor talamici folosesc prescurtările din manuale; numele întreg este în fișă. */
 const TALAMIC = [['pars-magnocellularis', 'VA magnocelular'], ['ventralis-anterior', 'VA'], ['lateralis-pars-anterior', 'VL anterior'], ['lateralis-pars-posterior', 'VL posterior'], ['posterolateralis', 'VPL'], ['posteromedialis', 'VPM'], ['pars-lateralis', 'MD lateral'], ['pars-medialis', 'MD medial'], ['lateralis-posterior', 'LP'], ['lateralis-dorsalis', 'LD'], ['pulvinaris-anterior', 'Pulvinar anterior'], ['pulvinaris-inferior', 'Pulvinar inferior'], ['pulvinaris-lateralis', 'Pulvinar lateral'], ['pulvinaris-medialis', 'Pulvinar medial'], ['geniculatum-laterale', 'Geniculat lateral'], ['geniculatum-mediale', 'Geniculat medial']];
-const numeEticheta = s => s.g !== 'th' ? scurt(s.ro) : TALAMIC.find(([k]) => s.id.includes(k))?.[1] || scurt(s.ro.replace(/^Nucleu (?=[a-z])/, ''));
+const HIPOCAMPIC = {'cornu-ammonis-regio-i': 'CA1', 'cornu-ammonis-regio-ii-et-iii': 'CA2-CA3', 'cornu-ammonis-regio-iv': 'CA4 (hil)', 'cauda-hippocampi': 'Coada', 'fimbria-hippocampi': 'Fimbria', 'area-transitionis-hippocampoamygdaloidea': 'Tranziție spre amigdală', 'gyrus-parahippocampalis': 'Parahipocampal'};
+const numeEticheta = s => HIPOCAMPIC[s.id.slice(0, -2)] ? HIPOCAMPIC[s.id.slice(0, -2)] : s.g !== 'th' ? scurt(s.ro) : TALAMIC.find(([k]) => s.id.includes(k))?.[1] || scurt(s.ro.replace(/^Nucleu (?=[a-z])/, ''));
 const scurt = t => (t = t.replace(/\s*\(.*?\)/g, '').replace(/^Nucleul (hipotalamic )?/, '').replace(/^Aria hipotalamică /, 'Aria ').replace(/^Substanța albă a cerebelului$/, 'Arborele vieții'), t[0].toUpperCase() + t.slice(1));
 function ancora(s) { // punctul de pe structură de care se leagă eticheta
   if (s.anc) return s.anc; const c = new THREE.Vector3(s.b[0] + s.b[3] / 2, s.b[1] + s.b[4] / 2, s.b[2] + s.b[5] / 2), g = !st.repere?.includes(s.id) && s.m?.geometry; if (!g) return {p: c}; const P = g.attributes.position.array, N = g.attributes.normal, A = g.attributes.ao; let b = 1e9, k = 0;
@@ -577,13 +578,22 @@ function ancora(s) { // punctul de pe structură de care se leagă eticheta
   for (let i = 0; i < P.length / 3; i++) { const d = (P[i * 3] - q.x) ** 2 + (P[i * 3 + 1] - q.y) ** 2 + (P[i * 3 + 2] - q.z) ** 2 + (A && A.getX(i) < .75 ? 400 : 0); if (d < b) { b = d; k = i; } }
   return s.anc = {p: A ? new THREE.Vector3(P[k * 3], P[k * 3 + 1], P[k * 3 + 2]) : new THREE.Vector3(P[k * 3], P[k * 3 + 1], P[k * 3 + 2]).lerp(c, .5), n: A && N ? new THREE.Vector3(N.getX(k), N.getY(k), N.getZ(k)) : null};
 }
+/* Pe secțiune eticheta se leagă de structura tăiată: punctul din interiorul ei cel mai apropiat de centrul petei. Petele sub 1 mm² nu se numesc. */
+function ancoreFelie(F) {
+  if (F.anc) return F.anc; const T = new Map(), [a, b] = AXE[F.ax], {d, w} = F; F.anc = new Map();
+  d.forEach((n, k) => { if (!n) return; let t = T.get(n); if (!t) T.set(n, t = [0, 0, 0, 1e9, 0]); t[0]++; t[1] += k % w; t[2] += k / w | 0; });
+  d.forEach((n, k) => { if (!n) return; const t = T.get(n), q = (k % w - t[1] / t[0]) ** 2 + ((k / w | 0) - t[2] / t[0]) ** 2; if (q < t[3]) { t[3] = q; t[4] = k; } });
+  T.forEach((t, n) => { if (t[0] < 25) return; const c = [0, 0, 0]; c['xyz'.indexOf(F.ax)] = F.v; c[a] = CUTIE[a][0] + .2 * (t[4] % w); c[b] = CUTIE[b][1] - .2 * (t[4] / w | 0); F.anc.set(n, {p: new THREE.Vector3(...c).applyMatrix4(Tm), n: null}); });
+  return F.anc;
+}
 let cheieE = '';
 function alegeEtichete() {
   let l = []; if (st.nume) { if (st.nod) l = st.nod.toate.filter(s => vizibil(s) && exista(s) && !s.ln); else if (st.et) l = LISTA.filter(s => s.m && vizibil(s) && exista(s) && !s.ln && st.et(s)); if (!st.nod && st.repere && st.sec.ax === 'x') l = l.concat(st.repere.map(i => S.get(i))); }
+  const pe = st.etSec && !st.nod && st.sec.ax && st.sec.ax !== 'c' ? finA && st.sec.taiat === st.sec.ax ? ancoreFelie(finA) : new Map() : null; if (pe) l = l.filter(s => pe.has(s.nr));
   const max = mobil.matches ? 14 : 24; if (l.length > max) l = l.map(s => [s, s.b[3] * s.b[4] * s.b[5]]).sort((a, b) => b[1] - a[1]).slice(0, max).map(x => x[0]); l = l.filter(s => s.m && opac(s) > .15 || st.repere?.includes(s.id));
   const med = st.nume && inMaduva() && MAD.fata.visible && !st.nod ? eticheteMaduva() : null; if (med) l = med.map(e => e.s); $('mad-cap').hidden = !med;
-  const ch = (med ? 'c' + MAD.i + semne() : '') + l.map(s => s.id).join(); if (ch === cheieE) return; cheieE = ch; const sv = $('linii'); sv.replaceChildren();
-  $('nume').replaceChildren(...(ETI = l.map((s, i) => { const M = med && med[i], b = bt(M ? NUMET[M.k] : numeEticheta(s), () => selecteaza(s, false)), g = document.createElementNS(SVGN, 'polyline'), c = document.createElementNS(SVGN, 'circle'); c.setAttribute('r', 2.5); sv.append(g, c); b.title = numeComplet(s); b.style.setProperty('--cul', culoare(s)); if (M) { b.className = 'med ' + (M.sen ? 'sen' : 'mot'); g.setAttribute('class', M.sen ? 'sen' : 'mot'); } return {s, b, g, c, l: 0, anc: M && {p: M.p, n: null}, parte: M ? +M.sen : null}; })).map(e => e.b)); ETI.forEach(e => { e.w = e.b.offsetWidth; e.h = e.b.offsetHeight; });
+  const ch = (med ? 'c' + MAD.i + semne() : pe ? st.sec.ax + st.sec.vt : '') + l.map(s => s.id).join(); if (ch === cheieE) return; cheieE = ch; const sv = $('linii'); sv.replaceChildren();
+  $('nume').replaceChildren(...(ETI = l.map((s, i) => { const M = med && med[i], b = bt(M ? NUMET[M.k] : numeEticheta(s), () => selecteaza(s, false)), g = document.createElementNS(SVGN, 'polyline'), c = document.createElementNS(SVGN, 'circle'); c.setAttribute('r', 2.5); sv.append(g, c); b.title = numeComplet(s); b.style.setProperty('--cul', culoare(s)); if (M) { b.className = 'med ' + (M.sen ? 'sen' : 'mot'); g.setAttribute('class', M.sen ? 'sen' : 'mot'); } return {s, b, g, c, l: 0, anc: M ? {p: M.p, n: null} : pe?.get(s.nr), parte: M ? +M.sen : null}; })).map(e => e.b)); ETI.forEach(e => { e.w = e.b.offsetWidth; e.h = e.b.offsetHeight; });
 }
 const pv = new THREE.Vector3(), pn = new THREE.Vector3();
 function coloaneMaduva(col, x0, x1, y0, y1, cx, z) { // numele stau pe margini, ca într-o planșă: motor la stânga, senzorial la dreapta
@@ -637,8 +647,10 @@ const VEDERI = [
   ['Substanța albă și cerebelul', 'Fără scoarță: coroana radiată, arborele vieții', {gr: ['wm', 'cbn', 'bs', 'cbl'], emi: 'sd', dir: V3(.9, .25, .4), pe: ['wm', 'bs'], z: .8, fara: s => s.g === 'cbl' && !/arbor-vitae/.test(s.id)}],
   ['Nucleii bazali', 'Cu talamusul, prin cortexul transparent', {gr: [...CORTEX, 'bg', 'th', 'di', 'hy', 'bn'], op: {cx: .08}, dir: V3(.6, .28, .75), pe: ['bg', 'th', 'bn'], fara: s => s.id.startsWith('nucleus-olivaris')}],
   ['Sistemul limbic', 'Hipocamp, amigdală, fornix, cingulum', {gr: [...CORTEX, 'hp', 'am', 'th', 'di', 'hy', 'wa', 'bg', 'wc'], op: {cx: .07}, dir: V3(.85, .25, .45), pe: ['hp', 'am', 'th'], iso: s => LIMBIC.test(s.id) || s.g === 'hp' || s.g === 'am', f: 1.7}],
-  ['Talamusul', 'Nucleii din stânga, colorați pe grupuri', {gr: ['th'], det: ['th'], sec: ['x', 3], et0: false, cul: {}, dir: V3(.8, .5, .22), pe: ['th'], z: 1.45, et: s => !!s.tot && s.g === 'th' && s.vol > 40, fara: s => s.g === 'th' && s.s !== 's'}],
+  ['Talamusul', 'Nucleii din stânga, colorați pe grupuri', {gr: ['th'], det: ['th'], sec: ['x', 3], et0: false, cul: {}, dir: V3(.8, .5, .22), pe: ['th'], z: 1.45, et: s => s.g === 'th' && s.vol > 40, fara: s => s.g === 'th' && s.s !== 's'}],
   ['Hipotalamusul', 'Nucleii din stânga, așezați în fața secțiunii mediane reale', {gr: ['hy', 'di'], det: ['hy'], sec: ['x', 3], et0: false, ops: {'hypothalamus-s': .2, 'area-hypothalamica-lateralis-s': .3, adenohypophysis: .55, neurohypophysis: .55}, cul: {di: '#d9a48f', hy: '#d8a894'}, dir: V3(.97, .1, .24), pe: ['hy'], z: 1.35, et: s => s.g === 'hy' && !/^hypothalamus/.test(s.id) || /^(neurohypophysis|adenohypophysis)$/.test(s.id), repere: ['chiasma-opticum', 'commissura-anterior'], fara: s => s.g === 'hy' && s.s !== 's' || s.g === 'di' && !/hypophysis/.test(s.id)}],
+  ['Hipocampul', 'Segmentele din stânga: cornul lui Ammon, girusul dințat, subiculul', {gr: ['hp'], det: ['hp'], sec: ['x', 3], et0: false, cul: {}, dir: V3(.6, .75, .3), pe: s => s.id === 'hippocampus-s', z: 1.45, et: s => s.g === 'hp', fara: s => s.g === 'hp' && s.s !== 's'}],
+  ['Hipocampul în secțiune', 'Segmentele pe imaginea IRM, într-un plan coronal', {gr: [...CORTEX, 'hp', 'am', 'th', 'di', 'hy', 'bg', 've', 'bs', 'bn', 'cbl', 'cbn'], det: ['hp'], sec: ['y', -25], etSec: true, dir: V3(0, .02, 1), pe: s => s.id === 'hippocampus-s', z: 1.5, et: s => s.s === 's' && (s.g === 'hp' || s.id === 'gyrus-parahippocampalis-s')}],
   ['Căile substanței albe', 'Proiecție, asociație, comisuri', {gr: ['wp', 'wa', 'wc', 'wk', 'bs'], op: {bs: .25}, dir: V3(.8, .25, .55), pe: ['wp', 'wa', 'wc']}],
   ['Ventriculii', 'Cavitățile și plexul coroid', {gr: [...CORTEX, 've', 'bs', 'cbl'], op: {cx: .07, bs: .16, cbl: .08}, dir: V3(.75, .3, .6), pe: ['ve'], sari: 'canalis-centralis', f: 1.1}],
   ['Trunchi și nervi cranieni', 'Nucleii III-XII și emergențele', {gr: ['bs', 'bn', 'cn', 'nc', 'th'], op: {bs: .4, th: .35}, dir: V3(.35, -.1, .93), pe: ['bs', 'th'], f: 1.35}],
@@ -650,11 +662,11 @@ const VEDERI = [
 ];
 function vederi() { $('vederi').replaceChildren(...VEDERI.map(([n, d], i) => el('button', {type: 'button', title: d, ariaPressed: String(st.baza === i), onclick: () => vedere(i)}, el('b', {textContent: n}), el('small', {textContent: d})))); $('vederi').children[st.baza]?.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
 function vedere(i, faraPanou) {
-  const v = VEDERI[i][2]; st.vedere = i; st.gr = new Set(v.gr); st.op = {}; st.ops = new Map(Object.entries(v.ops || {})); st.baza = i; st.det = new Set(v.det || []); st.nod = null; st.scoase.clear(); st.pasi = []; bara(); st.et = v.et || null; st.cul = v.cul || null; st.ascunse.clear(); LISTA.forEach(s => s.asc && st.ascunse.add(s.id)); if (v.fara) LISTA.forEach(s => v.fara(s) && st.ascunse.add(s.id)); if (!v.gr.includes('mg')) st.ascunse.add('canalis-centralis'); st.emi = v.emi || 'sd'; st.sel = null; st.iso = null; $('iso-bara').hidden = true; fisa();
+  const v = VEDERI[i][2]; st.vedere = i; st.gr = new Set(v.gr); st.op = {}; st.ops = new Map(Object.entries(v.ops || {})); st.baza = i; st.det = new Set(v.det || []); st.nod = null; st.scoase.clear(); st.pasi = []; bara(); st.et = v.et || null; st.etSec = !!v.etSec; st.cul = v.cul || null; st.ascunse.clear(); LISTA.forEach(s => s.asc && st.ascunse.add(s.id)); if (v.fara) LISTA.forEach(s => v.fara(s) && st.ascunse.add(s.id)); if (!v.gr.includes('mg')) st.ascunse.add('canalis-centralis'); st.emi = v.emi || 'sd'; st.sel = null; st.iso = null; $('iso-bara').hidden = true; fisa();
   for (const [k, o] of Object.entries(v.op || {})) (k === 'cx' ? CORTEX : [k]).forEach(g => st.op[g] = o);
   st.sec.ax = ''; st.repere = v.repere || null; if (v.sec) { st.sec.ax = v.sec[0]; st.sec.v[v.sec[0]] = v.sec[1]; st.sec.inv[v.sec[0]] = !!v.inv; st.sec.irm = true; $('c-irm').checked = true; } st.sec.et = v.et0 ?? true; $('c-et').checked = st.sec.et; if (v.iso) izoleaza(new Set(LISTA.filter(v.iso).map(s => s.id)), 'sistemul limbic');
   if (mobil.matches && !faraPanou) panou(null); vederi(); arbore(); sectiune();
-  if (v.sec && !v.dir) privesteSectiunea(); else incadreaza(LISTA.filter(s => (v.iso ? st.iso.has(s.id) : v.pe.includes(s.g)) && s.id !== v.sari), v.dir, v.z || 1);
+  if (v.sec && !v.dir) privesteSectiunea(); else incadreaza(LISTA.filter(s => (v.iso ? st.iso.has(s.id) : v.pe.call ? v.pe(s) : v.pe.includes(s.g)) && s.id !== v.sari), v.dir, v.z || 1);
 }
 
 /* ---------- surse ---------- */

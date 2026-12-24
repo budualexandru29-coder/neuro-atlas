@@ -19,9 +19,11 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+','-',s).strip('-')
 HYC={'U21':'#dba645','U45':'#c4862f','U47':'#c65c41','U19':'#d98f7d','U53':'#e3bd95','U31':'#cbb79d','U23':'#b39b7d','U29':'#3f8a83','U27':'#62a18b','U37':'#9bbf9c','U25':'#ab8593','U49':'#8a5c7b','U51':'#6d87ad','U9':'#94a9cc','HYc':'#de9472','TH':'#6fa9cf',
  # talamusul: o familie de culori pentru fiecare grup de nuclei
- 'AV':'#d8a94a','MDm':'#c9788f','MDl':'#d99aa8','MV(Re)':'#b0647c','VA':'#5f86b8','VAmc':'#4f72a0','VLa':'#7a9fcb','VLp':'#93b4d8','VPL':'#4f9c8f','L37':'#7dbcab','LD':'#a58cc4','LP':'#8f79b5','PuA':'#7b6aa8','PuM':'#9c86c9','PuL':'#b3a0d6','PuI':'#6d5c98','L-Sg':'#8a8f9f','LGN':'#d98a55','MGN':'#c46f4a','CM':'#b9b36a','Pf':'#a39c52','CeM':'#cfc98a','CL':'#8f8a4c'} # o familie de culori pe regiune: anterior calde, tuberal verzi, lateral mov, posterior albastre
+ 'AV':'#d8a94a','MDm':'#c9788f','MDl':'#d99aa8','MV(Re)':'#b0647c','VA':'#5f86b8','VAmc':'#4f72a0','VLa':'#7a9fcb','VLp':'#93b4d8','VPL':'#4f9c8f','L37':'#7dbcab','LD':'#a58cc4','LP':'#8f79b5','PuA':'#7b6aa8','PuM':'#9c86c9','PuL':'#b3a0d6','PuI':'#6d5c98','L-Sg':'#8a8f9f','LGN':'#d98a55','MGN':'#c46f4a','CM':'#b9b36a','Pf':'#a39c52','CeM':'#cfc98a','CL':'#8f8a4c',
+ # hipocampul: cornul lui Ammon in albastru-verde, girusul dintat auriu, complexul subicular roz
+ 'HP':'#6fbf95','237,238':'#5f93c4','239,240':'#58a6a6','241,242':'#8fc0a0','243,244':'#d9a441','235,236':'#c9788f','233,234':'#dba0ae','203':'#b0647c','212':'#e8dcc0','211':'#8f79b5','226':'#8a9bb0'} # o familie de culori pe regiune: anterior calde, tuberal verzi, lateral mov, posterior albastre
 def col(r,i,n):
-    if r['g'] in('hy','th') and r['key'] in HYC: return HYC[r['key']]
+    if r['g'] in('hy','th','hp') and r['key'] in HYC: return HYC[r['key']]
     if r['g']=='mw': # conventia didactica: senzorial (ascendent) albastru, motor (descendent) rosu, in nuante apropiate
         sen=re.search('gracilis|cuneatus|spinocerebell|lemniscus|spinoolivaris|posterolateralis',r['la'],re.I);h,s,l=((205,.72,.52) if sen else (355,.76,.5));h+=[-5,0,5][i%3];l+=[-.05,0,.05][i//3%3]
         c=colorsys.hls_to_rgb((h%360)/360,l,s);return '#%02x%02x%02x'%tuple(round(x*255) for x in c)
