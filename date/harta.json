@@ -1,0 +1,1095 @@
+{
+ "subiecte": [
+  {
+   "id": "histologie/neuron",
+   "disciplina": "histologie",
+   "titlu": "Neuronul: pericarion, dendrite, axon, corpi Nissl",
+   "sursa": "curs",
+   "structuri": [
+    "cortex"
+   ]
+  },
+  {
+   "id": "histologie/piramidal",
+   "disciplina": "histologie",
+   "titlu": "Neuronul piramidal, impregnație argentică",
+   "sursa": "curs",
+   "structuri": [
+    "cortex"
+   ]
+  },
+  {
+   "id": "histologie/glia",
+   "disciplina": "histologie",
+   "titlu": "Celulele gliale: astrocit, oligodendrocit, microglie, ependim",
+   "sursa": "curs",
+   "structuri": [
+    "substanța albă"
+   ]
+  },
+  {
+   "id": "histologie/medulara",
+   "disciplina": "histologie",
+   "titlu": "Măduva spinării, HE",
+   "sursa": "curs",
+   "structuri": [
+    "măduva spinării"
+   ]
+  },
+  {
+   "id": "histologie/cerebel",
+   "disciplina": "histologie",
+   "titlu": "Cortexul cerebelos: molecular, Purkinje, granular",
+   "sursa": "curs",
+   "structuri": [
+    "cerebel"
+   ]
+  },
+  {
+   "id": "histologie/ganglion-veg",
+   "disciplina": "histologie",
+   "titlu": "Ganglionul vegetativ",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "histologie/ganglion-spinal",
+   "disciplina": "histologie",
+   "titlu": "Ganglionul spinal",
+   "sursa": "completare",
+   "structuri": []
+  },
+  {
+   "id": "histologie/nerv",
+   "disciplina": "histologie",
+   "titlu": "Nervul periferic și teaca de mielină",
+   "sursa": "completare",
+   "structuri": [
+    "nervi"
+   ]
+  },
+  {
+   "id": "histologie/sinapsa-em",
+   "disciplina": "histologie",
+   "titlu": "Ultrastructura sinapsei, Gray 1 și 2",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "histologie/cortex",
+   "disciplina": "histologie",
+   "titlu": "Straturile neocortexului",
+   "sursa": "completare",
+   "structuri": [
+    "cortex"
+   ]
+  },
+  {
+   "id": "histologie/hipocamp",
+   "disciplina": "histologie",
+   "titlu": "Hipocampul",
+   "sursa": "completare",
+   "structuri": [
+    "hipocamp"
+   ]
+  },
+  {
+   "id": "histologie/retina",
+   "disciplina": "histologie",
+   "titlu": "Retina",
+   "sursa": "curs",
+   "structuri": [
+    "nerv optic"
+   ]
+  },
+  {
+   "id": "histologie/corti",
+   "disciplina": "histologie",
+   "titlu": "Organul Corti și epiteliul vestibular",
+   "sursa": "curs",
+   "structuri": [
+    "nerv vestibulocohlear"
+   ]
+  },
+  {
+   "id": "histologie/placa",
+   "disciplina": "histologie",
+   "titlu": "Placa motorie și mușchiul striat",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "histologie/bhe",
+   "disciplina": "histologie",
+   "titlu": "Bariera hematoencefalică și plexul coroid",
+   "sursa": "curs",
+   "structuri": [
+    "ventriculi"
+   ]
+  },
+  {
+   "id": "fiziologie/repaus",
+   "disciplina": "fiziologie",
+   "titlu": "Potențialul de repaus",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "fiziologie/pa",
+   "disciplina": "fiziologie",
+   "titlu": "Potențialul de acțiune și propagarea",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "fiziologie/fibre",
+   "disciplina": "fiziologie",
+   "titlu": "Clasificarea fibrelor și conducerea saltatorie",
+   "sursa": "curs",
+   "structuri": [
+    "nervi"
+   ]
+  },
+  {
+   "id": "fiziologie/transport",
+   "disciplina": "fiziologie",
+   "titlu": "Transportul axonal",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "fiziologie/electrotonic",
+   "disciplina": "fiziologie",
+   "titlu": "Conducerea electrotonică",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "fiziologie/integrare",
+   "disciplina": "fiziologie",
+   "titlu": "Potențiale postsinaptice și integrare sinaptică",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "fiziologie/sinapsa",
+   "disciplina": "fiziologie",
+   "titlu": "Etapele transmisiei sinaptice",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "fiziologie/toxine",
+   "disciplina": "fiziologie",
+   "titlu": "Toxina botulinică și toxina tetanică",
+   "sursa": "curs",
+   "structuri": [
+    "măduva spinării"
+   ]
+  },
+  {
+   "id": "fiziologie/glutamat",
+   "disciplina": "fiziologie",
+   "titlu": "Glutamatul și receptorii AMPA, NMDA",
+   "sursa": "curs",
+   "structuri": [
+    "cortex"
+   ]
+  },
+  {
+   "id": "fiziologie/ltp",
+   "disciplina": "fiziologie",
+   "titlu": "Plasticitatea și potențarea pe termen lung",
+   "sursa": "curs",
+   "structuri": [
+    "hipocamp"
+   ]
+  },
+  {
+   "id": "fiziologie/gaba",
+   "disciplina": "fiziologie",
+   "titlu": "GABA și formele de inhibiție",
+   "sursa": "curs",
+   "structuri": [
+    "cortex"
+   ]
+  },
+  {
+   "id": "fiziologie/lcr",
+   "disciplina": "fiziologie",
+   "titlu": "LCR, ventriculi și circulația glimfatică",
+   "sursa": "curs",
+   "structuri": [
+    "ventriculi"
+   ]
+  },
+  {
+   "id": "fiziologie/bhe",
+   "disciplina": "fiziologie",
+   "titlu": "Bariera hematoencefalică și organele circumventriculare",
+   "sursa": "curs",
+   "structuri": [
+    "hipotalamus"
+   ]
+  },
+  {
+   "id": "fiziologie/pic",
+   "disciplina": "fiziologie",
+   "titlu": "Presiunea intracraniană și de perfuzie",
+   "sursa": "curs",
+   "structuri": [
+    "ventriculi"
+   ]
+  },
+  {
+   "id": "fiziologie/fsc",
+   "disciplina": "fiziologie",
+   "titlu": "Fluxul sanguin cerebral și autoreglarea",
+   "sursa": "curs",
+   "structuri": [
+    "artere cerebrale"
+   ]
+  },
+  {
+   "id": "fiziologie/percepție",
+   "disciplina": "fiziologie",
+   "titlu": "Construcția percepției vizuale",
+   "sursa": "curs",
+   "structuri": [
+    "cortex occipital"
+   ]
+  },
+  {
+   "id": "fiziologie/ochi",
+   "disciplina": "fiziologie",
+   "titlu": "Optica ochiului și mușchii oculari",
+   "sursa": "curs",
+   "structuri": [
+    "nervi oculomotori"
+   ]
+  },
+  {
+   "id": "fiziologie/fototransducție",
+   "disciplina": "fiziologie",
+   "titlu": "Fototransducția",
+   "sursa": "curs",
+   "structuri": [
+    "nerv optic"
+   ]
+  },
+  {
+   "id": "fiziologie/camp-receptor",
+   "disciplina": "fiziologie",
+   "titlu": "Căile ON/OFF și câmpurile receptoare",
+   "sursa": "curs",
+   "structuri": [
+    "nerv optic"
+   ]
+  },
+  {
+   "id": "fiziologie/cai-vizuale",
+   "disciplina": "fiziologie",
+   "titlu": "Căile vizuale și defectele de câmp",
+   "sursa": "curs",
+   "structuri": [
+    "chiasma",
+    "corp geniculat lateral",
+    "cortex occipital"
+   ]
+  },
+  {
+   "id": "fiziologie/pupilar",
+   "disciplina": "fiziologie",
+   "titlu": "Reflexul pupilar",
+   "sursa": "curs",
+   "structuri": [
+    "mezencefal"
+   ]
+  },
+  {
+   "id": "fiziologie/v1",
+   "disciplina": "fiziologie",
+   "titlu": "Cortexul vizual, căile dorsală și ventrală, culoarea",
+   "sursa": "curs",
+   "structuri": [
+    "cortex occipital"
+   ]
+  },
+  {
+   "id": "fiziologie/auz",
+   "disciplina": "fiziologie",
+   "titlu": "Sunetul, urechea medie și cohleea",
+   "sursa": "curs",
+   "structuri": [
+    "nerv vestibulocohlear"
+   ]
+  },
+  {
+   "id": "fiziologie/transducție-auz",
+   "disciplina": "fiziologie",
+   "titlu": "Transducția auditivă și amplificatorul cohlear",
+   "sursa": "curs",
+   "structuri": [
+    "nerv vestibulocohlear"
+   ]
+  },
+  {
+   "id": "fiziologie/vestibular",
+   "disciplina": "fiziologie",
+   "titlu": "Analizatorul vestibular",
+   "sursa": "curs",
+   "structuri": [
+    "nerv vestibulocohlear"
+   ]
+  },
+  {
+   "id": "fiziologie/nociceptie",
+   "disciplina": "fiziologie",
+   "titlu": "Nociceptorii și mediatorii durerii",
+   "sursa": "curs",
+   "structuri": [
+    "nervi"
+   ]
+  },
+  {
+   "id": "fiziologie/cai-durere",
+   "disciplina": "fiziologie",
+   "titlu": "Căile durerii și teoria porții",
+   "sursa": "curs",
+   "structuri": [
+    "măduva spinării",
+    "talamus"
+   ]
+  },
+  {
+   "id": "fiziologie/analgezie",
+   "disciplina": "fiziologie",
+   "titlu": "Sistemul descendent de analgezie",
+   "sursa": "curs",
+   "structuri": [
+    "substanța cenușie periacveductală"
+   ]
+  },
+  {
+   "id": "fiziologie/durere-viscerala",
+   "disciplina": "fiziologie",
+   "titlu": "Durerea viscerală și zonele Head",
+   "sursa": "curs",
+   "structuri": [
+    "măduva spinării"
+   ]
+  },
+  {
+   "id": "fiziologie/reflexe",
+   "disciplina": "fiziologie",
+   "titlu": "Reflexele spinale și fusul neuromuscular",
+   "sursa": "completare",
+   "structuri": [
+    "măduva spinării"
+   ]
+  },
+  {
+   "id": "fiziologie/motor",
+   "disciplina": "fiziologie",
+   "titlu": "Cortexul motor și căile descendente",
+   "sursa": "completare",
+   "structuri": [
+    "cortex motor",
+    "capsula internă"
+   ]
+  },
+  {
+   "id": "fiziologie/nuclei-bazali",
+   "disciplina": "fiziologie",
+   "titlu": "Nucleii bazali",
+   "sursa": "completare",
+   "structuri": [
+    "striat",
+    "pallidum",
+    "substanța neagră",
+    "nucleu subtalamic"
+   ]
+  },
+  {
+   "id": "fiziologie/cerebel",
+   "disciplina": "fiziologie",
+   "titlu": "Cerebelul",
+   "sursa": "completare",
+   "structuri": [
+    "cerebel"
+   ]
+  },
+  {
+   "id": "fiziologie/hipotalamus",
+   "disciplina": "fiziologie",
+   "titlu": "Hipotalamusul și sistemul autonom",
+   "sursa": "completare",
+   "structuri": [
+    "hipotalamus"
+   ]
+  },
+  {
+   "id": "fiziologie/somn",
+   "disciplina": "fiziologie",
+   "titlu": "Somnul, veghea și EEG",
+   "sursa": "curs",
+   "structuri": [
+    "hipotalamus",
+    "trunchi cerebral"
+   ]
+  },
+  {
+   "id": "fiziologie/memorie",
+   "disciplina": "fiziologie",
+   "titlu": "Memoria și limbajul",
+   "sursa": "completare",
+   "structuri": [
+    "hipocamp",
+    "cortex"
+   ]
+  },
+  {
+   "id": "fiziologie/somatosenzorial",
+   "disciplina": "fiziologie",
+   "titlu": "Sensibilitatea tactilă și proprioceptivă",
+   "sursa": "completare",
+   "structuri": [
+    "talamus",
+    "cortex senzitiv"
+   ]
+  },
+  {
+   "id": "fiziologie/gust-miros",
+   "disciplina": "fiziologie",
+   "titlu": "Gustul și mirosul",
+   "sursa": "completare",
+   "structuri": [
+    "bulb olfactiv"
+   ]
+  },
+  {
+   "id": "farmacologie/colinergic",
+   "disciplina": "farmacologie",
+   "titlu": "Transmisia colinergică",
+   "sursa": "curs",
+   "structuri": [
+    "nucleu bazal Meynert"
+   ]
+  },
+  {
+   "id": "farmacologie/adrenergic",
+   "disciplina": "farmacologie",
+   "titlu": "Transmisia adrenergică",
+   "sursa": "curs",
+   "structuri": [
+    "locus coeruleus"
+   ]
+  },
+  {
+   "id": "farmacologie/dopaminergic",
+   "disciplina": "farmacologie",
+   "titlu": "Transmisia dopaminergică",
+   "sursa": "curs",
+   "structuri": [
+    "substanța neagră"
+   ]
+  },
+  {
+   "id": "farmacologie/serotoninergic",
+   "disciplina": "farmacologie",
+   "titlu": "Transmisia serotoninergică",
+   "sursa": "curs",
+   "structuri": [
+    "nucleii rafeului"
+   ]
+  },
+  {
+   "id": "farmacologie/gabaergic",
+   "disciplina": "farmacologie",
+   "titlu": "Transmisia GABA-ergică",
+   "sursa": "curs",
+   "structuri": [
+    "cortex"
+   ]
+  },
+  {
+   "id": "farmacologie/anestezice-locale",
+   "disciplina": "farmacologie",
+   "titlu": "Anestezicele locale",
+   "sursa": "curs",
+   "structuri": [
+    "nervi"
+   ]
+  },
+  {
+   "id": "farmacologie/anestezice-generale",
+   "disciplina": "farmacologie",
+   "titlu": "Anestezicele generale",
+   "sursa": "curs",
+   "structuri": [
+    "talamus",
+    "cortex"
+   ]
+  },
+  {
+   "id": "farmacologie/antiepileptice",
+   "disciplina": "farmacologie",
+   "titlu": "Antiepilepticele",
+   "sursa": "curs",
+   "structuri": [
+    "cortex",
+    "talamus"
+   ]
+  },
+  {
+   "id": "farmacologie/antiparkinsoniene",
+   "disciplina": "farmacologie",
+   "titlu": "Antiparkinsonienele",
+   "sursa": "curs",
+   "structuri": [
+    "striat",
+    "substanța neagră"
+   ]
+  },
+  {
+   "id": "farmacologie/antialzheimer",
+   "disciplina": "farmacologie",
+   "titlu": "Medicația bolii Alzheimer",
+   "sursa": "curs",
+   "structuri": [
+    "nucleu bazal Meynert",
+    "hipocamp"
+   ]
+  },
+  {
+   "id": "farmacologie/antipsihotice",
+   "disciplina": "farmacologie",
+   "titlu": "Antipsihoticele",
+   "sursa": "curs",
+   "structuri": [
+    "striat",
+    "sistem limbic"
+   ]
+  },
+  {
+   "id": "farmacologie/antidepresive",
+   "disciplina": "farmacologie",
+   "titlu": "Antidepresivele",
+   "sursa": "curs",
+   "structuri": [
+    "nucleii rafeului",
+    "locus coeruleus"
+   ]
+  },
+  {
+   "id": "farmacologie/barbiturice",
+   "disciplina": "farmacologie",
+   "titlu": "Barbituricele",
+   "sursa": "curs",
+   "structuri": [
+    "trunchi cerebral"
+   ]
+  },
+  {
+   "id": "farmacologie/benzodiazepine",
+   "disciplina": "farmacologie",
+   "titlu": "Benzodiazepinele și compușii Z",
+   "sursa": "curs",
+   "structuri": [
+    "sistem limbic"
+   ]
+  },
+  {
+   "id": "farmacologie/excitante",
+   "disciplina": "farmacologie",
+   "titlu": "Excitantele centrale și nootropele",
+   "sursa": "curs",
+   "structuri": [
+    "cortex"
+   ]
+  },
+  {
+   "id": "farmacologie/opioide",
+   "disciplina": "farmacologie",
+   "titlu": "Analgezicele opioide",
+   "sursa": "curs",
+   "structuri": [
+    "substanța cenușie periacveductală"
+   ]
+  },
+  {
+   "id": "farmacologie/miorelaxante",
+   "disciplina": "farmacologie",
+   "titlu": "Miorelaxantele",
+   "sursa": "curs",
+   "structuri": [
+    "măduva spinării"
+   ]
+  },
+  {
+   "id": "morfopatologie/infarct",
+   "disciplina": "morfopatologie",
+   "titlu": "Hipoxia, ischemia și infarctul cerebral",
+   "sursa": "tematica",
+   "structuri": [
+    "artere cerebrale"
+   ]
+  },
+  {
+   "id": "morfopatologie/hemoragie",
+   "disciplina": "morfopatologie",
+   "titlu": "Hemoragia intracraniană",
+   "sursa": "tematica",
+   "structuri": [
+    "artere cerebrale"
+   ]
+  },
+  {
+   "id": "morfopatologie/trauma",
+   "disciplina": "morfopatologie",
+   "titlu": "Leziunile vasculare traumatice",
+   "sursa": "tematica",
+   "structuri": [
+    "meninge"
+   ]
+  },
+  {
+   "id": "morfopatologie/edem",
+   "disciplina": "morfopatologie",
+   "titlu": "Edemul, hernierea și hidrocefalia",
+   "sursa": "tematica",
+   "structuri": [
+    "ventriculi"
+   ]
+  },
+  {
+   "id": "morfopatologie/infectii",
+   "disciplina": "morfopatologie",
+   "titlu": "Infecțiile sistemului nervos",
+   "sursa": "tematica",
+   "structuri": [
+    "meninge"
+   ]
+  },
+  {
+   "id": "morfopatologie/sm",
+   "disciplina": "morfopatologie",
+   "titlu": "Scleroza multiplă",
+   "sursa": "tematica",
+   "structuri": [
+    "substanța albă"
+   ]
+  },
+  {
+   "id": "morfopatologie/tumori",
+   "disciplina": "morfopatologie",
+   "titlu": "Tumorile SNC și glioblastomul",
+   "sursa": "tematica",
+   "structuri": [
+    "emisfere"
+   ]
+  },
+  {
+   "id": "morfopatologie/malformatii",
+   "disciplina": "morfopatologie",
+   "titlu": "Malformațiile congenitale",
+   "sursa": "curs",
+   "structuri": [
+    "tub neural"
+   ]
+  },
+  {
+   "id": "morfopatologie/neurodegenerare",
+   "disciplina": "morfopatologie",
+   "titlu": "Alzheimer și Parkinson: leziuni",
+   "sursa": "completare",
+   "structuri": [
+    "cortex",
+    "substanța neagră"
+   ]
+  },
+  {
+   "id": "morfopatologie/os-metabolic",
+   "disciplina": "morfopatologie",
+   "titlu": "Osteoporoza, rahitismul, hiperparatiroidismul",
+   "sursa": "tematica",
+   "structuri": []
+  },
+  {
+   "id": "morfopatologie/osteomielita",
+   "disciplina": "morfopatologie",
+   "titlu": "Osteomielita",
+   "sursa": "tematica",
+   "structuri": []
+  },
+  {
+   "id": "morfopatologie/os-tumori",
+   "disciplina": "morfopatologie",
+   "titlu": "Tumorile osoase",
+   "sursa": "tematica",
+   "structuri": []
+  },
+  {
+   "id": "morfopatologie/guta",
+   "disciplina": "morfopatologie",
+   "titlu": "Guta",
+   "sursa": "tematica",
+   "structuri": []
+  },
+  {
+   "id": "morfopatologie/paget",
+   "disciplina": "morfopatologie",
+   "titlu": "Boala Paget a osului",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "morfopatologie/mielom",
+   "disciplina": "morfopatologie",
+   "titlu": "Mielomul multiplu",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "fiziopatologie/semne",
+   "disciplina": "fiziopatologie",
+   "titlu": "Mecanismele semnelor și simptomelor neurologice",
+   "sursa": "tematica",
+   "structuri": [
+    "cortex motor",
+    "capsula internă"
+   ]
+  },
+  {
+   "id": "fiziopatologie/durere",
+   "disciplina": "fiziopatologie",
+   "titlu": "Fiziopatologia durerii",
+   "sursa": "tematica",
+   "structuri": [
+    "talamus"
+   ]
+  },
+  {
+   "id": "fiziopatologie/circulatie",
+   "disciplina": "fiziopatologie",
+   "titlu": "Tulburările circulației sanguine și ale LCR",
+   "sursa": "tematica",
+   "structuri": [
+    "ventriculi"
+   ]
+  },
+  {
+   "id": "fiziopatologie/analizatori",
+   "disciplina": "fiziopatologie",
+   "titlu": "Fiziopatologia analizatorilor",
+   "sursa": "tematica",
+   "structuri": [
+    "nerv optic",
+    "nerv vestibulocohlear"
+   ]
+  },
+  {
+   "id": "fiziopatologie/snp",
+   "disciplina": "fiziopatologie",
+   "titlu": "Fiziopatologia sistemului nervos periferic",
+   "sursa": "tematica",
+   "structuri": [
+    "nervi"
+   ]
+  },
+  {
+   "id": "fiziopatologie/miastenia",
+   "disciplina": "fiziopatologie",
+   "titlu": "Miastenia gravis",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "fiziopatologie/duchenne",
+   "disciplina": "fiziopatologie",
+   "titlu": "Distrofia musculară Duchenne",
+   "sursa": "curs",
+   "structuri": []
+  },
+  {
+   "id": "fiziopatologie/osteoarticular",
+   "disciplina": "fiziopatologie",
+   "titlu": "Fiziopatologia osteoarticulară",
+   "sursa": "tematica",
+   "structuri": []
+  },
+  {
+   "id": "fiziopatologie/avc",
+   "disciplina": "fiziopatologie",
+   "titlu": "Accidentul vascular cerebral ischemic",
+   "sursa": "curs",
+   "structuri": [
+    "artere cerebrale"
+   ]
+  },
+  {
+   "id": "fiziopatologie/avc-h",
+   "disciplina": "fiziopatologie",
+   "titlu": "Accidentul vascular cerebral hemoragic",
+   "sursa": "curs",
+   "structuri": [
+    "artere cerebrale"
+   ]
+  },
+  {
+   "id": "fiziopatologie/hic",
+   "disciplina": "fiziopatologie",
+   "titlu": "Hipertensiunea intracraniană",
+   "sursa": "curs",
+   "structuri": [
+    "ventriculi"
+   ]
+  },
+  {
+   "id": "fiziopatologie/hidrocefalie",
+   "disciplina": "fiziopatologie",
+   "titlu": "Hidrocefalia congenitală",
+   "sursa": "curs",
+   "structuri": [
+    "ventriculi"
+   ]
+  },
+  {
+   "id": "fiziopatologie/tumori",
+   "disciplina": "fiziopatologie",
+   "titlu": "Tumorile cerebrale cu HIC",
+   "sursa": "curs",
+   "structuri": [
+    "emisfere"
+   ]
+  },
+  {
+   "id": "fiziopatologie/parkinson",
+   "disciplina": "fiziopatologie",
+   "titlu": "Mecanismul bolii Parkinson",
+   "sursa": "curs",
+   "structuri": [
+    "striat",
+    "substanța neagră"
+   ]
+  },
+  {
+   "id": "fiziopatologie/epilepsie",
+   "disciplina": "fiziopatologie",
+   "titlu": "Mecanismul epilepsiei",
+   "sursa": "curs",
+   "structuri": [
+    "cortex",
+    "talamus"
+   ]
+  },
+  {
+   "id": "fiziopatologie/excitotoxicitate",
+   "disciplina": "fiziopatologie",
+   "titlu": "Excitotoxicitatea",
+   "sursa": "curs",
+   "structuri": [
+    "cortex"
+   ]
+  }
+ ],
+ "lanturi": [
+  {
+   "tema": "Parkinson",
+   "lant": [
+    "fiziologie/nuclei-bazali",
+    "morfopatologie/neurodegenerare",
+    "fiziopatologie/parkinson",
+    "farmacologie/antiparkinsoniene"
+   ]
+  },
+  {
+   "tema": "AVC ischemic",
+   "lant": [
+    "fiziologie/fsc",
+    "fiziopatologie/avc",
+    "fiziopatologie/excitotoxicitate",
+    "morfopatologie/infarct"
+   ]
+  },
+  {
+   "tema": "Miastenia gravis",
+   "lant": [
+    "histologie/placa",
+    "fiziologie/sinapsa",
+    "fiziopatologie/miastenia",
+    "farmacologie/colinergic"
+   ]
+  },
+  {
+   "tema": "Epilepsie",
+   "lant": [
+    "fiziologie/gaba",
+    "fiziopatologie/epilepsie",
+    "farmacologie/antiepileptice"
+   ]
+  },
+  {
+   "tema": "Alzheimer",
+   "lant": [
+    "histologie/hipocamp",
+    "fiziologie/memorie",
+    "morfopatologie/neurodegenerare",
+    "farmacologie/antialzheimer"
+   ]
+  },
+  {
+   "tema": "Durere",
+   "lant": [
+    "fiziologie/nociceptie",
+    "fiziologie/cai-durere",
+    "fiziopatologie/durere",
+    "farmacologie/opioide"
+   ]
+  },
+  {
+   "tema": "Hipertensiune intracraniană",
+   "lant": [
+    "histologie/bhe",
+    "fiziologie/pic",
+    "morfopatologie/edem",
+    "fiziopatologie/hic"
+   ]
+  },
+  {
+   "tema": "Demielinizare",
+   "lant": [
+    "histologie/nerv",
+    "fiziologie/fibre",
+    "morfopatologie/sm"
+   ]
+  },
+  {
+   "tema": "Bloc de conducere",
+   "lant": [
+    "fiziologie/pa",
+    "farmacologie/anestezice-locale"
+   ]
+  },
+  {
+   "tema": "Vedere",
+   "lant": [
+    "histologie/retina",
+    "fiziologie/ochi",
+    "fiziologie/fototransducție",
+    "fiziologie/camp-receptor",
+    "fiziologie/cai-vizuale",
+    "fiziologie/v1",
+    "fiziologie/percepție",
+    "fiziopatologie/analizatori"
+   ]
+  },
+  {
+   "tema": "Auz și echilibru",
+   "lant": [
+    "histologie/corti",
+    "fiziologie/auz",
+    "fiziologie/transducție-auz",
+    "fiziologie/vestibular",
+    "fiziopatologie/analizatori"
+   ]
+  },
+  {
+   "tema": "Comanda motorie",
+   "lant": [
+    "histologie/piramidal",
+    "fiziologie/motor",
+    "histologie/medulara",
+    "fiziologie/reflexe",
+    "fiziopatologie/semne",
+    "farmacologie/miorelaxante"
+   ]
+  },
+  {
+   "tema": "Coordonare",
+   "lant": [
+    "histologie/cerebel",
+    "fiziologie/cerebel",
+    "fiziologie/vestibular"
+   ]
+  },
+  {
+   "tema": "Psihoză și dopamină",
+   "lant": [
+    "farmacologie/dopaminergic",
+    "farmacologie/antipsihotice",
+    "fiziologie/nuclei-bazali"
+   ]
+  },
+  {
+   "tema": "Depresie",
+   "lant": [
+    "farmacologie/serotoninergic",
+    "farmacologie/adrenergic",
+    "farmacologie/antidepresive"
+   ]
+  },
+  {
+   "tema": "Somn",
+   "lant": [
+    "fiziologie/hipotalamus",
+    "fiziologie/somn",
+    "farmacologie/gabaergic",
+    "farmacologie/benzodiazepine",
+    "farmacologie/barbiturice"
+   ]
+  },
+  {
+   "tema": "Hemoragie",
+   "lant": [
+    "morfopatologie/hemoragie",
+    "fiziopatologie/avc-h",
+    "morfopatologie/edem",
+    "fiziopatologie/hic"
+   ]
+  },
+  {
+   "tema": "Tumori",
+   "lant": [
+    "histologie/glia",
+    "morfopatologie/tumori",
+    "fiziopatologie/tumori",
+    "fiziopatologie/hic"
+   ]
+  },
+  {
+   "tema": "Infecții și LCR",
+   "lant": [
+    "histologie/bhe",
+    "fiziologie/lcr",
+    "morfopatologie/infectii",
+    "fiziopatologie/circulatie"
+   ]
+  },
+  {
+   "tema": "Malformații",
+   "lant": [
+    "morfopatologie/malformatii",
+    "fiziopatologie/hidrocefalie"
+   ]
+  },
+  {
+   "tema": "Neuropatie",
+   "lant": [
+    "histologie/nerv",
+    "fiziologie/fibre",
+    "fiziopatologie/snp",
+    "fiziopatologie/durere"
+   ]
+  },
+  {
+   "tema": "Os și articulație",
+   "lant": [
+    "morfopatologie/os-metabolic",
+    "morfopatologie/paget",
+    "morfopatologie/os-tumori",
+    "fiziopatologie/osteoarticular"
+   ]
+  }
+ ]
+}

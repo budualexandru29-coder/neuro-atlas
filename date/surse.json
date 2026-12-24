@@ -1,0 +1,726 @@
+{
+ "henley-bg": {
+  "titlu": "Foundations of Neuroscience, cap. Basal Ganglia",
+  "autor": "Casey Henley",
+  "url": "https://openbooks.lib.msu.edu/neuroscience/chapter/basal-ganglia",
+  "citit": true
+ },
+ "sp-pd": {
+  "titlu": "Parkinson Disease, StatPearls",
+  "url": "https://www.statpearls.com/articlelibrary/viewarticle/26674",
+  "citit": true
+ },
+ "msd-mg": {
+  "titlu": "Myasthenia Gravis, MSD Manual Professional",
+  "autor": "Andrew M. Feldman",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/myasthenia-gravis",
+  "citit": true
+ },
+ "sp-mor": {
+  "titlu": "Receptorul opioid mu, StatPearls",
+  "url": "https://www.statpearls.com/point-of-care/25311",
+  "citit": true
+ },
+ "gtopdb": {
+  "titlu": "IUPHAR/BPS Guide to Pharmacology, versiunea 2026.4",
+  "url": "https://www.guidetopharmacology.org/",
+  "citit": true
+ },
+ "c-nf1": {
+  "titlu": "Neurofiziologie, cursul 1, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-nf6": {
+  "titlu": "Neurofiziologie, cursul 6, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-fp1": {
+  "titlu": "Fiziopatologie, LP 1, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-nt": {
+  "titlu": "Farmacologia neurotransmisiilor, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-apk": {
+  "titlu": "Tratamentul bolilor neurodegenerative, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-lp2": {
+  "titlu": "Farmacologie, LP 2, material suport, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-lp5": {
+  "titlu": "Farmacologie, LP 5, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-nf2": {
+  "titlu": "Neurofiziologie, cursul 2, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-nf3": {
+  "titlu": "Neurofiziologie, cursul 3, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-fp2": {
+  "titlu": "Fiziopatologie, LP 2, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-fp3": {
+  "titlu": "Fiziopatologie, LP 3, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "hh52": {
+  "titlu": "Hodgkin & Huxley 1952, J Physiol 117:500-544",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/12991237/",
+  "citit": false,
+  "nota": "ecuațiile sunt folosite în simulare; articolul nu a fost încă recitit integral"
+ },
+ "n-pa": {
+  "titlu": "Neuroscience Online, UTHealth: Resting Potentials and Action Potentials",
+  "url": "https://nba.uth.tmc.edu/neuroscience/m/s1/chapter01.html",
+  "citit": true
+ },
+ "n-prop": {
+  "titlu": "Neuroscience Online, UTHealth: Propagation of the Action Potential",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s1/chapter03.html",
+  "citit": true
+ },
+ "n-jnm": {
+  "titlu": "Neuroscience Online, UTHealth: Skeletal Neuromuscular Junction",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s1/chapter04.html",
+  "citit": true
+ },
+ "n-snc": {
+  "titlu": "Neuroscience Online, UTHealth: Synaptic Transmission in the CNS",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s1/chapter06.html",
+  "citit": true
+ },
+ "n-plast": {
+  "titlu": "Neuroscience Online, UTHealth: Synaptic Plasticity",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s1/chapter07.html",
+  "citit": true
+ },
+ "n-cel": {
+  "titlu": "Neuroscience Online, UTHealth: Organization of Cell Types",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s1/chapter08.html",
+  "citit": true
+ },
+ "n-trans": {
+  "titlu": "Neuroscience Online, UTHealth: Transport and Secretion",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s1/chapter10.html",
+  "citit": true
+ },
+ "n-ach": {
+  "titlu": "Neuroscience Online, UTHealth: Acetylcholine Neurotransmission",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s1/chapter11.html",
+  "citit": true
+ },
+ "n-amine": {
+  "titlu": "Neuroscience Online, UTHealth: Biogenic Amine Neurotransmitters",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s1/chapter12.html",
+  "citit": true
+ },
+ "n-aa": {
+  "titlu": "Neuroscience Online, UTHealth: Amino Acid Neurotransmitters",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s1/chapter13.html",
+  "citit": true
+ },
+ "n-dur1": {
+  "titlu": "Neuroscience Online, UTHealth: Pain Principles",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s2/chapter06.html",
+  "citit": true
+ },
+ "n-dur2": {
+  "titlu": "Neuroscience Online, UTHealth: Pain Tracts and Sources",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s2/chapter07.html",
+  "citit": true
+ },
+ "n-dur3": {
+  "titlu": "Neuroscience Online, UTHealth: Pain Modulation and Mechanisms",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s2/chapter08.html",
+  "citit": true
+ },
+ "n-miros": {
+  "titlu": "Neuroscience Online, UTHealth: Chemical Senses",
+  "url": "https://nba.uth.tmc.edu/neuroscience/m/s2/chapter09.html",
+  "citit": true
+ },
+ "n-vest": {
+  "titlu": "Neuroscience Online, UTHealth: Vestibular System",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s2/chapter10.html",
+  "citit": true
+ },
+ "n-auz": {
+  "titlu": "Neuroscience Online, UTHealth: Auditory System",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s2/chapter12.html",
+  "citit": true
+ },
+ "n-ochi": {
+  "titlu": "Neuroscience Online, UTHealth: Visual Processing: Eye and Retina",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s2/chapter14.html",
+  "citit": true
+ },
+ "n-vaz": {
+  "titlu": "Neuroscience Online, UTHealth: Visual Processing: Cortical Pathways",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s2/chapter15.html",
+  "citit": true
+ },
+ "n-refl": {
+  "titlu": "Neuroscience Online, UTHealth: Spinal Reflexes",
+  "url": "https://nba.uth.tmc.edu/neuroscience/m/s3/chapter02.html",
+  "citit": true
+ },
+ "n-cer": {
+  "titlu": "Neuroscience Online, UTHealth: Cerebellum",
+  "url": "https://nba.uth.tmc.edu/neuroscience/m/s3/chapter05.html",
+  "citit": true
+ },
+ "n-pup": {
+  "titlu": "Neuroscience Online, UTHealth: Ocular Motor System",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s3/chapter07.html",
+  "citit": true
+ },
+ "n-hipot": {
+  "titlu": "Neuroscience Online, UTHealth: Hypothalamus",
+  "url": "https://nba.uth.tmc.edu/neuroscience/m/s4/chapter01.html",
+  "citit": true
+ },
+ "n-sna": {
+  "titlu": "Neuroscience Online, UTHealth: Central Control of the Autonomic Nervous System",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s4/chapter03.html",
+  "citit": true
+ },
+ "n-hipo": {
+  "titlu": "Neuroscience Online, UTHealth: Limbic System: Hippocampus",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s4/chapter05.html",
+  "citit": true
+ },
+ "n-mem": {
+  "titlu": "Neuroscience Online, UTHealth: Learning and Memory",
+  "url": "https://nba.uth.tmc.edu/neuroscience/m/s4/chapter07.html",
+  "citit": true
+ },
+ "n-limb": {
+  "titlu": "Neuroscience Online, UTHealth: Higher Cortical Functions: Language",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s4/chapter08.html",
+  "citit": true
+ },
+ "n-bhe": {
+  "titlu": "Neuroscience Online, UTHealth: Blood Brain Barrier and Cerebral Metabolism",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s4/chapter11.html",
+  "citit": true
+ },
+ "n-moarte": {
+  "titlu": "Neuroscience Online, UTHealth: Neurotransmitter and Cell Death",
+  "url": "https://nba.uth.tmc.edu/neuroscience/s4/chapter12.html",
+  "citit": true
+ },
+ "h-spin": {
+  "titlu": "Foundations of Neuroscience: Spinal Control of Movement",
+  "url": "https://openbooks.lib.msu.edu/neuroscience/chapter/spinal-control-of-movement/",
+  "citit": true,
+  "autor": "Casey Henley"
+ },
+ "h-exec": {
+  "titlu": "Foundations of Neuroscience: Execution of Movement",
+  "url": "https://openbooks.lib.msu.edu/neuroscience/chapter/execution-of-movement/",
+  "citit": true,
+  "autor": "Casey Henley"
+ },
+ "h-tact": {
+  "titlu": "Foundations of Neuroscience: Touch: Central Processing",
+  "url": "https://openbooks.lib.msu.edu/neuroscience/chapter/touch-central-processing/",
+  "citit": true,
+  "autor": "Casey Henley"
+ },
+ "h-piele": {
+  "titlu": "Foundations of Neuroscience: Touch: The Skin",
+  "url": "https://openbooks.lib.msu.edu/neuroscience/chapter/touch-the-skin/",
+  "citit": true,
+  "autor": "Casey Henley"
+ },
+ "h-gust": {
+  "titlu": "Foundations of Neuroscience: Taste",
+  "url": "https://openbooks.lib.msu.edu/neuroscience/chapter/taste/",
+  "citit": true,
+  "autor": "Casey Henley"
+ },
+ "h-dur": {
+  "titlu": "Foundations of Neuroscience: Pain, Temperature, and Itch",
+  "url": "https://openbooks.lib.msu.edu/neuroscience/chapter/pain/",
+  "citit": true,
+  "autor": "Casey Henley"
+ },
+ "i-somn": {
+  "titlu": "Introduction to Neuroscience: Sleep and EEG",
+  "url": "https://openbooks.lib.msu.edu/introneuroscience1/chapter/sleep-and-eeg/",
+  "citit": true
+ },
+ "i-mem": {
+  "titlu": "Introduction to Neuroscience: Memory Systems",
+  "url": "https://openbooks.lib.msu.edu/introneuroscience1/chapter/memory-systems/",
+  "citit": true
+ },
+ "os-somn": {
+  "titlu": "OpenStax, Introduction to Behavioral Neuroscience, 15.3",
+  "url": "https://openstax.org/books/introduction-behavioral-neuroscience/pages/15-3-regulation-of-sleep",
+  "citit": true
+ },
+ "m-sm": {
+  "titlu": "MSD Manual Professional: Multiple Sclerosis",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/demyelinating-disorders/multiple-sclerosis-ms",
+  "citit": true
+ },
+ "m-men": {
+  "titlu": "MSD Manual Professional: Acute Bacterial Meningitis",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/meningitis/acute-bacterial-meningitis",
+  "citit": true
+ },
+ "m-menv": {
+  "titlu": "MSD Manual Professional: Viral Meningitis",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/meningitis/viral-meningitis",
+  "citit": true
+ },
+ "m-osteom": {
+  "titlu": "MSD Manual Professional: Osteomyelitis",
+  "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/infections-of-joints-and-bones/osteomyelitis",
+  "citit": true
+ },
+ "m-guta": {
+  "titlu": "MSD Manual Professional: Gout",
+  "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/crystal-induced-arthritides/gout",
+  "citit": true
+ },
+ "m-osteop": {
+  "titlu": "MSD Manual Professional: Osteoporosis",
+  "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/osteoporosis/osteoporosis",
+  "citit": true
+ },
+ "m-vitd": {
+  "titlu": "MSD Manual Professional: Vitamin D Deficiency",
+  "url": "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-d-deficiency-and-dependency",
+  "citit": true
+ },
+ "m-tcc": {
+  "titlu": "MSD Manual Professional: Traumatic Brain Injury",
+  "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+  "citit": true
+ },
+ "m-ost": {
+  "titlu": "MSD Manual Professional: Primary Malignant Bone Tumors",
+  "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/tumors-of-bones-and-joints/primary-malignant-bone-tumors",
+  "citit": true
+ },
+ "m-slab": {
+  "titlu": "MSD Manual Professional: Weakness",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/symptoms-of-neurologic-disorders/weakness",
+  "citit": true
+ },
+ "m-snp": {
+  "titlu": "MSD Manual Professional: Overview of Peripheral Nervous System Disorders",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/overview-of-peripheral-nervous-system-disorders",
+  "citit": true
+ },
+ "m-np": {
+  "titlu": "MSD Manual Professional: Neuropathic Pain",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/pain/neuropathic-pain",
+  "citit": true
+ },
+ "m-tum": {
+  "titlu": "MSD Manual Professional: Overview of CNS Tumors",
+  "url": "https://www.msdmanuals.com/professional/oncology/central-nervous-system-tumors/overview-of-central-nervous-system-tumors",
+  "citit": true
+ },
+ "m-alz": {
+  "titlu": "MSD Manual Professional: Alzheimer Disease",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/delirium-and-dementia/alzheimer-disease",
+  "citit": true
+ },
+ "m-epi": {
+  "titlu": "MSD Manual Professional: Seizure Disorders",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/seizure-disorders/seizure-disorders",
+  "citit": true
+ },
+ "m-ae": {
+  "titlu": "MSD Manual Professional: Antiseizure Medications",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/seizure-disorders/antiseizure-medications",
+  "citit": true
+ },
+ "m-ar": {
+  "titlu": "MSD Manual Professional: Rheumatoid Arthritis",
+  "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/joint-disorders/rheumatoid-arthritis-ra",
+  "citit": true
+ },
+ "m-oa": {
+  "titlu": "MSD Manual Professional: Osteoarthritis",
+  "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/joint-disorders/osteoarthritis-oa",
+  "citit": true
+ },
+ "m-hipo": {
+  "titlu": "MSD Manual Professional: Hearing Loss",
+  "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/hearing-loss/hearing-loss",
+  "citit": true
+ },
+ "m-vert": {
+  "titlu": "MSD Manual Professional: Dizziness and Vertigo",
+  "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/approach-to-the-patient-with-ear-problems/dizziness-and-vertigo",
+  "citit": true
+ },
+ "m-gbs": {
+  "titlu": "MSD Manual Professional: Guillain-Barré Syndrome",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/guillain-barr%C3%A9-syndrome-gbs",
+  "citit": true
+ },
+ "m-avc": {
+  "titlu": "MSD Manual Professional: Ischemic Stroke",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/ischemic-stroke",
+  "citit": true
+ },
+ "m-avc0": {
+  "titlu": "MSD Manual Professional: Overview of Stroke",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke",
+  "citit": true
+ },
+ "m-hsa": {
+  "titlu": "MSD Manual Professional: Subarachnoid Hemorrhage",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/subarachnoid-hemorrhage",
+  "citit": true
+ },
+ "m-hern": {
+  "titlu": "MSD Manual Professional: Brain Herniation",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/coma-and-impaired-consciousness/brain-herniation",
+  "citit": true
+ },
+ "m-hidro": {
+  "titlu": "MSD Manual Professional: Congenital Hydrocephalus",
+  "url": "https://www.msdmanuals.com/professional/pediatrics/congenital-neurologic-anomalies/congenital-hydrocephalus",
+  "citit": true
+ },
+ "m-paget": {
+  "titlu": "MSD Manual Professional: Paget Disease of Bone",
+  "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/paget-disease-of-bone/paget-disease-of-bone",
+  "citit": true
+ },
+ "m-mm": {
+  "titlu": "MSD Manual Professional: Multiple Myeloma",
+  "url": "https://www.msdmanuals.com/professional/hematology/plasma-cell-disorders/multiple-myeloma",
+  "citit": true
+ },
+ "m-dmd": {
+  "titlu": "MSD Manual Professional: Duchenne and Becker Muscular Dystrophy",
+  "url": "https://www.msdmanuals.com/professional/pediatrics/inherited-muscular-disorders/duchenne-muscular-dystrophy-and-becker-muscular-dystrophy",
+  "citit": true
+ },
+ "m-hic": {
+  "titlu": "MSD Manual Professional: Intracerebral Hemorrhage",
+  "url": "https://msdmanuals.com/en-jp/professional/neurologic-disorders/stroke/intracerebral-hemorrhage",
+  "citit": true
+ },
+ "m-gli": {
+  "titlu": "MSD Manual Professional: Gliomas",
+  "url": "https://www.msdmanuals.com/en-gb/professional/neurologic-disorders/intracranial-and-spinal-tumors/gliomas",
+  "citit": true
+ },
+ "m-sb": {
+  "titlu": "MSD Manual Professional: Spina Bifida",
+  "url": "https://msdmanuals.com/en-in/professional/pediatrics/congenital-neurologic-anomalies/spina-bifida",
+  "citit": true
+ },
+ "s-hipo": {
+  "titlu": "StatPearls: Neuroanatomy, Hippocampus",
+  "url": "https://www.statpearls.com/point-of-care/22900",
+  "citit": true
+ },
+ "s-nmb": {
+  "titlu": "StatPearls: Neuromuscular Blocking Agents",
+  "url": "https://www.statpearls.com/point-of-care/25812",
+  "citit": true
+ },
+ "s-mac": {
+  "titlu": "StatPearls: Minimum Alveolar Concentration",
+  "url": "https://www.statpearls.com/point-of-care/25177",
+  "citit": true
+ },
+ "s-ad": {
+  "titlu": "StatPearls: Antidepressants",
+  "url": "https://www.statpearls.com/point-of-care/17687",
+  "citit": true
+ },
+ "s-eps": {
+  "titlu": "StatPearls: Extrapyramidal Side Effects",
+  "url": "https://www.statpearls.com/point-of-care/21493",
+  "citit": true
+ },
+ "s-barb": {
+  "titlu": "StatPearls: Barbiturates",
+  "url": "https://www.statpearls.com/point-of-care/18133",
+  "citit": true
+ },
+ "s-bzd": {
+  "titlu": "StatPearls: Benzodiazepines",
+  "url": "https://www.statpearls.com/point-of-care/18220",
+  "citit": true
+ },
+ "s-lcr": {
+  "titlu": "StatPearls: Neuroanatomy, Cerebrospinal Fluid",
+  "url": "https://www.statpearls.com/point-of-care/820",
+  "citit": true
+ },
+ "s-cpp": {
+  "titlu": "StatPearls: Cerebral Perfusion Pressure",
+  "url": "https://www.statpearls.com/point-of-care/19189",
+  "citit": true
+ },
+ "s-bupi": {
+  "titlu": "StatPearls: Bupivacaine",
+  "url": "https://www.statpearls.com/point-of-care/18706",
+  "citit": true
+ },
+ "s-musc": {
+  "titlu": "StatPearls: Muscarinic Antagonists",
+  "url": "https://www.statpearls.com/point-of-care/25379",
+  "citit": true
+ },
+ "s-stim": {
+  "titlu": "StatPearls: Stimulants",
+  "url": "https://www.statpearls.com/point-of-care/29503",
+  "citit": true
+ },
+ "s-ap": {
+  "titlu": "StatPearls: Antipsychotic Medications",
+  "url": "https://www.statpearls.com/point-of-care/17709",
+  "citit": true
+ },
+ "d-nerv": {
+  "titlu": "Duke Histology: Nerve",
+  "url": "https://histology.oit.duke.edu/MoleculesCells/Nerve/Nerve.html",
+  "citit": true
+ },
+ "d-ochi": {
+  "titlu": "Duke Histology: Eye and Ear",
+  "url": "https://histology.oit.duke.edu/NormalBody/EyeEar/EyeEar.html",
+  "citit": true
+ },
+ "d-pat": {
+  "titlu": "Duke Pathology: Nervous System",
+  "url": "https://pathology.oit.duke.edu/nervous/nervous-2.html",
+  "citit": true
+ },
+ "d-snc": {
+  "titlu": "Duke Pathology: CNS Roadshow",
+  "url": "https://pathology.oit.duke.edu/siteParts/roadshow/CNS_Roadshow.pdf",
+  "citit": true
+ },
+ "t-nerv": {
+  "titlu": "Tallitsch: Nervous Tissue",
+  "url": "https://pressbooks.pub/rbtallitsch/chapter/chapter-7-nervous-tissue",
+  "citit": true
+ },
+ "hg-ureche": {
+  "titlu": "Histology Guide: Inner Ear",
+  "url": "https://histologyguide.com/slideview/MHS-230-inner-ear/20-slide-1.html",
+  "citit": true
+ },
+ "sw": {
+  "titlu": "SynapseWeb: Structure of Chemical Synapses",
+  "url": "https://synapseweb.clm.utexas.edu/structure-chemical-synapses",
+  "citit": true
+ },
+ "har12": {
+  "titlu": "Ultrastructure of Synapses in the Mammalian Brain",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3331701",
+  "citit": true
+ },
+ "po-avc": {
+  "titlu": "Pathology Outlines: CNS stroke",
+  "url": "https://www.pathologyoutlines.com/topic/cnsstroke.html",
+  "citit": true
+ },
+ "po-pth": {
+  "titlu": "Pathology Outlines: Brown tumor",
+  "url": "https://www.pathologyoutlines.com/topic/bonehyperarathyroidism.html",
+  "citit": true
+ },
+ "po-tcg": {
+  "titlu": "Pathology Outlines: Giant cell tumor of bone",
+  "url": "https://www.pathologyoutlines.com/topic/bonegiantcelltumor.html",
+  "citit": true
+ },
+ "po-lmp": {
+  "titlu": "Pathology Outlines: Progressive multifocal leukoencephalopathy",
+  "url": "https://www.pathologyoutlines.com/topic/cnspml.html",
+  "citit": true
+ },
+ "c-al": {
+  "titlu": "Anestezice locale, curs, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-ag": {
+  "titlu": "Anestezice generale, curs, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-ae": {
+  "titlu": "Antiepileptice, curs, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-ap": {
+  "titlu": "Antipsihotice, curs, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-ex": {
+  "titlu": "Excitante centrale, curs, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-sh": {
+  "titlu": "Sedative, hipnotice, anxiolitice, curs, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-lp1": {
+  "titlu": "Farmacologie, LP 1, material suport, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-lp4": {
+  "titlu": "Farmacologie, LP 4, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-histo": {
+  "titlu": "Îndrumător de histologie, LP, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-malf": {
+  "titlu": "Malformații congenitale, morfopatologie, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-osteo": {
+  "titlu": "Patologia sistemului osteo-articular, morfopatologie, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "c-lp2a": {
+  "titlu": "Farmacologie, LP 2, prezentare, UMFST",
+  "curs": true,
+  "citit": true
+ },
+ "m-enc": {
+  "titlu": "MSD Manual Professional: Encephalitis",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/brain-infections/encephalitis",
+  "citit": true
+ },
+ "po-hsv": {
+  "titlu": "PathologyOutlines: Herpes simplex encephalitis",
+  "url": "https://www.pathologyoutlines.com/topic/cnshsvencephalitis.html",
+  "citit": true
+ },
+ "m-menc": {
+  "titlu": "MSD Manual Professional: Subacute and Chronic Meningitis",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/meningitis/subacute-and-chronic-meningitis",
+  "citit": true
+ },
+ "m-cjd": {
+  "titlu": "MSD Manual Professional: Creutzfeldt-Jakob Disease",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/prion-diseases/creutzfeldt-jakob-disease-cjd",
+  "citit": true
+ },
+ "m-prion": {
+  "titlu": "MSD Manual Professional: Overview of Prion Diseases",
+  "url": "https://www.msdmanuals.com/professional/neurologic-disorders/prion-diseases/overview-of-prion-diseases",
+  "citit": true
+ },
+ "m-sif": {
+  "titlu": "MSD Manual Professional: Syphilis",
+  "url": "https://www.msdmanuals.com/professional/infectious-diseases/sexually-transmitted-infections-stis/syphilis",
+  "citit": true
+ },
+ "r-asd": {
+  "titlu": "Mechanisms of Action of Antiseizure Drugs and the Ketogenic Diet (PMC4852797)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4852797/",
+  "citit": true
+ },
+ "r-al": {
+  "titlu": "Basic pharmacology of local anaesthetics (PMC7808030)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7808030/",
+  "citit": true
+ },
+ "r-mg": {
+  "titlu": "Pathogenesis of myasthenia gravis: update on disease types, models, and mechanisms (PMC4926737)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4926737/",
+  "citit": true
+ },
+ "r-ket": {
+  "titlu": "Ketamine: NMDA Receptors and Beyond (PMC5148235)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5148235/",
+  "citit": true
+ },
+ "r-cbf": {
+  "titlu": "Regulation of cerebral blood flow in humans (PMC8576366)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8576366/",
+  "citit": true
+ },
+ "r-edem": {
+  "titlu": "Cytotoxic edema: mechanisms of pathological cell swelling (PMC2740913)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2740913/",
+  "citit": true
+ },
+ "r-foto": {
+  "titlu": "Phototransduction Motifs and Variations (PMC2885920)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2885920/",
+  "citit": true
+ },
+ "r-tox": {
+  "titlu": "Pirazzini et al. 2022, botulinum and tetanus neurotoxins (PMC9095541)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9095541/",
+  "citit": true
+ },
+ "r-camk": {
+  "titlu": "Mouse Genetic Approaches to Investigating CaMKII Function (PMC6729904)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6729904/",
+  "citit": true
+ },
+ "r-ohc": {
+  "titlu": "Outer Hair Cells and Electromotility (PMC6601450)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6601450/",
+  "citit": true
+ },
+ "r-caps": {
+  "titlu": "Capsaicin, Nociception and Pain (PMC6273518)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273518/",
+  "citit": true
+ },
+ "s-cbz": {
+  "titlu": "Carbamazepine, StatPearls",
+  "url": "https://www.ncbi.nlm.nih.gov/books/NBK482455/",
+  "citit": true
+ },
+ "m-op": {
+  "titlu": "MSD Manual Professional: Opioid Toxicity and Withdrawal",
+  "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/opioid-use-disorder/opioid-toxicity-and-withdrawal",
+  "citit": true
+ },
+ "s-prl": {
+  "titlu": "Hyperprolactinemia, StatPearls",
+  "url": "https://www.ncbi.nlm.nih.gov/books/NBK537331/",
+  "citit": true
+ }
+}

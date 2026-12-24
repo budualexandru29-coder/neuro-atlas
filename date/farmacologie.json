@@ -1,0 +1,1207 @@
+{
+ "sursa": "IUPHAR/BPS Guide to PHARMACOLOGY, versiunea 2026.4 (2 decembrie 2026), tabelul de interacțiuni; doar date pe receptori umani",
+ "citare": "Harding SD et al., The IUPHAR/BPS Guide to PHARMACOLOGY in 2024. Nucl Acids Res 2024; https://www.guidetopharmacology.org",
+ "licenta": "CC BY-SA 4.0",
+ "date": {
+  "5-HT1A receptor": {
+   "5-hydroxytryptamine": {
+    "pKi": {
+     "val": 9.7,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "1386736",
+     "lo": 9.1,
+     "hi": 9.7
+    }
+   },
+   "clozapine": {
+    "pKi": {
+     "val": 6.9,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "9760039",
+     "lo": 6.8,
+     "hi": 6.9
+    }
+   },
+   "aripiprazole": {
+    "pKi": {
+     "val": 8.2,
+     "tip": "Agonist",
+     "actiune": "Partial agonist",
+     "pmid": "12784105",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "buspirone": {
+    "pKi": {
+     "val": 8.0,
+     "tip": "Agonist",
+     "actiune": "Partial agonist",
+     "pmid": "1386736",
+     "lo": 7.7,
+     "hi": 8.0
+    }
+   }
+  },
+  "5-HT2A receptor": {
+   "5-hydroxytryptamine": {
+    "pKd": {
+     "val": 8.9,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "8534270",
+     "lo": null,
+     "hi": null
+    },
+    "pKi": {
+     "val": 8.4,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "15322733",
+     "lo": 6.0,
+     "hi": 8.4
+    }
+   },
+   "quetiapine": {
+    "pKi": {
+     "val": 7.0,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "8935801",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "haloperidol": {
+    "pKi": {
+     "val": 7.3,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8935801",
+     "lo": 6.7,
+     "hi": 7.3
+    }
+   },
+   "ketanserin": {
+    "pKi": {
+     "val": 9.7,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "15322733",
+     "lo": 8.1,
+     "hi": 9.7
+    }
+   },
+   "olanzapine": {
+    "pKi": {
+     "val": 8.9,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8935801",
+     "lo": 8.6,
+     "hi": 8.9
+    }
+   },
+   "chlorpromazine": {
+    "pKi": {
+     "val": 8.1,
+     "tip": "Antagonist",
+     "actiune": "Inverse agonist",
+     "pmid": "12629531",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "clozapine": {
+    "pKi": {
+     "val": 9.0,
+     "tip": "Antagonist",
+     "actiune": "Inverse agonist",
+     "pmid": "8935801",
+     "lo": 7.6,
+     "hi": 9.0
+    }
+   },
+   "risperidone": {
+    "pKi": {
+     "val": 10.0,
+     "tip": "Antagonist",
+     "actiune": "Inverse agonist",
+     "pmid": "8935801",
+     "lo": 9.3,
+     "hi": 10.0
+    }
+   }
+  },
+  "acetylcholinesterase (Yt blood group)": {
+   "donepezil": {
+    "pIC50": {
+     "val": 8.3,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "16570913",
+     "lo": 7.7,
+     "hi": 8.3
+    }
+   },
+   "galantamine": {
+    "pIC50": {
+     "val": 6.3,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "12182861",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "rivastigmine": {
+    "pIC50": {
+     "val": 5.4,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "16570913",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "α1A-adrenoceptor": {
+   "(-)-noradrenaline": {
+    "pKi": {
+     "val": 6.4,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "7651358",
+     "lo": 4.8,
+     "hi": 6.4
+    },
+    "pEC50": {
+     "val": 8.6,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "20978120",
+     "lo": 7.7,
+     "hi": 8.6
+    }
+   },
+   "amitriptyline": {
+    "pKi": {
+     "val": 8.2,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "32608144",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "clozapine": {
+    "pKi": {
+     "val": 8.3,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "11459121",
+     "lo": 8.1,
+     "hi": 8.3
+    }
+   },
+   "risperidone": {
+    "pKi": {
+     "val": 8.7,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "11459121",
+     "lo": 8.4,
+     "hi": 8.7
+    }
+   },
+   "prazosin": {
+    "pKi": {
+     "val": 9.9,
+     "tip": "Antagonist",
+     "actiune": "Inverse agonist",
+     "pmid": "9249248",
+     "lo": 9.0,
+     "hi": 9.9
+    }
+   }
+  },
+  "α2A-adrenoceptor": {
+   "clonidine": {
+    "pIC50": {
+     "val": 8.2,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "36101495",
+     "lo": null,
+     "hi": null
+    },
+    "pKi": {
+     "val": 9.2,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "9824686",
+     "lo": 6.7,
+     "hi": 9.2
+    }
+   },
+   "(-)-noradrenaline": {
+    "pKi": {
+     "val": 7.4,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "9824686",
+     "lo": 3.6,
+     "hi": 7.4
+    },
+    "pIC50": {
+     "val": 6.6,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "36101495",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "chlorpromazine": {
+    "pKi": {
+     "val": 6.6,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "1353247",
+     "lo": 5.5,
+     "hi": 6.6
+    }
+   },
+   "risperidone": {
+    "pKi": {
+     "val": 7.3,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "35224877",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "A1 receptor": {
+   "adenosine": {
+    "pKi": {
+     "val": 7.0,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "14662005",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "caffeine": {
+    "pKi": {
+     "val": 4.97,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8469419",
+     "lo": 4.35,
+     "hi": 4.97
+    }
+   },
+   "theophylline": {
+    "pKi": {
+     "val": 5.2,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "7798201",
+     "lo": 4.9,
+     "hi": 5.2
+    }
+   }
+  },
+  "A2A receptor": {
+   "adenosine": {
+    "pKi": {
+     "val": 6.51,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "15822182",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "caffeine": {
+    "pKi": {
+     "val": 5.6,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "9920286",
+     "lo": 4.6,
+     "hi": 5.6
+    }
+   },
+   "istradefylline": {
+    "pKi": {
+     "val": 7.92,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "17300165",
+     "lo": 7.04,
+     "hi": 7.92
+    }
+   }
+  },
+  "β1-adrenoceptor": {
+   "(-)-noradrenaline": {
+    "pEC50": {
+     "val": 7.9,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "20590599",
+     "lo": 7.1,
+     "hi": 7.9
+    },
+    "pKi": {
+     "val": 6.0,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "2849109",
+     "lo": 4.6,
+     "hi": 6.0
+    }
+   },
+   "isoprenaline": {
+    "pEC50": {
+     "val": 8.6,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "20590599",
+     "lo": 7.7,
+     "hi": 8.6
+    },
+    "pKi": {
+     "val": 7.0,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "8982677",
+     "lo": 5.7,
+     "hi": 7.0
+    }
+   },
+   "salbutamol": {
+    "pEC50": {
+     "val": 7.3,
+     "tip": "Agonist",
+     "actiune": "Partial agonist",
+     "pmid": "20590599",
+     "lo": 6.2,
+     "hi": 7.3
+    },
+    "pKi": {
+     "val": 5.6,
+     "tip": "Agonist",
+     "actiune": "Partial agonist",
+     "pmid": "14730417",
+     "lo": 4.6,
+     "hi": 5.6
+    }
+   },
+   "metoprolol": {
+    "pKi": {
+     "val": 7.9,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "10079020",
+     "lo": 7.0,
+     "hi": 7.9
+    }
+   },
+   "propranolol": {
+    "pKi": {
+     "val": 8.7,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "15060759",
+     "lo": 7.9,
+     "hi": 8.7
+    }
+   }
+  },
+  "β2-adrenoceptor": {
+   "isoprenaline": {
+    "pEC50": {
+     "val": 8.8,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "12920204",
+     "lo": 7.8,
+     "hi": 8.8
+    },
+    "pKi": {
+     "val": 7.0,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "8982677",
+     "lo": 6.3,
+     "hi": 7.0
+    }
+   },
+   "(-)-noradrenaline": {
+    "pEC50": {
+     "val": 6.4,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "20590599",
+     "lo": 5.4,
+     "hi": 6.4
+    },
+    "pKi": {
+     "val": 5.4,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "2849109",
+     "lo": 4.6,
+     "hi": 5.4
+    }
+   },
+   "salbutamol": {
+    "pEC50": {
+     "val": 8.7,
+     "tip": "Agonist",
+     "actiune": "Partial agonist",
+     "pmid": "12920204",
+     "lo": 6.3,
+     "hi": 8.7
+    },
+    "pKi": {
+     "val": 6.3,
+     "tip": "Agonist",
+     "actiune": "Partial agonist",
+     "pmid": "10531390",
+     "lo": 5.3,
+     "hi": 6.3
+    }
+   },
+   "metoprolol": {
+    "pKi": {
+     "val": 6.9,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "10079020",
+     "lo": 6.3,
+     "hi": 6.9
+    }
+   },
+   "propranolol": {
+    "pKi": {
+     "val": 9.3,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "10079020",
+     "lo": 9.0,
+     "hi": 9.3
+    }
+   }
+  },
+  "butyrylcholinesterase": {
+   "rivastigmine": {
+    "pIC50": {
+     "val": 7.4,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "16570913",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "DAT": {
+   "bupropion": {
+    "pIC50": {
+     "val": 6.35,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "19821577",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "methylphenidate": {
+    "pIC50": {
+     "val": 7.1,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "17228864",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "D1 receptor": {
+   "dopamine": {
+    "pKi": {
+     "val": 5.6,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "1826762",
+     "lo": 4.3,
+     "hi": 5.6
+    }
+   },
+   "clozapine": {
+    "pKi": {
+     "val": 6.9,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "1826762",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "haloperidol": {
+    "pKi": {
+     "val": 8.2,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "1826762",
+     "lo": 7.6,
+     "hi": 8.2
+    }
+   }
+  },
+  "D2 receptor": {
+   "ropinirole": {
+    "pKi": {
+     "val": 8.14,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "9057850",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "dopamine": {
+    "pKi": {
+     "val": 7.2,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "8301582",
+     "lo": 4.7,
+     "hi": 7.2
+    }
+   },
+   "pramipexole": {
+    "pKi": {
+     "val": 7.4,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "7756621",
+     "lo": 5.1,
+     "hi": 7.4
+    }
+   },
+   "aripiprazole": {
+    "pEC50": {
+     "val": 7.42,
+     "tip": "Agonist",
+     "actiune": "Partial agonist",
+     "pmid": "22025698",
+     "lo": null,
+     "hi": null
+    },
+    "pKi": {
+     "val": 9.1,
+     "tip": "Agonist",
+     "actiune": "Partial agonist",
+     "pmid": "23279866",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "amisulpride": {
+    "pKi": {
+     "val": 8.0,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "1354163",
+     "lo": 7.9,
+     "hi": 8.0
+    }
+   },
+   "chlorpromazine": {
+    "pKi": {
+     "val": 7.6,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8301582",
+     "lo": 7.0,
+     "hi": 7.6
+    }
+   },
+   "clozapine": {
+    "pKi": {
+     "val": 6.9,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8301582",
+     "lo": 5.8,
+     "hi": 6.9
+    }
+   },
+   "haloperidol": {
+    "pKi": {
+     "val": 8.8,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8301582",
+     "lo": 7.4,
+     "hi": 8.8
+    }
+   },
+   "olanzapine": {
+    "pKi": {
+     "val": 8.68,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "9430133",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "quetiapine": {
+    "pKi": {
+     "val": 7.2,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "9430133",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "risperidone": {
+    "pKi": {
+     "val": 9.36,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "9430133",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "sulpiride": {
+    "pKi": {
+     "val": 7.92,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "7576010",
+     "lo": 7.22,
+     "hi": 7.92
+    }
+   }
+  },
+  "D3 receptor": {
+   "dopamine": {
+    "pKi": {
+     "val": 7.3,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "8301582",
+     "lo": 6.4,
+     "hi": 7.3
+    }
+   },
+   "pramipexole": {
+    "pKi": {
+     "val": 8.7,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "7756621",
+     "lo": 8.4,
+     "hi": 8.7
+    }
+   },
+   "haloperidol": {
+    "pKi": {
+     "val": 8.6,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8301582",
+     "lo": 7.5,
+     "hi": 8.6
+    }
+   },
+   "risperidone": {
+    "pKi": {
+     "val": 7.0,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "7473180",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "GABAA receptor α1 subunit": {
+   "flumazenil": {
+    "pKi": {
+     "val": 9.1,
+     "tip": "Allosteric modulator",
+     "actiune": "Antagonist",
+     "pmid": "30275042",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "diazepam": {
+    "pKi": {
+     "val": 7.79,
+     "tip": "Allosteric modulator",
+     "actiune": "Positive",
+     "pmid": "2551039",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "zolpidem": {
+    "pKi": {
+     "val": 7.68,
+     "tip": "Allosteric modulator",
+     "actiune": "Positive",
+     "pmid": "8719414",
+     "lo": 7.39,
+     "hi": 7.68
+    }
+   }
+  },
+  "GABAA receptor α2 subunit": {
+   "flumazenil": {
+    "pKi": {
+     "val": 9.05,
+     "tip": "Allosteric modulator",
+     "actiune": "None",
+     "pmid": "30275042",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "diazepam": {
+    "pKi": {
+     "val": 7.77,
+     "tip": "Allosteric modulator",
+     "actiune": "Positive",
+     "pmid": "2551039",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "zolpidem": {
+    "pKi": {
+     "val": 6.12,
+     "tip": "Allosteric modulator",
+     "actiune": "Positive",
+     "pmid": "8391122",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "H1 receptor": {
+   "histamine": {
+    "pKi": {
+     "val": 5.9,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "7925364",
+     "lo": 4.7,
+     "hi": 5.9
+    }
+   },
+   "clozapine": {
+    "pKi": {
+     "val": 9.6,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8935801",
+     "lo": 8.8,
+     "hi": 9.6
+    }
+   },
+   "diphenhydramine": {
+    "pKi": {
+     "val": 7.9,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "12065734",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "olanzapine": {
+    "pKi": {
+     "val": 9.2,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8935801",
+     "lo": 8.7,
+     "hi": 9.2
+    }
+   },
+   "quetiapine": {
+    "pKi": {
+     "val": 8.7,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "8935801",
+     "lo": 8.0,
+     "hi": 8.7
+    }
+   }
+  },
+  "M1 receptor": {
+   "acetylcholine": {
+    "pKi": {
+     "val": 4.9,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "9224827",
+     "lo": 4.3,
+     "hi": 4.9
+    }
+   },
+   "atropine": {
+    "pKi": {
+     "val": 9.6,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "3443095",
+     "lo": 8.5,
+     "hi": 9.6
+    }
+   },
+   "pirenzepine": {
+    "pKi": {
+     "val": 8.3,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "12049493",
+     "lo": 7.6,
+     "hi": 8.3
+    }
+   },
+   "scopolamine": {
+    "pKi": {
+     "val": 9.0,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "12049493",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "trihexyphenidyl": {
+    "pKi": {
+     "val": 8.87,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "M2 receptor": {
+   "acetylcholine": {
+    "pKi": {
+     "val": 6.5,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "12235229",
+     "lo": 4.3,
+     "hi": 6.5
+    }
+   },
+   "atropine": {
+    "pKi": {
+     "val": 9.2,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "3443095",
+     "lo": 7.8,
+     "hi": 9.2
+    }
+   },
+   "scopolamine": {
+    "pKi": {
+     "val": 8.7,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "12049493",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "M3 receptor": {
+   "acetylcholine": {
+    "pKi": {
+     "val": 5.4,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "12235229",
+     "lo": 4.5,
+     "hi": 5.4
+    }
+   },
+   "atropine": {
+    "pKi": {
+     "val": 9.8,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "3443095",
+     "lo": 8.5,
+     "hi": 9.8
+    }
+   },
+   "oxybutynin": {
+    "pKi": {
+     "val": 8.8,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "22243489",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "scopolamine": {
+    "pKi": {
+     "val": 9.4,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "12049493",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "μ receptor": {
+   "methadone": {
+    "pIC50": {
+     "val": 8.39,
+     "tip": "Agonist",
+     "actiune": "Agonist",
+     "pmid": "11585443",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "fentanyl": {
+    "pKi": {
+     "val": 9.2,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "9686407",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "morphine": {
+    "pKi": {
+     "val": 9.0,
+     "tip": "Agonist",
+     "actiune": "Full agonist",
+     "pmid": "9686407",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "buprenorphine": {
+    "pKi": {
+     "val": 8.8,
+     "tip": "Agonist",
+     "actiune": "Partial agonist",
+     "pmid": "9686407",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "naloxone": {
+    "pKi": {
+     "val": 8.9,
+     "tip": "Antagonist",
+     "actiune": "Antagonist",
+     "pmid": "9686407",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "NET": {
+   "amitriptyline": {
+    "pKi": {
+     "val": 6.48,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "23602445",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "citalopram": {
+    "pKi": {
+     "val": 3.0,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "23168018",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "duloxetine": {
+    "pKi": {
+     "val": 8.22,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "23084899",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "imipramine": {
+    "pKi": {
+     "val": 7.8,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "reboxetine": {
+    "pKi": {
+     "val": 8.0,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "10812041",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "venlafaxine": {
+    "pIC50": {
+     "val": 6.27,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "20378347",
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "SERT": {
+   "amitriptyline": {
+    "pKi": {
+     "val": 6.85,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "23602445",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "citalopram": {
+    "pKi": {
+     "val": 8.36,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "18487050",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "duloxetine": {
+    "pKi": {
+     "val": 8.3,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "18387300",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "escitalopram": {
+    "pKd": {
+     "val": 8.68,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "27049939",
+     "lo": null,
+     "hi": null
+    },
+    "pIC50": {
+     "val": 9.0,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "19720528",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "fluoxetine": {
+    "pKi": {
+     "val": 8.5,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "9537821",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "imipramine": {
+    "pKi": {
+     "val": 7.69,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "8496700",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "paroxetine": {
+    "pKd": {
+     "val": 10.1,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "27049939",
+     "lo": null,
+     "hi": null
+    },
+    "pKi": {
+     "val": 9.6,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "9537821",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "sertraline": {
+    "pKi": {
+     "val": 9.1,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "",
+     "lo": null,
+     "hi": null
+    }
+   },
+   "venlafaxine": {
+    "pIC50": {
+     "val": 7.57,
+     "tip": "Inhibitor",
+     "actiune": "Inhibition",
+     "pmid": "20378347",
+     "lo": null,
+     "hi": null
+    }
+   }
+  }
+ }
+}

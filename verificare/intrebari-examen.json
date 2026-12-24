@@ -1,0 +1,215 @@
+{
+ "nota": "Întrebări scrise de cadrele didactice, nu de Claude. Sursa: cazurile clinice din lucrările practice de farmacologie (LP 2-5) și de fiziopatologie (LP 1-3), plus tematica de fiziopatologie, toate primite de la Alex. Nicio întrebare nu a fost reformulată.",
+ "intrebari": [
+  {
+   "id": "lp2-1a",
+   "sursa": "Farmacologie LP2",
+   "text": "Care este proporția formei ionizate, respectiv neionizate a lidocainei în focarul infecțios, respectiv în țesutul gingival normal?",
+   "pagina": "farmacologie/anestezice-locale",
+   "unde": "simulare ionizare + afirmația cu pKa 7,7"
+  },
+  {
+   "id": "lp2-1b",
+   "sursa": "Farmacologie LP2",
+   "text": "Cum decurge anestezia de infiltrație în țesutul infectat?",
+   "pagina": "farmacologie/anestezice-locale",
+   "unde": "afirmația despre efectul slab în țesutul inflamat"
+  },
+  {
+   "id": "lp2-2a",
+   "sursa": "Farmacologie LP2",
+   "text": "Ce medicament ar fi mai potrivit, memantina sau donepezilul?",
+   "pagina": "farmacologie/antialzheimer",
+   "unde": "donepezil prima alegere, memantina în formele moderate și severe"
+  },
+  {
+   "id": "lp2-2b",
+   "sursa": "Farmacologie LP2",
+   "text": "Descrieți mecanismele de acțiune ale celor două substanțe.",
+   "pagina": "farmacologie/antialzheimer",
+   "unde": "inhibiția colinesterazei și blocul NMDA"
+  },
+  {
+   "id": "lp2-2c",
+   "sursa": "Farmacologie LP2",
+   "text": "Ce reacții adverse sunt specifice clasei din care face parte donepezilul?",
+   "pagina": "farmacologie/antialzheimer",
+   "unde": "reacțiile colinergice"
+  },
+  {
+   "id": "lp3-1a",
+   "sursa": "Farmacologie LP3",
+   "text": "Descrieți mecanismele de acțiune ale antipsihoticelor. Ce medicație ar fi putut fi administrată în tratamentul cronic cu haloperidol?",
+   "pagina": "farmacologie/antipsihotice",
+   "unde": "blocul D2, căile dopaminergice, anticolinergice în distonie"
+  },
+  {
+   "id": "lp3-1b",
+   "sursa": "Farmacologie LP3",
+   "text": "Care este cauza infertilității? Dar a sindromului metabolic?",
+   "pagina": "farmacologie/antipsihotice",
+   "unde": "hiperprolactinemia pe calea tuberoinfundibulară și blocul H1"
+  },
+  {
+   "id": "lp3-2a",
+   "sursa": "Farmacologie LP3",
+   "text": "Descrieți mecanismele de acțiune ale antiepilepticelor.",
+   "pagina": "farmacologie/antiepileptice",
+   "unde": "canale de sodiu, GABA, SV2A, alfa-2-delta, AMPA"
+  },
+  {
+   "id": "lp3-2b",
+   "sursa": "Farmacologie LP3",
+   "text": "Descrieți 3 reacții adverse ale valproatului de sodiu și ale carbamazepinei.",
+   "pagina": "farmacologie/antiepileptice",
+   "unde": "hepatotoxicitate, teratogenitate, hiponatremie, Stevens-Johnson"
+  },
+  {
+   "id": "lp4-1",
+   "sursa": "Farmacologie LP4",
+   "text": "Care sunt simptomele intoxicației cu benzodiazepine?",
+   "pagina": "farmacologie/benzodiazepine",
+   "unde": "sedare, ataxie, deprimare respiratorie în asociere"
+  },
+  {
+   "id": "lp4-2",
+   "sursa": "Farmacologie LP4",
+   "text": "Precizați mecanismul prin care acestea sunt produse.",
+   "pagina": "farmacologie/benzodiazepine",
+   "unde": "modulare alosterică pozitivă a GABA-A, subunitățile alfa"
+  },
+  {
+   "id": "lp4-3",
+   "sursa": "Farmacologie LP4",
+   "text": "Care este atitudinea terapeutică în intoxicația cu benzodiazepine?",
+   "pagina": "farmacologie/benzodiazepine",
+   "unde": "flumazenil și limitele lui"
+  },
+  {
+   "id": "lp5-1",
+   "sursa": "Farmacologie LP5",
+   "text": "Care sunt principalele simptome ale sindromului de abstinență la opioide?",
+   "pagina": "farmacologie/opioide",
+   "unde": "sevrajul și hiperactivitatea din locus coeruleus"
+  },
+  {
+   "id": "lp5-2",
+   "sursa": "Farmacologie LP5",
+   "text": "Pentru tratamentul sevrajului, la ce medicație se poate recurge?",
+   "pagina": "farmacologie/opioide",
+   "unde": "metadonă, buprenorfină, clonidină"
+  },
+  {
+   "id": "lp5-3",
+   "sursa": "Farmacologie LP5",
+   "text": "Care ar fi conduita în supradoza de heroină?",
+   "pagina": "farmacologie/opioide",
+   "unde": "naloxona, antagonist competitiv"
+  },
+  {
+   "id": "lp5-4",
+   "sursa": "Farmacologie LP5",
+   "text": "Descrieți mecanismul de acțiune al curarizantelor depolarizante și ce se administrează în supradoza de curarizant nedepolarizant.",
+   "pagina": "farmacologie/miorelaxante",
+   "unde": "succinilcolina și neostigmina"
+  },
+  {
+   "id": "fp-lp1a",
+   "sursa": "Fiziopatologie LP1",
+   "text": "Mecanismul miasteniei gravis și al testului de stimulare repetitivă.",
+   "pagina": "fiziopatologie/miastenia",
+   "unde": "anticorpii, factorul de siguranță, decrementul"
+  },
+  {
+   "id": "fp-lp1b",
+   "sursa": "Fiziopatologie LP1",
+   "text": "Mecanismul distrofiei musculare Duchenne.",
+   "pagina": "fiziopatologie/duchenne",
+   "unde": "distrofina, cadrul de citire, necroza"
+  },
+  {
+   "id": "fp-lp2a",
+   "sursa": "Fiziopatologie LP2",
+   "text": "Fiziopatologia AVC ischemic.",
+   "pagina": "fiziopatologie/avc",
+   "unde": "penumbra, pragurile de flux, fereastra terapeutică"
+  },
+  {
+   "id": "fp-lp2b",
+   "sursa": "Fiziopatologie LP2",
+   "text": "Fiziopatologia AVC hemoragic.",
+   "pagina": "fiziopatologie/avc-h",
+   "unde": "hipertensiunea, anevrismul, vasospasmul"
+  },
+  {
+   "id": "fp-lp3a",
+   "sursa": "Fiziopatologie LP3",
+   "text": "Hidrocefalia congenitală.",
+   "pagina": "fiziopatologie/hidrocefalie",
+   "unde": "obstructivă și comunicantă, semnele la sugar"
+  },
+  {
+   "id": "fp-lp3b",
+   "sursa": "Fiziopatologie LP3",
+   "text": "Tumora cerebrală și hipertensiunea intracraniană.",
+   "pagina": "fiziopatologie/tumori",
+   "unde": "edemul vasogenic, efectul de masă, triada Cushing"
+  },
+  {
+   "id": "tem-c1a",
+   "sursa": "Tematică fiziopatologie, curs 1",
+   "text": "Mecanismele fiziopatologice ale semnelor și simptomelor în bolile neurologice.",
+   "pagina": "fiziopatologie/semne",
+   "unde": "neuron motor central și periferic, joncțiune, mușchi"
+  },
+  {
+   "id": "tem-c1b",
+   "sursa": "Tematică fiziopatologie, curs 1",
+   "text": "Fiziopatologia durerii.",
+   "pagina": "fiziopatologie/durere",
+   "unde": "sensibilizare periferică și centrală, durere neuropată"
+  },
+  {
+   "id": "tem-c1c",
+   "sursa": "Tematică fiziopatologie, curs 1",
+   "text": "Fiziopatologia tulburărilor de circulație sangvină și a LCR.",
+   "pagina": "fiziopatologie/circulatie",
+   "unde": "presiunea de perfuzie, autoreglarea, hidrocefalia"
+  },
+  {
+   "id": "tem-c2a",
+   "sursa": "Tematică fiziopatologie, curs 2",
+   "text": "Fiziopatologia analizatorilor.",
+   "pagina": "fiziopatologie/analizatori",
+   "unde": "hemianopsie, Weber, Rinne, vertij"
+  },
+  {
+   "id": "tem-c2b",
+   "sursa": "Tematică fiziopatologie, curs 2",
+   "text": "Fiziopatologia sistemului nervos periferic.",
+   "pagina": "fiziopatologie/snp",
+   "unde": "demielinizare față de leziune axonală, Guillain-Barré"
+  },
+  {
+   "id": "tem-c2c",
+   "sursa": "Tematică fiziopatologie, curs 2",
+   "text": "Fiziopatologia distrofiilor musculare.",
+   "pagina": "fiziopatologie/duchenne",
+   "unde": "Duchenne și Becker"
+  },
+  {
+   "id": "tem-c2d",
+   "sursa": "Tematică fiziopatologie, curs 2",
+   "text": "Fiziopatologie osteoarticulară.",
+   "pagina": "fiziopatologie/osteoarticular",
+   "unde": "artroză, artrită reumatoidă, remodelare osoasă"
+  },
+  {
+   "id": "tem-c3",
+   "sursa": "Tematică fiziopatologie, curs 3",
+   "text": "Fiziopatologia accidentului vascular cerebral.",
+   "pagina": "fiziopatologie/avc",
+   "unde": "ischemic și hemoragic, excitotoxicitate"
+  }
+ ]
+}

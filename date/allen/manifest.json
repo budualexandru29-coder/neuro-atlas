@@ -1,0 +1,174 @@
+{
+ "sursa": "Allen Cell Types Database, https://celltypes.brain-map.org/",
+ "citare": "© 2015 Allen Institute for Brain Science. Allen Cell Types Database. Disponibil la: https://celltypes.brain-map.org/ (de citat conform politicii de citare Allen)",
+ "note": [
+  "Potentialele NU sunt corectate pentru potentialul de jonctiune lichida masurat de -14 mV (Allen, Electrophysiology Overview). Valoarea corectata = valoarea raportata - 14 mV; repausul de -71 mV devine aproximativ -85 mV.",
+  "Neuronii provin din tesut cortical indepartat chirurgical, de la pacienti cu epilepsie sau tumori.",
+  "Fiecare JSON contine 4 inregistrari Long Square (1 s): hiperpolarizant, sub prag, la reobaza, peste prag. t=0 este inceputul stimulului.",
+  "Punctele sunt alese neuniform (cel mult 5.000), dense in jurul potentialelor de actiune; se deseneaza cu interpolare liniara intre t_ms si V_mV. Eroarea maxima fata de semnalul original este in eroare_max_interpolare_mV. Curentul are propriul vector de timp, I_t_ms.",
+  "Interneuronii au fost selectati dupa: dendrite aspinoase, raport panta urcare/coborare <= 1,36 si cel putin 59 de potentiale de actiune in 1 s. Eticheta fast-spiking este a selectiei noastre, nu un camp Allen.",
+  "La reobaza, frecventa si numarul de potentiale pot fi mai mari de 1: este prima treapta de curent care declanseaza, nu un potential unic."
+ ],
+ "fisiere": [
+  {
+   "fisier": "508421103.json",
+   "titlu": "Neuron uman piramidal (spinos), MTG strat 2",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/508421103",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/618214990",
+   "metoda": "patch-clamp whole-cell, current clamp, felie corticala umana; Long Square 1 s"
+  },
+  {
+   "fisier": "508421103.swc",
+   "titlu": "Morfologie reconstruita, specimen 508421103",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/508421103",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/552579451",
+   "metoda": "umplere cu biocitina, reconstructie digitala 3D (SWC, unitati µm)"
+  },
+  {
+   "fisier": "541545716.json",
+   "titlu": "Neuron uman piramidal (spinos), MTG strat 3",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/541545716",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/616987245",
+   "metoda": "patch-clamp whole-cell, current clamp, felie corticala umana; Long Square 1 s"
+  },
+  {
+   "fisier": "541545716.swc",
+   "titlu": "Morfologie reconstruita, specimen 541545716",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/541545716",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/842845584",
+   "metoda": "umplere cu biocitina, reconstructie digitala 3D (SWC, unitati µm)"
+  },
+  {
+   "fisier": "595562635.json",
+   "titlu": "Neuron uman piramidal (spinos), MTG strat 4",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/595562635",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/616988360",
+   "metoda": "patch-clamp whole-cell, current clamp, felie corticala umana; Long Square 1 s"
+  },
+  {
+   "fisier": "595562635.swc",
+   "titlu": "Morfologie reconstruita, specimen 595562635",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/595562635",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/610882115",
+   "metoda": "umplere cu biocitina, reconstructie digitala 3D (SWC, unitati µm)"
+  },
+  {
+   "fisier": "562381210.json",
+   "titlu": "Neuron uman piramidal (spinos), MTG strat 5",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/562381210",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/743065376",
+   "metoda": "patch-clamp whole-cell, current clamp, felie corticala umana; Long Square 1 s"
+  },
+  {
+   "fisier": "562381210.swc",
+   "titlu": "Morfologie reconstruita, specimen 562381210",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/562381210",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/696537237",
+   "metoda": "umplere cu biocitina, reconstructie digitala 3D (SWC, unitati µm)"
+  },
+  {
+   "fisier": "614635228.json",
+   "titlu": "Neuron uman piramidal (spinos), MTG strat 6",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/614635228",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/743065314",
+   "metoda": "patch-clamp whole-cell, current clamp, felie corticala umana; Long Square 1 s"
+  },
+  {
+   "fisier": "614635228.swc",
+   "titlu": "Morfologie reconstruita, specimen 614635228",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/614635228",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/700233263",
+   "metoda": "umplere cu biocitina, reconstructie digitala 3D (SWC, unitati µm)"
+  },
+  {
+   "fisier": "571709783.json",
+   "titlu": "Neuron uman interneuron cu descarcare rapida (aspinos), MTG strat 3",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/571709783",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/616988280",
+   "metoda": "patch-clamp whole-cell, current clamp, felie corticala umana; Long Square 1 s"
+  },
+  {
+   "fisier": "571709783.swc",
+   "titlu": "Morfologie reconstruita, specimen 571709783",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/571709783",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/587405676",
+   "metoda": "umplere cu biocitina, reconstructie digitala 3D (SWC, unitati µm)"
+  },
+  {
+   "fisier": "488386504.json",
+   "titlu": "Neuron uman interneuron cu descarcare rapida (aspinos), IFG strat 3",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/488386504",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/618225494",
+   "metoda": "patch-clamp whole-cell, current clamp, felie corticala umana; Long Square 1 s"
+  },
+  {
+   "fisier": "488386504.swc",
+   "titlu": "Morfologie reconstruita, specimen 488386504",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/488386504",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/623320234",
+   "metoda": "umplere cu biocitina, reconstructie digitala 3D (SWC, unitati µm)"
+  },
+  {
+   "fisier": "561469082.json",
+   "titlu": "Neuron uman interneuron cu descarcare rapida (aspinos), MTG strat 5",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/561469082",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/742807022",
+   "metoda": "patch-clamp whole-cell, current clamp, felie corticala umana; Long Square 1 s"
+  },
+  {
+   "fisier": "561469082.swc",
+   "titlu": "Morfologie reconstruita, specimen 561469082",
+   "autor": "Allen Institute for Brain Science, Allen Cell Types Database",
+   "licenta": "Termenii Allen Institute: utilizare necomerciala, cu citare; uz comercial numai cu permisiune scrisa (https://alleninstitute.org/terms-of-use/ , https://alleninstitute.org/citation-policy)",
+   "sursa": "https://celltypes.brain-map.org/experiment/electrophysiology/561469082",
+   "data_descarcarii": "2026-12-24",
+   "sursa_fisier": "https://api.brain-map.org/api/v2/well_known_file_download/695330596",
+   "metoda": "umplere cu biocitina, reconstructie digitala 3D (SWC, unitati µm)"
+  }
+ ]
+}

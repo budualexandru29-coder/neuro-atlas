@@ -99,3 +99,29 @@ Imaginea din secțiuni are voxeli de 0,5 mm. `irm.json` dă dimensiunile (`dim`:
 ## Surse și licențe
 
 Vezi [LICENTE.md](LICENTE.md). Pe scurt: atlasul poate fi folosit și distribuit necomercial, cu menționarea surselor.
+
+## Cele cinci perspective
+
+Peste modelul anatomic se așază histologia, fiziologia, farmacologia, morfopatologia și fiziopatologia: 101 pagini în română, fiecare legată de structurile din model. Butonul **Perspective** din bara de sus deschide lista pe discipline; adresa `#p/fiziologie/pa` deschide direct o pagină. Când selectezi o structură în model, fișa ei arată paginile care o tratează.
+
+Fiecare pagină are un rezumat, afirmații cu sursa citată lângă fiecare, ce simplifică, întrebări de verificare și legăturile către aceeași temă la celelalte discipline (22 de lanțuri cauzale).
+
+### Date și simulări
+
+| Folder | Conținut |
+|---|---|
+| `date/pagini.json` | cele 101 pagini, cu sursele fiecărei afirmații |
+| `date/harta.json` | harta subiectelor și lanțurile dintre discipline |
+| `date/surse.json` | sursele, cu adresă; cele marcate `curs` sunt materialele de la facultate și nu sunt republicate |
+| `date/farmacologie.json` | 105 afinități măsurate pe receptori umani, din Guide to Pharmacology 2026.4 (CC BY-SA) |
+| `date/allen/` | 8 neuroni umani din Allen Cell Types: înregistrări patch-clamp și morfologii (uz necomercial, cu citare) |
+| `date/lame/` | 37 de lame de histologie și patologie din articole CC BY de pe PubMed Central |
+| `date/modeldb/` | fișe ale modelelor ModelDB citite ca referință; codul original nu este republicat |
+| `sim/` | simulările, scrise din ecuații: Hodgkin-Huxley, Nernst și Goldman, cinetică sinaptică, Hill cu antagonism competitiv, nucleii bazali, ionizarea anestezicelor |
+| `verificare/` | cele patru verificări cerute și raportul lor |
+
+Simulările rulează în pagină, din ecuații, nu din valori memorate. Teste: `node --test` (9 teste). Verificările dinainte de livrare: `python3 verificare/verifica.py`, iar rezultatul este în [verificare/raport.md](verificare/raport.md).
+
+### Licențe
+
+Codul atlasului este sub aceeași licență ca restul repository-ului. Datele păstrează licențele lor: lamele sunt CC BY, cu autorul și articolul lângă fiecare imagine; tabelele Guide to Pharmacology sunt CC BY-SA; înregistrările Allen sunt pentru uz necomercial, cu citare. Materialele de curs nu sunt incluse în repository.

@@ -1,0 +1,733 @@
+{
+ "sursa": "ModelDB (modeldb.science)",
+ "modele": [
+  {
+   "numar_acces": 5426,
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor_implementare": "Michael Hines",
+   "articol": "Hodgkin AL, Huxley AF (1952) J Physiol 117:500-544",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "limbaj": "NEURON (hoc)",
+   "observatii": "Contine valorile digitizate ale curentilor masurati (Fig. 3 K+, Fig. 6 Na+). Mecanismul „hh” este integrat in simulatorul NEURON, deci ecuatiile cinetice nu sunt in arhiva; ele se iau din 87450. Conventie moderna: repaus -65 mV, E_L -54,3 mV.",
+   "sursa": "https://modeldb.science/5426"
+  },
+  {
+   "numar_acces": 87450,
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (SBML, XPP, other)",
+   "autor_implementare": "Maria Schilstra; Catherine Lloyd (BioModels BIOMD0000000020)",
+   "articol": "Hodgkin AL, Huxley AF (1952) J Physiol 117:500-544",
+   "licenta": "copyright (c) 2005-2009 The BioModels Team, conform fisierului SBML; textul termenilor nu a fost verificat; plus citarea ModelDB",
+   "limbaj": "SBML si XPP",
+   "observatii": "Ecuatiile complete alfa/beta, conventia originala din 1952 (depolarizare negativa).",
+   "sursa": "https://modeldb.science/87450"
+  },
+  {
+   "numar_acces": 18500,
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor_implementare": "Alain Destexhe; Zach Mainen",
+   "articol": "Destexhe A, Mainen ZF, Sejnowski TJ (1994) Neural Comput 6:14-18; (1994) J Comput Neurosci 1:195-230; (1998) Methods in Neuronal Modeling, ed. 2, MIT Press, p. 1-25",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "limbaj": "NEURON (mod, oc)",
+   "observatii": "AMPA, NMDA cu bloc de Mg2+, GABA-A, GABA-B; parametrii sunt in blocul PARAMETER al fiecarui .mod.",
+   "sursa": "https://modeldb.science/18500"
+  },
+  {
+   "numar_acces": 83560,
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor_implementare": "Mark D. Humphries",
+   "articol": "Gurney K, Prescott TJ, Redgrave P (2001) Biol Cybern 84:401-410 si 84:411-423 (README-ul din arhiva scrie gresit volumul 85); Gurney et al. (2004) Network 15:263-290; Humphries MD (2003) raport tehnic ABRG 3",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "limbaj": "MATLAB / Simulink",
+   "observatii": "Model principal recomandat pentru circuit: D1, D2, STN, GPe, GPi, cu ponderi, praguri si dopamina in GPR_engine.m. Binarele compilate (.dll, .mexlx) nu au fost copiate.",
+   "sursa": "https://modeldb.science/83560"
+  },
+  {
+   "numar_acces": 141699,
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor_implementare": "Rosa So",
+   "articol": "So RQ, Kent AR, Grill WM (2012) J Comput Neurosci 32:499-519, PMID 21984318; modificat dupa Rubin si Terman (2004)",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "limbaj": "MATLAB",
+   "observatii": "Alternativa cu neuroni de tip Hodgkin-Huxley: talamus, STN, GPe, GPi; stare normala (pd=0) si parkinsoniana (pd=1), DBS.",
+   "sursa": "https://modeldb.science/141699"
+  }
+ ],
+ "fisiere": [
+  {
+   "fisier": "5426/hh/README",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/fig3.gif",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/fig6.gif",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhap.ses",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhk.ses",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhkfit.ses",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhkfit.ses.fd1",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhkfit.ses.ft1",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhna.id",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhna.ses",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhnafit.ses",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhnafit.ses.fd1",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/hhnafit.ses.ft1",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/idraw.hoc",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "5426/hh/mosinit.hoc",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (NEURON)",
+   "autor": "Michael Hines",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/5426",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (hoc)"
+  },
+  {
+   "fisier": "87450/weblinktomodel/BIOMD0000000020.xml",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (SBML, XPP, other)",
+   "autor": "Maria Schilstra; Catherine Lloyd (BioModels BIOMD0000000020)",
+   "licenta": "copyright (c) 2005-2009 The BioModels Team, conform fisierului SBML; textul termenilor nu a fost verificat; plus citarea ModelDB",
+   "sursa": "https://modeldb.science/87450",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "SBML si XPP"
+  },
+  {
+   "fisier": "87450/weblinktomodel/BIOMD0000000020.xpp",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (SBML, XPP, other)",
+   "autor": "Maria Schilstra; Catherine Lloyd (BioModels BIOMD0000000020)",
+   "licenta": "copyright (c) 2005-2009 The BioModels Team, conform fisierului SBML; textul termenilor nu a fost verificat; plus citarea ModelDB",
+   "sursa": "https://modeldb.science/87450",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "SBML si XPP"
+  },
+  {
+   "fisier": "87450/weblinktomodel/readme.html",
+   "titlu": "Squid axon (Hodgkin, Huxley 1952) (SBML, XPP, other)",
+   "autor": "Maria Schilstra; Catherine Lloyd (BioModels BIOMD0000000020)",
+   "licenta": "copyright (c) 2005-2009 The BioModels Team, conform fisierului SBML; textul termenilor nu a fost verificat; plus citarea ModelDB",
+   "sursa": "https://modeldb.science/87450",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "SBML si XPP"
+  },
+  {
+   "fisier": "18500/Channels_NEW/HH.mod",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/README",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/ampa.mod",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/demo_ampa.oc",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/demo_gabaa.oc",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/demo_gabab.oc",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/demo_nmda.oc",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/gabaa.mod",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/gabab.mod",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/mosinit.hoc",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "18500/Channels_NEW/nmda.mod",
+   "titlu": "Kinetic synaptic models applicable to building networks (Destexhe et al 1998)",
+   "autor": "Alain Destexhe; Zach Mainen",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/18500",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "NEURON (mod, oc)"
+  },
+  {
+   "fisier": "83560/intrinsicmodel/DA_ramp_output.m",
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor": "Mark D. Humphries",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/83560",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB / Simulink"
+  },
+  {
+   "fisier": "83560/intrinsicmodel/GPR_engine.m",
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor": "Mark D. Humphries",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/83560",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB / Simulink"
+  },
+  {
+   "fisier": "83560/intrinsicmodel/Mpieclin.c",
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor": "Mark D. Humphries",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/83560",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB / Simulink"
+  },
+  {
+   "fisier": "83560/intrinsicmodel/README.txt",
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor": "Mark D. Humphries",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/83560",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB / Simulink"
+  },
+  {
+   "fisier": "83560/intrinsicmodel/README_matlab.txt",
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor": "Mark D. Humphries",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/83560",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB / Simulink"
+  },
+  {
+   "fisier": "83560/intrinsicmodel/README_simulink.txt",
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor": "Mark D. Humphries",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/83560",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB / Simulink"
+  },
+  {
+   "fisier": "83560/intrinsicmodel/intrinsicBG.mdl",
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor": "Mark D. Humphries",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/83560",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB / Simulink"
+  },
+  {
+   "fisier": "83560/intrinsicmodel/intrinsic_model_ZOH.m",
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor": "Mark D. Humphries",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/83560",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB / Simulink"
+  },
+  {
+   "fisier": "83560/intrinsicmodel/ramp_output.m",
+   "titlu": "Population-level model of the basal ganglia and action selection (Gurney et al 2001, 2004)",
+   "autor": "Mark D. Humphries",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/83560",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB / Simulink"
+  },
+  {
+   "fisier": "141699/BGnetwork/BGnetwork.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/Readme.html",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/calculateEI.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/creatdbs.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/createSMC.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/initial.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/plotpotentials.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/screenshot1.jpg",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/screenshot2.jpg",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/screenshot3.jpg",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/Hinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/gpe_ainf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/gpe_hinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/gpe_minf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/gpe_ninf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/gpe_rinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/gpe_sinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/gpe_tauh.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/gpe_taun.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_ainf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_binf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_cinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_hinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_minf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_ninf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_rinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_sinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_tauc.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_tauh.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_taun.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/stn_taur.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/th_hinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/th_minf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/th_pinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/th_rinf.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/th_tauh.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  },
+  {
+   "fisier": "141699/BGnetwork/gating/th_taur.m",
+   "titlu": "Basal ganglia-thalamic network model for deep brain stimulation (So et al. 2012)",
+   "autor": "Rosa So",
+   "licenta": "nedeclarata in arhiva sau pe pagina modelului; ModelDB cere citarea ModelDB (McDougal et al. 2017, J Comput Neurosci 42:1-10) si a articolului original",
+   "sursa": "https://modeldb.science/141699",
+   "data_descarcarii": "2026-12-24",
+   "metoda": "MATLAB"
+  }
+ ],
+ "nota": "Codul a fost citit, nu rulat."
+}

@@ -1,0 +1,5666 @@
+{
+ "fiziologie/nuclei-bazali": {
+  "id": "fiziologie/nuclei-bazali",
+  "titlu": "Nucleii bazali",
+  "structuri": [
+   "nucleu subtalamic",
+   "pallidum",
+   "striat",
+   "substanța neagră",
+   "talamus"
+  ],
+  "puncte": [
+   {
+    "text": "Striatul (caudat și putamen) primește glutamat de la cortex și dopamină din substanța neagră.",
+    "surse": [
+     "henley-bg"
+    ]
+   },
+   {
+    "text": "Calea directă: striatul inhibă GPi, GPi inhibă mai puțin talamusul, iar mișcarea este facilitată.",
+    "surse": [
+     "henley-bg"
+    ]
+   },
+   {
+    "text": "Calea indirectă: striatul inhibă GPe, nucleul subtalamic scapă de inhibiție și excită GPi, iar talamusul este frânat.",
+    "surse": [
+     "henley-bg"
+    ]
+   },
+   {
+    "text": "Dopamina excită neuronii căii directe prin D1 și îi inhibă pe cei ai căii indirecte prin D2. Ambele efecte favorizează mișcarea.",
+    "surse": [
+     "henley-bg"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Schema cu două căi omite calea hiperdirectă și conexiunile reciproce. Ponderile din simulare sunt alese, nu măsurate."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce crește activitatea nucleului subtalamic când scade dopamina?",
+    "r": "Calea indirectă devine mai activă și inhibă GPe, care nu mai frânează nucleul subtalamic."
+   }
+  ],
+  "simulare": "basalGanglia",
+  "rezumat": "Nucleii bazali nu comandă direct mușchii. Ei reglează cât de liber este talamusul să stimuleze cortexul motor.",
+  "ids": [
+   "globus-pallidus-lateralis-d",
+   "globus-pallidus-lateralis-s",
+   "globus-pallidus-medialis-d",
+   "globus-pallidus-medialis-s",
+   "nucleus-caudatus-d",
+   "nucleus-caudatus-s",
+   "nucleus-subthalamicus-d",
+   "nucleus-subthalamicus-s",
+   "putamen-d",
+   "putamen-s",
+   "substantia-nigra-d",
+   "substantia-nigra-s",
+   "th"
+  ]
+ },
+ "morfopatologie/neurodegenerare": {
+  "id": "morfopatologie/neurodegenerare",
+  "titlu": "Alzheimer și Parkinson: leziuni",
+  "structuri": [
+   "cortex",
+   "substanța neagră"
+  ],
+  "puncte": [
+   {
+    "text": "În Alzheimer, plăcile neuritice sunt depozite extracelulare de beta-amiloid. Ghemurile neurofibrilare sunt intracelulare și conțin tau hiperfosforilată.",
+    "surse": [
+     "m-alz"
+    ]
+   },
+   {
+    "text": "Atrofia din Alzheimer începe de obicei în lobul temporal medial. Hipocampul se micșorează, iar ventriculii se dilată.",
+    "surse": [
+     "m-alz",
+     "d-snc"
+    ]
+   },
+   {
+    "text": "Mutațiile APP, PSEN1 și PSEN2 produc forme familiale precoce. Două alele APOE ε4 cresc riscul de până la 15 ori.",
+    "surse": [
+     "m-alz"
+    ]
+   },
+   {
+    "text": "În Parkinson, pierderea neuronală este cea mai accentuată în pars compacta a substanței negre.",
+    "surse": [
+     "sp-pd"
+    ]
+   },
+   {
+    "text": "Corpii Lewy sunt incluziuni neuronale de alfa-sinucleină.",
+    "surse": [
+     "sp-pd"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Pagina descrie formele tipice de Alzheimer și Parkinson. Leziunile mixte sunt frecvente la vârstnici."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce proteină se acumulează în corpii Lewy?",
+    "r": "Alfa-sinucleina."
+   }
+  ],
+  "rezumat": "Bolile neurodegenerative au în comun proteine care se acumulează și neuroni care mor. În Alzheimer sunt amiloidul și tau, iar în Parkinson alfa-sinucleina.",
+  "ids": [
+   "cortex",
+   "substantia-nigra-d",
+   "substantia-nigra-s"
+  ]
+ },
+ "fiziopatologie/parkinson": {
+  "id": "fiziopatologie/parkinson",
+  "titlu": "Mecanismul bolii Parkinson",
+  "structuri": [
+   "striat",
+   "substanța neagră"
+  ],
+  "puncte": [
+   {
+    "text": "Degenerarea neuronilor din substanța neagră lipsește striatul de aportul normal de dopamină.",
+    "surse": [
+     "henley-bg",
+     "sp-pd"
+    ]
+   },
+   {
+    "text": "Bradikinezia este semnul central. Tremorul de repaus este frecvent unilateral la debut, dar nu este obligatoriu pentru diagnostic.",
+    "surse": [
+     "sp-pd"
+    ]
+   },
+   {
+    "text": "Rigiditatea și reducerea balansului brațelor sunt frecvente, iar tulburările de mers apar de obicei târziu.",
+    "surse": [
+     "sp-pd"
+    ]
+   },
+   {
+    "text": "Fără frâna dopaminei, interneuronii colinergici din striat devin hiperactivi, ceea ce explică folosirea anticolinergicelor.",
+    "surse": [
+     "c-lp2"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Modelul direct/indirect explică bine bradikinezia, dar mai puțin tremorul."
+  ],
+  "intrebari": [
+   {
+    "i": "Este tremorul necesar pentru diagnostic?",
+    "r": "Nu. Bradikinezia este semnul central."
+   }
+  ],
+  "simulare": "basalGanglia",
+  "rezumat": "Lipsa dopaminei în striat slăbește calea directă și întărește calea indirectă. Rezultatul este frânarea excesivă a talamusului.",
+  "ids": [
+   "nucleus-caudatus-d",
+   "nucleus-caudatus-s",
+   "putamen-d",
+   "putamen-s",
+   "substantia-nigra-d",
+   "substantia-nigra-s"
+  ]
+ },
+ "farmacologie/antiparkinsoniene": {
+  "id": "farmacologie/antiparkinsoniene",
+  "titlu": "Antiparkinsonienele",
+  "structuri": [
+   "striat",
+   "substanța neagră"
+  ],
+  "puncte": [
+   {
+    "text": "Dopamina nu trece bariera hematoencefalică. Levodopa trece și este transformată în dopamină în creier.",
+    "surse": [
+     "c-lp2",
+     "c-apk"
+    ]
+   },
+   {
+    "text": "Carbidopa și benserazida blochează decarboxilarea periferică. Astfel ajunge mai multă levodopa în creier și scad efectele adverse.",
+    "surse": [
+     "c-lp2",
+     "sp-pd"
+    ]
+   },
+   {
+    "text": "Pramipexolul, ropinirolul și rotigotina stimulează direct receptorii dopaminergici. Pentru ropinirol, pKi este 8,14 la D2 uman și 7,72 la D3.",
+    "surse": [
+     "c-lp2",
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Selegilina și rasagilina inhibă MAO-B, iar entacapona și tolcapona inhibă COMT.",
+    "surse": [
+     "c-lp2",
+     "c-apk"
+    ]
+   },
+   {
+    "text": "Tolcapona poate produce hepatită fulminantă.",
+    "surse": [
+     "c-apk"
+    ]
+   },
+   {
+    "text": "Trihexifenidilul este util mai ales în tremor. Este contraindicat în glaucomul cu unghi închis și în adenomul de prostată.",
+    "surse": [
+     "c-lp2"
+    ]
+   },
+   {
+    "text": "După tratament îndelungat cu levodopa pot apărea diskinezii și fluctuații on-off.",
+    "surse": [
+     "sp-pd",
+     "c-apk"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Un pKi arată afinitatea, nu eficacitatea clinică."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce se asociază levodopa cu carbidopa?",
+    "r": "Pentru a împiedica transformarea levodopei în dopamină înainte să ajungă în creier."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Tratamentul crește semnalul dopaminergic sau reduce excesul relativ de acetilcolină. Nu oprește pierderea neuronilor.",
+  "ids": [
+   "nucleus-caudatus-d",
+   "nucleus-caudatus-s",
+   "putamen-d",
+   "putamen-s",
+   "substantia-nigra-d",
+   "substantia-nigra-s"
+  ]
+ },
+ "histologie/placa": {
+  "id": "histologie/placa",
+  "titlu": "Placa motorie și mușchiul striat",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "Receptorii nicotinici sunt concentrați pe crestele pliurilor postsinaptice. Canalele de sodiu voltaj-dependente sunt în profunzimea pliurilor.",
+    "surse": [
+     "c-fp1"
+    ]
+   },
+   {
+    "text": "Agrina eliberată de motoneuron se leagă de LRP4, activează MuSK și, prin rapsină, grupează receptorii.",
+    "surse": [
+     "c-fp1",
+     "r-mg"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Diferențele dintre fibrele musculare lente și rapide nu sunt descrise."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce rol are MuSK?",
+    "r": "Menține receptorii de acetilcolină grupați pe crestele pliurilor."
+   }
+  ],
+  "rezumat": "Placa motorie este sinapsa dintre motoneuron și fibra musculară, specializată să transmită fiecare impuls.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "fiziologie/sinapsa": {
+  "id": "fiziologie/sinapsa",
+  "titlu": "Etapele transmisiei sinaptice",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "Depolarizarea terminației deschide canale de calciu, iar calciul declanșează exocitoza veziculelor.",
+    "surse": [
+     "c-nf1"
+    ]
+   },
+   {
+    "text": "Receptorii ionotropici acționează rapid, în 1-20 ms. Cei metabotropici acționează prin mesageri secunzi.",
+    "surse": [
+     "c-nf1"
+    ]
+   },
+   {
+    "text": "Semnalul se încheie prin recaptare, prin difuzie sau prin degradare enzimatică. Acetilcolina este degradată de acetilcolinesterază.",
+    "surse": [
+     "c-nf1"
+    ]
+   },
+   {
+    "text": "La placa motorie, potențialul de placă depășește mult pragul. Această rezervă se numește factor de siguranță.",
+    "surse": [
+     "c-fp1",
+     "n-jnm"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Simularea folosește un impuls de transmițător cu formă fixă, nu difuzia reală din fantă."
+  ],
+  "intrebari": [
+   {
+    "i": "Cum se încheie acțiunea acetilcolinei?",
+    "r": "Prin hidroliză de către acetilcolinesterază."
+   }
+  ],
+  "simulare": "synapse",
+  "rezumat": "Sinapsa chimică transformă un semnal electric într-unul chimic și apoi din nou într-unul electric.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "fiziopatologie/miastenia": {
+  "id": "fiziopatologie/miastenia",
+  "titlu": "Miastenia gravis",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "Aproximativ 85% dintre cazurile generalizate au anticorpi anti-receptor de acetilcolină.",
+    "surse": [
+     "msd-mg"
+    ]
+   },
+   {
+    "text": "Anticorpii grăbesc degradarea receptorilor și activează complementul, care lezează membrana postsinaptică. Cei mai mulți nu blochează direct receptorul.",
+    "surse": [
+     "c-fp1",
+     "r-mg"
+    ]
+   },
+   {
+    "text": "La stimulare repetată se eliberează tot mai puțină acetilcolină la fiecare impuls. Potențialul de placă scade sub prag, deci apare oboseala musculară.",
+    "surse": [
+     "c-fp1"
+    ]
+   },
+   {
+    "text": "Ptoza, diplopia și slăbiciunea după efort sunt cele mai frecvente. Se ameliorează în repaus.",
+    "surse": [
+     "msd-mg"
+    ]
+   },
+   {
+    "text": "Aproximativ 65% dintre pacienți au hiperplazie timică, iar 10% au timom.",
+    "surse": [
+     "msd-mg"
+    ]
+   },
+   {
+    "text": "EMG de fibră unică este anormală la peste 95% dintre pacienți. Stimularea repetitivă lentă arată o scădere de peste 10% la circa 60%.",
+    "surse": [
+     "msd-mg"
+    ]
+   },
+   {
+    "text": "Criza miastenică apare la 15-20% dintre pacienți, adesea după o infecție.",
+    "surse": [
+     "msd-mg"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Sursele diferă la criza colinergică: LP-ul indică bradicardie, iar manualul MSD indică tahicardie. Ambele descriu fasciculații și hipersecreție."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce se agravează slăbiciunea la efort?",
+    "r": "Acetilcolina eliberată scade la fiecare impuls, iar rezerva față de prag este deja mică."
+   }
+  ],
+  "rezumat": "În miastenia gravis, autoanticorpii reduc numărul de receptori funcționali, iar factorul de siguranță scade.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "farmacologie/colinergic": {
+  "id": "farmacologie/colinergic",
+  "titlu": "Transmisia colinergică",
+  "structuri": [
+   "nucleu bazal Meynert"
+  ],
+  "puncte": [
+   {
+    "text": "M1 și M3 sunt cuplați cu Gq și cresc calciul intracelular. M3 stimulează secrețiile și mușchiul neted.",
+    "surse": [
+     "c-nt"
+    ]
+   },
+   {
+    "text": "M2 deschide canale de potasiu în cord și scade frecvența cardiacă.",
+    "surse": [
+     "c-nt"
+    ]
+   },
+   {
+    "text": "Atropina este antagonist competitiv neselectiv, cu pKi 7,8-9,8 la M1-M5. Produce tahicardie, midriază, uscăciunea gurii, constipație și retenție urinară.",
+    "surse": [
+     "gtopdb",
+     "s-musc"
+    ]
+   },
+   {
+    "text": "Antimuscarinicele sunt contraindicate în glaucomul cu unghi închis și în retenția urinară. Intoxicația se tratează cu fizostigmină.",
+    "surse": [
+     "s-musc"
+    ]
+   },
+   {
+    "text": "Pilocarpina este agonist parțial muscarinic. Contracția mușchiului ciliar ușurează scurgerea umorii apoase.",
+    "surse": [
+     "gtopdb",
+     "c-nt"
+    ]
+   },
+   {
+    "text": "Receptorii nicotinici sunt canale ionice: tipul neuronal în ganglioni și SNC, tipul muscular în placa motorie.",
+    "surse": [
+     "c-nt",
+     "n-ach"
+    ]
+   },
+   {
+    "text": "Piridostigmina tratează simptomele miasteniei, pentru că prelungește prezența acetilcolinei în fantă.",
+    "surse": [
+     "msd-mg",
+     "c-fp1"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cuplarea receptorilor este prezentată prin proteina G principală."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce poate piridostigmina să provoace diaree și bronhoree?",
+    "r": "Acetilcolina crește și la receptorii muscarinici."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Medicamentele colinergice modifică sinteza semnalului, receptorul sau degradarea acetilcolinei.",
+  "ids": [
+   "nuclei-cholinergici-prosencephali-basalis-d",
+   "nuclei-cholinergici-prosencephali-basalis-s"
+  ]
+ },
+ "fiziologie/nociceptie": {
+  "id": "fiziologie/nociceptie",
+  "titlu": "Nociceptorii și mediatorii durerii",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "Fibrele Aδ transmit durerea ascuțită, bine localizată. Fibrele C transmit durerea surdă, difuză.",
+    "surse": [
+     "c-nf6",
+     "h-dur"
+    ]
+   },
+   {
+    "text": "TRPV1 este activat de capsaicină, de temperaturi peste 43 °C și de mediul acid.",
+    "surse": [
+     "c-nf6",
+     "r-caps"
+    ]
+   },
+   {
+    "text": "Prostaglandinele nu produc direct durere, ci sensibilizează terminațiile nervoase. De aceea ajută AINS.",
+    "surse": [
+     "c-nf6",
+     "n-dur1"
+    ]
+   },
+   {
+    "text": "Substanța P și CGRP eliberate la periferie întrețin inflamația neurogenă.",
+    "surse": [
+     "c-nf6",
+     "r-caps"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Fibrele Aδ și C sunt prezentate ca două grupe omogene, deși au subtipuri."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce scad AINS durerea inflamatorie?",
+    "r": "Reduc sinteza prostaglandinelor, care sensibilizează nociceptorii."
+   }
+  ],
+  "rezumat": "Nocicepția este detectarea stimulilor dăunători. Durerea este experiența conștientă care poate rezulta.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "fiziologie/cai-durere": {
+  "id": "fiziologie/cai-durere",
+  "titlu": "Căile durerii și teoria porții",
+  "structuri": [
+   "măduva spinării",
+   "talamus"
+  ],
+  "puncte": [
+   {
+    "text": "Fibrele C și o parte din fibrele Aδ fac sinapsă în laminele I și II. Neuronii de proiecție sunt mai ales în laminele I și V.",
+    "surse": [
+     "c-nf6"
+    ]
+   },
+   {
+    "text": "Teoria porții: interneuronii inhibitori din lamina II pot reduce semnalul dureros, inclusiv la stimularea tactilă.",
+    "surse": [
+     "c-nf6",
+     "h-dur"
+    ]
+   },
+   {
+    "text": "Tractul spinotalamic se încrucișează în măduvă. Siringomielia afectează încrucișarea și produce disociație senzitivă.",
+    "surse": [
+     "c-nf6"
+    ]
+   },
+   {
+    "text": "Insula, girusul cingulat și amigdala contribuie la componenta emoțională a durerii.",
+    "surse": [
+     "c-nf6"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Teoria porții este un model util, dar circuitul real este mai complex."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce se pierde și ce se păstrează în siringomielie?",
+    "r": "Se pierd durerea și temperatura pe segmentele afectate. Atingerea fină se păstrează."
+   }
+  ],
+  "rezumat": "Informația dureroasă intră în cornul posterior, este filtrată acolo și urcă mai ales prin tractul spinotalamic.",
+  "ids": [
+   "maduva",
+   "th"
+  ]
+ },
+ "farmacologie/opioide": {
+  "id": "farmacologie/opioide",
+  "titlu": "Analgezicele opioide",
+  "structuri": [
+   "măduva spinării",
+   "substanța cenușie periacveductală"
+  ],
+  "puncte": [
+   {
+    "text": "Receptorul mu este cuplat cu Gi/o. Scade AMPc și deschide canale de potasiu, deci neuronul se hiperpolarizează.",
+    "surse": [
+     "sp-mor"
+    ]
+   },
+   {
+    "text": "În laminele I și II, activarea presinaptică reduce eliberarea de substanță P și de glutamat.",
+    "surse": [
+     "sp-mor"
+    ]
+   },
+   {
+    "text": "Acționează și în substanța cenușie periacveductală și în bulbul rostral ventromedial.",
+    "surse": [
+     "sp-mor"
+    ]
+   },
+   {
+    "text": "La receptorul mu uman, pKi este 9,0 pentru morfină, 9,2 pentru fentanil și 8,9 pentru naloxonă.",
+    "surse": [
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Reacții importante: deprimare respiratorie, constipație, mioză, sedare, greață.",
+    "surse": [
+     "sp-mor"
+    ]
+   },
+   {
+    "text": "În sevraj, neuronii din locus coeruleus produc AMPc în exces și eliberează noradrenalină.",
+    "surse": [
+     "c-lp5"
+    ]
+   },
+   {
+    "text": "Naloxona este antagonist și inversează efectele opioidelor.",
+    "surse": [
+     "sp-mor"
+    ]
+   },
+   {
+    "text": "Sevrajul la heroină începe la circa 4 ore, atinge vârful la 48-72 de ore și cedează în aproximativ o săptămână. Apar midriază, piloerecție, lăcrimare, căscat, crampe și diaree.",
+    "surse": [
+     "m-op"
+    ]
+   },
+   {
+    "text": "Sevrajul se tratează cu metadonă sau buprenorfină, iar clonidina reduce simptomele vegetative. În supradoză se dă naloxonă 0,4-2 mg intravenos, cu supraveghere 2-3 ore, pentru că deprimarea respiratorie poate reveni.",
+    "surse": [
+     "m-op"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Curba din simulare presupune competiție la echilibru. Durata naloxonei nu este modelată."
+  ],
+  "intrebari": [
+   {
+    "i": "Cum hiperpolarizează opioidele neuronul?",
+    "r": "Subunitatea Gβγ deschide canale de potasiu GIRK."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Opioidele reduc transmiterea durerii în măduvă și activează căile descendente de analgezie.",
+  "ids": [
+   "maduva",
+   "substantia-grisea-centralis"
+  ]
+ },
+ "fiziologie/repaus": {
+  "id": "fiziologie/repaus",
+  "titlu": "Potențialul de repaus",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "În repaus, interiorul neuronului este negativ, între -60 și -80 mV.",
+    "surse": [
+     "c-nf1",
+     "n-pa"
+    ]
+   },
+   {
+    "text": "Valoarea este apropiată de potențialul de echilibru al potasiului.",
+    "surse": [
+     "c-nf1"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Ecuația Goldman-Hodgkin-Katz presupune un câmp electric constant în membrană și nu include direct curentul pompei Na+/K+."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce se întâmplă cu potențialul de repaus dacă crește potasiul extracelular?",
+    "r": "Potențialul de echilibru al potasiului devine mai puțin negativ, deci membrana se depolarizează."
+   }
+  ],
+  "simulare": "ghk",
+  "rezumat": "Potențialul de repaus apare pentru că membrana este mult mai permeabilă pentru potasiu decât pentru ceilalți ioni.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "fiziologie/pa": {
+  "id": "fiziologie/pa",
+  "titlu": "Potențialul de acțiune și propagarea",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "Apare în segmentul inițial al axonului, când depolarizarea atinge pragul.",
+    "surse": [
+     "c-nf1"
+    ]
+   },
+   {
+    "text": "Respectă legea totul sau nimic. Intensitatea stimulului este codificată prin frecvență.",
+    "surse": [
+     "c-nf1",
+     "n-pa"
+    ]
+   },
+   {
+    "text": "Blocarea canalelor de sodiu voltaj-dependente oprește generarea și propagarea. Așa acționează anestezicele locale.",
+    "surse": [
+     "c-nf1",
+     "r-al"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Modelul Hodgkin-Huxley descrie axonul gigant de calmar. Neuronii umani au mai multe tipuri de canale și altă temperatură."
+  ],
+  "intrebari": [
+   {
+    "i": "Cum transmite axonul informația că stimulul este mai puternic?",
+    "r": "Prin creșterea frecvenței potențialelor de acțiune, nu prin amplitudine."
+   }
+  ],
+  "simulare": "hh",
+  "rezumat": "Potențialul de acțiune este o schimbare bruscă și scurtă a potențialului de membrană, care se propagă fără să scadă.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "fiziologie/fibre": {
+  "id": "fiziologie/fibre",
+  "titlu": "Clasificarea fibrelor și conducerea saltatorie",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "Fibrele Aα conduc cu 70-120 m/s, iar fibrele C nemielinizate cu 0,5-2 m/s.",
+    "surse": [
+     "c-nf1"
+    ]
+   },
+   {
+    "text": "Canalele de sodiu sunt concentrate în nodurile Ranvier, iar impulsul trece de la un nod la altul.",
+    "surse": [
+     "c-nf1"
+    ]
+   },
+   {
+    "text": "Mielina este produsă de celulele Schwann în SNP și de oligodendrocite în SNC.",
+    "surse": [
+     "c-nf1",
+     "n-cel"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Simularea actuală descrie doar axonul nemielinizat."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce fibre conduc cel mai lent?",
+    "r": "Fibrele C, subțiri și nemielinizate."
+   }
+  ],
+  "rezumat": "Viteza de conducere crește cu diametrul axonului și cu mielinizarea.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "fiziologie/transport": {
+  "id": "fiziologie/transport",
+  "titlu": "Transportul axonal",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "Transportul anterograd duce componente spre terminații. Cel retrograd aduce material uzat spre corpul celular.",
+    "surse": [
+     "c-nf1",
+     "n-trans"
+    ]
+   },
+   {
+    "text": "Virusul rabic folosește transportul retrograd. Virusul herpes simplex ajunge astfel în ganglionii senzitivi, unde rămâne latent.",
+    "surse": [
+     "c-nf1"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cursul dă o viteză de circa 25 cm/zi. Aceasta corespunde transportului rapid, nu tuturor componentelor."
+  ],
+  "intrebari": [
+   {
+    "i": "În ce sens este transportat virusul rabic?",
+    "r": "Retrograd, spre corpul neuronului."
+   }
+  ],
+  "rezumat": "Transportul axonal leagă corpul celular de terminații, de-a lungul microtubulilor.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "fiziologie/electrotonic": {
+  "id": "fiziologie/electrotonic",
+  "titlu": "Conducerea electrotonică",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "Majoritatea dendritelor conduc pasiv, pentru că nu au canale rapide de sodiu.",
+    "surse": [
+     "c-nf1"
+    ]
+   },
+   {
+    "text": "O sinapsă îndepărtată influențează soma mai puțin decât una apropiată.",
+    "surse": [
+     "c-nf1"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Unele dendrite au totuși canale voltaj-dependente și pot amplifica semnalul."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce contează poziția sinapsei pe dendrită?",
+    "r": "Semnalul se atenuează până la somă."
+   }
+  ],
+  "rezumat": "Conducerea electrotonică este pasivă, iar semnalul scade exponențial cu distanța.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "fiziologie/integrare": {
+  "id": "fiziologie/integrare",
+  "titlu": "Potențiale postsinaptice și integrare sinaptică",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "Un potențial postsinaptic are de obicei cel mult 1-2 mV, iar pragul este la 10-20 mV distanță. O singură sinapsă nu este suficientă.",
+    "surse": [
+     "c-nf1"
+    ]
+   },
+   {
+    "text": "Potențialele lungi permit sumarea temporală. Cele scurte cer semnale aproape simultane, adică detectare de coincidență.",
+    "surse": [
+     "c-nf1"
+    ]
+   },
+   {
+    "text": "Sinapsele inhibitorii sunt mai dese pe corpul celular, iar cele excitatorii pe spinii dendritici.",
+    "surse": [
+     "c-nf1"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Valorile sunt orientative și diferă între tipurile de neuroni."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce este detectarea de coincidență?",
+    "r": "Neuronul răspunde doar la semnale sosite aproape în același timp."
+   }
+  ],
+  "rezumat": "Neuronul adună semnalele excitatorii și inhibitorii, iar suma lor decide dacă este atins pragul.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "fiziologie/toxine": {
+  "id": "fiziologie/toxine",
+  "titlu": "Toxina botulinică și toxina tetanică",
+  "structuri": [
+   "măduva spinării"
+  ],
+  "puncte": [
+   {
+    "text": "Toxina botulinică clivează proteinele exocitozei și oprește eliberarea acetilcolinei. Rezultatul este paralizia flască.",
+    "surse": [
+     "c-nf1",
+     "r-tox"
+    ]
+   },
+   {
+    "text": "Toxina tetanică oprește eliberarea glicinei din interneuronii inhibitori medulari. Rezultatul sunt spasmele.",
+    "surse": [
+     "c-nf1"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cursul numește glicina. Toxina tetanică afectează și eliberarea GABA."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce produce tetanosul spasme?",
+    "r": "Motoneuronii pierd inhibiția."
+   }
+  ],
+  "rezumat": "Toxinele botulinică și tetanică blochează exocitoza, dar în neuroni diferiți, deci au efecte opuse.",
+  "ids": [
+   "maduva"
+  ]
+ },
+ "fiziologie/glutamat": {
+  "id": "fiziologie/glutamat",
+  "titlu": "Glutamatul și receptorii AMPA, NMDA",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "Receptorul NMDA se deschide doar dacă glutamatul este legat și membrana este depolarizată, pentru că în repaus este blocat de magneziu.",
+    "surse": [
+     "c-nf2",
+     "n-aa"
+    ]
+   },
+   {
+    "text": "Receptorul NMDA este foarte permeabil pentru calciu.",
+    "surse": [
+     "c-nf2",
+     "n-aa"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Simularea folosește parametri medii și nu separă subtipurile de receptori."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce blochează receptorul NMDA în repaus?",
+    "r": "Ionul de magneziu."
+   }
+  ],
+  "simulare": "synapse",
+  "rezumat": "Glutamatul este principalul transmițător excitator. Receptorii AMPA răspund rapid, iar NMDA funcționează ca detector de coincidență.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "fiziologie/ltp": {
+  "id": "fiziologie/ltp",
+  "titlu": "Plasticitatea și potențarea pe termen lung",
+  "structuri": [
+   "hipocamp"
+  ],
+  "puncte": [
+   {
+    "text": "Intrarea calciului prin receptorii NMDA activează CaMKII, iar fosforilarea receptorilor AMPA crește răspunsul.",
+    "surse": [
+     "c-nf2"
+    ]
+   },
+   {
+    "text": "Oxidul nitric poate difuza înapoi și crește eliberarea de glutamat.",
+    "surse": [
+     "c-nf2"
+    ]
+   },
+   {
+    "text": "Șoarecii fără CaMKII funcțională învață mai greu labirintul de apă Morris.",
+    "surse": [
+     "c-nf2",
+     "r-camk"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Depresia pe termen lung nu este tratată încă pe această pagină."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce ion declanșează LTP?",
+    "r": "Calciul, intrat prin receptorii NMDA."
+   }
+  ],
+  "rezumat": "Potențarea pe termen lung întărește o sinapsă folosită intens și este un mecanism al învățării.",
+  "ids": [
+   "hp"
+  ]
+ },
+ "fiziologie/gaba": {
+  "id": "fiziologie/gaba",
+  "titlu": "GABA și formele de inhibiție",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "GABA-A este un canal de clor. GABA-B este cuplat cu proteina G, reduce intrarea calciului și deschide canale de potasiu.",
+    "surse": [
+     "c-nf2",
+     "n-aa"
+    ]
+   },
+   {
+    "text": "Inhibiția de tip șunt fixează membrana lângă potențialul de echilibru al clorului și anulează alte semnale.",
+    "surse": [
+     "c-nf2"
+    ]
+   },
+   {
+    "text": "Inhibiția laterală crește contrastul între neuronii activi și vecinii lor.",
+    "surse": [
+     "c-nf2"
+    ]
+   }
+  ],
+  "simplificari": [
+   "În neuronii imaturi gradientul de clor diferă, iar GABA poate fi depolarizant."
+  ],
+  "intrebari": [
+   {
+    "i": "Cum reduce GABA-B eliberarea de transmițător?",
+    "r": "Inhibă canalele de calciu presinaptice."
+   }
+  ],
+  "simulare": "synapse",
+  "rezumat": "GABA limitează activitatea neuronală prin receptori rapizi GABA-A și lenți GABA-B.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "fiziologie/lcr": {
+  "id": "fiziologie/lcr",
+  "titlu": "LCR, ventriculi și circulația glimfatică",
+  "structuri": [
+   "ventriculi"
+  ],
+  "puncte": [
+   {
+    "text": "Se produc circa 500 ml pe zi, mai ales în plexurile coroide. Volumul total este în jur de 135-150 ml.",
+    "surse": [
+     "c-nf2",
+     "c-fp3",
+     "s-lcr"
+    ]
+   },
+   {
+    "text": "Traseu: ventriculii laterali, ventriculul III, apeduct, ventriculul IV, spațiul subarahnoidian, sinusurile venoase.",
+    "surse": [
+     "c-fp3",
+     "s-lcr"
+    ]
+   },
+   {
+    "text": "Producția depinde puțin de presiune, dar resorbția depinde de ea.",
+    "surse": [
+     "c-nf2"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Rolul exact al sistemului glimfatic la om este încă studiat."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce duce un obstacol la dilatarea ventriculilor?",
+    "r": "Producția continuă aproape constant."
+   }
+  ],
+  "rezumat": "LCR protejează creierul mecanic și menține stabil mediul neuronilor.",
+  "ids": [
+   "ve"
+  ]
+ },
+ "fiziologie/bhe": {
+  "id": "fiziologie/bhe",
+  "titlu": "Bariera hematoencefalică și organele circumventriculare",
+  "structuri": [
+   "hipotalamus"
+  ],
+  "puncte": [
+   {
+    "text": "Celulele endoteliale limitează difuzia substanțelor hidrosolubile. Glucoza și aminoacizii trec prin transportori.",
+    "surse": [
+     "c-nf2",
+     "n-bhe"
+    ]
+   },
+   {
+    "text": "În organele circumventriculare bariera lipsește. Prin area postrema, substanțele din sânge pot declanșa vărsături.",
+    "surse": [
+     "c-nf2",
+     "n-bhe"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Transportorii de eflux nu sunt detaliați."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce poate area postrema să detecteze substanțe din sânge?",
+    "r": "Acolo bariera este permeabilă."
+   }
+  ],
+  "rezumat": "Bariera hematoencefalică separă mediul neuronilor de variațiile sângelui.",
+  "ids": [
+   "hy"
+  ]
+ },
+ "fiziologie/pic": {
+  "id": "fiziologie/pic",
+  "titlu": "Presiunea intracraniană și de perfuzie",
+  "structuri": [
+   "ventriculi"
+  ],
+  "puncte": [
+   {
+    "text": "Presiunea de perfuzie este aproximativ presiunea arterială medie minus presiunea intracraniană.",
+    "surse": [
+     "c-nf2",
+     "c-fp3",
+     "s-cpp"
+    ]
+   },
+   {
+    "text": "După epuizarea compensării, un volum mic adăugat crește mult presiunea.",
+    "surse": [
+     "c-nf2",
+     "c-fp3"
+    ]
+   }
+  ],
+  "simplificari": [
+   "La sugar craniul este extensibil, deci relația diferă."
+  ],
+  "intrebari": [
+   {
+    "i": "Cât este presiunea de perfuzie la PAM 90 și PIC 20 mmHg?",
+    "r": "Aproximativ 70 mmHg."
+   }
+  ],
+  "rezumat": "Craniul rigid obligă creierul, sângele și LCR să se compenseze reciproc.",
+  "ids": [
+   "ve"
+  ]
+ },
+ "fiziologie/fsc": {
+  "id": "fiziologie/fsc",
+  "titlu": "Fluxul sanguin cerebral și autoreglarea",
+  "structuri": [
+   "artere cerebrale"
+  ],
+  "puncte": [
+   {
+    "text": "Fluxul normal este circa 50 ml/100 g/min. Autoreglarea funcționează la o presiune medie de circa 50-150 mmHg (60-150 în curs).",
+    "surse": [
+     "c-fp2",
+     "r-cbf"
+    ]
+   },
+   {
+    "text": "Hipercapnia dilată arteriolele, iar hiperventilația le contractă.",
+    "surse": [
+     "c-nf2",
+     "c-fp3"
+    ]
+   },
+   {
+    "text": "Activitatea neuronală crește fluxul local, iar pe acest efect se bazează fMRI.",
+    "surse": [
+     "c-nf2",
+     "n-bhe"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Limitele autoreglării variază între persoane și se deplasează în hipertensiunea cronică."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce scade hiperventilația presiunea intracraniană?",
+    "r": "Contractă vasele și reduce volumul de sânge."
+   }
+  ],
+  "rezumat": "Fluxul sanguin cerebral rămâne constant la presiuni obișnuite și crește când crește CO2.",
+  "ids": [
+   "ar"
+  ]
+ },
+ "fiziologie/fototransducție": {
+  "id": "fiziologie/fototransducție",
+  "titlu": "Fototransducția",
+  "structuri": [
+   "nerv optic",
+   "retina"
+  ],
+  "puncte": [
+   {
+    "text": "În întuneric, canalele dependente de GMPc sunt deschise și celula este depolarizată.",
+    "surse": [
+     "c-nf3",
+     "r-foto"
+    ]
+   },
+   {
+    "text": "Lumina transformă 11-cis-retinalul în all-trans, iar canalele se închid.",
+    "surse": [
+     "c-nf3",
+     "r-foto"
+    ]
+   },
+   {
+    "text": "Bastonașele au sensibilitate mare și acuitate mică. Conurile oferă acuitate și culoare.",
+    "surse": [
+     "c-nf3",
+     "n-ochi"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cascada transducină-fosfodiesterază nu este detaliată în curs și va fi adăugată din altă sursă."
+  ],
+  "intrebari": [
+   {
+    "i": "Când eliberează fotoreceptorul mai mult glutamat?",
+    "r": "În întuneric."
+   }
+  ],
+  "rezumat": "Fotoreceptorii răspund la lumină prin hiperpolarizare și eliberează mai puțin glutamat.",
+  "ids": [
+   "nervus-opticus-ii-d",
+   "nervus-opticus-ii-s",
+   "retina-d",
+   "retina-s"
+  ]
+ },
+ "fiziologie/camp-receptor": {
+  "id": "fiziologie/camp-receptor",
+  "titlu": "Căile ON/OFF și câmpurile receptoare",
+  "structuri": [
+   "nerv optic",
+   "retina"
+  ],
+  "puncte": [
+   {
+    "text": "Celulele bipolare ON au receptori mGluR6 și se depolarizează la lumină. Cele OFF au receptori AMPA/kainat.",
+    "surse": [
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Celulele ganglionare au câmpuri centru-periferie. Iluminarea uniformă produce un răspuns slab.",
+    "surse": [
+     "c-nf3",
+     "n-ochi"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Sunt prezentate doar câmpurile clasice, circulare."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce răspunde slab o celulă la lumină uniformă?",
+    "r": "Centrul și periferia au efecte opuse."
+   }
+  ],
+  "rezumat": "Retina transmite mai ales contraste, nu intensitatea absolută a luminii.",
+  "ids": [
+   "nervus-opticus-ii-d",
+   "nervus-opticus-ii-s",
+   "retina-d",
+   "retina-s"
+  ]
+ },
+ "fiziologie/cai-vizuale": {
+  "id": "fiziologie/cai-vizuale",
+  "titlu": "Căile vizuale și defectele de câmp",
+  "structuri": [
+   "chiasma",
+   "corp geniculat lateral",
+   "cortex occipital"
+  ],
+  "puncte": [
+   {
+    "text": "Fibrele din retina nazală se încrucișează în chiasmă, deci fiecare emisferă primește câmpul vizual opus.",
+    "surse": [
+     "c-nf3",
+     "n-vaz"
+    ]
+   },
+   {
+    "text": "Leziunea chiasmei produce hemianopsie bitemporală. Leziunea tractului optic produce hemianopsie omonimă contralaterală.",
+    "surse": [
+     "c-nf3",
+     "n-vaz"
+    ]
+   },
+   {
+    "text": "Leziunea buclei Meyer produce cvadrantanopsie omonimă superioară contralaterală.",
+    "surse": [
+     "c-nf3",
+     "n-vaz"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Leziunile reale sunt adesea parțiale și asimetrice."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce defect produce o tumoră care comprimă chiasma?",
+    "r": "Hemianopsie bitemporală."
+   }
+  ],
+  "rezumat": "Localizarea leziunii pe calea vizuală se deduce din forma defectului de câmp.",
+  "ids": [
+   "chiasma-opticum",
+   "corpus-geniculatum-laterale-d",
+   "corpus-geniculatum-laterale-s",
+   "cxo"
+  ]
+ },
+ "fiziologie/pupilar": {
+  "id": "fiziologie/pupilar",
+  "titlu": "Reflexul pupilar",
+  "structuri": [
+   "mezencefal"
+  ],
+  "puncte": [
+   {
+    "text": "Traseu: retină, regiunea pretectală, nucleii Edinger-Westphal de ambele părți, nervul III, ganglionul ciliar, sfincterul pupilei.",
+    "surse": [
+     "c-nf3",
+     "n-pup"
+    ]
+   },
+   {
+    "text": "În leziunea nervului optic, iluminarea ochiului afectat nu produce răspuns nici direct, nici consensual.",
+    "surse": [
+     "c-nf3",
+     "n-pup"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Defectul pupilar aferent relativ nu este descris încă."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce se contractă ambele pupile?",
+    "r": "Regiunea pretectală proiectează la ambii nuclei Edinger-Westphal."
+   }
+  ],
+  "rezumat": "Reflexul pupilar testează nervul optic, mezencefalul și nervul oculomotor.",
+  "ids": [
+   "mezencefal"
+  ]
+ },
+ "fiziologie/transducție-auz": {
+  "id": "fiziologie/transducție-auz",
+  "titlu": "Transducția auditivă și amplificatorul cohlear",
+  "structuri": [
+   "cohlee",
+   "nerv vestibulocohlear"
+  ],
+  "puncte": [
+   {
+    "text": "Baza cohleei răspunde la sunete înalte, iar vârful la sunete joase.",
+    "surse": [
+     "c-nf3",
+     "n-auz"
+    ]
+   },
+   {
+    "text": "Înclinarea spre cilul cel mai înalt deschide canale, iar potasiul din endolimfă depolarizează celula.",
+    "surse": [
+     "c-nf3",
+     "n-auz"
+    ]
+   },
+   {
+    "text": "Celulele ciliate externe conțin prestină și amplifică sunetele slabe. Fără prestină, șoarecii pierd 40-60 dB din sensibilitate.",
+    "surse": [
+     "c-nf3",
+     "r-ohc"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Mecanica reală a undei călătoare este simplificată."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce depolarizează potasiul celula ciliată?",
+    "r": "Endolimfa este bogată în potasiu și are potențial pozitiv, deci potasiul intră."
+   }
+  ],
+  "rezumat": "Celulele ciliate transformă mișcarea membranei bazilare în semnal electric.",
+  "ids": [
+   "cochlea-d",
+   "cochlea-s",
+   "nervus-vestibulocochlearis-viii-d",
+   "nervus-vestibulocochlearis-viii-s"
+  ]
+ },
+ "fiziologie/vestibular": {
+  "id": "fiziologie/vestibular",
+  "titlu": "Analizatorul vestibular",
+  "structuri": [
+   "nerv vestibulocohlear",
+   "vestibul"
+  ],
+  "puncte": [
+   {
+    "text": "La rotație, endolimfa rămâne în urmă și îndoaie cupula. Canalele pereche au răspunsuri opuse.",
+    "surse": [
+     "c-nf3",
+     "n-vest"
+    ]
+   },
+   {
+    "text": "Otoliții sunt mai denși decât endolimfa și trag de stereocili sub acțiunea gravitației.",
+    "surse": [
+     "c-nf3",
+     "n-vest"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Căile vestibulare centrale nu sunt tratate încă."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce structură detectează înclinarea statică a capului?",
+    "r": "Utricula și sacula."
+   }
+  ],
+  "rezumat": "Canalele semicirculare detectează rotația, iar organele otolitice detectează accelerația liniară și poziția capului.",
+  "ids": [
+   "nervus-vestibulocochlearis-viii-d",
+   "nervus-vestibulocochlearis-viii-s",
+   "vestibulum-et-canales-semicirculares-d",
+   "vestibulum-et-canales-semicirculares-s"
+  ]
+ },
+ "fiziologie/analgezie": {
+  "id": "fiziologie/analgezie",
+  "titlu": "Sistemul descendent de analgezie",
+  "structuri": [
+   "substanța cenușie periacveductală"
+  ],
+  "puncte": [
+   {
+    "text": "Substanța cenușie periacveductală activează nucleul raphe magnus, care inhibă cornul posterior prin serotonină și encefaline.",
+    "surse": [
+     "c-nf6",
+     "n-dur3"
+    ]
+   },
+   {
+    "text": "Locus coeruleus inhibă și el transmiterea, prin noradrenalină.",
+    "surse": [
+     "c-nf6",
+     "n-dur3"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Căile descendente pot și să amplifice durerea, aspect care nu este prezentat aici."
+  ],
+  "intrebari": [
+   {
+    "i": "Unde acționează opioidele în acest sistem?",
+    "r": "În substanța cenușie periacveductală și în cornul posterior."
+   }
+  ],
+  "rezumat": "Creierul poate reduce durerea înainte ca semnalul să părăsească măduva.",
+  "ids": [
+   "substantia-grisea-centralis"
+  ]
+ },
+ "fiziologie/durere-viscerala": {
+  "id": "fiziologie/durere-viscerala",
+  "titlu": "Durerea viscerală și zonele Head",
+  "structuri": [
+   "măduva spinării"
+  ],
+  "puncte": [
+   {
+    "text": "Zonele Head corespund segmentelor medulare care inervează și organul. Pentru inimă sunt C3-C4 și D1-D8.",
+    "surse": [
+     "c-nf6"
+    ]
+   },
+   {
+    "text": "Transpirația și greața sunt mai pronunțate decât în durerea somatică.",
+    "surse": [
+     "c-nf6",
+     "n-dur2"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Limitele zonelor diferă între persoane și între surse."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce poate durea brațul în ischemia miocardică?",
+    "r": "Aferențele inimii și ale pielii ajung la aceleași segmente medulare."
+   }
+  ],
+  "rezumat": "Durerea viscerală este difuză și poate fi simțită în piele, în zonele Head.",
+  "ids": [
+   "maduva"
+  ]
+ },
+ "fiziopatologie/avc": {
+  "id": "fiziopatologie/avc",
+  "titlu": "Accidentul vascular cerebral ischemic",
+  "structuri": [
+   "artere cerebrale"
+  ],
+  "puncte": [
+   {
+    "text": "Circa 85% dintre AVC sunt ischemice.",
+    "surse": [
+     "c-fp2"
+    ]
+   },
+   {
+    "text": "Sub 20 ml/100 g/min încetează activitatea electrică. Sub 10-12 cedează pompele ionice și apare miezul infarctului.",
+    "surse": [
+     "c-fp2"
+    ]
+   },
+   {
+    "text": "Edemul citotoxic apare în minute-ore. Edemul vasogenic este maxim la 3-5 zile.",
+    "surse": [
+     "c-fp2"
+    ]
+   },
+   {
+    "text": "Tromboliza se face în primele 4,5 ore, după excluderea hemoragiei prin CT. Trombectomia poate fi făcută până la 24 h la pacienți selectați.",
+    "surse": [
+     "c-fp2",
+     "m-avc"
+    ]
+   },
+   {
+    "text": "Zona de penumbră are flux între pragul funcțional și cel letal. Ea poate fi salvată dacă fluxul este restabilit la timp, de aceea contează fereastra terapeutică.",
+    "surse": [
+     "m-avc",
+     "s-cpp"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Pragurile de flux depind și de durata ischemiei. Pagina are scop educațional, nu este ghid de tratament."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce este penumbra?",
+    "r": "Țesut inactiv electric, dar încă viabil."
+   }
+  ],
+  "rezumat": "În AVC ischemic, ocluzia unei artere creează un miez care moare repede și o penumbră care poate fi salvată.",
+  "ids": [
+   "ar"
+  ]
+ },
+ "fiziopatologie/avc-h": {
+  "id": "fiziopatologie/avc-h",
+  "titlu": "Accidentul vascular cerebral hemoragic",
+  "structuri": [
+   "artere cerebrale"
+  ],
+  "puncte": [
+   {
+    "text": "Hipertensiunea cronică afectează arterele perforante din putamen, talamus, punte și cerebel. Angiopatia amiloidă produce hemoragii lobare.",
+    "surse": [
+     "c-fp2",
+     "m-hic"
+    ]
+   },
+   {
+    "text": "Ruptura unui anevrism sacciform este cauza a circa 85% dintre hemoragiile subarahnoidiene netraumatice.",
+    "surse": [
+     "c-fp2",
+     "m-hsa"
+    ]
+   },
+   {
+    "text": "Vasospasmul apare în zilele 4-14 și poate produce ischemie întârziată.",
+    "surse": [
+     "c-fp2"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Hematoamele epidural și subdural vor fi tratate la leziunile traumatice."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce sugerează cefaleea brutală, „cea mai severă din viață”?",
+    "r": "O hemoragie subarahnoidiană."
+   }
+  ],
+  "rezumat": "În AVC hemoragic, sângele lezează prin compresie, creșterea presiunii intracraniene și toxicitatea produșilor săi.",
+  "ids": [
+   "ar"
+  ]
+ },
+ "fiziopatologie/excitotoxicitate": {
+  "id": "fiziopatologie/excitotoxicitate",
+  "titlu": "Excitotoxicitatea",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "Lipsa ATP oprește recaptarea glutamatului, care se acumulează extracelular.",
+    "surse": [
+     "c-fp2",
+     "c-nf2",
+     "n-aa"
+    ]
+   },
+   {
+    "text": "Calciul activează proteaze, fosfolipaze și endonucleaze și afectează mitocondria.",
+    "surse": [
+     "c-fp2",
+     "c-nf2",
+     "n-moarte"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Simularea arată durata semnalului sinaptic, nu moartea celulară."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce crește glutamatul în ischemie?",
+    "r": "Transportorii nu mai au gradientul de sodiu necesar."
+   }
+  ],
+  "simulare": "synapse",
+  "rezumat": "Prea mult glutamat încarcă neuronul cu calciu și îl poate distruge.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "fiziopatologie/hic": {
+  "id": "fiziopatologie/hic",
+  "titlu": "Hipertensiunea intracraniană",
+  "structuri": [
+   "ventriculi"
+  ],
+  "puncte": [
+   {
+    "text": "Înseamnă o presiune susținută peste 20 mmHg. Normalul la adult este 5-15 mmHg.",
+    "surse": [
+     "c-fp3"
+    ]
+   },
+   {
+    "text": "Cefaleea, vărsăturile și edemul papilar formează triada clasică.",
+    "surse": [
+     "c-fp3"
+    ]
+   },
+   {
+    "text": "Triada Cushing (hipertensiune sistolică, bradicardie, respirație neregulată) este un semn tardiv.",
+    "surse": [
+     "c-fp3",
+     "m-hern"
+    ]
+   },
+   {
+    "text": "Hernierea uncală comprimă nervul III și produce midriază de partea leziunii.",
+    "surse": [
+     "c-fp3",
+     "m-hern"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Stadiile clinice se suprapun în practică."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce este riscantă puncția lombară când există o masă intracraniană?",
+    "r": "Decompresia bruscă poate provoca herniere amigdaliană."
+   }
+  ],
+  "rezumat": "Hipertensiunea intracraniană scade perfuzia creierului și poate duce la herniere.",
+  "ids": [
+   "ve"
+  ]
+ },
+ "fiziopatologie/hidrocefalie": {
+  "id": "fiziopatologie/hidrocefalie",
+  "titlu": "Hidrocefalia congenitală",
+  "structuri": [
+   "ventriculi"
+  ],
+  "puncte": [
+   {
+    "text": "Forma obstructivă congenitală este produsă cel mai des de stenoza apeductului Sylvius.",
+    "surse": [
+     "c-fp3",
+     "m-hidro"
+    ]
+   },
+   {
+    "text": "Forma comunicantă apare prin resorbție deficitară, de exemplu după hemoragie sau meningită.",
+    "surse": [
+     "c-fp3",
+     "m-hidro"
+    ]
+   },
+   {
+    "text": "La sugar crește craniul. La copilul mare apar rapid semne de hipertensiune intracraniană.",
+    "surse": [
+     "c-fp3"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Hidrocefalia cu presiune normală nu este tratată aici."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce apar târziu semnele la sugar?",
+    "r": "Suturile deschise permit creșterea craniului."
+   }
+  ],
+  "rezumat": "Hidrocefalia apare când producția, circulația și resorbția LCR nu mai sunt în echilibru.",
+  "ids": [
+   "ve"
+  ]
+ },
+ "fiziopatologie/tumori": {
+  "id": "fiziopatologie/tumori",
+  "titlu": "Tumorile cerebrale cu HIC",
+  "structuri": [
+   "emisfere"
+  ],
+  "puncte": [
+   {
+    "text": "La adult, metastazele sunt cele mai frecvente. Glioblastomul este cea mai frecventă tumoră malignă primară.",
+    "surse": [
+     "c-fp3",
+     "m-tum"
+    ]
+   },
+   {
+    "text": "VEGF produce vase permeabile și edem vasogenic, care răspunde la dexametazonă.",
+    "surse": [
+     "c-fp3"
+    ]
+   },
+   {
+    "text": "Clasificarea OMS 2021 combină histologia cu markeri moleculari, precum mutația IDH și codeleția 1p/19q.",
+    "surse": [
+     "c-fp3",
+     "m-gli"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Clasificarea completă depășește nivelul acestei pagini."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce poate fi periculoasă o tumoră benignă?",
+    "r": "Localizarea și efectul de masă pot comprima structuri vitale."
+   }
+  ],
+  "rezumat": "Tumorile cerebrale produc semne prin localizare, edem, blocarea LCR și creșterea presiunii intracraniene.",
+  "ids": [
+   "emisfere"
+  ]
+ },
+ "fiziopatologie/duchenne": {
+  "id": "fiziopatologie/duchenne",
+  "titlu": "Distrofia musculară Duchenne",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "Boala este X-linkată recesivă. Mutațiile care decalează cadrul de citire produc de obicei forma Duchenne, iar cele care îl păstrează, forma Becker.",
+    "surse": [
+     "c-fp1"
+    ]
+   },
+   {
+    "text": "Microleziunile membranei permit intrarea calciului. Urmează necroză, regenerare epuizată, fibroză și înlocuire cu grăsime.",
+    "surse": [
+     "c-fp1"
+    ]
+   },
+   {
+    "text": "Semnul Gowers, pseudohipertrofia gambelor și CK foarte crescută orientează diagnosticul, confirmat genetic.",
+    "surse": [
+     "c-fp1"
+    ]
+   }
+  ],
+  "simplificari": [
+   "LP-ul leagă cadrul de citire de replicare. Corect, el este citit la traducerea ARNm în proteină."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce este crescută CK?",
+    "r": "Enzima iese din fibrele cu membrana lezată."
+   }
+  ],
+  "rezumat": "Lipsa distrofinei face membrana fibrei musculare fragilă la contracție.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "farmacologie/adrenergic": {
+  "id": "farmacologie/adrenergic",
+  "titlu": "Transmisia adrenergică",
+  "structuri": [
+   "locus coeruleus"
+  ],
+  "puncte": [
+   {
+    "text": "Sinteza pornește de la tirozină. Tirozin-hidroxilaza este etapa limitantă, iar noradrenalina se formează chiar în vezicule.",
+    "surse": [
+     "n-amine",
+     "c-lp1"
+    ]
+   },
+   {
+    "text": "Alfa-1 este cuplat cu Gq și produce vasoconstricție și midriază. Alfa-2 este cuplat cu Gi. Receptorii beta sunt cuplați cu Gs.",
+    "surse": [
+     "c-nt"
+    ]
+   },
+   {
+    "text": "Alfa-2 presinaptic frânează eliberarea de noradrenalină, iar beta-2 presinaptic o favorizează.",
+    "surse": [
+     "c-nt"
+    ]
+   },
+   {
+    "text": "Semnalul se încheie mai ales prin recaptare. MAO și COMT degradează mediatorul.",
+    "surse": [
+     "n-amine",
+     "c-nt"
+    ]
+   },
+   {
+    "text": "Clonidina și dexmedetomidina sunt agoniști alfa-2. La receptorul alfa-2A uman, pIC50 este 8,2 pentru clonidină și 9,3 pentru dexmedetomidină.",
+    "surse": [
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Propranololul blochează beta-1 și beta-2, cu pKi 7,9-8,7 și 9,0-9,3. Prazosina este selectivă pentru alfa-1.",
+    "surse": [
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Locus coeruleus are mai puțin de 2000 de celule pe fiecare parte, dar proiectează în tot creierul.",
+    "surse": [
+     "n-amine"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Efectul într-un organ depinde și de densitatea receptorilor și de reflexe, nu doar de afinitate."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce scade clonidina eliberarea de noradrenalină?",
+    "r": "Activează receptorii alfa-2 presinaptici, cuplați cu Gi, care frânează exocitoza."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Noradrenalina și adrenalina acționează pe receptori alfa și beta, fiecare cuplat cu altă proteină G.",
+  "ids": [
+   "punte"
+  ]
+ },
+ "farmacologie/dopaminergic": {
+  "id": "farmacologie/dopaminergic",
+  "titlu": "Transmisia dopaminergică",
+  "structuri": [
+   "substanța neagră"
+  ],
+  "puncte": [
+   {
+    "text": "Receptorii D1 și D5 cresc AMPc. D2, D3 și D4 îl scad.",
+    "surse": [
+     "n-amine",
+     "c-nt"
+    ]
+   },
+   {
+    "text": "Receptorii de tip D2 răspund la concentrații nanomolare, iar cei de tip D1 la concentrații micromolare.",
+    "surse": [
+     "c-nt"
+    ]
+   },
+   {
+    "text": "Calea nigrostriată controlează mișcarea. Căile mezolimbică și mezocorticală sunt implicate în motivație și cogniție.",
+    "surse": [
+     "n-amine",
+     "c-lp1"
+    ]
+   },
+   {
+    "text": "Calea tuberoinfundibulară inhibă secreția de prolactină.",
+    "surse": [
+     "n-amine",
+     "c-lp1"
+    ]
+   },
+   {
+    "text": "Dopamina este recaptată prin DAT și degradată de MAO și COMT, până la acid homovanilic.",
+    "surse": [
+     "n-amine",
+     "c-lp1"
+    ]
+   },
+   {
+    "text": "Cocaina blochează transportorii de dopamină, noradrenalină și serotonină. Amfetamina inversează sensul transportului.",
+    "surse": [
+     "n-amine"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Afinitățile măsurate în vitro variază mult după starea receptorului. Pentru dopamină la D2 uman, pKi publicat este între 4,7 și 7,2."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce produc antipsihoticele galactoree?",
+    "r": "Blochează D2 în calea tuberoinfundibulară, deci dispare frâna dopaminei asupra prolactinei."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Aceeași moleculă, dopamina, controlează mișcarea, motivația și prolactina, pe căi diferite.",
+  "ids": [
+   "substantia-nigra-d",
+   "substantia-nigra-s"
+  ]
+ },
+ "farmacologie/serotoninergic": {
+  "id": "farmacologie/serotoninergic",
+  "titlu": "Transmisia serotoninergică",
+  "structuri": [
+   "nucleii rafeului"
+  ],
+  "puncte": [
+   {
+    "text": "Sinteza pornește de la triptofan, iar triptofan-hidroxilaza este etapa limitantă.",
+    "surse": [
+     "n-amine",
+     "c-lp1"
+    ]
+   },
+   {
+    "text": "Circa 90% din serotonină este produsă în intestin, de celulele enterocromafine. Trombocitele o captează, dar nu o sintetizează.",
+    "surse": [
+     "c-lp1",
+     "c-nt"
+    ]
+   },
+   {
+    "text": "În creier este produsă în nucleii rafeului. Grupul rostral, din mezencefal, inervează prozencefalul.",
+    "surse": [
+     "n-amine"
+    ]
+   },
+   {
+    "text": "5-HT1 scade AMPc, 5-HT2 acționează prin IP3, iar 5-HT4 crește AMPc.",
+    "surse": [
+     "n-amine",
+     "c-nt"
+    ]
+   },
+   {
+    "text": "5-HT3 din area postrema participă la vărsături. Ondansetronul îl blochează, cu pKi 7,8-8,3.",
+    "surse": [
+     "c-nt",
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Sumatriptanul este agonist 5-HT1B și 5-HT1D și se folosește în migrenă. La 5-HT1D, pKi este 8,0-8,7.",
+    "surse": [
+     "gtopdb",
+     "n-amine"
+    ]
+   },
+   {
+    "text": "Semnalul se încheie prin recaptare prin SERT. MAO-A degradează serotonina până la acid 5-hidroxiindolacetic.",
+    "surse": [
+     "c-lp1",
+     "c-nt"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Pagina grupează subtipurile. În interiorul aceleiași familii, efectele pot fi diferite."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce receptor serotoninergic este canal ionic?",
+    "r": "5-HT3."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Serotonina are șapte familii de receptori. Toți sunt cuplați cu proteine G, cu excepția 5-HT3, care este canal ionic.",
+  "ids": [
+   "nucleus-raphes-dorsalis",
+   "nucleus-raphes-medianus"
+  ]
+ },
+ "farmacologie/gabaergic": {
+  "id": "farmacologie/gabaergic",
+  "titlu": "Transmisia GABA-ergică",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "GABA se sintetizează din glutamat prin glutamat-decarboxilază, care are nevoie de vitamina B6.",
+    "surse": [
+     "c-lp1",
+     "c-lp4"
+    ]
+   },
+   {
+    "text": "GABA-A are cinci subunități și este canal de clor, cu răspuns de circa 15 ms.",
+    "surse": [
+     "n-aa"
+    ]
+   },
+   {
+    "text": "GABA-B este cuplat cu proteina G și răspunde lent, în sute de milisecunde. Crește conductanța pentru potasiu și scade intrarea calciului.",
+    "surse": [
+     "n-aa",
+     "c-lp4"
+    ]
+   },
+   {
+    "text": "Benzodiazepinele, barbituricele și neurosteroizii au situsuri diferite pe GABA-A. Picrotoxina blochează canalul.",
+    "surse": [
+     "c-lp4",
+     "n-aa"
+    ]
+   },
+   {
+    "text": "GABA este recaptat de neuroni și astrocite și degradat de GABA-transaminază. Tiagabina blochează transportorul GAT1, cu pIC50 7,2, iar vigabatrina inactivează enzima.",
+    "surse": [
+     "c-lp4",
+     "c-ae",
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Baclofenul este agonist GABA-B.",
+    "surse": [
+     "gtopdb"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Simularea arată curentul mediat de GABA-A, nu răspunsul lent GABA-B."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce pot apărea convulsii în deficitul de vitamina B6?",
+    "r": "Scade activitatea glutamat-decarboxilazei, deci scade sinteza GABA."
+   }
+  ],
+  "simulare": "synapse",
+  "rezumat": "GABA este principalul mediator inhibitor din creier. Multe sedative acționează prin receptorul GABA-A.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "farmacologie/anestezice-locale": {
+  "id": "farmacologie/anestezice-locale",
+  "titlu": "Anestezicele locale",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "Forma neionizată trece membrana, iar forma ionizată blochează canalul din interiorul celulei.",
+    "surse": [
+     "c-al",
+     "s-bupi"
+    ]
+   },
+   {
+    "text": "Afinitatea este mai mare pentru canalele deschise și inactivate.",
+    "surse": [
+     "s-bupi"
+    ]
+   },
+   {
+    "text": "La pKa 7,7, circa 33% din lidocaină este neionizată la pH 7,4, dar numai 9% la pH 6,7. De aceea efectul este slab în țesutul inflamat.",
+    "surse": [
+     "c-lp2a",
+     "r-al"
+    ]
+   },
+   {
+    "text": "pKa mai mic înseamnă instalare mai rapidă. Lipofilia crește potența, iar legarea de proteine prelungește efectul.",
+    "surse": [
+     "c-al",
+     "s-bupi"
+    ]
+   },
+   {
+    "text": "Dispar pe rând durerea, temperatura, tactul, propriocepția și forța musculară.",
+    "surse": [
+     "s-bupi"
+    ]
+   },
+   {
+    "text": "Esterii, precum procaina, sunt hidrolizați rapid în plasmă și dau mai des alergii. Amidele, precum lidocaina, sunt metabolizate în ficat.",
+    "surse": [
+     "c-al",
+     "r-al"
+    ]
+   },
+   {
+    "text": "Adrenalina asociată încetinește absorbția, prelungește efectul și scade vârful plasmatic.",
+    "surse": [
+     "c-al",
+     "s-bupi"
+    ]
+   },
+   {
+    "text": "Bupivacaina se desprinde lent de canalul cardiac și poate produce aritmii grave. În toxicitatea sistemică se folosește emulsia lipidică 20%.",
+    "surse": [
+     "s-bupi"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Calculul presupune pH extracelular uniform și o singură valoare pKa. Nu descrie difuziunea prin nerv."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce este slabă anestezia într-un abces dentar?",
+    "r": "pH-ul acid ionizează anestezicul, deci mai puțin traversează membrana nervului."
+   }
+  ],
+  "simulare": "ionizare",
+  "rezumat": "Anestezicul local traversează membrana în forma neionizată și blochează din interior canalul de sodiu.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "farmacologie/anestezice-generale": {
+  "id": "farmacologie/anestezice-generale",
+  "titlu": "Anestezicele generale",
+  "structuri": [
+   "cortex",
+   "talamus"
+  ],
+  "puncte": [
+   {
+    "text": "Mecanismele includ potențarea GABA-A și a receptorilor pentru glicină, deschiderea canalelor de potasiu și blocarea NMDA.",
+    "surse": [
+     "c-ag"
+    ]
+   },
+   {
+    "text": "MAC este concentrația alveolară la care 50% dintre pacienți nu se mișcă la un stimul chirurgical. MAC mic înseamnă potență mare.",
+    "surse": [
+     "s-mac",
+     "c-ag"
+    ]
+   },
+   {
+    "text": "În ordine descrescătoare, MAC este protoxid de azot, desfluran, sevofluran, izofluran, halotan.",
+    "surse": [
+     "s-mac"
+    ]
+   },
+   {
+    "text": "MAC scade cu vârsta, cu circa 6% pe deceniu, și scade în hipotermie și sarcină. Crește în hipertermie.",
+    "surse": [
+     "s-mac"
+    ]
+   },
+   {
+    "text": "Un gaz puțin solubil în sânge atinge repede echilibrul, deci inducția și trezirea sunt rapide.",
+    "surse": [
+     "c-ag"
+    ]
+   },
+   {
+    "text": "Propofolul are inducție de 30-40 de secunde și efect antiemetic. Poate deprima respirația și scade tensiunea arterială.",
+    "surse": [
+     "c-ag"
+    ]
+   },
+   {
+    "text": "Ketamina este antagonist necompetitiv NMDA și produce anestezie disociativă, cu analgezie intensă și stimulare simpatică.",
+    "surse": [
+     "c-lp2",
+     "c-ag",
+     "r-ket"
+    ]
+   },
+   {
+    "text": "Anestezicele halogenate pot declanșa hipertermie malignă, tratată cu dantrolen.",
+    "surse": [
+     "c-ag"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cursul scrie că midazolamul produce amnezie retrogradă. Materialul de LP și cursul de sedative descriu corect amnezie anterogradă."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce se trezește rapid pacientul după o doză unică de propofol?",
+    "r": "Medicamentul se redistribuie din creier în mușchi și țesut adipos."
+   }
+  ],
+  "rezumat": "Anestezicele generale întăresc inhibiția prin GABA-A sau reduc excitația prin NMDA, în cortex, talamus, trunchi și măduvă.",
+  "ids": [
+   "cortex",
+   "th"
+  ]
+ },
+ "farmacologie/antiepileptice": {
+  "id": "farmacologie/antiepileptice",
+  "titlu": "Antiepilepticele",
+  "structuri": [
+   "cortex",
+   "talamus"
+  ],
+  "puncte": [
+   {
+    "text": "Blocante ale canalelor de sodiu: fenitoina, carbamazepina, oxcarbazepina, lamotrigina, lacosamida.",
+    "surse": [
+     "c-ae",
+     "r-asd"
+    ]
+   },
+   {
+    "text": "Etosuximida blochează canalele de calciu de tip T și se folosește numai în absențe.",
+    "surse": [
+     "c-ae",
+     "m-ae"
+    ]
+   },
+   {
+    "text": "Benzodiazepinele și barbituricele potențează GABA-A. Vigabatrina inhibă GABA-transaminaza, iar tiagabina blochează recaptarea.",
+    "surse": [
+     "c-ae",
+     "r-asd"
+    ]
+   },
+   {
+    "text": "Levetiracetamul se leagă de proteina SV2A. Gabapentina și pregabalina se leagă de subunitatea alfa-2-delta a canalelor de calciu.",
+    "surse": [
+     "c-ae",
+     "r-asd"
+    ]
+   },
+   {
+    "text": "Perampanelul este antagonist necompetitiv al receptorilor AMPA.",
+    "surse": [
+     "c-ae",
+     "r-asd"
+    ]
+   },
+   {
+    "text": "Carbamazepina poate agrava absențele și crizele mioclonice.",
+    "surse": [
+     "m-ae",
+     "c-ae"
+    ]
+   },
+   {
+    "text": "Valproatul are spectru larg, dar are cel mai mare risc de defecte de tub neural. În general nu este recomandat femeilor de vârstă fertilă.",
+    "surse": [
+     "m-ae"
+    ]
+   },
+   {
+    "text": "Fenitoina produce hiperplazie gingivală, hirsutism și anemie megaloblastică. La doze mari are cinetică neliniară.",
+    "surse": [
+     "m-ae",
+     "c-ae"
+    ]
+   },
+   {
+    "text": "În status epilepticus se începe cu o benzodiazepină intravenos. Urmează fenitoină, valproat, levetiracetam sau lacosamidă.",
+    "surse": [
+     "m-ae"
+    ]
+   },
+   {
+    "text": "Carbamazepina poate produce hiponatremie, ataxie, amețeală și somnolență. Are avertisment pentru anemie aplastică și agranulocitoză.",
+    "surse": [
+     "s-cbz"
+    ]
+   },
+   {
+    "text": "La purtătorii de HLA-B*1502, de origine han chineză, riscul de sindrom Stevens-Johnson este crescut. Carbamazepina își induce propriul metabolism, deci doza eficientă se schimbă în timp.",
+    "surse": [
+     "s-cbz"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Multe antiepileptice au mai multe mecanisme. Pagina îl arată pe cel principal și nu este ghid de tratament."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce antiepileptic se alege în absențele tipice?",
+    "r": "Etosuximida, care blochează canalele de calciu de tip T din talamus."
+   }
+  ],
+  "rezumat": "Antiepilepticele reduc descărcarea repetitivă, prin canale ionice, prin GABA sau prin glutamat.",
+  "ids": [
+   "cortex",
+   "th"
+  ]
+ },
+ "farmacologie/antialzheimer": {
+  "id": "farmacologie/antialzheimer",
+  "titlu": "Medicația bolii Alzheimer",
+  "structuri": [
+   "hipocamp",
+   "nucleu bazal Meynert"
+  ],
+  "puncte": [
+   {
+    "text": "Neuronii colinergici din nucleul bazal Meynert degenerează, iar acetilcolina din cortex scade.",
+    "surse": [
+     "c-lp2"
+    ]
+   },
+   {
+    "text": "Donepezilul, rivastigmina și galantamina inhibă acetilcolinesteraza și ameliorează modest cogniția la o parte dintre pacienți.",
+    "surse": [
+     "m-alz",
+     "c-lp2"
+    ]
+   },
+   {
+    "text": "Pentru enzima umană, pIC50 este 7,7-8,3 la donepezil, 6,3 la galantamină și 5,4 la rivastigmină. Rivastigmina inhibă și butirilcolinesteraza, cu pIC50 7,4.",
+    "surse": [
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Memantina este antagonist necompetitiv NMDA, folosit în formele moderate și severe.",
+    "surse": [
+     "m-alz",
+     "c-lp2"
+    ]
+   },
+   {
+    "text": "Reacțiile adverse colinergice sunt greața, diareea și bradicardia.",
+    "surse": [
+     "c-lp2"
+    ]
+   },
+   {
+    "text": "Lecanemab și donanemab sunt anticorpi anti-amiloid. În studii au încetinit declinul cu circa 27%, respectiv 35% la 18 luni, dar pot produce edem și microhemoragii cerebrale.",
+    "surse": [
+     "m-alz"
+    ]
+   },
+   {
+    "text": "Donepezilul este prima alegere, pentru că se dă o dată pe zi și este bine tolerat. Memantina este indicată în formele moderate și severe și se poate asocia cu un inhibitor de colinesterază.",
+    "surse": [
+     "m-alz"
+    ]
+   }
+  ],
+  "simplificari": [
+   "pIC50 nu descrie singur efectul rivastigminei, care se disociază lent de enzimă."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce este riscant un inhibitor de colinesterază la un pacient cu bloc atrioventricular?",
+    "r": "Crește tonusul vagal și poate agrava bradicardia."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Tratamentul crește acetilcolina sau limitează activarea NMDA. Efectul asupra simptomelor este modest.",
+  "ids": [
+   "hp",
+   "nuclei-cholinergici-prosencephali-basalis-d",
+   "nuclei-cholinergici-prosencephali-basalis-s"
+  ]
+ },
+ "farmacologie/antipsihotice": {
+  "id": "farmacologie/antipsihotice",
+  "titlu": "Antipsihoticele",
+  "structuri": [
+   "sistem limbic",
+   "striat"
+  ],
+  "puncte": [
+   {
+    "text": "Efectul antipsihotic este optim la blocarea a circa 72% dintre receptorii D2.",
+    "surse": [
+     "s-ap"
+    ]
+   },
+   {
+    "text": "Blocarea D2 nigrostriatală produce parkinsonism, acatisie, distonie și diskinezie tardivă.",
+    "surse": [
+     "c-ap",
+     "s-eps"
+    ]
+   },
+   {
+    "text": "Distonia apare la circa 90% dintre cazuri în primele cinci zile. Acatisia apare de obicei în primele patru săptămâni.",
+    "surse": [
+     "s-eps"
+    ]
+   },
+   {
+    "text": "Antipsihoticele atipice blochează și 5-HT2A. La clozapină, pKi este 7,6-9,0 pentru 5-HT2A, față de 5,8-6,9 pentru D2.",
+    "surse": [
+     "gtopdb",
+     "s-ap"
+    ]
+   },
+   {
+    "text": "Haloperidolul are pKi 7,4-8,8 la D2. Aripiprazolul este agonist parțial D2.",
+    "surse": [
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Atipicele produc mai rar efecte extrapiramidale, dar pot da creștere în greutate și sindrom metabolic.",
+    "surse": [
+     "s-ap",
+     "c-ap"
+    ]
+   },
+   {
+    "text": "Clozapina este folosită când alte tratamente nu răspund. Necesită controlul neutrofilelor, din cauza riscului de agranulocitoză.",
+    "surse": [
+     "c-ap",
+     "s-ap"
+    ]
+   },
+   {
+    "text": "Sindromul neuroleptic malign asociază febră, rigiditate, confuzie și CK crescută. Se oprește medicamentul și se poate folosi dantrolen.",
+    "surse": [
+     "s-ap",
+     "c-ap"
+    ]
+   },
+   {
+    "text": "Blocarea D2 pe calea tuberoinfundibulară crește prolactina. Risperidona dă cele mai mari creșteri.",
+    "surse": [
+     "s-prl",
+     "c-ap"
+    ]
+   },
+   {
+    "text": "Hiperprolactinemia scade eliberarea de GnRH, deci LH și FSH. Urmează amenoree, galactoree, infertilitate și pierdere de masă osoasă.",
+    "surse": [
+     "s-prl"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Curba din simulare descrie ocuparea receptorului la echilibru. Răspunsul clinic apare în zile sau săptămâni."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce produce haloperidolul mai mult parkinsonism decât clozapina?",
+    "r": "Are afinitate mult mai mare pentru D2."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Antipsihoticele blochează receptorii D2. Efectul terapeutic și reacțiile adverse vin din căi dopaminergice diferite.",
+  "ids": [
+   "am",
+   "cxl",
+   "hp",
+   "nucleus-caudatus-d",
+   "nucleus-caudatus-s",
+   "putamen-d",
+   "putamen-s"
+  ]
+ },
+ "farmacologie/antidepresive": {
+  "id": "farmacologie/antidepresive",
+  "titlu": "Antidepresivele",
+  "structuri": [
+   "locus coeruleus",
+   "nucleii rafeului"
+  ],
+  "puncte": [
+   {
+    "text": "ISRS blochează SERT. Pentru SERT uman, pKi este 8,5 la fluoxetină și 9,1 la sertralină.",
+    "surse": [
+     "s-ad",
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Duloxetina blochează SERT și NET cu afinități apropiate, pKi 8,3 și 8,2. Venlafaxina este mai puternică la SERT.",
+    "surse": [
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Bupropiona inhibă recaptarea dopaminei și a noradrenalinei. Mirtazapina blochează receptorii alfa-2 și unii receptori 5-HT.",
+    "surse": [
+     "s-ad"
+    ]
+   },
+   {
+    "text": "Esketamina este antagonist necompetitiv NMDA.",
+    "surse": [
+     "s-ad"
+    ]
+   },
+   {
+    "text": "Triciclicele au și efecte anticolinergice și alfa-blocante. În supradozaj blochează canalele de sodiu cardiace și lărgesc complexul QRS.",
+    "surse": [
+     "c-lp4",
+     "s-ad"
+    ]
+   },
+   {
+    "text": "Sindromul serotoninergic produce hipertermie, hiperreflexie și clonus. Riscul crește la asocierea medicamentelor serotoninergice.",
+    "surse": [
+     "s-ad"
+    ]
+   },
+   {
+    "text": "La copii și adulți tineri, antidepresivele pot crește ideația suicidară. Este necesară monitorizare atentă, mai ales la început.",
+    "surse": [
+     "s-ad",
+     "c-lp4"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Blocarea recaptării apare repede, iar efectul clinic mai târziu. Curba doză-răspuns nu explică această întârziere."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce este periculos supradozajul cu clomipramină?",
+    "r": "Blochează canalele de sodiu cardiace și poate produce aritmii, pe lângă efectele anticolinergice și alfa-blocante."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Majoritatea antidepresivelor cresc serotonina, noradrenalina sau ambele, prin blocarea recaptării.",
+  "ids": [
+   "nucleus-raphes-dorsalis",
+   "nucleus-raphes-medianus",
+   "punte"
+  ]
+ },
+ "farmacologie/barbiturice": {
+  "id": "farmacologie/barbiturice",
+  "titlu": "Barbituricele",
+  "structuri": [
+   "trunchi cerebral"
+  ],
+  "puncte": [
+   {
+    "text": "Cresc durata de deschidere a canalului de clor. La concentrații mari îl activează direct.",
+    "surse": [
+     "c-sh",
+     "s-barb"
+    ]
+   },
+   {
+    "text": "Deprimarea crește cu doza, de la sedare la somn, comă și deces. Nu există antidot specific.",
+    "surse": [
+     "c-sh",
+     "s-barb"
+    ]
+   },
+   {
+    "text": "Nu au efect anxiolitic propriu.",
+    "surse": [
+     "c-sh",
+     "c-lp4"
+    ]
+   },
+   {
+    "text": "Fenobarbitalul induce enzime CYP și scade efectul altor medicamente, inclusiv al contraceptivelor.",
+    "surse": [
+     "s-barb",
+     "c-sh"
+    ]
+   },
+   {
+    "text": "Sunt contraindicate în porfiria acută, pentru că stimulează sinteza porfirinelor.",
+    "surse": [
+     "s-barb",
+     "c-sh"
+    ]
+   },
+   {
+    "text": "Întreruperea bruscă poate produce agitație, delir și convulsii.",
+    "surse": [
+     "s-barb",
+     "c-sh"
+    ]
+   },
+   {
+    "text": "În intoxicație se susțin funcțiile vitale și se alcalinizează urina.",
+    "surse": [
+     "s-barb",
+     "c-sh"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Durata efectului depinde de redistribuire, nu doar de timpul de înjumătățire. Tiopentalul acționează scurt, deși se elimină lent."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce sunt barbituricele mai periculoase decât benzodiazepinele?",
+    "r": "La doze mari deschid canalul de clor și fără GABA, deci deprimarea nu este limitată de mediatorul natural."
+   }
+  ],
+  "rezumat": "Barbituricele prelungesc deschiderea canalului GABA-A. La doze mari îl deschid și fără GABA.",
+  "ids": [
+   "trunchi"
+  ]
+ },
+ "farmacologie/benzodiazepine": {
+  "id": "farmacologie/benzodiazepine",
+  "titlu": "Benzodiazepinele și compușii Z",
+  "structuri": [
+   "sistem limbic"
+  ],
+  "puncte": [
+   {
+    "text": "Se leagă între subunitățile alfa și gamma ale GABA-A și cresc frecvența de deschidere. Fără GABA nu au efect.",
+    "surse": [
+     "s-bzd",
+     "c-sh"
+    ]
+   },
+   {
+    "text": "Efectul anxiolitic este legat de subunitatea alfa-2, iar cel sedativ de alfa-1.",
+    "surse": [
+     "c-sh"
+    ]
+   },
+   {
+    "text": "Zolpidemul preferă alfa-1, cu pKi 7,4-7,7, față de 6,1 la alfa-2 și 5,7 la alfa-3. Diazepamul are afinitate egală, circa 7,8.",
+    "surse": [
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Au efect anxiolitic, sedativ, anticonvulsivant și miorelaxant.",
+    "surse": [
+     "c-sh"
+    ]
+   },
+   {
+    "text": "Flumazenilul este antagonist competitiv. La persoane dependente poate declanșa convulsii.",
+    "surse": [
+     "s-bzd",
+     "c-sh"
+    ]
+   },
+   {
+    "text": "Asocierea cu opioide sau alcool poate produce deprimare respiratorie severă și deces.",
+    "surse": [
+     "s-bzd",
+     "c-sh"
+    ]
+   },
+   {
+    "text": "Tratamentul îndelungat produce toleranță și dependență, deci oprirea se face treptat.",
+    "surse": [
+     "s-bzd"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cursul spune că supradozajul nu poate fi letal voluntar. Riscul este mic la administrare izolată, dar devine mare în combinație cu alte deprimante."
+  ],
+  "intrebari": [
+   {
+    "i": "Prin ce diferă de barbiturice?",
+    "r": "Cresc frecvența de deschidere, nu durata, și nu acționează în absența GABA."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Benzodiazepinele cresc efectul GABA, dar nu deschid singure canalul.",
+  "ids": [
+   "am",
+   "cxl",
+   "hp"
+  ]
+ },
+ "farmacologie/excitante": {
+  "id": "farmacologie/excitante",
+  "titlu": "Excitantele centrale și nootropele",
+  "structuri": [
+   "cortex",
+   "nucleu accumbens"
+  ],
+  "puncte": [
+   {
+    "text": "Cafeina blochează receptorii pentru adenozină. pKi este 4,6-5,6 la A2A și 4,3-5,0 la A1.",
+    "surse": [
+     "gtopdb",
+     "s-stim"
+    ]
+   },
+   {
+    "text": "La doze mult mai mari, cafeina inhibă fosfodiesteraza și activează receptorii rianodinici.",
+    "surse": [
+     "c-ex"
+    ]
+   },
+   {
+    "text": "Amfetamina eliberează dopamină și noradrenalină, iar metilfenidatul le blochează recaptarea.",
+    "surse": [
+     "s-stim",
+     "c-ex"
+    ]
+   },
+   {
+    "text": "Metilfenidatul are pIC50 7,1 la DAT și 7,2 la NET.",
+    "surse": [
+     "gtopdb"
+    ]
+   },
+   {
+    "text": "Indicațiile principale sunt ADHD și narcolepsia. Modafinilul este folosit pentru menținerea stării de veghe.",
+    "surse": [
+     "s-stim",
+     "c-ex"
+    ]
+   },
+   {
+    "text": "Reacțiile adverse includ insomnie, hipertensiune, aritmii, psihoză și dependență.",
+    "surse": [
+     "s-stim",
+     "c-ex"
+    ]
+   },
+   {
+    "text": "Stricnina blochează receptorii pentru glicină. Dispare inhibiția medulară și apar spasme care pot opri respirația.",
+    "surse": [
+     "n-aa",
+     "c-ex"
+    ]
+   },
+   {
+    "text": "Nootropele, precum piracetamul, sunt prezentate la curs ca activatori ai metabolismului cerebral.",
+    "surse": [
+     "c-ex"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Pentru nootrope nu am confirmat din altă sursă un beneficiu clinic. Efectul amfetaminei prin transportor nu este descris de curba Hill."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce ne ține treji cafeaua?",
+    "r": "Cafeina blochează receptorii la care adenozina acumulată în timpul zilei produce somnolență."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Stimulantele blochează adenosina, cresc monoaminele sau scot de sub inhibiție măduva.",
+  "ids": [
+   "cortex",
+   "nucleus-accumbens-d",
+   "nucleus-accumbens-s"
+  ]
+ },
+ "farmacologie/miorelaxante": {
+  "id": "farmacologie/miorelaxante",
+  "titlu": "Miorelaxantele",
+  "structuri": [
+   "măduva spinării"
+  ],
+  "puncte": [
+   {
+    "text": "Rocuroniul, atracuriul și cisatracuriul concurează cu acetilcolina pentru subunitatea alfa a receptorului nicotinic.",
+    "surse": [
+     "s-nmb"
+    ]
+   },
+   {
+    "text": "Suxametoniul depolarizează placa, produce fasciculații, apoi paralizie. Acționează în circa un minut și durează circa șase minute.",
+    "surse": [
+     "s-nmb"
+    ]
+   },
+   {
+    "text": "Butirilcolinesteraza plasmatică metabolizează suxametoniul. În deficit de enzimă, paralizia se prelungește.",
+    "surse": [
+     "s-nmb"
+    ]
+   },
+   {
+    "text": "Neostigmina inversează blocul nedepolarizant. Sugammadexul încapsulează rocuroniul și vecuroniul.",
+    "surse": [
+     "s-nmb"
+    ]
+   },
+   {
+    "text": "Suxametoniul poate produce hiperkaliemie și hipertermie malignă. Este periculos la copii cu Duchenne nediagnosticat.",
+    "surse": [
+     "s-nmb"
+    ]
+   },
+   {
+    "text": "Baclofenul acționează central, pe GABA-B. Dantrolenul acționează direct în mușchi, pe receptorul rianodinic.",
+    "surse": [
+     "gtopdb",
+     "c-ex",
+     "c-lp5"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Modelul competitiv descrie blocul nedepolarizant. Nu descrie suxametoniul."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce nu ajută neostigmina după suxametoniu?",
+    "r": "Crește acetilcolina și inhibă enzima care îndepărtează suxametoniul, deci poate prelungi blocul."
+   }
+  ],
+  "simulare": "dose",
+  "rezumat": "Miorelaxantele acționează la placa motorie, în măduvă sau direct în fibra musculară.",
+  "ids": [
+   "maduva"
+  ]
+ },
+ "histologie/neuron": {
+  "id": "histologie/neuron",
+  "titlu": "Neuronul: pericarion, dendrite, axon, corpi Nissl",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "Nucleul mare, rotund, cu nucleol proeminent, dă aspect de „ochi de bou”.",
+    "surse": [
+     "d-nerv",
+     "c-histo"
+    ]
+   },
+   {
+    "text": "Corpii Nissl sunt reticul endoplasmatic rugos cu ribozomi. Se văd cu albastru de toluidină sau violet de cresil.",
+    "surse": [
+     "n-cel",
+     "c-histo"
+    ]
+   },
+   {
+    "text": "Conul axonal nu are ribozomi. În această zonă pornește de obicei potențialul de acțiune.",
+    "surse": [
+     "n-cel"
+    ]
+   },
+   {
+    "text": "Axonul conține multe microtubuli și neurofilamente, dar puține organite pentru sinteza proteinelor.",
+    "surse": [
+     "d-nerv"
+    ]
+   },
+   {
+    "text": "Neuronii senzitivi din ganglionii spinali și trigeminal sunt pseudounipolari.",
+    "surse": [
+     "d-nerv"
+    ]
+   }
+  ],
+  "simplificari": [
+   "O secțiune subțire nu arată toate prelungirile. Pentru formă completă este nevoie de impregnare argentică sau de reconstrucție 3D."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce este palidă zona conului axonal în colorația Nissl?",
+    "r": "Nu conține reticul endoplasmatic rugos și ribozomi."
+   }
+  ],
+  "rezumat": "Neuronul are un corp celular mare, cu nucleu palid și nucleol evident, dendrite și un singur axon.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "histologie/piramidal": {
+  "id": "histologie/piramidal",
+  "titlu": "Neuronul piramidal, impregnație argentică",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "În impregnarea argentică, pericarionul triunghiular și prelungirile apar negre.",
+    "surse": [
+     "c-histo"
+    ]
+   },
+   {
+    "text": "Dendritele pornesc din vârfuri și se ramifică bogat, iar axonul pleacă din mijlocul bazei.",
+    "surse": [
+     "c-histo"
+    ]
+   },
+   {
+    "text": "Spinii dendritici cresc suprafața pentru sinapse și își pot schimba forma în plasticitate.",
+    "surse": [
+     "n-cel"
+    ]
+   },
+   {
+    "text": "Celulele piramidale sunt caracteristice cortexului cerebral.",
+    "surse": [
+     "n-cel"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Metoda Golgi colorează doar o mică parte dintre celule, deci nu arată densitatea reală."
+  ],
+  "intrebari": [
+   {
+    "i": "Cum orientezi o secțiune după neuronii piramidali?",
+    "r": "Vârful lor arată spre suprafața cortexului."
+   }
+  ],
+  "rezumat": "Neuronul piramidal are vârful orientat spre suprafața cortexului și axonul la bază.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "histologie/glia": {
+  "id": "histologie/glia",
+  "titlu": "Celulele gliale: astrocit, oligodendrocit, microglie, ependim",
+  "structuri": [
+   "substanța albă"
+  ],
+  "puncte": [
+   {
+    "text": "Astrocitele protoplasmatice sunt mai ales în substanța cenușie, iar cele fibroase în substanța albă.",
+    "surse": [
+     "n-cel",
+     "c-histo"
+    ]
+   },
+   {
+    "text": "Astrocitele captează glutamat, mențin echilibrul ionic și formează picioare perivasculare. După leziune formează cicatricea glială.",
+    "surse": [
+     "n-cel"
+    ]
+   },
+   {
+    "text": "Un oligodendrocit mielinizează mai multe internoduri. În SNP, o celulă Schwann formează un singur internod.",
+    "surse": [
+     "n-cel"
+    ]
+   },
+   {
+    "text": "Microglia are origine mezodermică. După leziune proliferează, migrează și fagocitează resturile.",
+    "surse": [
+     "n-cel"
+    ]
+   },
+   {
+    "text": "Celulele ependimare ciliate căptușesc ventriculii și canalul central.",
+    "surse": [
+     "n-cel"
+    ]
+   }
+  ],
+  "simplificari": [
+   "În HE se văd mai ales nucleii. Tipurile se deosebesc sigur prin impregnări sau imunohistochimie."
+  ],
+  "intrebari": [
+   {
+    "i": "Care celulă devine macrofag în creierul lezat?",
+    "r": "Microglia."
+   }
+  ],
+  "rezumat": "Glia susține metabolic neuronii, produce mielina, apără țesutul și căptușește ventriculii.",
+  "ids": [
+   "alba"
+  ]
+ },
+ "histologie/medulara": {
+  "id": "histologie/medulara",
+  "titlu": "Măduva spinării, HE",
+  "structuri": [
+   "măduva spinării"
+  ],
+  "puncte": [
+   {
+    "text": "Coarnele anterioare conțin neuroni multipolari mari. Cei din coarnele posterioare sunt mai mici.",
+    "surse": [
+     "c-histo"
+    ]
+   },
+   {
+    "text": "Cornul lateral apare între segmentele T1 și L2.",
+    "surse": [
+     "t-nerv"
+    ]
+   },
+   {
+    "text": "Canalul ependimar este căptușit de celule ependimare înalte.",
+    "surse": [
+     "c-histo",
+     "d-nerv"
+    ]
+   },
+   {
+    "text": "În substanța albă, axonul apare ca un punct central, înconjurat de spațiul clar lăsat de mielina dizolvată.",
+    "surse": [
+     "c-histo",
+     "t-nerv"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Forma și proporția dintre substanța albă și cenușie se schimbă de la un nivel la altul."
+  ],
+  "intrebari": [
+   {
+    "i": "Cum deosebești măduva de cerebel?",
+    "r": "În măduvă substanța cenușie este centrală, iar în cerebel este la suprafață."
+   }
+  ],
+  "rezumat": "În măduvă, substanța cenușie în formă de H este în centru, iar substanța albă la exterior.",
+  "ids": [
+   "maduva"
+  ]
+ },
+ "histologie/cerebel": {
+  "id": "histologie/cerebel",
+  "titlu": "Cortexul cerebelos: molecular, Purkinje, granular",
+  "structuri": [
+   "cerebel"
+  ],
+  "puncte": [
+   {
+    "text": "Stratul molecular are puține celule. Conține dendritele Purkinje și axonii celulelor granulare.",
+    "surse": [
+     "c-histo",
+     "n-cer"
+    ]
+   },
+   {
+    "text": "Celulele Purkinje formează un singur rând de celule în formă de pară. Sunt singura ieșire din cortexul cerebelos.",
+    "surse": [
+     "c-histo",
+     "n-cer"
+    ]
+   },
+   {
+    "text": "Stratul granular este foarte bogat în nuclei mici, hipercromi.",
+    "surse": [
+     "c-histo"
+    ]
+   },
+   {
+    "text": "Celulele granulare reprezintă peste jumătate dintre neuronii creierului.",
+    "surse": [
+     "n-cer"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Celulele Golgi, în coș și stelate nu se recunosc sigur în HE."
+  ],
+  "intrebari": [
+   {
+    "i": "Care strat este dedesubtul celulelor Purkinje?",
+    "r": "Stratul granular, adiacent substanței albe."
+   }
+  ],
+  "rezumat": "Cortexul cerebelos are trei straturi: molecular, al celulelor Purkinje și granular.",
+  "ids": [
+   "cerebel"
+  ]
+ },
+ "histologie/ganglion-veg": {
+  "id": "histologie/ganglion-veg",
+  "titlu": "Ganglionul vegetativ",
+  "structuri": [
+   "trunchi simpatic"
+  ],
+  "puncte": [
+   {
+    "text": "Neuronii sunt mici, stelați, cu nucleu excentric.",
+    "surse": [
+     "c-histo"
+    ]
+   },
+   {
+    "text": "Rândul de celule satelite este incomplet, spre deosebire de ganglionul senzitiv.",
+    "surse": [
+     "c-histo",
+     "d-nerv"
+    ]
+   },
+   {
+    "text": "Între neuroni se află fibre amielinice.",
+    "surse": [
+     "c-histo"
+    ]
+   },
+   {
+    "text": "Ganglionii mienterici Auerbach stau între straturile musculare ale tubului digestiv și nu au țesut conjunctiv în interior.",
+    "surse": [
+     "d-nerv"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Pagina nu separă ganglionii simpatici de cei parasimpatici, pentru că în HE seamănă."
+  ],
+  "intrebari": [
+   {
+    "i": "Unde se găsește un ganglion vegetativ în peretele intestinului?",
+    "r": "Între straturile circular și longitudinal ale muscularei."
+   }
+  ],
+  "rezumat": "Ganglionul vegetativ conține neuroni multipolari, dispuși dezordonat, cu puține celule satelite.",
+  "ids": [
+   "ganglia-trunci-sympathici-d",
+   "ganglia-trunci-sympathici-s"
+  ]
+ },
+ "histologie/ganglion-spinal": {
+  "id": "histologie/ganglion-spinal",
+  "titlu": "Ganglionul spinal",
+  "structuri": [
+   "ganglion spinal"
+  ],
+  "puncte": [
+   {
+    "text": "Neuronii sunt pseudounipolari. Prelungirea unică se împarte în două ramuri.",
+    "surse": [
+     "d-nerv"
+    ]
+   },
+   {
+    "text": "Celulele satelite au nuclei turtiți, întunecați, și formează un inel în jurul fiecărui neuron.",
+    "surse": [
+     "d-nerv",
+     "t-nerv"
+    ]
+   },
+   {
+    "text": "În ganglion nu există sinapse pe neuronii senzitivi. Aceștia fac sinapsă în măduvă sau în trunchi.",
+    "surse": [
+     "d-nerv",
+     "n-dur2"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Ramura periferică și cea centrală nu se pot urmări complet într-o singură secțiune."
+  ],
+  "intrebari": [
+   {
+    "i": "Prin ce diferă de ganglionul vegetativ?",
+    "r": "Are neuroni rotunzi pseudounipolari și inele complete de celule satelite."
+   }
+  ],
+  "rezumat": "Ganglionul spinal conține corpurile neuronilor senzitivi, înconjurate complet de celule satelite.",
+  "ids": [
+   "ganglia-spinalia-d",
+   "ganglia-spinalia-s"
+  ]
+ },
+ "histologie/nerv": {
+  "id": "histologie/nerv",
+  "titlu": "Nervul periferic și teaca de mielină",
+  "structuri": [
+   "nervi"
+  ],
+  "puncte": [
+   {
+    "text": "Epineurul înconjoară nervul, perineurul fiecare fascicul, iar endonervul se află între fibre.",
+    "surse": [
+     "d-nerv",
+     "t-nerv"
+    ]
+   },
+   {
+    "text": "Mielina din SNP este formată de celulele Schwann și este întreruptă la nodurile Ranvier.",
+    "surse": [
+     "d-nerv",
+     "n-cel"
+    ]
+   },
+   {
+    "text": "În HE, lipidele mielinei se dizolvă. Rămâne o rețea roz de proteine în jurul axonului.",
+    "surse": [
+     "d-nerv"
+    ]
+   },
+   {
+    "text": "Celulele Schwann înconjoară și axonii amielinici, fără să formeze mielină.",
+    "surse": [
+     "n-cel"
+    ]
+   },
+   {
+    "text": "Mielina scade capacitatea membranei și crește viteza de conducere.",
+    "surse": [
+     "n-prop"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Diametrul fibrei și grosimea mielinei variază. Simularea Hodgkin-Huxley din atlas descrie un axon nemielinizat."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce înveliș delimitează un fascicul?",
+    "r": "Perineurul."
+   }
+  ],
+  "rezumat": "Nervul periferic este format din fascicule, protejate de trei învelișuri conjunctive.",
+  "ids": [
+   "snp"
+  ]
+ },
+ "histologie/sinapsa-em": {
+  "id": "histologie/sinapsa-em",
+  "titlu": "Ultrastructura sinapsei, Gray 1 și 2",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "Gray 1 are vezicule rotunde și densitate postsinaptică groasă. Se află mai ales pe spini și dendrite.",
+    "surse": [
+     "sw",
+     "har12"
+    ]
+   },
+   {
+    "text": "Gray 2 are vezicule turtite și nu are densitate postsinaptică proeminentă. Se află mai ales pe corpul celular și pe dendritele proximale.",
+    "surse": [
+     "sw",
+     "har12"
+    ]
+   },
+   {
+    "text": "Veziculele excitatorii au circa 35 nm, iar fanta sinaptică circa 20 nm.",
+    "surse": [
+     "har12"
+    ]
+   },
+   {
+    "text": "Densitatea postsinaptică conține receptori AMPA și NMDA și proteine de susținere, precum PSD-95.",
+    "surse": [
+     "har12"
+    ]
+   },
+   {
+    "text": "Neuropeptidele și aminele sunt în vezicule cu miez dens, de circa 100 nm.",
+    "surse": [
+     "har12"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Forma turtită a veziculelor depinde de fixarea cu aldehide. Regula excitator-inhibitor are excepții."
+  ],
+  "intrebari": [
+   {
+    "i": "Unde te aștepți să găsești o sinapsă Gray 1?",
+    "r": "Pe un spin dendritic."
+   }
+  ],
+  "simulare": "synapse",
+  "rezumat": "În microscopia electronică, sinapsele se împart în asimetrice, de obicei excitatorii, și simetrice, de obicei inhibitorii.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "histologie/cortex": {
+  "id": "histologie/cortex",
+  "titlu": "Straturile neocortexului",
+  "structuri": [
+   "cortex"
+  ],
+  "puncte": [
+   {
+    "text": "Straturile sunt: molecular, granular extern, piramidal extern, granular intern, piramidal intern și multiform.",
+    "surse": [
+     "t-nerv"
+    ]
+   },
+   {
+    "text": "Neocortexul reprezintă circa 90% din cortexul cerebral.",
+    "surse": [
+     "t-nerv"
+    ]
+   },
+   {
+    "text": "Straturile granulare conțin mai ales celule stelate, iar cele piramidale celule piramidale.",
+    "surse": [
+     "t-nerv"
+    ]
+   },
+   {
+    "text": "Hipocampul și girusul dințat au trei straturi, nu șase.",
+    "surse": [
+     "n-hipo"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Grosimea straturilor diferă între arii. În cortexul motor stratul granular intern este slab reprezentat."
+  ],
+  "intrebari": [
+   {
+    "i": "Care strat conține celulele piramidale mari ale căilor descendente?",
+    "r": "Stratul V, piramidal intern."
+   }
+  ],
+  "rezumat": "Neocortexul are șase straturi, numerotate de la suprafață spre profunzime.",
+  "ids": [
+   "cortex"
+  ]
+ },
+ "histologie/hipocamp": {
+  "id": "histologie/hipocamp",
+  "titlu": "Hipocampul",
+  "structuri": [
+   "hipocamp"
+  ],
+  "puncte": [
+   {
+    "text": "Hipocampul propriu-zis are un strat mijlociu de celule piramidale, iar girusul dințat unul de celule granulare.",
+    "surse": [
+     "n-hipo"
+    ]
+   },
+   {
+    "text": "Circuitul trisinaptic: calea perforantă ajunge la girusul dințat, fibrele mușchioase la CA3, iar colateralele Schaffer la CA1.",
+    "surse": [
+     "n-hipo"
+    ]
+   },
+   {
+    "text": "Fornixul este principala cale de ieșire.",
+    "surse": [
+     "s-hipo",
+     "n-hipo"
+    ]
+   },
+   {
+    "text": "Neuronii piramidali din CA1 sunt deosebit de vulnerabili la ischemia globală.",
+    "surse": [
+     "s-hipo"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Schema simplifică multe conexiuni directe, de exemplu cele dintre cortexul entorinal și CA1."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce regiune a hipocampului este afectată prima după stop cardiac?",
+    "r": "CA1."
+   }
+  ],
+  "rezumat": "Hipocampul are câmpurile CA și girusul dințat, legate prin circuitul trisinaptic.",
+  "ids": [
+   "hp"
+  ]
+ },
+ "histologie/retina": {
+  "id": "histologie/retina",
+  "titlu": "Retina",
+  "structuri": [
+   "nerv optic",
+   "retina"
+  ],
+  "puncte": [
+   {
+    "text": "De la exterior: epiteliu pigmentar, segmentele fotoreceptorilor, limitanta externă, nuclear extern, plexiform extern, nuclear intern, plexiform intern, ganglionar, fibre nervoase, limitanta internă.",
+    "surse": [
+     "d-ochi"
+    ]
+   },
+   {
+    "text": "Fotoreceptorii fac sinapsă în plexiformul extern, iar celulele bipolare cu cele ganglionare în plexiformul intern.",
+    "surse": [
+     "n-ochi"
+    ]
+   },
+   {
+    "text": "În fovee straturile interne sunt deplasate, nu există vase, iar raportul conuri-celule ganglionare este aproape 1:1.",
+    "surse": [
+     "d-ochi",
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Discul optic nu are fotoreceptori și corespunde petei oarbe.",
+    "surse": [
+     "d-ochi",
+     "n-ochi"
+    ]
+   },
+   {
+    "text": "Dezlipirea de retină apare de obicei între epiteliul pigmentar și segmentele externe.",
+    "surse": [
+     "d-ochi"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Numărul de straturi este o convenție didactică. Unele limite sunt joncțiuni între celule, nu straturi celulare."
+  ],
+  "intrebari": [
+   {
+    "i": "De unde primește sânge partea externă a retinei?",
+    "r": "Din coriocapilara coroidei. Partea internă primește din artera centrală a retinei."
+   }
+  ],
+  "rezumat": "Retina are zece straturi. Lumina le traversează aproape pe toate înainte de a ajunge la fotoreceptori.",
+  "ids": [
+   "nervus-opticus-ii-d",
+   "nervus-opticus-ii-s",
+   "retina-d",
+   "retina-s"
+  ]
+ },
+ "histologie/corti": {
+  "id": "histologie/corti",
+  "titlu": "Organul Corti și epiteliul vestibular",
+  "structuri": [
+   "cohlee",
+   "nerv vestibulocohlear",
+   "vestibul"
+  ],
+  "puncte": [
+   {
+    "text": "Este așezat pe membrana bazilară, în canalul cohlear, sub membrana tectoria.",
+    "surse": [
+     "d-ochi",
+     "hg-ureche"
+    ]
+   },
+   {
+    "text": "Celulele ciliate interne trimit 90-95% din informația auditivă.",
+    "surse": [
+     "d-ochi"
+    ]
+   },
+   {
+    "text": "Celulele ciliate externe se contractă și amplifică vibrația.",
+    "surse": [
+     "d-ochi",
+     "n-auz"
+    ]
+   },
+   {
+    "text": "Scala vestibuli și scala tympani conțin perilimfă, iar canalul cohlear conține endolimfă.",
+    "surse": [
+     "d-ochi"
+    ]
+   },
+   {
+    "text": "Cristele ampulare au cupulă și detectează accelerația unghiulară. Maculele au otoconii și detectează accelerația liniară.",
+    "surse": [
+     "d-ochi"
+    ]
+   }
+  ],
+  "simplificari": [
+   "În secțiunile obișnuite membrana tectoria se retrage și pare depărtată de celulele ciliate."
+  ],
+  "intrebari": [
+   {
+    "i": "Care celule ciliate trimit cea mai mare parte a informației către creier?",
+    "r": "Cele interne."
+   }
+  ],
+  "rezumat": "Organul Corti are un rând de celule ciliate interne și trei rânduri de celule ciliate externe.",
+  "ids": [
+   "cochlea-d",
+   "cochlea-s",
+   "nervus-vestibulocochlearis-viii-d",
+   "nervus-vestibulocochlearis-viii-s",
+   "vestibulum-et-canales-semicirculares-d",
+   "vestibulum-et-canales-semicirculares-s"
+  ]
+ },
+ "histologie/bhe": {
+  "id": "histologie/bhe",
+  "titlu": "Bariera hematoencefalică și plexul coroid",
+  "structuri": [
+   "artere cerebrale",
+   "ventriculi"
+  ],
+  "puncte": [
+   {
+    "text": "Joncțiunile strânse continue blochează trecerea dintre celule. Claudinele sunt necesare pentru formarea lor.",
+    "surse": [
+     "n-bhe"
+    ]
+   },
+   {
+    "text": "Endoteliul cerebral aproape nu are vezicule de transport.",
+    "surse": [
+     "n-bhe"
+    ]
+   },
+   {
+    "text": "Picioarele astrocitelor înconjoară vasele.",
+    "surse": [
+     "n-cel"
+    ]
+   },
+   {
+    "text": "Plexul coroid are epiteliu cubic pe membrană bazală, peste o rețea bogată de vase.",
+    "surse": [
+     "n-cel"
+    ]
+   },
+   {
+    "text": "În plexul coroid endoteliul nu formează barieră.",
+    "surse": [
+     "n-bhe"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Pericitele și membrana bazală participă și ele, dar nu sunt descrise aici."
+  ],
+  "intrebari": [
+   {
+    "i": "Unde este bariera propriu-zisă, la astrocit sau la endoteliu?",
+    "r": "La endoteliu, prin joncțiunile strânse."
+   }
+  ],
+  "rezumat": "Bariera hematoencefalică este formată de celulele endoteliale, unite prin joncțiuni strânse.",
+  "ids": [
+   "ar",
+   "ve"
+  ]
+ },
+ "fiziologie/percepție": {
+  "id": "fiziologie/percepție",
+  "titlu": "Construcția percepției vizuale",
+  "structuri": [
+   "cortex occipital"
+  ],
+  "puncte": [
+   {
+    "text": "Forma, culoarea, mișcarea și profunzimea sunt analizate în căi parțial paralele.",
+    "surse": [
+     "c-nf3",
+     "n-vaz"
+    ]
+   },
+   {
+    "text": "Constanța perceptivă păstrează dimensiunea, forma, luminozitatea și culoarea aparente, deși imaginea retiniană se schimbă.",
+    "surse": [
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Creierul completează părți lipsă și vede contururi iluzorii.",
+    "surse": [
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Percepția profunzimii folosește disparitatea binoculară și indici monoculari, precum acoperirea și perspectiva.",
+    "surse": [
+     "c-nf3"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Iluziile arată reguli ale percepției, dar nu dovedesc singure ce circuit le produce."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce nu pare că o persoană crește când se apropie?",
+    "r": "Creierul corectează mărimea imaginii cu informația despre distanță."
+   }
+  ],
+  "rezumat": "Creierul nu copiază imaginea de pe retină. O interpretează, folosind contextul și experiența.",
+  "ids": [
+   "cxo"
+  ]
+ },
+ "fiziologie/ochi": {
+  "id": "fiziologie/ochi",
+  "titlu": "Optica ochiului și mușchii oculari",
+  "structuri": [
+   "nervi oculomotori",
+   "ochi"
+  ],
+  "puncte": [
+   {
+    "text": "Corneea are putere fixă. Cristalinul își schimbă curbura.",
+    "surse": [
+     "c-nf3",
+     "n-ochi"
+    ]
+   },
+   {
+    "text": "În acomodare, mușchiul ciliar se contractă, zonula se relaxează, iar cristalinul devine mai bombat.",
+    "surse": [
+     "n-ochi"
+    ]
+   },
+   {
+    "text": "La privirea de aproape apar împreună acomodarea, mioza și convergența.",
+    "surse": [
+     "n-pup"
+    ]
+   },
+   {
+    "text": "Sfincterul pupilei și mușchiul ciliar au control parasimpatic. Dilatatorul are control simpatic.",
+    "surse": [
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Nervul III inervează dreptul medial, superior și inferior, oblicul inferior și ridicătorul pleoapei. Nervul VI inervează dreptul lateral.",
+    "surse": [
+     "n-pup"
+    ]
+   },
+   {
+    "text": "Imaginea de pe retină este reală, răsturnată și micșorată.",
+    "surse": [
+     "c-nf3",
+     "n-ochi"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Oblicul superior este inervat de nervul IV, din cunoștințe generale. Sursele citite aici nu îl numesc."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce apare prezbiopia?",
+    "r": "Cristalinul își pierde elasticitatea și nu se mai bombează suficient."
+   }
+  ],
+  "rezumat": "Corneea face cea mai mare parte a refracției, iar cristalinul ajustează focalizarea.",
+  "ids": [
+   "ey",
+   "nervus-abducens-vi-d",
+   "nervus-abducens-vi-s",
+   "nervus-oculomotorius-iii-d",
+   "nervus-oculomotorius-iii-s",
+   "nervus-trochlearis-iv-d",
+   "nervus-trochlearis-iv-s"
+  ]
+ },
+ "fiziologie/v1": {
+  "id": "fiziologie/v1",
+  "titlu": "Cortexul vizual, căile dorsală și ventrală, culoarea",
+  "structuri": [
+   "cortex occipital"
+  ],
+  "puncte": [
+   {
+    "text": "V1 are coloane de orientare, coloane de dominanță oculară și zone „blob” implicate în culoare.",
+    "surse": [
+     "c-nf3",
+     "n-vaz"
+    ]
+   },
+   {
+    "text": "Calea dorsală merge spre parietal și prelucrează poziția, mișcarea și profunzimea.",
+    "surse": [
+     "c-nf3",
+     "n-vaz"
+    ]
+   },
+   {
+    "text": "Calea ventrală merge spre temporalul inferior și prelucrează forma, culoarea, obiectele și fețele.",
+    "surse": [
+     "c-nf3",
+     "n-vaz"
+    ]
+   },
+   {
+    "text": "Straturile magnocelulare ale CGL sunt două și sensibile la mișcare. Cele parvocelulare sunt patru și sensibile la culoare.",
+    "surse": [
+     "c-nf3",
+     "n-vaz"
+    ]
+   },
+   {
+    "text": "Există trei tipuri de conuri: S, M și L. Lipsa unui tip produce dicromazie.",
+    "surse": [
+     "c-nf3",
+     "n-ochi"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cele două căi comunică între ele. Separarea „unde” și „ce” este un model didactic."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce deficit produce leziunea temporală inferioară?",
+    "r": "Tulburări de recunoaștere a obiectelor sau a fețelor."
+   }
+  ],
+  "rezumat": "Cortexul vizual primar analizează orientarea, ochiul de origine și culoarea, apoi trimite informația pe două căi.",
+  "ids": [
+   "cxo"
+  ]
+ },
+ "fiziologie/auz": {
+  "id": "fiziologie/auz",
+  "titlu": "Sunetul, urechea medie și cohleea",
+  "structuri": [
+   "cohlee",
+   "nerv vestibulocohlear",
+   "ureche"
+  ],
+  "puncte": [
+   {
+    "text": "Timpanul are suprafața de circa 17 ori mai mare decât talpa scăriței. Cu pârghia oscioarelor, presiunea crește de circa 22 de ori.",
+    "surse": [
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Fără urechea medie, cea mai mare parte a sunetului s-ar reflecta.",
+    "surse": [
+     "c-nf3",
+     "n-auz"
+    ]
+   },
+   {
+    "text": "Tensorul timpanului este inervat de nervul V, iar mușchiul scăriței de nervul VII. Reflexul lor nu protejează la sunete bruște.",
+    "surse": [
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Omul aude aproximativ între 20 Hz și 20 kHz.",
+    "surse": [
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Endolimfa are circa 145 mM potasiu și un potențial de circa +80 mV față de perilimfă. Este secretată de stria vasculară.",
+    "surse": [
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Cohleea umană face circa două ture și jumătate.",
+    "surse": [
+     "c-nf3",
+     "hg-ureche"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Câștigul de 22 de ori este un calcul geometric. Valoarea reală depinde de frecvență."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce scade auzul în otita medie cu lichid?",
+    "r": "Lichidul împiedică vibrația timpanului și a oscioarelor."
+   }
+  ],
+  "rezumat": "Urechea medie transferă vibrația din aer în lichid, iar cohleea separă frecvențele.",
+  "ids": [
+   "cochlea-d",
+   "cochlea-s",
+   "er",
+   "nervus-vestibulocochlearis-viii-d",
+   "nervus-vestibulocochlearis-viii-s"
+  ]
+ },
+ "fiziologie/reflexe": {
+  "id": "fiziologie/reflexe",
+  "titlu": "Reflexele spinale și fusul neuromuscular",
+  "structuri": [
+   "ganglion spinal",
+   "măduva spinării"
+  ],
+  "puncte": [
+   {
+    "text": "În reflexul de întindere, fibra Ia face sinapsă direct cu motoneuronul alfa. Reflexul este monosinaptic.",
+    "surse": [
+     "h-spin",
+     "n-refl"
+    ]
+   },
+   {
+    "text": "Ramuri ale fibrei Ia inhibă prin interneuroni mușchiul antagonist. Aceasta este inhibiția reciprocă.",
+    "surse": [
+     "h-spin",
+     "n-refl"
+    ]
+   },
+   {
+    "text": "Motoneuronii gamma mențin fusul sensibil și în timpul contracției.",
+    "surse": [
+     "h-spin",
+     "n-refl"
+    ]
+   },
+   {
+    "text": "Organul tendinos Golgi trimite prin fibre Ib un semnal care inhibă același mușchi.",
+    "surse": [
+     "n-refl"
+    ]
+   },
+   {
+    "text": "Reflexul de retragere este polisinaptic. Extensia încrucișată a celuilalt picior menține echilibrul.",
+    "surse": [
+     "h-spin",
+     "n-refl"
+    ]
+   },
+   {
+    "text": "Unitățile motorii sunt recrutate de la mici la mari.",
+    "surse": [
+     "h-spin"
+    ]
+   },
+   {
+    "text": "Celulele Renshaw primesc colaterale de la motoneuron și îl inhibă înapoi.",
+    "surse": [
+     "n-refl"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Organul tendinos nu este doar o protecție la forțe mari. Răspunde și la forțe mici."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce componentă este testată prin reflexul rotulian?",
+    "r": "Arcul reflex L2-L4 și controlul lui descendent."
+   }
+  ],
+  "rezumat": "Reflexele spinale corectează rapid lungimea și tensiunea mușchiului, fără să aștepte cortexul.",
+  "ids": [
+   "ganglia-spinalia-d",
+   "ganglia-spinalia-s",
+   "maduva"
+  ]
+ },
+ "fiziologie/motor": {
+  "id": "fiziologie/motor",
+  "titlu": "Cortexul motor și căile descendente",
+  "structuri": [
+   "capsula internă",
+   "cortex motor",
+   "măduva spinării"
+  ],
+  "puncte": [
+   {
+    "text": "Cortexul motor primar este în girusul precentral și are organizare somatotopică.",
+    "surse": [
+     "h-exec"
+    ]
+   },
+   {
+    "text": "Circa 85-90% dintre axonii corticospinali se încrucișează în piramidele bulbare.",
+    "surse": [
+     "h-exec"
+    ]
+   },
+   {
+    "text": "Căile laterale controlează mișcarea voluntară a membrelor. Cele ventromediale controlează postura.",
+    "surse": [
+     "h-exec"
+    ]
+   },
+   {
+    "text": "Direcția mișcării este codificată de o populație de neuroni, nu de unul singur.",
+    "surse": [
+     "h-exec"
+    ]
+   },
+   {
+    "text": "Nucleul facial pentru partea inferioară a feței primește mai ales comandă contralaterală, iar restul căii corticobulbare este bilateral.",
+    "surse": [
+     "h-exec"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Harta motorie este aproximativă. O zonă corticală influențează mai mulți mușchi."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce cruță un AVC cortical fruntea?",
+    "r": "Nucleul pentru frunte primește comandă din ambele emisfere."
+   }
+  ],
+  "rezumat": "Cortexul motor comandă mișcarea prin neuroni motori superiori, care ajung la motoneuronii din trunchi și măduvă.",
+  "ids": [
+   "capsula-interna-d",
+   "capsula-interna-s",
+   "gyrus-precentralis-d",
+   "gyrus-precentralis-s",
+   "maduva"
+  ]
+ },
+ "fiziologie/cerebel": {
+  "id": "fiziologie/cerebel",
+  "titlu": "Cerebelul",
+  "structuri": [
+   "cerebel",
+   "nucleii cerebelului"
+  ],
+  "puncte": [
+   {
+    "text": "Are circa 10% din volumul creierului, dar peste jumătate dintre neuroni.",
+    "surse": [
+     "n-cer"
+    ]
+   },
+   {
+    "text": "Fibrele mușchioase excită celulele granulare. Fibrele lor paralele excită celulele Purkinje.",
+    "surse": [
+     "n-cer"
+    ]
+   },
+   {
+    "text": "Fiecare celulă Purkinje primește o singură fibră cățărătoare, din oliva inferioară, considerată semnal de eroare.",
+    "surse": [
+     "n-cer"
+    ]
+   },
+   {
+    "text": "Celulele Purkinje inhibă nucleii profunzi, care sunt ieșirea cerebelului.",
+    "surse": [
+     "n-cer"
+    ]
+   },
+   {
+    "text": "Vestibulocerebelul controlează echilibrul, spinocerebelul execuția, iar cerebrocerebelul planificarea.",
+    "surse": [
+     "n-cer"
+    ]
+   },
+   {
+    "text": "Leziunile dau semne de aceeași parte: tremor intențional, disdiadocokinezie, mers cu bază largă.",
+    "surse": [
+     "n-cer"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Rolul exact al fibrei cățărătoare ca semnal de eroare este un model, nu un fapt complet dovedit."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce sunt semnele ipsilaterale?",
+    "r": "Căile de ieșire și căile motorii se încrucișează, deci efectul ajunge pe aceeași parte."
+   }
+  ],
+  "rezumat": "Cerebelul compară comanda cu mișcarea reală și corectează erorile.",
+  "ids": [
+   "cbn",
+   "cerebel"
+  ]
+ },
+ "fiziologie/hipotalamus": {
+  "id": "fiziologie/hipotalamus",
+  "titlu": "Hipotalamusul și sistemul autonom",
+  "structuri": [
+   "hipotalamus"
+  ],
+  "puncte": [
+   {
+    "text": "Nucleii supraoptic și paraventricular participă la echilibrul apei, naștere și alăptare.",
+    "surse": [
+     "n-hipot"
+    ]
+   },
+   {
+    "text": "Nucleul suprachiasmatic este ceasul biologic și primește lumină prin tractul retinohipotalamic.",
+    "surse": [
+     "n-hipot"
+    ]
+   },
+   {
+    "text": "Zona preoptică stabilește temperatura. În febră, PGE2 ridică punctul de reglare, iar aspirina îi blochează sinteza.",
+    "surse": [
+     "n-sna"
+    ]
+   },
+   {
+    "text": "Nucleii arcuat și ventromedial participă la reglarea apetitului.",
+    "surse": [
+     "n-hipot"
+    ]
+   },
+   {
+    "text": "Căile hipotalamo-spinale ajung la neuronii preganglionari simpatici și parasimpatici.",
+    "surse": [
+     "n-hipot"
+    ]
+   },
+   {
+    "text": "Leziunea căii simpatice din trunchi produce sindrom Horner: mioză, ptoză, anhidroză.",
+    "surse": [
+     "n-sna"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Asocierea unui nucleu cu o singură funcție este o simplificare. Majoritatea participă la mai multe circuite."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce scade aspirina febra, dar nu temperatura normală?",
+    "r": "Reduce PGE2, care apare în febră și ridică punctul de reglare."
+   }
+  ],
+  "rezumat": "Hipotalamusul menține constant mediul intern, prin sistemul autonom, hormoni și comportament.",
+  "ids": [
+   "hy"
+  ]
+ },
+ "fiziologie/somn": {
+  "id": "fiziologie/somn",
+  "titlu": "Somnul, veghea și EEG",
+  "structuri": [
+   "hipotalamus",
+   "nucleu suprachiasmatic",
+   "trunchi cerebral"
+  ],
+  "puncte": [
+   {
+    "text": "N2 are fusuri de somn, iar N3 unde delta lente și ample.",
+    "surse": [
+     "os-somn",
+     "i-somn"
+    ]
+   },
+   {
+    "text": "În REM, EEG seamănă cu starea de veghe, ochii se mișcă rapid, iar mușchii sunt relaxați.",
+    "surse": [
+     "os-somn",
+     "i-somn"
+    ]
+   },
+   {
+    "text": "Somnul profund domină la începutul nopții, iar REM spre dimineață.",
+    "surse": [
+     "i-somn",
+     "os-somn"
+    ]
+   },
+   {
+    "text": "Somnul depinde de ceasul circadian și de presiunea acumulată prin veghe. Adenozina crește în timpul veghei.",
+    "surse": [
+     "os-somn"
+    ]
+   },
+   {
+    "text": "Nucleul VLPO eliberează GABA și galanină și inhibă centrii vegheii. Cele două sisteme se inhibă reciproc.",
+    "surse": [
+     "os-somn"
+    ]
+   },
+   {
+    "text": "Narcolepsia este legată de pierderea neuronilor cu orexină din hipotalamusul lateral.",
+    "surse": [
+     "i-somn"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cursul de farmacologie atribuie serotoninei apariția somnului lent. Sursele recente citite aici includ nucleii rafeului printre sistemele de veghe."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce se numește REM somn paradoxal?",
+    "r": "EEG este rapid și de amplitudine mică, ca în veghe, deși persoana doarme."
+   }
+  ],
+  "rezumat": "Somnul alternează între NREM și REM, în cicluri de circa 90 de minute.",
+  "ids": [
+   "hy",
+   "nucleus-suprachiasmaticus-d",
+   "nucleus-suprachiasmaticus-s",
+   "trunchi"
+  ]
+ },
+ "fiziologie/memorie": {
+  "id": "fiziologie/memorie",
+  "titlu": "Memoria și limbajul",
+  "structuri": [
+   "cortex",
+   "fornix",
+   "hipocamp"
+  ],
+  "puncte": [
+   {
+    "text": "Memoria declarativă cuprinde fapte și evenimente. Cea nondeclarativă cuprinde deprinderi, condiționare și habituare.",
+    "surse": [
+     "n-mem",
+     "i-mem"
+    ]
+   },
+   {
+    "text": "După îndepărtarea bilaterală a lobului temporal medial, pacientul H.M. nu mai forma amintiri declarative noi, dar învăța deprinderi motorii.",
+    "surse": [
+     "i-mem",
+     "n-mem"
+    ]
+   },
+   {
+    "text": "Consolidarea mută treptat urma memoriei spre neocortex.",
+    "surse": [
+     "i-mem"
+    ]
+   },
+   {
+    "text": "Limbajul este lateralizat în stânga la circa 96% dintre oameni.",
+    "surse": [
+     "n-limb"
+    ]
+   },
+   {
+    "text": "Afazia Broca are vorbire lentă, cu înțelegere relativ păstrată. Afazia Wernicke are vorbire fluentă, fără sens, cu înțelegere afectată.",
+    "surse": [
+     "n-limb"
+    ]
+   },
+   {
+    "text": "Afazia de conducere afectează repetarea.",
+    "surse": [
+     "n-limb"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Modelul Broca-Wernicke este util clinic, dar limbajul folosește rețele mai largi. Simularea arată o sinapsă, nu o amintire."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce tip de memorie este păstrat după leziunea hipocampului?",
+    "r": "Memoria procedurală."
+   }
+  ],
+  "simulare": "synapse",
+  "rezumat": "Memoria are mai multe sisteme. Hipocampul fixează fapte și evenimente, iar striatul și cerebelul învață acțiuni.",
+  "ids": [
+   "cortex",
+   "hp",
+   "wa"
+  ]
+ },
+ "fiziologie/somatosenzorial": {
+  "id": "fiziologie/somatosenzorial",
+  "titlu": "Sensibilitatea tactilă și proprioceptivă",
+  "structuri": [
+   "cortex senzitiv",
+   "talamus"
+  ],
+  "puncte": [
+   {
+    "text": "Meissner și Pacini se adaptează rapid și detectează mișcarea și vibrația. Merkel și Ruffini se adaptează lent și detectează forma și întinderea pielii.",
+    "surse": [
+     "h-piele"
+    ]
+   },
+   {
+    "text": "Câmpurile receptoare mici, de la degete și buze, permit discriminare fină.",
+    "surse": [
+     "h-piele"
+    ]
+   },
+   {
+    "text": "Primul neuron ajunge la nucleul gracil, pentru membrul inferior, sau cuneat, pentru membrul superior.",
+    "surse": [
+     "h-tact"
+    ]
+   },
+   {
+    "text": "Al doilea neuron se încrucișează și urcă prin lemniscul medial la nucleul VPL al talamusului. Pentru față, releul este VPM.",
+    "surse": [
+     "h-tact"
+    ]
+   },
+   {
+    "text": "Cortexul somatosenzorial primar este în girusul postcentral. Mâna și buzele ocupă suprafețe mari.",
+    "surse": [
+     "h-tact"
+    ]
+   },
+   {
+    "text": "Harta se reorganizează după antrenament sau amputație.",
+    "surse": [
+     "h-tact"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Separarea completă dintre calea tactilă și cea a durerii este didactică."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce simte un pacient după hemisecțiune medulară?",
+    "r": "Pierde tactul fin și propriocepția de aceeași parte, iar durerea și temperatura de partea opusă."
+   }
+  ],
+  "rezumat": "Tactul fin și propriocepția urcă prin cordoanele posterioare și se încrucișează în bulb.",
+  "ids": [
+   "gyrus-postcentralis-d",
+   "gyrus-postcentralis-s",
+   "th"
+  ]
+ },
+ "fiziologie/gust-miros": {
+  "id": "fiziologie/gust-miros",
+  "titlu": "Gustul și mirosul",
+  "structuri": [
+   "bulb olfactiv"
+  ],
+  "puncte": [
+   {
+    "text": "Dulcele, amarul și umami folosesc receptori cuplați cu proteine G. Săratul folosește canale ENaC, iar acrul protoni.",
+    "surse": [
+     "h-gust"
+    ]
+   },
+   {
+    "text": "Nervii VII, IX și X trimit gustul în nucleul tractului solitar, apoi în nucleul VPM și în insulă.",
+    "surse": [
+     "h-gust"
+    ]
+   },
+   {
+    "text": "Toată limba detectează toate cele cinci gusturi, cu praguri diferite.",
+    "surse": [
+     "h-gust"
+    ]
+   },
+   {
+    "text": "Neuronii olfactivi sunt înlocuiți la fiecare 5-8 săptămâni.",
+    "surse": [
+     "n-miros"
+    ]
+   },
+   {
+    "text": "Receptorul olfactiv activează Golf și crește AMPc, care deschide canale pentru calciu și sodiu.",
+    "surse": [
+     "n-miros"
+    ]
+   },
+   {
+    "text": "Axonii ajung în glomerulii bulbului olfactiv, unde fac sinapsă cu celulele mitrale. Calea ajunge în cortex fără releu talamic obligatoriu.",
+    "surse": [
+     "n-miros"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Aroma alimentelor combină gustul, mirosul și tactul. Pagina le descrie separat."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce nu mai simți aroma mâncării când ești răcit?",
+    "r": "Moleculele ajung greu la epiteliul olfactiv, deși gustul de bază rămâne."
+   }
+  ],
+  "rezumat": "Gustul și mirosul detectează molecule, dar folosesc receptori și căi diferite.",
+  "ids": [
+   "nervus-bulbus-et-tractus-olfactorius-d",
+   "nervus-bulbus-et-tractus-olfactorius-s"
+  ]
+ },
+ "morfopatologie/infarct": {
+  "id": "morfopatologie/infarct",
+  "titlu": "Hipoxia, ischemia și infarctul cerebral",
+  "structuri": [
+   "artere cerebrale"
+  ],
+  "puncte": [
+   {
+    "text": "În primele 8 ore, aspectul macroscopic este de obicei normal. Între 8 și 48 de ore apar edem și limită ștearsă între cenușiu și alb.",
+    "surse": [
+     "po-avc"
+    ]
+   },
+   {
+    "text": "Neuronii roșii sunt micșorați, intens eozinofili, cu nucleu picnotic. Apar de la 12-24 de ore și se văd în primele zile.",
+    "surse": [
+     "d-pat",
+     "po-avc"
+    ]
+   },
+   {
+    "text": "La 5-14 zile domină macrofagele, cu astrocite reactive și vase noi.",
+    "surse": [
+     "po-avc"
+    ]
+   },
+   {
+    "text": "După săptămâni rămâne o cavitate cu cicatrice glială.",
+    "surse": [
+     "po-avc",
+     "d-pat"
+    ]
+   },
+   {
+    "text": "Infarctul lacunar este mic și apare în nuclei bazali, capsula internă sau punte. Cauza obișnuită este lipohialinoza arterelor perforante.",
+    "surse": [
+     "po-avc",
+     "m-avc"
+    ]
+   },
+   {
+    "text": "Infarctul de graniță apare între teritorii arteriale, în hipotensiune severă.",
+    "surse": [
+     "po-avc"
+    ]
+   },
+   {
+    "text": "Reperfuzia unor vase lezate poate face infarctul hemoragic.",
+    "surse": [
+     "po-avc"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Intervalele diferă puțin între surse și depind de mărimea infarctului și de reperfuzie."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce celulă domină un infarct de 10 zile?",
+    "r": "Macrofagul, care îndepărtează resturile."
+   }
+  ],
+  "rezumat": "Infarctul cerebral trece de la neuroni roșii la necroză lichefiată și, în final, la o cavitate mărginită de glioză.",
+  "ids": [
+   "ar"
+  ]
+ },
+ "morfopatologie/hemoragie": {
+  "id": "morfopatologie/hemoragie",
+  "titlu": "Hemoragia intracraniană",
+  "structuri": [
+   "artere cerebrale"
+  ],
+  "puncte": [
+   {
+    "text": "Hipertensiunea cronică produce microanevrisme Charcot-Bouchard în arterele perforante. Putamenul este sediul cel mai frecvent.",
+    "surse": [
+     "m-hic"
+    ]
+   },
+   {
+    "text": "Hemoragiile lobare la vârstnici sugerează angiopatie amiloidă. Pot fi multiple și recurente.",
+    "surse": [
+     "m-hic"
+    ]
+   },
+   {
+    "text": "Anevrismul sacciform este cauza a circa 85% dintre hemoragiile subarahnoidiene spontane.",
+    "surse": [
+     "m-hsa"
+    ]
+   },
+   {
+    "text": "Hematomul comprimă țesutul și poate produce herniere sau ruptură în ventriculi, cu hidrocefalie.",
+    "surse": [
+     "m-hic"
+    ]
+   },
+   {
+    "text": "Hemoragiile din putamen, punte și cerebel sunt tipice pentru hipertensiune.",
+    "surse": [
+     "m-hic",
+     "d-snc"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Malformațiile vasculare și cavernoamele sunt menționate doar pe scurt."
+  ],
+  "intrebari": [
+   {
+    "i": "Un vârstnic normotensiv are hemoragii lobare repetate. La ce te gândești?",
+    "r": "La angiopatie amiloidă cerebrală."
+   }
+  ],
+  "rezumat": "Hemoragia intracerebrală este produsă mai ales de hipertensiune, iar cea subarahnoidiană spontană de ruptura unui anevrism.",
+  "ids": [
+   "ar"
+  ]
+ },
+ "morfopatologie/trauma": {
+  "id": "morfopatologie/trauma",
+  "titlu": "Leziunile vasculare traumatice",
+  "structuri": [
+   "meninge"
+  ],
+  "puncte": [
+   {
+    "text": "Hematomul epidural apare clasic prin fractură temporală și ruptura arterei meningee medii. Poate exista un interval lucid.",
+    "surse": [
+     "m-tcc"
+    ]
+   },
+   {
+    "text": "La CT, epiduralul are formă de lentilă și nu trece de suturi. Subduralul are formă de semilună.",
+    "surse": [
+     "m-tcc"
+    ]
+   },
+   {
+    "text": "Subduralul apare prin ruptura venelor-punte. Forma cronică este mai frecventă la vârstnici, la consumatorii de alcool și sub anticoagulante.",
+    "surse": [
+     "m-tcc"
+    ]
+   },
+   {
+    "text": "Contuzia se poate extinde în ore sau zile și poate crește presiunea intracraniană.",
+    "surse": [
+     "m-tcc"
+    ]
+   },
+   {
+    "text": "Leziunea axonală difuză apare prin decelerare cu rotație. CT poate fi normal, iar RMN este mai sensibil.",
+    "surse": [
+     "m-tcc"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Forma la CT este un indiciu, nu o regulă fără excepții."
+  ],
+  "intrebari": [
+   {
+    "i": "Pacient treaz după traumă, apoi comatos. Ce suspectezi?",
+    "r": "Hematom epidural."
+   }
+  ],
+  "rezumat": "Hematomul epidural este de obicei arterial, iar cel subdural venos.",
+  "ids": [
+   "me"
+  ]
+ },
+ "morfopatologie/edem": {
+  "id": "morfopatologie/edem",
+  "titlu": "Edemul, hernierea și hidrocefalia",
+  "structuri": [
+   "ventriculi"
+  ],
+  "puncte": [
+   {
+    "text": "Edemul citotoxic este intracelular și apare prin lipsa energiei. Cel vasogenic apare prin bariera hematoencefalică lezată.",
+    "surse": [
+     "c-fp3",
+     "c-fp2",
+     "r-edem"
+    ]
+   },
+   {
+    "text": "Hernierea uncală produce pupilă dilatată de aceeași parte și hemipareză.",
+    "surse": [
+     "m-hern"
+    ]
+   },
+   {
+    "text": "Hernierea subfalcină poate comprima artera cerebrală anterioară, cu paralizia piciorului opus.",
+    "surse": [
+     "m-hern"
+    ]
+   },
+   {
+    "text": "Hernierea amigdaliană comprimă bulbul și poate produce stop respirator și cardiac.",
+    "surse": [
+     "m-hern"
+    ]
+   },
+   {
+    "text": "Hernierea uncală poate comprima artera cerebrală posterioară și produce un infarct hemoragic secundar.",
+    "surse": [
+     "po-avc"
+    ]
+   },
+   {
+    "text": "În atrofie, ventriculii se dilată ex vacuo, fără presiune crescută.",
+    "surse": [
+     "po-avc"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Edemul citotoxic și cel vasogenic coexistă de obicei."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce se dilată pupila în hernierea uncală?",
+    "r": "Uncusul comprimă nervul III, inclusiv fibrele parasimpatice."
+   }
+  ],
+  "rezumat": "Craniul nu se poate extinde. Edemul crește presiunea și împinge creierul prin orificiile rigide.",
+  "ids": [
+   "ve"
+  ]
+ },
+ "morfopatologie/infectii": {
+  "id": "morfopatologie/infectii",
+  "titlu": "Infecțiile sistemului nervos",
+  "structuri": [
+   "meninge"
+  ],
+  "puncte": [
+   {
+    "text": "La nou-născut domină streptococul B, E. coli și Listeria. La copii și tineri domină meningococul și pneumococul, iar la adulți pneumococul.",
+    "surse": [
+     "m-men"
+    ]
+   },
+   {
+    "text": "LCR bacterian: neutrofile multe, proteine crescute, glucoză scăzută.",
+    "surse": [
+     "m-men"
+    ]
+   },
+   {
+    "text": "LCR viral: limfocite, proteine ușor crescute, glucoză normală sau aproape normală. Enterovirusurile sunt cauza cea mai frecventă.",
+    "surse": [
+     "m-menv"
+    ]
+   },
+   {
+    "text": "Complicații: hidrocefalie, infarcte, surditate, abces și herniere.",
+    "surse": [
+     "m-men"
+    ]
+   },
+   {
+    "text": "Leucoencefalopatia multifocală progresivă este produsă de virusul JC, cu leziuni în substanța albă subcorticală și incluziuni virale.",
+    "surse": [
+     "po-lmp"
+    ]
+   },
+   {
+    "text": "Encefalita herpetică afectează lobii temporali și cortexul orbitofrontal, cu edem și necroză hemoragică. Este dată de obicei de HSV-1.",
+    "surse": [
+     "m-enc",
+     "po-hsv"
+    ]
+   },
+   {
+    "text": "În encefalita herpetică, testul de elecție este PCR din LCR. Aciclovirul se începe fără a aștepta rezultatul.",
+    "surse": [
+     "m-enc"
+    ]
+   },
+   {
+    "text": "Meningita tuberculoasă este bazală. Produce hidrocefalie, vasculită cu infarcte și leziuni de nervi II, VII și VIII. LCR are limfocite și glucoză mică.",
+    "surse": [
+     "m-menc"
+    ]
+   },
+   {
+    "text": "Criptococul produce meningită bazală, mai ales în infecția HIV avansată. Diagnosticul se face prin antigen criptococic și cultură.",
+    "surse": [
+     "m-menc"
+    ]
+   },
+   {
+    "text": "În tabes dorsal degenerează cordoanele posterioare și rădăcinile. Paralizia generală distruge cortexul, la 15-20 de ani de la infecție.",
+    "surse": [
+     "m-sif"
+    ]
+   },
+   {
+    "text": "În bolile prionice, proteina PrPSc transformă forma normală PrPC. Apar vacuole (aspect spongiform), glioză și moarte neuronală. Prionii rezistă la dezinfecția obișnuită.",
+    "surse": [
+     "m-prion"
+    ]
+   },
+   {
+    "text": "Boala Creutzfeldt-Jakob este sporadică în circa 85% din cazuri. Moartea survine de obicei în 6 luni.",
+    "surse": [
+     "m-cjd"
+    ]
+   },
+   {
+    "text": "Abcesul cerebral poate produce efect de masă și herniere.",
+    "surse": [
+     "m-men",
+     "d-snc"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Formele clasice de LCR au excepții, mai ales după antibiotic."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce sugerează glucoza foarte scăzută în LCR?",
+    "r": "Meningită bacteriană."
+   }
+  ],
+  "rezumat": "Meningita bacteriană produce exsudat cu neutrofile. Cea virală produce mai ales limfocite.",
+  "ids": [
+   "me"
+  ]
+ },
+ "morfopatologie/sm": {
+  "id": "morfopatologie/sm",
+  "titlu": "Scleroza multiplă",
+  "structuri": [
+   "substanța albă"
+  ],
+  "puncte": [
+   {
+    "text": "În plăci se pierd mielina și oligodendrocitele. Apar inflamație perivasculară și glioză.",
+    "surse": [
+     "m-sm"
+    ]
+   },
+   {
+    "text": "Axonii sunt lezați frecvent, nu doar mielina.",
+    "surse": [
+     "m-sm"
+    ]
+   },
+   {
+    "text": "Plăcile apar mai ales periventricular, în nervii optici și în cordoanele laterale și posterioare ale măduvei cervicale.",
+    "surse": [
+     "m-sm"
+    ]
+   },
+   {
+    "text": "Plăcile vechi sunt gri-maronii și bine delimitate.",
+    "surse": [
+     "d-snc",
+     "m-sm"
+    ]
+   },
+   {
+    "text": "Benzile oligoclonale IgG apar de obicei în LCR.",
+    "surse": [
+     "m-sm"
+    ]
+   },
+   {
+    "text": "Gadoliniul se fixează în plăcile active. Leziunile de vârste diferite arată diseminarea în timp.",
+    "surse": [
+     "m-sm"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Limita netă dintre plăcile active și cele inactive este o convenție. Aceeași placă poate avea zone diferite."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce încetinește demielinizarea conducerea?",
+    "r": "Crește capacitatea membranei și expune zone cu puține canale de sodiu."
+   }
+  ],
+  "rezumat": "Scleroza multiplă produce plăci demielinizate, răspândite în spațiu și timp.",
+  "ids": [
+   "alba"
+  ]
+ },
+ "morfopatologie/tumori": {
+  "id": "morfopatologie/tumori",
+  "titlu": "Tumorile SNC și glioblastomul",
+  "structuri": [
+   "emisfere"
+  ],
+  "puncte": [
+   {
+    "text": "Metastazele sunt de circa 10 ori mai frecvente decât tumorile primare, iar peste 80% sunt multiple.",
+    "surse": [
+     "m-tum"
+    ]
+   },
+   {
+    "text": "Glioblastomul are necroză, proliferare vasculară, hemoragie și celule pleomorfe. Poate traversa corpul calos.",
+    "surse": [
+     "d-pat",
+     "d-snc"
+    ]
+   },
+   {
+    "text": "La RMN, glioblastomul are priză de contrast în inel în jurul necrozei.",
+    "surse": [
+     "m-gli",
+     "d-pat"
+    ]
+   },
+   {
+    "text": "Oligodendrogliomul are tipic mutație IDH și codeleție 1p/19q. Astrocitoamele au mai des ATRX sau TP53 modificate.",
+    "surse": [
+     "m-gli"
+    ]
+   },
+   {
+    "text": "Metilarea MGMT prezice răspuns mai bun la temozolomidă.",
+    "surse": [
+     "m-gli"
+    ]
+   },
+   {
+    "text": "Meningiomul este atașat de dură, comprimă creierul și are vârtejuri celulare și corpi psamomatoși.",
+    "surse": [
+     "d-pat",
+     "d-snc"
+    ]
+   },
+   {
+    "text": "La copii predomină tumorile de fosă posterioară, precum meduloblastomul, cu celule mici, rotunde, albastre.",
+    "surse": [
+     "m-tum",
+     "d-pat"
+    ]
+   }
+  ],
+  "simplificari": [
+   "OMS 2021 rezervă numele de glioblastom formelor fără mutație IDH. Sursa MSD citită folosește încă termenul de glioblastom secundar."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce leziune microscopică susține diagnosticul de glioblastom?",
+    "r": "Necroza și proliferarea microvasculară într-un gliom infiltrativ."
+   }
+  ],
+  "rezumat": "Metastazele sunt cele mai frecvente tumori din creier. Glioblastomul este gliomul cel mai agresiv.",
+  "ids": [
+   "emisfere"
+  ]
+ },
+ "morfopatologie/malformatii": {
+  "id": "morfopatologie/malformatii",
+  "titlu": "Malformațiile congenitale",
+  "structuri": [
+   "coloana vertebrală",
+   "tub neural"
+  ],
+  "puncte": [
+   {
+    "text": "Tipul malformației depinde mai ales de momentul în care acționează factorul, nu de cauză.",
+    "surse": [
+     "c-malf"
+    ]
+   },
+   {
+    "text": "Anencefalia înseamnă lipsa creierului și a calotei și este incompatibilă cu viața.",
+    "surse": [
+     "c-malf"
+    ]
+   },
+   {
+    "text": "Meningocelul conține meninge. Mielomeningocelul conține și măduvă. Rahischizisul lasă canalul complet deschis.",
+    "surse": [
+     "m-sb",
+     "c-malf"
+    ]
+   },
+   {
+    "text": "Deficitul de folat este factor de risc. Se recomandă 400-800 µg pe zi, din perioada preconcepțională.",
+    "surse": [
+     "m-sb"
+    ]
+   },
+   {
+    "text": "Mulți copii cu spina bifida au malformație Chiari II și hidrocefalie.",
+    "surse": [
+     "m-sb"
+    ]
+   },
+   {
+    "text": "Alfa-fetoproteina maternă crește în formele deschise, dar rar în forma ocultă.",
+    "surse": [
+     "m-sb"
+    ]
+   },
+   {
+    "text": "Holoprosencefalia alobară are un singur ventricul și îi lipsesc fisura longitudinală și corpul calos.",
+    "surse": [
+     "d-snc"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cursul vechi numește meningomielocel hernia substanței cerebrale. Termenul folosit azi este encefalocel, iar mielomeningocelul este spinal."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce se începe acidul folic înainte de sarcină?",
+    "r": "Tubul neural se închide foarte devreme, adesea înainte ca sarcina să fie cunoscută."
+   }
+  ],
+  "rezumat": "Cele mai multe malformații apar în perioada organogenezei. Defectul de tub neural este modelul principal pentru SNC.",
+  "ids": [
+   "encefal",
+   "maduva",
+   "sv"
+  ]
+ },
+ "morfopatologie/os-metabolic": {
+  "id": "morfopatologie/os-metabolic",
+  "titlu": "Osteoporoza, rahitismul, hiperparatiroidismul",
+  "structuri": [
+   "coloana vertebrală"
+  ],
+  "puncte": [
+   {
+    "text": "Osteoporoza este definită prin scor T de cel mult -2,5. Raportul mineral-matrice este normal.",
+    "surse": [
+     "m-osteop"
+    ]
+   },
+   {
+    "text": "Fracturile tipice sunt vertebrale, de șold și de radius distal.",
+    "surse": [
+     "m-osteop"
+    ]
+   },
+   {
+    "text": "După menopauză se pierd circa 2% din os pe an, timp de circa 10 ani.",
+    "surse": [
+     "m-osteop"
+    ]
+   },
+   {
+    "text": "Deficitul de vitamina D crește PTH. Fosfatul scade, iar osul nu se mineralizează.",
+    "surse": [
+     "m-vitd"
+    ]
+   },
+   {
+    "text": "Rahitismul produce craniotabes, mătănii costale și membre curbate. La adult apar pseudofracturile Looser.",
+    "surse": [
+     "m-vitd"
+    ]
+   },
+   {
+    "text": "În hiperparatiroidism, osteoclastele sapă tuneluri în trabecule. Osteita fibroasă chistică are fibroză peritrabeculară și tumori brune.",
+    "surse": [
+     "po-pth"
+    ]
+   },
+   {
+    "text": "Tumora brună nu este neoplazie. Conține celule gigante, hemoragie și hemosiderină.",
+    "surse": [
+     "po-pth"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Osteomalacia și osteoporoza pot coexista și pot arăta la fel la radiografie."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce fosfataza alcalină este normală în osteoporoză, dar crescută în osteomalacie?",
+    "r": "În osteomalacie osteoblastele sunt activate, dar matricea nu se mineralizează."
+   }
+  ],
+  "rezumat": "În osteoporoză este prea puțin os, dar normal mineralizat. În rahitism și osteomalacie, matricea nu se mineralizează.",
+  "ids": [
+   "sv"
+  ]
+ },
+ "morfopatologie/osteomielita": {
+  "id": "morfopatologie/osteomielita",
+  "titlu": "Osteomielita",
+  "structuri": [
+   "coloana vertebrală"
+  ],
+  "puncte": [
+   {
+    "text": "Staphylococcus aureus este prezent în cel puțin jumătate dintre infecțiile prin contiguitate.",
+    "surse": [
+     "m-osteom"
+    ]
+   },
+   {
+    "text": "La copii, infecția hematogenă afectează metafizele oaselor lungi. La adulți afectează vertebrele.",
+    "surse": [
+     "m-osteom"
+    ]
+   },
+   {
+    "text": "Infecția blochează vasele, produce necroză osoasă și poate trece sub periost.",
+    "surse": [
+     "m-osteom"
+    ]
+   },
+   {
+    "text": "Radiografia devine modificată abia după 2-4 săptămâni.",
+    "surse": [
+     "m-osteom"
+    ]
+   },
+   {
+    "text": "Morbul Pott este osteomielita tuberculoasă a coloanei toracice inferioare și lombare superioare. Produce tasare, cifoză și uneori paraplegie.",
+    "surse": [
+     "c-osteo"
+    ]
+   },
+   {
+    "text": "Salmonella este asociată cu siclemia.",
+    "surse": [
+     "m-osteom"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Involucrul, osul nou din jurul sechestrului, este descris din cunoștințe generale. Sursele citite nu îl numesc."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce este afectată metafiza la copil?",
+    "r": "Are flux bogat și lent, în care bacteriile se opresc ușor."
+   }
+  ],
+  "rezumat": "Osteomielita astupă vasele osului. Fragmentul mort se numește sechestru.",
+  "ids": [
+   "sv"
+  ]
+ },
+ "morfopatologie/os-tumori": {
+  "id": "morfopatologie/os-tumori",
+  "titlu": "Tumorile osoase",
+  "structuri": [
+   "schelet"
+  ],
+  "puncte": [
+   {
+    "text": "Osteosarcomul apare mai ales la 10-20 de ani, în metafiză, lângă genunchi. Are un al doilea vârf după 60 de ani.",
+    "surse": [
+     "c-osteo",
+     "m-ost"
+    ]
+   },
+   {
+    "text": "Criteriul de diagnostic este osteoidul produs direct de celulele maligne.",
+    "surse": [
+     "c-osteo",
+     "m-ost"
+    ]
+   },
+   {
+    "text": "Riscul crește la mutații RB1 și TP53. Metastazele apar mai ales în plămâni.",
+    "surse": [
+     "c-osteo",
+     "m-ost"
+    ]
+   },
+   {
+    "text": "Sarcomul Ewing apare la 10-20 de ani, frecvent în diafiză. Are celule mici, rotunde, albastre și fuziunea EWSR1-FLI1 în circa 85% din cazuri.",
+    "surse": [
+     "m-ost"
+    ]
+   },
+   {
+    "text": "Condrosarcomul apare la adulți, în pelvis, scapulă, femur sau humerus.",
+    "surse": [
+     "m-ost"
+    ]
+   },
+   {
+    "text": "Tumora cu celule gigante apare după închiderea cartilajului, în epifiză. Neoplazice sunt celulele stromale mononucleare, nu cele gigante.",
+    "surse": [
+     "c-osteo",
+     "po-tcg"
+    ]
+   },
+   {
+    "text": "Mutația H3.3 G34W confirmă tumora cu celule gigante. Circa 2% metastazează în plămâni.",
+    "surse": [
+     "po-tcg",
+     "c-osteo"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Tumorile benigne, precum osteocondromul și osteomul osteoid, nu sunt tratate încă."
+  ],
+  "intrebari": [
+   {
+    "i": "Copil de 14 ani, durere la genunchi, triunghi Codman. Ce suspectezi?",
+    "r": "Osteosarcom."
+   }
+  ],
+  "rezumat": "Vârsta și locul din os orientează diagnosticul tumorilor osoase.",
+  "ids": [
+   "schelet"
+  ]
+ },
+ "morfopatologie/guta": {
+  "id": "morfopatologie/guta",
+  "titlu": "Guta",
+  "structuri": [
+   "schelet"
+  ],
+  "puncte": [
+   {
+    "text": "Saturația uratului este la 6,8 mg/dl. Cauza cea mai frecventă a hiperuricemiei este excreția renală scăzută.",
+    "surse": [
+     "m-guta"
+    ]
+   },
+   {
+    "text": "Cristalele au formă de ac și birefringență negativă puternică.",
+    "surse": [
+     "m-guta"
+    ]
+   },
+   {
+    "text": "Prima articulație metatarsofalangiană este afectată cel mai des.",
+    "surse": [
+     "m-guta"
+    ]
+   },
+   {
+    "text": "Tofii sunt agregate de cristale într-o matrice granulomatoasă fibroasă.",
+    "surse": [
+     "m-guta"
+    ]
+   },
+   {
+    "text": "În criză, lichidul sinovial are 2.000-100.000 de leucocite pe microlitru, peste 80% polimorfonucleare.",
+    "surse": [
+     "m-guta"
+    ]
+   },
+   {
+    "text": "Pseudoguta are cristale romboidale, cu birefringență slabă, pozitivă.",
+    "surse": [
+     "m-guta"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Hiperuricemia nu înseamnă gută. Mulți oameni nu fac niciodată crize."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce apar tofii la urechi și degete?",
+    "r": "Uratul precipită mai ușor în țesuturi reci și slab vascularizate."
+   }
+  ],
+  "rezumat": "Guta apare când uratul monosodic cristalizează în articulații și țesuturi.",
+  "ids": [
+   "schelet"
+  ]
+ },
+ "morfopatologie/paget": {
+  "id": "morfopatologie/paget",
+  "titlu": "Boala Paget a osului",
+  "structuri": [
+   "craniu"
+  ],
+  "puncte": [
+   {
+    "text": "Evoluează prin faza osteolitică, faza mixtă și faza osteosclerotică.",
+    "surse": [
+     "c-osteo"
+    ]
+   },
+   {
+    "text": "Osteoclastele sunt gigante, cu până la 100 de nuclei. Osul are aspect de mozaic, dat de liniile de cimentare neregulate.",
+    "surse": [
+     "c-osteo",
+     "m-paget"
+    ]
+   },
+   {
+    "text": "Mutațiile SQSTM1 cresc activarea NF-κB în osteoclaste.",
+    "surse": [
+     "c-osteo",
+     "m-paget"
+    ]
+   },
+   {
+    "text": "Fosfataza alcalină este crescută, iar calciul este de obicei normal.",
+    "surse": [
+     "m-paget"
+    ]
+   },
+   {
+    "text": "Craniul mărit poate produce surditate și compresie nervoasă.",
+    "surse": [
+     "c-osteo",
+     "m-paget"
+    ]
+   },
+   {
+    "text": "Complicațiile includ fracturi, insuficiență cardiacă cu debit crescut și, sub 1%, osteosarcom.",
+    "surse": [
+     "c-osteo",
+     "m-paget"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cursul dă 85% forme poliostotice. MSD spune că azi forma monostotică este mai frecventă. Rolul viral este controversat."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce semn microscopic este caracteristic?",
+    "r": "Aspectul de mozaic al osului lamelar."
+   }
+  ],
+  "rezumat": "În boala Paget, resorbția exagerată este urmată de os nou, gros, dar dezorganizat și fragil.",
+  "ids": [
+   "sk"
+  ]
+ },
+ "morfopatologie/mielom": {
+  "id": "morfopatologie/mielom",
+  "titlu": "Mielomul multiplu",
+  "structuri": [
+   "coloana vertebrală"
+  ],
+  "puncte": [
+   {
+    "text": "Leziunile sunt litice și multiple, în craniu, vertebre, coaste, pelvis și femur.",
+    "surse": [
+     "c-osteo",
+     "m-mm"
+    ]
+   },
+   {
+    "text": "Citokinele activează osteoclastele și inhibă osteoblastele.",
+    "surse": [
+     "m-mm"
+    ]
+   },
+   {
+    "text": "Măduva conține de obicei cel puțin 10% plasmocite clonale.",
+    "surse": [
+     "c-osteo",
+     "m-mm"
+    ]
+   },
+   {
+    "text": "Plasmocitele au nucleu excentric. Pot avea corpi Russell în citoplasmă și corpi Dutcher în nucleu.",
+    "surse": [
+     "c-osteo"
+    ]
+   },
+   {
+    "text": "Consecințele sunt hipercalcemia, insuficiența renală, anemia și leziunile osoase.",
+    "surse": [
+     "m-mm"
+    ]
+   },
+   {
+    "text": "Unii pacienți secretă doar lanțuri ușoare, proteina Bence Jones.",
+    "surse": [
+     "m-mm"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Pagina nu tratează stadializarea și tratamentul."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce apar fracturi în mielom?",
+    "r": "Osteoclastele sunt activate, iar osteoblastele inhibate, deci osul nu se reface."
+   }
+  ],
+  "rezumat": "Mielomul multiplu este o proliferare malignă de plasmocite, care distruge osul și secretă o imunoglobulină monoclonală.",
+  "ids": [
+   "sv"
+  ]
+ },
+ "fiziopatologie/semne": {
+  "id": "fiziopatologie/semne",
+  "titlu": "Mecanismele semnelor și simptomelor neurologice",
+  "structuri": [
+   "capsula internă",
+   "cortex motor"
+  ],
+  "puncte": [
+   {
+    "text": "Leziunea de neuron motor central produce spasticitate, hiperreflexie și semn Babinski.",
+    "surse": [
+     "m-slab",
+     "h-exec"
+    ]
+   },
+   {
+    "text": "Leziunea de neuron motor periferic produce hipotonie, reflexe scăzute, atrofie și fasciculații.",
+    "surse": [
+     "m-slab",
+     "h-exec"
+    ]
+   },
+   {
+    "text": "În șocul spinal, tonusul și reflexele scad la început, apoi cresc în zile sau săptămâni.",
+    "surse": [
+     "m-slab"
+    ]
+   },
+   {
+    "text": "Boala joncțiunii dă slăbiciune fluctuantă. Miopatia afectează mai ales mușchii proximali și păstrează reflexele.",
+    "surse": [
+     "m-slab"
+    ]
+   },
+   {
+    "text": "Leziunea cerebeloasă dă tremor intențional și disdiadocokinezie de aceeași parte.",
+    "surse": [
+     "n-cer"
+    ]
+   },
+   {
+    "text": "Leziunea de emisferă stângă poate produce afazie.",
+    "surse": [
+     "n-limb"
+    ]
+   },
+   {
+    "text": "În AVC de arteră cerebrală medie, brațul și fața sunt mai afectate. În teritoriul arterei anterioare, piciorul este mai afectat.",
+    "surse": [
+     "m-avc"
+    ]
+   }
+  ],
+  "simplificari": [
+   "În practică, o leziune poate combina semne centrale și periferice, de exemplu în scleroza laterală amiotrofică."
+  ],
+  "intrebari": [
+   {
+    "i": "Pacient cu fasciculații, atrofie și Babinski. Ce sugerează?",
+    "r": "Leziune de neuron motor central și periferic, de exemplu scleroză laterală amiotrofică."
+   }
+  ],
+  "rezumat": "Semnele arată unde este leziunea: neuron motor central, neuron motor periferic, joncțiune sau mușchi.",
+  "ids": [
+   "capsula-interna-d",
+   "capsula-interna-s",
+   "gyrus-precentralis-d",
+   "gyrus-precentralis-s"
+  ]
+ },
+ "fiziopatologie/durere": {
+  "id": "fiziopatologie/durere",
+  "titlu": "Fiziopatologia durerii",
+  "structuri": [
+   "talamus"
+  ],
+  "puncte": [
+   {
+    "text": "Sensibilizarea periferică scade pragul nociceptorilor, prin prostaglandine, histamină, serotonină și factor de creștere nervos.",
+    "surse": [
+     "n-dur1",
+     "c-nf6"
+    ]
+   },
+   {
+    "text": "Sensibilizarea centrală apare când semnalul periferic continuu face neuronii medulari hiperexcitabili.",
+    "surse": [
+     "m-np"
+    ]
+   },
+   {
+    "text": "Alodinia este durere la un stimul nedureros. Hiperalgezia este răspuns exagerat la un stimul dureros.",
+    "surse": [
+     "m-np",
+     "n-dur1"
+    ]
+   },
+   {
+    "text": "Durerea neuropată vine din lezarea sistemului nervos, nu din stimularea nociceptorilor.",
+    "surse": [
+     "m-np"
+    ]
+   },
+   {
+    "text": "Durerea talamică sau centrală apare după AVC, leziuni medulare sau scleroză multiplă.",
+    "surse": [
+     "m-np"
+    ]
+   },
+   {
+    "text": "În durerea neuropată se folosesc întâi triciclice, inhibitori ai recaptării serotoninei și noradrenalinei și antiepileptice.",
+    "surse": [
+     "m-np"
+    ]
+   },
+   {
+    "text": "Durerea referită apare când fibre viscerale și cutanate converg pe același neuron medular.",
+    "surse": [
+     "n-dur2"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Tipurile nociceptiv, neuropat și nociplastic se suprapun la mulți pacienți."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce ajută un antiepileptic în durerea neuropată?",
+    "r": "Reduce descărcările anormale ale nervilor lezați."
+   }
+  ],
+  "rezumat": "Durerea patologică persistă după vindecare, pentru că nervii și neuronii medulari au devenit prea sensibili.",
+  "ids": [
+   "th"
+  ]
+ },
+ "fiziopatologie/circulatie": {
+  "id": "fiziopatologie/circulatie",
+  "titlu": "Tulburările circulației sanguine și ale LCR",
+  "structuri": [
+   "ventriculi"
+  ],
+  "puncte": [
+   {
+    "text": "Conștiența se pierde în 5-10 secunde de la oprirea fluxului sanguin.",
+    "surse": [
+     "n-bhe"
+    ]
+   },
+   {
+    "text": "Presiunea de perfuzie este presiunea arterială medie minus presiunea intracraniană. Valoarea normală este 60-80 mmHg.",
+    "surse": [
+     "s-cpp"
+    ]
+   },
+   {
+    "text": "Sub 50 mmHg presiune de perfuzie poate apărea ischemie.",
+    "surse": [
+     "m-tcc"
+    ]
+   },
+   {
+    "text": "Circa 80% dintre AVC sunt ischemice și 20% hemoragice.",
+    "surse": [
+     "m-avc0"
+    ]
+   },
+   {
+    "text": "Blocarea circulației LCR produce hidrocefalie obstructivă. Blocarea resorbției produce hidrocefalie comunicantă.",
+    "surse": [
+     "m-hidro"
+    ]
+   },
+   {
+    "text": "După hemoragia subarahnoidiană, riscul de vasospasm este maxim între ziua a treia și a zecea.",
+    "surse": [
+     "m-hsa"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Pragurile sunt medii. La hipertensivul cronic, curba de autoreglare este deplasată spre presiuni mai mari."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce este periculoasă hipotensiunea la un pacient cu presiune intracraniană mare?",
+    "r": "Presiunea de perfuzie scade din ambele direcții."
+   }
+  ],
+  "rezumat": "Creierul nu are rezerve. Orice scădere a fluxului sau blocare a LCR produce repede simptome.",
+  "ids": [
+   "ve"
+  ]
+ },
+ "fiziopatologie/analizatori": {
+  "id": "fiziopatologie/analizatori",
+  "titlu": "Fiziopatologia analizatorilor",
+  "structuri": [
+   "nerv optic",
+   "nerv vestibulocohlear"
+  ],
+  "puncte": [
+   {
+    "text": "Leziunea chiasmei produce hemianopsie bitemporală. Leziunea tractului produce hemianopsie omonimă.",
+    "surse": [
+     "n-vaz",
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "Leziunea nervului optic abolește reflexul direct și pe cel consensual la iluminarea ochiului afectat.",
+    "surse": [
+     "n-pup",
+     "c-nf3"
+    ]
+   },
+   {
+    "text": "În surditatea de conducere, Weber lateralizează spre urechea bolnavă, iar conducerea osoasă este mai bună decât cea aeriană.",
+    "surse": [
+     "m-hipo"
+    ]
+   },
+   {
+    "text": "În surditatea neurosenzorială unilaterală, Weber lateralizează spre urechea bună.",
+    "surse": [
+     "m-hipo"
+    ]
+   },
+   {
+    "text": "Zgomotul peste 85 dB distruge celulele ciliate, începând lângă 4 kHz.",
+    "surse": [
+     "m-hipo"
+    ]
+   },
+   {
+    "text": "Vertijul periferic este brusc și sever și poate asocia tinitus. Cel central asociază tulburări de mers și semne de trunchi.",
+    "surse": [
+     "m-vert"
+    ]
+   },
+   {
+    "text": "În vertijul pozițional benign, nistagmusul apare după o latență și obosește la repetare.",
+    "surse": [
+     "m-vert"
+    ]
+   },
+   {
+    "text": "În proba Rinne, conducerea aeriană este în mod normal mai bună decât cea osoasă. Inversarea arată surditate de transmisie.",
+    "surse": [
+     "m-hipo"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Testele cu diapazonul orientează, dar nu înlocuiesc audiograma."
+  ],
+  "intrebari": [
+   {
+    "i": "Weber spre dreapta și Rinne negativ în dreapta. Ce tip de surditate?",
+    "r": "De conducere, în urechea dreaptă."
+   }
+  ],
+  "rezumat": "Tulburarea unui simț se localizează după tipul pierderii: receptor, nerv sau cale centrală.",
+  "ids": [
+   "nervus-opticus-ii-d",
+   "nervus-opticus-ii-s",
+   "nervus-vestibulocochlearis-viii-d",
+   "nervus-vestibulocochlearis-viii-s"
+  ]
+ },
+ "fiziopatologie/snp": {
+  "id": "fiziopatologie/snp",
+  "titlu": "Fiziopatologia sistemului nervos periferic",
+  "structuri": [
+   "nervi",
+   "plex brahial"
+  ],
+  "puncte": [
+   {
+    "text": "Demielinizarea încetinește conducerea și dă slăbiciune cu atrofie redusă.",
+    "surse": [
+     "m-snp"
+    ]
+   },
+   {
+    "text": "Leziunea axonală începe distal. Tulburarea de sensibilitate are distribuție „în șosete și mănuși”.",
+    "surse": [
+     "m-snp"
+    ]
+   },
+   {
+    "text": "Mielina se poate reface în 6-12 săptămâni. Axonul crește cu circa 1 mm pe zi.",
+    "surse": [
+     "m-snp"
+    ]
+   },
+   {
+    "text": "Regenerarea nu este posibilă dacă moare corpul neuronului.",
+    "surse": [
+     "m-snp"
+    ]
+   },
+   {
+    "text": "Sindromul Guillain-Barré apare de obicei la zile sau săptămâni după o infecție, adesea cu Campylobacter jejuni. Slăbiciunea este ascendentă, cu reflexe abolite.",
+    "surse": [
+     "m-gbs"
+    ]
+   },
+   {
+    "text": "În Guillain-Barré, LCR are proteine crescute și celule normale. Circa 20% dintre pacienți au nevoie de ventilație.",
+    "surse": [
+     "m-gbs"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Neuropatiile mixte sunt frecvente. În diabet pot fi afectate și axonul, și mielina."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce examen deosebește o neuropatie demielinizantă de una axonală?",
+    "r": "Studiul de conducere nervoasă. Conducerea foarte lentă sugerează demielinizare."
+   }
+  ],
+  "rezumat": "Neuropatia afectează mielina, axonul sau corpul neuronului. Viteza de conducere le deosebește.",
+  "ids": [
+   "pb",
+   "snp"
+  ]
+ },
+ "fiziopatologie/osteoarticular": {
+  "id": "fiziopatologie/osteoarticular",
+  "titlu": "Fiziopatologia osteoarticulară",
+  "structuri": [
+   "schelet"
+  ],
+  "puncte": [
+   {
+    "text": "În artroză, condrocitele încearcă să repare, dar activează enzime care degradează cartilajul.",
+    "surse": [
+     "m-oa"
+    ]
+   },
+   {
+    "text": "Osul subcondral se îngroașă și face chisturi și osteofite. Spațiul articular se îngustează.",
+    "surse": [
+     "m-oa"
+    ]
+   },
+   {
+    "text": "În artrita reumatoidă, panusul sinovial invadează cartilajul și osul.",
+    "surse": [
+     "m-ar"
+    ]
+   },
+   {
+    "text": "TNF-alfa și IL-1 stimulează distrugerea cartilajului și osteoclastele.",
+    "surse": [
+     "m-ar"
+    ]
+   },
+   {
+    "text": "Factorul reumatoid și anticorpii anti-CCP pot fi prezenți cu mult înainte de boală. Pot și lipsi.",
+    "surse": [
+     "m-ar"
+    ]
+   },
+   {
+    "text": "Artrita reumatoidă este de obicei simetrică și afectează pumnii și articulațiile metacarpofalangiene.",
+    "surse": [
+     "m-ar"
+    ]
+   },
+   {
+    "text": "Remodelarea osoasă depinde de echilibrul osteoblaste-osteoclaste, controlat de RANKL, PTH, estrogeni și vitamina D.",
+    "surse": [
+     "m-osteop"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Artroza are și inflamație sinovială ușoară, deci separarea mecanic-inflamator nu este absolută."
+  ],
+  "intrebari": [
+   {
+    "i": "Ce arată radiologic artrita reumatoidă, dar nu artroza?",
+    "r": "Osteoporoză periarticulară și eroziuni marginale."
+   }
+  ],
+  "rezumat": "Artroza începe cu uzura cartilajului. Artrita reumatoidă începe cu inflamația sinovialei.",
+  "ids": [
+   "schelet"
+  ]
+ },
+ "fiziopatologie/epilepsie": {
+  "id": "fiziopatologie/epilepsie",
+  "titlu": "Mecanismul epilepsiei",
+  "structuri": [
+   "cortex",
+   "hipocamp",
+   "talamus"
+  ],
+  "puncte": [
+   {
+    "text": "Dezechilibrul dintre glutamat și GABA favorizează descărcarea și răspândirea ei.",
+    "surse": [
+     "c-ae"
+    ]
+   },
+   {
+    "text": "Criza focală începe într-o emisferă. Criza generalizată implică de la început rețele din ambele.",
+    "surse": [
+     "m-epi",
+     "c-ae"
+    ]
+   },
+   {
+    "text": "Epilepsia presupune cel puțin două crize neprovocate, la peste 24 de ore distanță.",
+    "surse": [
+     "m-epi"
+    ]
+   },
+   {
+    "text": "Un EEG normal nu exclude epilepsia. Un singur traseu arată modificări la 30-55% dintre pacienți.",
+    "surse": [
+     "m-epi"
+    ]
+   },
+   {
+    "text": "La adult, cauzele frecvente sunt trauma, sevrajul alcoolic, tumorile și AVC. În circa jumătate din cazuri cauza rămâne necunoscută.",
+    "surse": [
+     "m-epi"
+    ]
+   },
+   {
+    "text": "Starea de rău epileptic convulsiv înseamnă peste 5 minute de criză sau crize repetate fără recuperare.",
+    "surse": [
+     "m-epi"
+    ]
+   }
+  ],
+  "simplificari": [
+   "Cursul folosește pragul vechi, de 30 de minute. Definiția actuală este de 5 minute, pentru tratament rapid. Simularea arată o sinapsă, nu o rețea epileptică."
+  ],
+  "intrebari": [
+   {
+    "i": "De ce s-a schimbat pragul de la 30 la 5 minute?",
+    "r": "Crizele care depășesc 5 minute se opresc rar singure, iar tratamentul trebuie început devreme."
+   }
+  ],
+  "simulare": "synapse",
+  "rezumat": "Criza epileptică este o descărcare anormală și sincronă a neuronilor corticali.",
+  "ids": [
+   "cortex",
+   "hp",
+   "th"
+  ]
+ }
+}
