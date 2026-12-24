@@ -1,0 +1,243 @@
+# D = Destrieux (fsaverage)
+D|G_and_S_frontomargin|Girus și șanț frontomarginal|Gyrus et sulcus frontomarginalis|cxf
+D|G_and_S_occipital_inf|Girus și șanț occipital inferior|Gyrus et sulcus occipitalis inferior|cxo
+D|G_and_S_paracentral|Lobul paracentral|Lobulus paracentralis|cxf
+D|G_and_S_subcentral|Girus subcentral|Gyrus subcentralis|cxf
+D|G_and_S_transv_frontopol|Girus frontopolar transvers|Gyrus frontopolaris transversus|cxf
+D|G_and_S_cingul-Ant|Girus cingular, partea anterioară|Gyrus cinguli, pars anterior|cxl
+D|G_and_S_cingul-Mid-Ant|Girus cingular, partea medio-anterioară|Gyrus cinguli, pars media anterior|cxl
+D|G_and_S_cingul-Mid-Post|Girus cingular, partea medio-posterioară|Gyrus cinguli, pars media posterior|cxl
+D|G_cingul-Post-dorsal|Girus cingular, partea posterioară dorsală|Gyrus cinguli, pars posterior dorsalis|cxl
+D|G_cingul-Post-ventral|Istmul girusului cingular|Isthmus gyri cinguli|cxl
+D|G_cuneus|Cuneus|Cuneus|cxo
+D|G_front_inf-Opercular|Girus frontal inferior, partea operculară (Broca, aria 44)|Gyrus frontalis inferior, pars opercularis|cxf
+D|G_front_inf-Orbital|Girus frontal inferior, partea orbitală|Gyrus frontalis inferior, pars orbitalis|cxf
+D|G_front_inf-Triangul|Girus frontal inferior, partea triunghiulară (Broca, aria 45)|Gyrus frontalis inferior, pars triangularis|cxf
+D|G_front_middle|Girus frontal mijlociu|Gyrus frontalis medius|cxf
+D|G_front_sup|Girus frontal superior|Gyrus frontalis superior|cxf
+D|G_Ins_lg_and_S_cent_ins|Girus lung și șanț central al insulei|Gyrus longus et sulcus centralis insulae|cxi
+D|G_insular_short|Girusuri scurte ale insulei|Gyri breves insulae|cxi
+D|G_occipital_middle|Girus occipital mijlociu|Gyrus occipitalis medius|cxo
+D|G_occipital_sup|Girus occipital superior|Gyrus occipitalis superior|cxo
+D|G_oc-temp_lat-fusifor|Girus occipitotemporal lateral (fusiform)|Gyrus occipitotemporalis lateralis|cxt
+D|G_oc-temp_med-Lingual|Girus lingual|Gyrus lingualis|cxo
+D|G_oc-temp_med-Parahip|Girus parahipocampal|Gyrus parahippocampalis|cxl
+D|G_orbital|Girusuri orbitale|Gyri orbitales|cxf
+D|G_pariet_inf-Angular|Girus angular|Gyrus angularis|cxp
+D|G_pariet_inf-Supramar|Girus supramarginal|Gyrus supramarginalis|cxp
+D|G_parietal_sup|Lobul parietal superior|Lobulus parietalis superior|cxp
+D|G_postcentral|Girus postcentral|Gyrus postcentralis|cxp
+D|G_precentral|Girus precentral|Gyrus precentralis|cxf
+D|G_precuneus|Precuneus|Precuneus|cxp
+D|G_rectus|Girus drept|Gyrus rectus|cxf
+D|G_subcallosal|Arie subcaloasă|Area subcallosa|cxl
+D|G_temp_sup-G_T_transv|Girusuri temporale transverse (Heschl)|Gyri temporales transversi|cxt
+D|G_temp_sup-Lateral|Girus temporal superior, fața laterală|Gyrus temporalis superior|cxt
+D|G_temp_sup-Plan_polar|Plan polar|Planum polare|cxt
+D|G_temp_sup-Plan_tempo|Plan temporal|Planum temporale|cxt
+D|G_temporal_inf|Girus temporal inferior|Gyrus temporalis inferior|cxt
+D|G_temporal_middle|Girus temporal mijlociu|Gyrus temporalis medius|cxt
+D|Lat_Fis-ant-Horizont|Șanț lateral, ramura anterioară|Sulcus lateralis, ramus anterior|cxf
+D|Lat_Fis-ant-Vertical|Șanț lateral, ramura ascendentă|Sulcus lateralis, ramus ascendens|cxf
+D|Lat_Fis-post|Șanț lateral, ramura posterioară (Sylvius)|Sulcus lateralis, ramus posterior|cxt
+D|Pole_occipital|Pol occipital|Polus occipitalis|cxo
+D|Pole_temporal|Pol temporal|Polus temporalis|cxt
+D|S_calcarine|Șanț calcarin|Sulcus calcarinus|cxo
+D|S_central|Șanț central (Rolando)|Sulcus centralis|cxf
+D|S_cingul-Marginalis|Șanț cingular, ramura marginală|Sulcus cinguli, ramus marginalis|cxp
+D|S_circular_insula_ant|Șanț circular al insulei, partea anterioară|Sulcus circularis insulae, pars anterior|cxi
+D|S_circular_insula_inf|Șanț circular al insulei, partea inferioară|Sulcus circularis insulae, pars inferior|cxi
+D|S_circular_insula_sup|Șanț circular al insulei, partea superioară|Sulcus circularis insulae, pars superior|cxi
+D|S_collat_transv_ant|Șanț colateral transvers anterior|Sulcus collateralis transversus anterior|cxt
+D|S_collat_transv_post|Șanț colateral transvers posterior|Sulcus collateralis transversus posterior|cxo
+D|S_front_inf|Șanț frontal inferior|Sulcus frontalis inferior|cxf
+D|S_front_middle|Șanț frontal mijlociu|Sulcus frontalis medius|cxf
+D|S_front_sup|Șanț frontal superior|Sulcus frontalis superior|cxf
+D|S_interm_prim-Jensen|Șanț intermediar prim (Jensen)|Sulcus intermedius primus|cxp
+D|S_intrapariet_and_P_trans|Șanț intraparietal|Sulcus intraparietalis|cxp
+D|S_oc_middle_and_Lunatus|Șanț lunat și occipital mijlociu|Sulcus lunatus et occipitalis medius|cxo
+D|S_oc_sup_and_transversal|Șanț occipital transvers|Sulcus occipitalis transversus|cxo
+D|S_occipital_ant|Șanț occipital anterior|Sulcus occipitalis anterior|cxo
+D|S_oc-temp_lat|Șanț occipitotemporal|Sulcus occipitotemporalis|cxt
+D|S_oc-temp_med_and_Lingual|Șanț colateral|Sulcus collateralis|cxt
+D|S_orbital_lateral|Șanț orbital lateral|Sulcus orbitalis lateralis|cxf
+D|S_orbital_med-olfact|Șanț olfactiv|Sulcus olfactorius|cxf
+D|S_orbital-H_Shaped|Șanțuri orbitale (în formă de H)|Sulci orbitales|cxf
+D|S_parieto_occipital|Șanț parietooccipital|Sulcus parietooccipitalis|cxp
+D|S_pericallosal|Șanț al corpului calos|Sulcus corporis callosi|cxl
+D|S_postcentral|Șanț postcentral|Sulcus postcentralis|cxp
+D|S_precentral-inf-part|Șanț precentral, partea inferioară|Sulcus precentralis, pars inferior|cxf
+D|S_precentral-sup-part|Șanț precentral, partea superioară|Sulcus precentralis, pars superior|cxf
+D|S_suborbital|Șanț suborbital|Sulcus suborbitalis|cxf
+D|S_subparietal|Șanț subparietal|Sulcus subparietalis|cxp
+D|S_temporal_inf|Șanț temporal inferior|Sulcus temporalis inferior|cxt
+D|S_temporal_sup|Șanț temporal superior|Sulcus temporalis superior|cxt
+D|S_temporal_transverse|Șanț temporal transvers|Sulcus temporalis transversus|cxt
+# M = MASSP 2.0
+M|caudate|Nucleu caudat|Nucleus caudatus|bg
+M|putamen|Putamen|Putamen|bg
+M|globus-pallidus-interna|Globus pallidus, segmentul medial (intern)|Globus pallidus medialis|bg
+M|globus-pallidus-externa|Globus pallidus, segmentul lateral (extern)|Globus pallidus lateralis|bg
+M|nucleus-accumbens|Nucleu accumbens|Nucleus accumbens|bg
+M|claustrum|Claustru|Claustrum|bg
+M|cholinergic-forebrain-nuclei|Nuclei colinergici ai prozencefalului bazal (Meynert)|Nuclei cholinergici prosencephali basalis|bg
+M|subthalamic-nuclei|Nucleu subtalamic (Luys)|Nucleus subthalamicus|di
+M|lateral-habenula|Habenulă|Habenula|di
+M|fornix|Fornix|Fornix|wa
+M|anterior-commissure|Comisură anterioară|Commissura anterior|wc
+M|posterior-commissure|Comisură posterioară|Commissura posterior|wc
+M|internal-capsule|Capsulă internă|Capsula interna|wp
+M|substantia-nigra|Substanță neagră (Sömmering)|Substantia nigra|bn
+M|red-nucleus|Nucleu roșu|Nucleus ruber|bn
+M|ventral-tegmental-area|Arie tegmentală ventrală (A10)|Area tegmentalis ventralis|bn
+M|periaqueductal-grey|Substanță cenușie periapeductală|Substantia grisea centralis|bn
+M|pedunculopontine-nucleus|Nucleu tegmental pedunculopontin|Nucleus tegmentalis pedunculopontinus|bn
+M|inferior-colliculus|Colicul inferior|Colliculus inferior|bn
+M|superior-colliculus|Colicul superior|Colliculus superior|bn
+M|dorsal-raphe-nuclei|Nucleu dorsal al rafeului|Nucleus raphes dorsalis|bn
+M|median-raphe-nuclei|Nucleu median al rafeului|Nucleus raphes medianus|bn
+# T = nuclei talamici FreeSurfer
+T|AV|Nucleu anteroventral|Nucleus anteroventralis thalami|th
+T|CeM|Nucleu central medial|Nucleus centralis medialis thalami|th
+T|CL|Nucleu central lateral|Nucleus centralis lateralis thalami|th
+T|CM|Nucleu centromedian (Luys)|Nucleus centromedianus thalami|th
+T|LD|Nucleu lateral dorsal|Nucleus lateralis dorsalis thalami|th
+T|LGN|Corp geniculat lateral|Corpus geniculatum laterale|th
+T|LP|Nucleu lateral posterior|Nucleus lateralis posterior thalami|th
+T|L-Sg|Nucleu limitans-suprageniculat|Nucleus limitans et suprageniculatus|th
+T|MDl|Nucleu mediodorsal, partea laterală|Nucleus mediodorsalis thalami, pars lateralis|th
+T|MDm|Nucleu mediodorsal, partea medială|Nucleus mediodorsalis thalami, pars medialis|th
+T|MGN|Corp geniculat medial|Corpus geniculatum mediale|th
+T|MV(Re)|Nucleu reuniens (medioventral)|Nucleus reuniens thalami|th
+T|Pf|Nucleu parafascicular|Nucleus parafascicularis thalami|th
+T|PuA|Pulvinar, partea anterioară|Nucleus pulvinaris anterior|th
+T|PuI|Pulvinar, partea inferioară|Nucleus pulvinaris inferior|th
+T|PuL|Pulvinar, partea laterală|Nucleus pulvinaris lateralis|th
+T|PuM|Pulvinar, partea medială|Nucleus pulvinaris medialis|th
+T|VA|Nucleu ventral anterior|Nucleus ventralis anterior thalami|th
+T|VAmc|Nucleu ventral anterior, partea magnocelulară|Nucleus ventralis anterior, pars magnocellularis|th
+T|VLa|Nucleu ventral lateral, partea anterioară|Nucleus ventralis lateralis, pars anterior|th
+T|VLp|Nucleu ventral lateral, partea posterioară|Nucleus ventralis lateralis, pars posterior|th
+T|VPL|Nucleu ventral posterolateral|Nucleus ventralis posterolateralis thalami|th
+# H = subcâmpuri hipocampice și nuclei amigdalieni FreeSurfer
+H|203|Parasubicul|Parasubiculum|hp
+H|211|Arie de tranziție hipocampo-amigdaliană|Area transitionis hippocampoamygdaloidea|hp
+H|212|Fimbria hipocampului|Fimbria hippocampi|hp
+H|226|Coada hipocampului|Cauda hippocampi|hp
+H|233,234|Presubicul|Presubiculum|hp
+H|235,236|Subicul|Subiculum|hp
+H|237,238|Cornul lui Ammon, câmpul CA1|Cornu ammonis, regio I|hp
+H|239,240|Cornul lui Ammon, câmpurile CA2-CA3|Cornu ammonis, regio II et III|hp
+H|241,242|Cornul lui Ammon, câmpul CA4 (hil)|Cornu ammonis, regio IV|hp
+H|243,244|Girus dințat|Gyrus dentatus|hp
+H|7001|Nucleu amigdalian lateral|Nucleus amygdalae lateralis|am
+H|7003|Nucleu amigdalian bazolateral|Nucleus amygdalae basalis lateralis|am
+H|7005|Nucleu amigdalian central|Nucleus amygdalae centralis|am
+H|7006|Nucleu amigdalian medial|Nucleus amygdalae medialis|am
+H|7007|Nucleu amigdalian cortical|Nucleus amygdalae corticalis|am
+H|7008|Nucleu amigdalian bazomedial (bazal accesor)|Nucleus amygdalae basalis medialis|am
+H|7009|Arie de tranziție corticoamigdaliană|Area transitionis corticoamygdaloidea|am
+H|7010|Arie amigdaliană anterioară|Area amygdaloidea anterior|am
+H|7015|Nucleu paralaminar al amigdalei|Nucleus amygdalae paralaminaris|am
+# A = aseg / brainstem FreeSurfer
+A|4,5/43,44|Ventricul lateral|Ventriculus lateralis|ve
+A|14|Ventricul al treilea|Ventriculus tertius|ve
+A|15|Ventricul al patrulea|Ventriculus quartus|ve
+A|31/63|Plex coroid al ventriculului lateral|Plexus choroideus ventriculi lateralis|ve
+A|85|Chiasmă optică|Chiasma opticum|di
+A|255|Corp calos: rostru și genunchi|Corpus callosum, rostrum et genu|wc
+A|254|Corp calos: trunchi, treimea anterioară|Corpus callosum, truncus, pars anterior|wc
+A|253|Corp calos: trunchi, treimea mijlocie|Corpus callosum, truncus, pars media|wc
+A|252|Corp calos: trunchi, treimea posterioară|Corpus callosum, truncus, pars posterior|wc
+A|251|Corp calos: spleniu|Corpus callosum, splenium|wc
+B|173|Mezencefal|Mesencephalon|bs
+B|174|Punte (Varolio)|Pons|bs
+B|175|Bulb rahidian (medulla oblongata)|Medulla oblongata|bs
+# C = SUIT
+C|I_IV|Lobulii I-IV (lingula, lobul central, culmen)|Lobuli I-IV cerebelli|cbl
+C|V|Lobulul V (culmen / lobul patrulater anterior)|Lobulus V cerebelli|cbl
+C|VI|Lobulul VI (declive / lobul simplex)|Lobulus VI cerebelli|cbl
+C|CrusI|Lobulul VIIA, crus I (folium / lobul semilunar superior)|Lobulus VIIA, crus I cerebelli|cbl
+C|CrusII|Lobulul VIIA, crus II (tuber / lobul semilunar inferior)|Lobulus VIIA, crus II cerebelli|cbl
+C|VIIb|Lobulul VIIB (lobul gracil)|Lobulus VIIB cerebelli|cbl
+C|VIIIa|Lobulul VIIIA (piramida / lobul biventer)|Lobulus VIIIA cerebelli|cbl
+C|VIIIb|Lobulul VIIIB (piramida / lobul biventer)|Lobulus VIIIB cerebelli|cbl
+C|IX|Lobulul IX (uvula / tonsila cerebeloasă)|Lobulus IX cerebelli|cbl
+C|X|Lobulul X (nodulus / floculus)|Lobulus X cerebelli|cbl
+C|Dentate|Nucleu dințat|Nucleus dentatus|cbn
+C|Interposed|Nuclei interpuși (globos și emboliform)|Nuclei interpositi|cbn
+C|Fastigial|Nucleu fastigial|Nucleus fastigii|cbn
+# F = tractografie HCP1065
+F|ArcuateFasciculus|Fascicul arcuat|Fasciculus arcuatus|wa
+F|CingulumFrontalParahippocampal|Cingulum: componenta frontoparahipocampală|Cingulum, pars frontoparahippocampalis|wa
+F|CingulumFrontalParietal|Cingulum: componenta frontoparietală|Cingulum, pars frontoparietalis|wa
+F|CingulumSuperiorLongitudinalFasciculus1|Fascicul longitudinal superior I (cingulum dorsal)|Fasciculus longitudinalis superior I|wa
+F|CingulumParahippocampalParietal|Cingulum: componenta parahipocampoparietală|Cingulum, pars parahippocampoparietalis|wa
+F|CingulumParahippocampal|Cingulum: componenta parahipocampală|Cingulum, pars parahippocampalis|wa
+F|CingulumParolfactory|Cingulum: componenta parolfactivă|Cingulum, pars parolfactoria|wa
+F|ExtremeCapsule|Capsulă extremă|Capsula extrema|wa
+F|FrontalAslantTract|Tract frontal oblic (aslant)|Tractus frontalis obliquus|wa
+F|HippocampusAlveus|Alveus hipocampal|Alveus hippocampi|wa
+F|InferiorFrontoOccipitalFasciculus|Fascicul fronto-occipital inferior|Fasciculus occipitofrontalis inferior|wa
+F|InferiorLongitudinalFasciculus|Fascicul longitudinal inferior|Fasciculus longitudinalis inferior|wa
+F|MiddleLongitudinalFasciculus|Fascicul longitudinal mijlociu|Fasciculus longitudinalis medius|wa
+F|ParietalAslantTract|Tract parietal oblic (aslant)|Tractus parietalis obliquus|wa
+F|SuperiorLongitudinalFasciculus2|Fascicul longitudinal superior II|Fasciculus longitudinalis superior II|wa
+F|SuperiorLongitudinalFasciculus3|Fascicul longitudinal superior III|Fasciculus longitudinalis superior III|wa
+F|UncinateFasciculus|Fascicul uncinat|Fasciculus uncinatus|wa
+F|VerticalOccipitalFasciculus|Fascicul occipital vertical|Fasciculus occipitalis verticalis|wa
+F|AcousticRadiation|Radiație acustică|Radiatio acustica|wp
+F|OpticRadiation|Radiație optică (Gratiolet)|Radiatio optica|wp
+F|CorticostriatalTractAnterior|Fibre corticostriate anterioare|Fibrae corticostriatae anteriores|wp
+F|CorticostriatalTractPosterior|Fibre corticostriate posterioare|Fibrae corticostriatae posteriores|wp
+F|CorticostriatalTractSuperior|Fibre corticostriate superioare|Fibrae corticostriatae superiores|wp
+F|ThalamicRadiationAnterior|Radiație talamică anterioară|Radiatio thalami anterior|wp
+F|ThalamicRadiationPosterior|Radiație talamică posterioară|Radiatio thalami posterior|wp
+F|ThalamicRadiationSuperior|Radiație talamică superioară|Radiatio thalami superior|wp
+F|Fornix|Fibrele fornixului|Fibrae fornicis|wa
+F|AnsaLenticularis|Ansă lenticulară|Ansa lenticularis|wp
+F|AnsaSubthalamica|Ansă subtalamică|Ansa subthalamica|wp
+F|FasciculusLenticularis|Fascicul lenticular (câmpul H2 Forel)|Fasciculus lenticularis|wp
+F|FasciculusSubthalamicus|Fascicul subtalamic|Fasciculus subthalamicus|wp
+F|CorticospinalTract|Tract corticospinal (piramidal)|Tractus corticospinalis|wp
+F|CorticobulbarTract|Tract corticonuclear (corticobulbar)|Tractus corticonuclearis|wp
+F|CorticopontineTractFrontal|Tract frontopontin (Arnold)|Tractus frontopontinus|wp
+F|CorticopontineTractParietal|Tract parietopontin|Tractus parietopontinus|wp
+F|CorticopontineTractOccipital|Tract occipitopontin|Tractus occipitopontinus|wp
+F|MedialLemniscus|Lemnisc medial|Lemniscus medialis|wp
+F|DentatorubrothalamicTract-lr|Tract dentorubrotalamic încrucișat, stânga spre dreapta|Tractus dentatorubrothalamicus decussatus sinister|wk
+F|DentatorubrothalamicTract-rl|Tract dentorubrotalamic încrucișat, dreapta spre stânga|Tractus dentatorubrothalamicus decussatus dexter|wk
+F|NonDecussatingDentatorubrothalamicTract|Tract dentorubrotalamic neîncrucișat|Tractus dentatorubrothalamicus non decussatus|wk
+F|ReticularTract|Tract reticular (reticulotalamic)|Tractus reticularis|wp
+F|MedialForebrainBundle|Fascicul medial al telencefalului|Fasciculus medialis telencephali|wa
+F|AnteriorCommissure_Frontal|Fibrele comisurii anterioare, partea frontală|Fibrae commissurae anterioris, pars frontalis|wc
+F|AnteriorCommissure_Temporal|Fibrele comisurii anterioare, partea temporală|Fibrae commissurae anterioris, pars temporalis|wc
+F|AnteriorCommissure_Occipital|Fibrele comisurii anterioare, partea occipitală|Fibrae commissurae anterioris, pars occipitalis|wc
+F|CorpusCallosum_ForcepsMinor|Forceps minor (frontal)|Forceps minor corporis callosi|wc
+F|CorpusCallosum_Body|Radiația trunchiului corpului calos|Radiatio corporis callosi|wc
+F|CorpusCallosum_Tapetum|Tapetum|Tapetum|wc
+F|CorpusCallosum_ForcepsMajor|Forceps major (occipital)|Forceps major corporis callosi|wc
+F|Cerebellum|Fibre intracerebeloase|Fibrae intracerebellares|wk
+F|InferiorCerebellarPeduncle|Peduncul cerebelos inferior|Pedunculus cerebellaris inferior|wk
+F|MiddleCerebellarPeduncle|Peduncul cerebelos mijlociu|Pedunculus cerebellaris medius|wk
+F|SuperiorCerebellarPeduncle|Peduncul cerebelos superior|Pedunculus cerebellaris superior|wk
+F|Vermis|Fibrele vermisului|Fibrae vermis cerebelli|wk
+# P = PAM50 (perechi stânga/dreapta)
+P|0|Fascicul gracilis (Goll)|Fasciculus gracilis|mw
+P|2|Fascicul cuneat (Burdach)|Fasciculus cuneatus|mw
+P|4|Tract corticospinal lateral|Tractus corticospinalis lateralis|mw
+P|6|Tract spinocerebelos anterior (Gowers)|Tractus spinocerebellaris anterior|mw
+P|8|Tract rubrospinal (von Monakow)|Tractus rubrospinalis|mw
+P|10|Tract reticulospinal lateral|Tractus reticulospinalis lateralis|mw
+P|12|Lemnisc spinal (tracturi spinotalamice și spinoreticulare)|Lemniscus spinalis|mw
+P|14|Tract spino-olivar (Helweg)|Tractus spinoolivaris|mw
+P|16|Tract reticulospinal ventrolateral|Tractus reticulospinalis ventrolateralis|mw
+P|18|Tract vestibulospinal lateral|Tractus vestibulospinalis lateralis|mw
+P|20|Tract reticulospinal ventral|Tractus reticulospinalis ventralis|mw
+P|22|Tract corticospinal anterior|Tractus corticospinalis anterior|mw
+P|24|Tract tectospinal|Tractus tectospinalis|mw
+P|26|Tract reticulospinal medial|Tractus reticulospinalis medialis|mw
+P|28|Fascicul longitudinal medial|Fasciculus longitudinalis medialis|mw
+P|30|Corn anterior|Cornu anterius medullae spinalis|mg
+P|32|Zonă intermediară|Zona intermedia medullae spinalis|mg
+P|34|Corn posterior|Cornu posterius medullae spinalis|mg

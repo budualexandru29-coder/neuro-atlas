@@ -1,0 +1,155 @@
+gyrus-precentralis|Aria motorie primară (Brodmann 4), cu homunculul motor: fața lateral, membrul inferior medial, spre lobul paracentral.
+gyrus-postcentralis|Aria somatosenzitivă primară (Brodmann 3, 1, 2). Primește fibre din nucleii ventrali posteriori ai talamusului.
+sulcus-centralis|Separă lobul frontal de cel parietal și, funcțional, cortexul motor de cel somatosenzitiv.
+gyrus-frontalis-inferior-pars-opercularis|În emisfera dominantă, împreună cu partea triunghiulară, formează aria Broca (producerea limbajului).
+gyrus-frontalis-inferior-pars-triangularis|În emisfera dominantă face parte din aria Broca (Brodmann 45).
+gyrus-frontalis-medius|Conține în partea posterioară câmpul ocular frontal; anterior aparține cortexului prefrontal dorsolateral.
+gyrus-frontalis-superior|Pe fața medială conține aria motorie suplimentară.
+gyri-temporales-transversi|Cortexul auditiv primar (Brodmann 41, 42), ascuns în șanțul lateral. Primește radiația acustică din corpul geniculat medial.
+planum-temporale|Situat posterior de girusul Heschl; face parte din regiunea Wernicke și este adesea mai întins în stânga.
+gyrus-temporalis-superior|Partea posterioară, în emisfera dominantă, corespunde ariei Wernicke (înțelegerea limbajului).
+sulcus-calcarinus|Pe buzele lui se află cortexul vizual primar (Brodmann 17): buza superioară primește câmpul vizual inferior.
+cuneus|Deasupra șanțului calcarin; cortexul vizual al câmpului vizual inferior contralateral.
+gyrus-lingualis|Sub șanțul calcarin; cortexul vizual al câmpului vizual superior contralateral.
+gyrus-parahippocampalis|Conține cortexul entorinal, principala poartă de intrare spre hipocamp.
+gyrus-angularis|Brodmann 39; în emisfera dominantă participă la citit, scris și calcul.
+gyrus-supramarginalis|Brodmann 40; înconjoară capătul posterior al șanțului lateral.
+lobulus-paracentralis|Pe fața medială, continuă girusurile pre- și postcentral: membrul inferior și controlul sfincterelor.
+gyri-breves-insulae|Insula este acoperită de operculele frontal, parietal și temporal; se vede prin îndepărtarea buzelor șanțului lateral.
+nucleus-caudatus|Cap, corp și coadă, mulate pe ventriculul lateral. Împreună cu putamenul formează neostriatul.
+putamen|Partea laterală a nucleului lentiform; separat de caudat prin brațul anterior al capsulei interne.
+globus-pallidus-medialis|Principala ieșire a nucleilor bazali, împreună cu partea reticulată a substanței negre; fibre GABAergice spre talamusul motor.
+globus-pallidus-lateralis|Stație a căii indirecte: proiectează spre nucleul subtalamic.
+nucleus-accumbens|La unirea capului caudatului cu putamenul; striatul ventral, ținta căii dopaminergice mezolimbice.
+claustrum|Lamă de substanță cenușie între capsula externă și capsula extremă.
+nuclei-cholinergici-prosencephali-basalis|Include nucleul bazal Meynert, sursa principală de acetilcolină pentru cortex.
+nucleus-subthalamicus|Lentilă de substanță cenușie sub talamus, medial de capsula internă; neuroni glutamatergici.
+substantia-nigra|Între baza pedunculului și tegment. Partea compactă trimite dopamină la neostriat, partea reticulată este GABAergică.
+nucleus-ruber|În tegmentul mezencefalic; primește fibre din cerebel și cortex. De aici pornește tractul rubrospinal.
+area-tegmentalis-ventralis|Medial de substanța neagră; originea căilor dopaminergice mezolimbică și mezocorticală.
+substantia-grisea-centralis|Înconjoară apeductul cerebral; centru important al controlului endogen al durerii.
+nucleus-raphes-dorsalis|Principala sursă de serotonină a prozencefalului.
+nucleus-tegmentalis-pedunculopontinus|Neuroni colinergici; legat de locomoție și de starea de veghe.
+colliculus-superior|Centru al reflexelor vizuale și al mișcărilor oculare; originea tractului tectospinal.
+colliculus-inferior|Stație obligatorie a căii auditive, între lemniscul lateral și corpul geniculat medial.
+habenula|Face parte din epitalamus; primește stria medulară și trimite fasciculul retroflex spre nucleul interpeduncular.
+glandula-pinealis|Pe linia mediană, deasupra coliculilor superiori; secretă melatonină.
+hypothalamus|Formează podeaua și partea inferioară a pereților ventriculului III. Aici este un singur volum, fără nuclei separați.
+corpus-mammillare|Primește fornixul și trimite tractul mamilotalamic spre nucleii anteriori ai talamusului (circuitul Papez).
+adenohypophysis|Lobul anterior, legat de hipotalamus prin sistemul port hipofizar.
+neurohypophysis|Lobul posterior; eliberează vasopresina și oxitocina produse în hipotalamus.
+chiasma-opticum|Se încrucișează doar fibrele retinei nazale. Se află deasupra șeii turcești, aproape de hipofiză.
+nucleus-anteroventralis-thalami|Din grupul anterior; primește tractul mamilotalamic și proiectează spre girusul cingular (circuitul Papez).
+nucleus-mediodorsalis-thalami-pars-lateralis|Legat reciproc de cortexul prefrontal.
+nucleus-mediodorsalis-thalami-pars-medialis|Legat reciproc de cortexul prefrontal orbital și medial.
+nucleus-ventralis-anterior-thalami|Talamus motor: primește fibre din nucleii bazali.
+nucleus-ventralis-lateralis-pars-anterior|Talamus motor: primește mai ales fibre palidale.
+nucleus-ventralis-lateralis-pars-posterior|Talamus motor: primește mai ales fibre din nucleii cerebelului.
+nucleus-ventralis-posterolateralis-thalami|Stația sensibilității corpului: lemnisc medial și lemnisc spinal. Nucleul posteromedial (fața) nu este separat în această sursă.
+corpus-geniculatum-laterale|Stația căii vizuale: primește tractul optic și trimite radiația optică.
+corpus-geniculatum-mediale|Stația căii auditive: primește brațul coliculului inferior și trimite radiația acustică.
+nucleus-centromedianus-thalami|Cel mai mare nucleu intralaminar; legat de striat și de formația reticulară.
+nucleus-pulvinaris-medialis|Pulvinarul este partea posterioară a talamusului, legat de cortexul asociativ parieto-temporo-occipital.
+cornu-ammonis-regio-i|Neuronii piramidali din CA1 sunt foarte sensibili la hipoxie (sectorul Sommer).
+cornu-ammonis-regio-ii-et-iii|Primește fibrele mușchioase din girusul dințat și trimite colateralele Schaffer spre CA1.
+gyrus-dentatus|Prima stație a circuitului hipocampic: primește calea perforantă din cortexul entorinal.
+subiculum|Ieșirea principală a hipocampului și sursă majoră de fibre pentru fornix.
+fimbria-hippocampi|Strânge fibrele alveusului și se continuă cu crusul fornixului.
+nucleus-amygdalae-centralis|Ieșirea principală a amigdalei spre hipotalamus și trunchiul cerebral.
+nucleus-amygdalae-lateralis|Intrarea principală a informației senzoriale în amigdală.
+fornix|Leagă hipocampul de corpii mamilari și de aria septală: fimbrie, crus, corp, coloană.
+commissura-anterior|Leagă bulbii olfactivi și părțile anterioare ale lobilor temporali.
+commissura-posterior|Deasupra apeductului; participă la reflexul pupilar consensual.
+capsula-interna|Braț anterior, genunchi și braț posterior, între talamus și caudat medial și nucleul lentiform lateral.
+corpus-callosum-rostrum-et-genu|Conține fibrele care formează forceps minor, între lobii frontali.
+corpus-callosum-splenium|Conține fibrele care formează forceps major, între lobii occipitali.
+fasciculus-arcuatus|Ocolește capătul posterior al șanțului lateral și leagă regiunile Wernicke și Broca.
+fasciculus-uncinatus|Leagă cortexul orbitofrontal de polul temporal, ocolind trunchiul șanțului lateral.
+fasciculus-longitudinalis-inferior|Leagă lobul occipital de lobul temporal.
+fasciculus-occipitofrontalis-inferior|Leagă lobii occipital și temporal de cel frontal, trecând prin capsula extremă.
+radiatio-optica|Pornește din corpul geniculat lateral. Fibrele inferioare fac bucla Meyer prin lobul temporal.
+radiatio-acustica|Din corpul geniculat medial spre girusurile Heschl.
+tractus-corticospinalis|Coroană radiată, braț posterior al capsulei interne, baza pedunculului, punte, piramidă bulbară. Majoritatea fibrelor se încrucișează la joncțiunea bulbospinală.
+tractus-corticonuclearis|Trece prin genunchiul capsulei interne și ajunge la nucleii motori ai nervilor cranieni.
+lemniscus-medialis|Continuă calea coloanelor posterioare, după decusația senzitivă din bulb, până la nucleul ventral posterolateral.
+pedunculus-cerebellaris-superior|Conține mai ales eferențele nucleului dințat, care se decusează în mezencefal.
+pedunculus-cerebellaris-medius|Cel mai voluminos; fibre pontocerebeloase din nucleii pontini contralaterali.
+pedunculus-cerebellaris-inferior|Conține, între altele, tractul spinocerebelos posterior și fibrele olivocerebeloase.
+nucleus-dentatus|Cel mai mare nucleu cerebelos; legat de emisferă (neocerebel).
+nuclei-interpositi|Nucleul globos și nucleul emboliform, legați de zona paravermiană.
+nucleus-fastigii|Legat de vermis și de nucleii vestibulari. Sursa îl reprezintă cu doar câțiva voxeli, deci forma este aproximată.
+lobulus-x-cerebelli|Lobul floculonodular (arhicerebelul), legat de echilibru și de mișcările oculare.
+lobulus-ix-cerebelli|Tonsilele pot hernia prin foramen magnum când crește presiunea intracraniană.
+mesencephalon|Tect, tegment și baza pedunculilor; străbătut de apeductul cerebral.
+pons|Partea bazală conține nucleii pontini și fibrele transverse; tegmentul conține nucleii nervilor V-VIII.
+medulla-oblongata|Partea inferioară a trunchiului; conține piramidele, olivele și nucleii nervilor IX-XII.
+ventriculus-lateralis|Corn anterior, parte centrală, corn posterior și corn inferior; comunică cu ventriculul III prin foramenul interventricular Monro.
+ventriculus-tertius|Cavitatea diencefalului; se continuă posterior cu apeductul.
+ventriculus-quartus|Între trunchi și cerebel; comunică cu spațiul subarahnoidian prin foramenele Luschka și Magendie.
+aqueductus-mesencephali|Leagă ventriculele III și IV; locul cel mai îngust al sistemului ventricular.
+fasciculus-gracilis|Tact fin și propriocepție conștientă de la membrul inferior și partea inferioară a trunchiului, pe aceeași parte.
+fasciculus-cuneatus|Tact fin și propriocepție conștientă de la partea superioară a trunchiului și membrul superior; apare deasupra T6.
+tractus-corticospinalis-lateralis|Fibrele piramidale încrucișate. Fibrele pentru membrul superior sunt situate medial.
+tractus-corticospinalis-anterior|Fibrele piramidale neîncrucișate la nivelul bulbului; multe se încrucișează segmentar.
+lemniscus-spinalis|Durere, temperatură și tact grosier, din partea opusă a corpului.
+tractus-spinocerebellaris-posterior|Propriocepție inconștientă din coloana toracică Clarke, pe aceeași parte, prin pedunculul cerebelos inferior.
+tractus-spinocerebellaris-anterior|Propriocepție inconștientă, cu fibre mai ales încrucișate, prin pedunculul cerebelos superior.
+tractus-vestibulospinalis-lateralis|Din nucleul vestibular lateral (Deiters); facilitează extensorii.
+tractus-posterolateralis|Fibre ale rădăcinilor posterioare care urcă sau coboară câteva segmente înainte de sinapsa din cornul posterior.
+nucleus-intermediolateralis|Neuronii simpatici preganglionari, C8/T1-L2. În model este desenat pe o întindere mai mare decât cea reală.
+cornu-anterius-medullae-spinalis|Motoneuronii alfa și gama. Este mai voluminos în intumescențele cervicală și lombară.
+cornu-posterius-medullae-spinalis|Primește fibrele rădăcinilor posterioare; conține substanța gelatinoasă și nucleul propriu.
+nucleus-nervi-oculomotorii|În mezencefal, la nivelul coliculului superior.
+nucleus-accessorius-nervi-oculomotorii|Parasimpatic: constricția pupilei și acomodarea, prin ganglionul ciliar.
+nucleus-nervi-trochlearis|În mezencefal, la nivelul coliculului inferior.
+nucleus-nervi-abducentis|În puntea inferioară, sub coliculul facial; fibrele nervului facial îl ocolesc.
+nucleus-tractus-solitarii|Partea rostrală primește gustul (VII, IX, X), partea caudală aferențele viscerale.
+nucleus-ambiguus|Motor pentru mușchii faringelui și laringelui.
+nucleus-dorsalis-nervi-vagi|Parasimpatic pentru viscerele toracice și abdominale.
+nervus-opticus-ii|Prelungire a diencefalului, învelită în meninge; trece prin canalul optic.
+nervus-oculomotorius-iii|Iese din fosa interpedunculară, trece între arterele cerebrală posterioară și cerebeloasă superioară, apoi prin sinusul cavernos.
+nervus-trochlearis-iv|Singurul nerv cranian care iese pe fața dorsală a trunchiului; inervează oblicul superior.
+nervus-abducens-vi|Iese din șanțul bulbopontin și are un traiect intracranian lung; inervează dreptul lateral.
+nervus-trigeminus-v|Iese pe fața laterală a punții. Ganglionul se află în cavitatea Meckel, pe stânca temporalului.
+nervus-ophthalmicus|Trece prin fisura orbitală superioară.
+nervus-maxillaris|Trece prin foramenul rotund.
+divisio-posterior-nervi-mandibularis|Nervul mandibular trece prin foramenul oval.
+divisio-anterior-nervi-mandibularis|Nervul mandibular trece prin foramenul oval; trunchiul anterior este mai ales motor.
+nervus-facialis-vii|Intră în meatul acustic intern și iese prin foramenul stilomastoidian, spre parotidă.
+nervus-vestibulocochlearis-viii|Iese din unghiul pontocerebelos și intră în meatul acustic intern împreună cu nervul facial.
+nervus-glossopharyngeus-ix|Iese din craniu prin foramenul jugular.
+nervus-vagus-x|Iese prin foramenul jugular și coboară în teaca vasculară a gâtului. În model, ramurile abdominale sunt grupate cu nervul drept.
+nervus-accessorius-xi|Rădăcina spinală urcă prin foramen magnum și iese prin foramenul jugular; trapez și sternocleidomastoidian.
+nervus-hypoglossus-xii|Iese din șanțul preolivar și trece prin canalul hipoglosului; mușchii limbii.
+nervus-axillaris|C5-C6; trece prin spațiul patrulater, în jurul colului chirurgical al humerusului.
+nervus-radialis|C5-T1; coboară prin șanțul nervului radial al humerusului. Extensorii membrului superior.
+nervus-medianus|C5-T1; trece prin canalul carpian.
+nervus-ulnaris|C8-T1; trece posterior de epicondilul medial al humerusului.
+nervus-musculocutaneus|C5-C7; străbate mușchiul coracobrahial.
+nervus-thoracicus-longus|C5-C7; inervează dințatul anterior.
+nervus-femoralis|L2-L4; trece pe sub ligamentul inghinal, lateral de artera femurală.
+nervus-obturatorius|L2-L4; trece prin canalul obturator, spre adductori.
+nervus-ischiadicus|L4-S3; cel mai gros nerv al corpului, iese prin foramenul ischiadic mare, sub piriform.
+nervus-fibularis-communis|Ocolește colul fibulei, unde este superficial și ușor de lezat.
+nervus-tibialis|L4-S3; coboară prin fosa poplitee și pe sub retinaculul flexorilor, posterior de maleola medială.
+nervus-pudendus|S2-S4; ocolește spina ischiadică și trece prin canalul pudendal.
+cauda-equina|Rădăcinile lombare și sacrate sub conul medular, care se termină de obicei la L1-L2.
+truncus-sympathicus|Lanț paravertebral de la baza craniului la coccige; fibre preganglionare din T1-L2.
+arteria-carotis-interna|Segmente cervical, pietros, cavernos și cerebral. Se împarte în arterele cerebrale anterioară și mijlocie.
+arteria-cerebri-media-pars-sphenoidalis|Din acest segment pornesc arterele lenticulostriate, spre nucleii bazali și capsula internă.
+rami-striati-laterales-distales|Vase subțiri spre nucleii bazali și capsula internă; loc frecvent al hemoragiei hipertensive.
+rami-striati-laterales-proximales|Vase subțiri spre nucleii bazali și capsula internă; loc frecvent al hemoragiei hipertensive.
+arteria-communicans-anterior|Unește cele două artere cerebrale anterioare; loc frecvent de anevrism.
+arteria-communicans-posterior|Leagă carotida internă de cerebrala posterioară; un anevrism aici poate comprima nervul oculomotor.
+arteria-cerebri-posterior|Ramură terminală a bazilarei; irigă lobul occipital și fața inferioară a lobului temporal.
+arteria-pericallosa|Urmează corpul calos; ramurile irigă fața medială a emisferei, inclusiv aria motorie a membrului inferior.
+arteria-basilaris|Se formează prin unirea arterelor vertebrale, la marginea inferioară a punții.
+arteria-vertebralis|Urcă prin foramenele transverse C6-C1 și intră prin foramen magnum.
+arteria-inferior-posterior-cerebelli|Ramură a vertebralei; irigă partea laterală a bulbului.
+arteria-meningea-media|Intră prin foramenul spinos. Ruptura ei produce hematomul epidural.
+falx-cerebri|Pliu al durei în fisura longitudinală; conține sinusurile sagitale superior și inferior.
+tentorium-cerebelli|Separă lobii occipitali de cerebel; prin incizura lui trece mezencefalul.
+sinus-cavernosus|De o parte și de alta a șeii turcești; conține carotida internă și nervul VI, iar în peretele lateral nervii III, IV, V1 și V2.
+sinus-rectus|Primește vena cerebrală mare și sinusul sagital inferior.
+sinus-sigmoideus|Continuă sinusul transvers și se varsă în vena jugulară internă, la foramenul jugular.
+plexus-choroideus-ventriculi-lateralis|Secretă lichidul cefalorahidian.

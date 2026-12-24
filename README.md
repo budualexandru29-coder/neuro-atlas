@@ -1,1 +1,87 @@
-# neuro-atlas
+# Atlas 3D al sistemului nervos
+
+Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Conține 987 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
+
+Este fundația anatomică a proiectului. Histologia, fiziologia, farmacologia și patologia se vor lega de structurile de aici prin identificatorii lor.
+
+Este un instrument de studiu, nu unul de diagnostic.
+
+## Publicare ca site
+
+1. Deschide **Settings → Pages** în acest repository.
+2. La **Source** alege **Deploy from a branch**.
+3. La **Branch** alege **main** și **/ (root)**, apoi **Save**.
+
+După un minut sau două, atlasul apare la `https://budualexandru29-coder.github.io/neuro-atlas/`. Orice modificare din `main` se publică apoi singură. Nu există pas de compilare.
+
+Pentru a-l deschide local este nevoie de un server mic, fiindcă browserul nu încarcă datele din `file://`:
+
+```
+python3 -m http.server 8000
+```
+
+apoi `http://localhost:8000`.
+
+## Legături către o structură
+
+Adaugă identificatorul după `#`, de exemplu `…/neuro-atlas/#nucleus-caudatus-s`. Sufixul `-s` înseamnă stânga, `-d` dreapta, `-v` vermis. Identificatorii vin din numele latin și trebuie să rămână neschimbați, fiindcă alte module se leagă de ei. Îi vezi în fișa fiecărei structuri și în `data/atlas.json`.
+
+## Folosire din alte module
+
+```js
+NeuroAtlas.structuri                    // lista completă
+NeuroAtlas.dupaId('nucleus-ruber-s')    // o structură
+NeuroAtlas.selecteaza('nucleus-ruber-s')
+NeuroAtlas.izoleaza(['nucleus-ruber-s', 'nucleus-ruber-d'], 'nucleii roșii')
+NeuroAtlas.izoleaza(null)               // arată tot
+NeuroAtlas.vedere(3)                    // vederile predefinite, de la 0
+```
+
+## Ce este în fiecare folder
+
+| Folder | Conținut |
+|---|---|
+| `index.html`, `css/`, `js/` | vizualizatorul |
+| `vendor/` | three.js 0.186.1 (MIT) |
+| `data/atlas.json` | catalogul structurilor |
+| `data/*.bin` | geometria, IRM-ul și etichetele |
+| `construire/` | scripturile Python care au produs datele din surse |
+
+Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă.
+
+## Cât de sigură este fiecare formă
+
+Câmpul `fid` din catalog, afișat și în fișa structurii:
+
+| Cod | Înseamnă |
+|---|---|
+| `S` | segmentată din date IRM |
+| `T` | reconstruită prin tractografie: traiect probabil, nu axoni individuali |
+| `M` | model al unui singur corp de referință |
+| `A` | aproximată: sub 20 mm³ în sursă |
+| `P` | poziție schematică (nucleii nervilor cranieni) |
+
+Lipsesc din surse: plexul cervical și nervul frenic, ramurile posterioare ale nervilor spinali, nucleii hipotalamici separați, nucleul VPM al talamusului, nucleii trigeminali, arahnoida, pia mater și cisternele, arterele spinale posterioare, venele cerebrale profunde.
+
+## Spațiul de coordonate
+
+Totul este în milimetri: x crește spre stânga, y în sus, z în față. `meta.T` din `atlas.json` este matricea 3×4 (pe rânduri) care duce din MNI152NLin2009cAsym în acest spațiu. Creierul este adus aici prin transformarea afină `T`; nervii, vasele și dura mater din modelul corpului au fost deformate ușor ca să se potrivească la trunchi și chiasmă. Măduva urmează curbura coloanei, cu segmentele potrivite după discurile intervertebrale.
+
+## Formatul datelor
+
+`atlas.json` are `meta` și `structuri`. Câmpurile unei structuri:
+
+`id`, `ro` și `la` (nume), `s` (`s`, `d`, `v` sau gol), `g` (grup), `src` (sursă), `fid`, `c` (culoare), `f` (fișierul `.bin`), `o` (poziția în fișier), `nv` (vârfuri), `nt` (triunghiuri), `ln` (număr de linii, la căi), `nn` (are normale), `b` (colțul minim și dimensiunile cutiei), `p` (centrul în MNI), `vol` (mm³ în sursă), `cnt` (linii de flux), `cp` (pagini din curs), `n` (notă).
+
+Fiecare `.bin` este comprimat gzip. Un șir de n valori pe 16 biți se scrie ca n octeți inferiori, apoi n octeți superiori. De la poziția `o`:
+
+1. la căi, lungimea fiecărei linii (`ln` valori);
+2. x, apoi y, apoi z: diferențe față de vârful precedent, codate zigzag, modulo 65536; valoarea 0…65535 acoperă cutia `b`;
+3. dacă există `nn`, trei șiruri de câte `nv` octeți cu diferențele normalelor;
+4. la suprafețe, trei șiruri de câte `nt` valori: i0 ca diferență față de triunghiul precedent, i1 − i0, i2 − i0.
+
+`irm.bin` este șablonul T1 pe 8 biți, cu diferențe de-a lungul axei x. `etichete.bin` dă, pentru fiecare voxel, numărul de ordine al structurii în `atlas.json` (de la 1; 0 înseamnă nimic), deci trebuie refăcut dacă ordinea listei se schimbă. Dimensiunile sunt în `irm.json`.
+
+## Surse și licențe
+
+Vezi [LICENTE.md](LICENTE.md). Pe scurt: atlasul poate fi folosit și distribuit necomercial, cu menționarea surselor.

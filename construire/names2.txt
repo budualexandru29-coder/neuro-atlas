@@ -1,0 +1,269 @@
+# N = Z-Anatomy, sistem nervos ; V vase ; K schelet ; G viscere
+N|Falx cerebri|Coasa creierului||me
+N|Tentorium cerebelli|Cortul cerebelului||me
+N|Spinal dura|Dura mater spinală|Dura mater spinalis|me
+N|Septum pellucidum|Sept pelucid||wa
+N|Hippocampal commissure|Comisura fornixului (psalterium)|Commissura fornicis|wc
+N|Stria terminalis|Stria terminală||wa
+N|Stria medullaris thalami|Stria medulară a talamusului||di
+N|Hypothalamus|Hipotalamus||di
+N|Mamillary body|Corp mamilar||di
+N|Septal nuclei|Nuclei septali||bg
+G|Pineal gland|Glandă pineală (epifiză)|Glandula pinealis|di
+G|Adenohypophysis|Adenohipofiză|Adenohypophysis|di
+G|Neurohypophysis|Neurohipofiză|Neurohypophysis|di
+N|Aqueduct of midbrain|Apeduct cerebral (Sylvius)|Aqueductus mesencephali|ve
+N|Olive|Olivă bulbară||bs
+N|Pyramid of medulla oblongata|Piramidă bulbară||bs
+N|Base of peduncle|Baza pedunculului cerebral (crus cerebri)||bs
+N|Nucleus of oculomotor nerve|Nucleul nervului oculomotor (III)|Nucleus nervi oculomotorii|cn
+N|Accessory nucleus of oculomotor nerve|Nucleul oculomotor accesor (Edinger-Westphal, III)||cn
+N|Nucleus of trochlear nerve|Nucleul nervului trohlear (IV)||cn
+N|Nucleus of abducens nerve|Nucleul nervului abducens (VI)||cn
+N|Motor nucleus of facial nerve|Nucleul motor al nervului facial (VII)||cn
+N|Superior salivatory nucleus|Nucleu salivator superior (VII)||cn
+N|Vestibular nuclei|Nuclei vestibulari (VIII)||cn
+N|Anterior cochlear nucleus|Nucleu cohlear ventral (VIII)||cn
+N|Posterior cochlear nucleus|Nucleu cohlear dorsal (VIII)||cn
+N|Inferior salivatory nucleus|Nucleu salivator inferior (IX)||cn
+N|Nucleus of solitary tract|Nucleul tractului solitar (VII, IX, X)||cn
+N|Nucleus ambiguus|Nucleu ambiguu (IX, X, XI)||cn
+N|Posterior nucleus of vagus nerve|Nucleul dorsal al nervului vag (X)|Nucleus dorsalis nervi vagi|cn
+N|Nucleus of hypoglossal nerve|Nucleul nervului hipoglos (XII)||cn
+N|Nucleus of accessory nerve|Nucleul nervului accesor (XI)||cn
+N|Olfactory nerve (I)|Nerv olfactiv, bulb și tract olfactiv (I)|Nervus, bulbus et tractus olfactorius|nc
+N|Optic nerve (II)|Nerv optic (II)||nc
+N|Optic tract|Tract optic (II)||nc
+N|Oculomotor nerve (III)|Nerv oculomotor (III)||nc
+N|Trochlear nerve (IV)|Nerv trohlear (IV)||nc
+N|Trigeminal nerve (V)|Nerv trigemen și ganglion trigeminal Gasser (V)||nc
+N|Sensory root of trigeminal nerve|Rădăcina senzitivă a trigemenului (V)||nc
+N|Motor root of trigeminal nerve|Rădăcina motorie a trigemenului (V)||nc
+N|Ophthalmic nerve|Nerv oftalmic (V1)||nc
+N|Maxillary nerve|Nerv maxilar (V2)||nc
+N|Meningeal branch of maxillary nerve|Ram meningeal al nervului maxilar (V2)||nc
+N|Anterior division of mandibular nerve|Nerv mandibular, trunchiul anterior (V3)||nc
+N|Posterior division of mandibular nerve|Nerv mandibular, trunchiul posterior (V3)||nc
+N|Buccal nerve|Nerv bucal (V3)||nc
+N|Lingual nerve|Nerv lingual (V3)||nc
+N|Inferior alveolar nerve|Nerv alveolar inferior (V3)||nc
+N|Mental nerve|Nerv mentonier (V3)||nc
+N|Nerve to mylohyoid muscle|Nerv milohioidian (V3)||nc
+N|Abducens nerve (VI)|Nerv abducens (VI)||nc
+N|Facial nerve (VII)|Nerv facial (VII)||nc
+N|Chorda tympani|Coarda timpanului (VII)||nc
+N|Vestibulocochlear nerve (VIII)|Nerv vestibulocohlear (VIII)||nc
+N|Vestibular nerve|Nerv vestibular (VIII)||nc
+N|Cochlear nerve|Nerv cohlear (VIII)||nc
+N|Glossopharyngeal nerve (IX)|Nerv glosofaringian (IX)||nc
+N|Vagus nerve (X)|Nerv vag (X)||nc
+N|Accessory nerve (XI)|Nerv accesor (XI)||nc
+N|Hypoglossal nerve (XII)|Nerv hipoglos (XII)||nc
+N|Anterior root of spinal nerve|Rădăcini anterioare (motorii)|Radices anteriores nervorum spinalium|pr
+N|Posterior root of spinal nerve|Rădăcini posterioare (senzitive)|Radices posteriores nervorum spinalium|pr
+N|Spinal ganglion|Ganglioni spinali|Ganglia spinalia|pr
+N|Cauda equina|Coada de cal||pr
+N|Roots of brachial plexus|Rădăcinile plexului brahial (C5-T1)||pb
+N|Superior trunk of brachial plexus|Trunchi superior al plexului brahial||pb
+N|Middle trunk of brachial plexus|Trunchi mijlociu al plexului brahial||pb
+N|Inferior trunk of brachial plexus|Trunchi inferior al plexului brahial||pb
+N|Anterior division of superior trunk of brachial plexus|Diviziune anterioară a trunchiului superior||pb
+N|Posterior division of superior trunk of brachial plexus|Diviziune posterioară a trunchiului superior||pb
+N|Anterior division of middle trunk of brachial plexus|Diviziune anterioară a trunchiului mijlociu||pb
+N|Posterior division of middle trunk of brachial plexus|Diviziune posterioară a trunchiului mijlociu||pb
+N|Anterior division of inferior trunk of brachial plexus|Diviziune anterioară a trunchiului inferior||pb
+N|Posterior division of inferior trunk of brachial plexus|Diviziune posterioară a trunchiului inferior||pb
+N|Posterior cord of brachial plexus|Fascicul posterior al plexului brahial||pb
+N|Dorsal scapular nerve|Nerv dorsal al scapulei||pb
+N|Long thoracic nerve|Nerv toracic lung (Bell)||pb
+N|Suprascapular nerve|Nerv suprascapular||pb
+N|Subclavian nerve|Nerv subclavicular||pb
+N|Lateral pectoral nerve|Nerv pectoral lateral||pb
+N|Medial pectoral nerve|Nerv pectoral medial||pb
+N|Superior subscapular nerve|Nerv subscapular superior||pb
+N|Inferior subscapular nerve|Nerv subscapular inferior||pb
+N|Thoracodorsal nerve|Nerv toracodorsal||pb
+N|Axillary nerve|Nerv axilar||pb
+N|Muscular branches of axillary nerve|Ramuri musculare ale nervului axilar||pb
+N|Superior lateral brachial cutaneous nerve|Nerv cutanat lateral superior al brațului|Nervus cutaneus brachii lateralis superior|pb
+N|Musculocutaneous nerve|Nerv musculocutanat||pb
+N|Lateral antebrachial cutaneous nerve|Nerv cutanat lateral al antebrațului|Nervus cutaneus antebrachii lateralis|pb
+N|Radial nerve|Nerv radial||pb
+N|Muscular branches of radial nerve|Ramuri musculare ale nervului radial||pb
+N|Deep branch of radial nerve|Ram profund al nervului radial||pb
+N|Posterior interosseous nerve of forearm|Nerv interosos posterior al antebrațului||pb
+N|Superficial branch of radial nerve|Ram superficial al nervului radial||pb
+N|Dorsal digital branches of radial nerve|Nervi digitali dorsali din radial||pb
+N|Posterior antebrachial cutaneous nerve|Nerv cutanat posterior al antebrațului|Nervus cutaneus antebrachii posterior|pb
+N|Inferior lateral brachial cutaneous nerve|Nerv cutanat lateral inferior al brațului|Nervus cutaneus brachii lateralis inferior|pb
+N|Medial brachial cutaneous nerve|Nerv cutanat medial al brațului|Nervus cutaneus brachii medialis|pb
+N|Medial antebrachial cutaneous nerve|Nerv cutanat medial al antebrațului|Nervus cutaneus antebrachii medialis|pb
+N|Anterior branch of medial antebrachial cutaneous nerve|Ram anterior al nervului cutanat medial al antebrațului||pb
+N|Posterior branch of medial antebrachial cutaneous nerve|Ram posterior al nervului cutanat medial al antebrațului||pb
+N|Ulnar nerve|Nerv ulnar||pb
+N|Muscular branches of ulnar nerve|Ramuri musculare ale nervului ulnar||pb
+N|Dorsal branch of ulnar nerve|Ram dorsal al nervului ulnar||pb
+N|Dorsal digital branches of ulnar nerve|Nervi digitali dorsali din ulnar||pb
+N|Palmar branch of ulnar nerve|Ram palmar al nervului ulnar||pb
+N|Superficial branch of ulnar nerve|Ram superficial al nervului ulnar||pb
+N|Deep branch of ulnar nerve|Ram profund al nervului ulnar||pb
+N|Common palmar digital branches of ulnar nerve|Nervi digitali palmari comuni din ulnar||pb
+N|Proper palmar digital branches of ulnar nerve|Nervi digitali palmari proprii din ulnar||pb
+N|Median nerve|Nerv median||pb
+N|Muscular branches of median nerve|Ramuri musculare ale nervului median||pb
+N|Anterior interosseous nerve of forearm|Nerv interosos anterior al antebrațului||pb
+N|Palmar branch of median nerve|Ram palmar al nervului median||pb
+N|(Communicating branch of median nerve with ulnar nerve)|Ram comunicant median-ulnar|Ramus communicans nervi mediani cum nervo ulnari|pb
+N|Common palmar digital branches of median nerve|Nervi digitali palmari comuni din median||pb
+N|Proper palmar digital branches of median nerve|Nervi digitali palmari proprii din median||pb
+N|Intercostal nerves|Nervi intercostali||pi
+N|Iliohypogastric nerve|Nerv iliohipogastric||pl
+N|Ilio-inguinal nerve|Nerv ilioinghinal||pl
+N|Genitofemoral nerve|Nerv genitofemural||pl
+N|Femoral branch of genitofemoral nerve|Ram femural al nervului genitofemural||pl
+N|Genital branch of genitofemoral nerve|Ram genital al nervului genitofemural||pl
+N|Lateral femoral cutaneous nerve|Nerv cutanat lateral al coapsei|Nervus cutaneus femoris lateralis|pl
+N|Femoral nerve|Nerv femural||pl
+N|Anterior cutaneous branches of femoral nerve|Ramuri cutanate anterioare ale nervului femural||pl
+N|Saphenous nerve|Nerv safen||pl
+N|Infrapatellar branch of saphenous nerve|Ram infrapatelar al nervului safen||pl
+N|Medial crural cutaneous branches of saphenous nerve|Ramuri cutanate mediale ale gambei din safen||pl
+N|Obturator nerve|Nerv obturator||pl
+N|Anterior branch of obturator nerve|Ram anterior al nervului obturator||pl
+N|Posterior branch of obturator nerve|Ram posterior al nervului obturator||pl
+N|Superior gluteal nerve|Nerv gluteal superior||ps
+N|Nerve to piriformis muscle|Nervul mușchiului piriform||ps
+N|Nerve to quadratus femoris muscle|Nervul mușchiului pătrat femural||ps
+N|Posterior femoral cutaneous nerve|Nerv cutanat posterior al coapsei|Nervus cutaneus femoris posterior|ps
+N|Anterior root of posterior femoral cutaneous nerve|Rădăcina anterioară a nervului cutanat posterior al coapsei||ps
+N|Posterior root of posterior femoral cutaneous nerve|Rădăcina posterioară a nervului cutanat posterior al coapsei||ps
+N|Pudendal nerve|Nerv rușinos (pudendal)|Nervus pudendus|ps
+N|Sciatic nerve|Nerv sciatic (ischiadic)||ps
+N|Tibial nerve|Nerv tibial||ps
+N|Medial sural cutaneous nerve|Nerv cutanat sural medial|Nervus cutaneus surae medialis|ps
+N|Sural nerve|Nerv sural||ps
+N|Medial plantar nerve|Nerv plantar medial||ps
+N|Lateral plantar nerve|Nerv plantar lateral||ps
+N|Common plantar digital branches of medial plantar nerve|Nervi digitali plantari comuni din plantar medial||ps
+N|Proper plantar digital branches of medial plantar nerve|Nervi digitali plantari proprii din plantar medial||ps
+N|Common plantar digital branches of lateral plantar nerve|Nervi digitali plantari comuni din plantar lateral||ps
+N|Proper plantar digital branches of lateral plantar nerve|Nervi digitali plantari proprii din plantar lateral||ps
+N|Common fibular nerve|Nerv fibular (peronier) comun||ps
+N|Sural communicating branch of common fibular nerve|Ram comunicant sural al nervului fibular comun||ps
+N|Superficial fibular nerve|Nerv fibular superficial||ps
+N|Medial dorsal cutaneous nerve of foot|Nerv cutanat dorsal medial al piciorului|Nervus cutaneus dorsalis medialis pedis|ps
+N|Intermediate dorsal cutaneous nerve of foot|Nerv cutanat dorsal intermediar al piciorului|Nervus cutaneus dorsalis intermedius pedis|ps
+N|Dorsal digital branches of superficial fibular nerve|Nervi digitali dorsali din fibular superficial||ps
+N|Deep fibular nerve|Nerv fibular profund||ps
+N|Muscular branches of deep fibular nerve|Ramuri musculare ale nervului fibular profund||ps
+N|Dorsal digital branches of deep fibular nerve|Nervi digitali dorsali din fibular profund||ps
+N|Sympathetic trunk|Trunchi simpatic||sy
+N|Ganglia of sympathetic trunk|Ganglionii trunchiului simpatic||sy
+N|Sympathetic nerves|Nervi simpatici||sy
+N|Cornea|Cornee||ey
+N|Sclera|Scleră||ey
+N|Iris|Iris||ey
+N|Lens|Cristalin||ey
+N|Vitreous body|Corp vitros|Corpus vitreum|ey
+N|Retina|Retină||ey
+N|Lacrimal gland|Glandă lacrimală||ey
+N|Tympanic membrane|Membrană timpanică||er
+N|Auditory tube|Trompa lui Eustachio||er
+N|Vestibule|Vestibul și canale semicirculare|Vestibulum et canales semicirculares|er
+N|Cochlea|Cohlee (melc)||er
+K|Malleus|Ciocan|Malleus|er
+K|Incus|Nicovală|Incus|er
+K|Stapes|Scăriță|Stapes|er
+V|Aortic arch|Arc aortic|Arcus aortae|ar
+V|Brachiocephalic trunk|Trunchi brahiocefalic|Truncus brachiocephalicus|ar
+V|Right common carotid artery|Arteră carotidă comună dreaptă|Arteria carotis communis dextra|ar
+V|Left common carotid artery|Arteră carotidă comună stângă|Arteria carotis communis sinistra|ar
+V|Right subclavian artery|Arteră subclaviculară dreaptă|Arteria subclavia dextra|ar
+V|Left subclavian artery|Arteră subclaviculară stângă|Arteria subclavia sinistra|ar
+V|External carotid artery|Arteră carotidă externă|Arteria carotis externa|ar
+V|Internal carotid artery|Arteră carotidă internă|Arteria carotis interna|ar
+V|Ophthalmic artery|Arteră oftalmică|Arteria ophthalmica|ar
+V|Middle meningeal artery|Arteră meningee mijlocie|Arteria meningea media|ar
+V|Anterior cerebral artery|Arteră cerebrală anterioară, segmentul A1|Arteria cerebri anterior, pars precommunicalis|ar
+V|Anterior communicating artery|Arteră comunicantă anterioară|Arteria communicans anterior|ar
+V|Pericallosal artery|Arteră pericaloasă (ACA)|Arteria pericallosa|ar
+V|Callosomarginal artery|Arteră calosomarginală (ACA)|Arteria callosomarginalis|ar
+V|Frontal branches of callosomarginal artery|Ramuri frontale ale arterei calosomarginale|Rami frontales arteriae callosomarginalis|ar
+V|Orbitofrontal branches of anterior cerebral artery|Ramuri orbitofrontale (ACA)|Rami orbitofrontales arteriae cerebri anterioris|ar
+V|Middle cerebral artery (M1-segment)|Arteră cerebrală mijlocie, segmentul M1 (sfenoidal)|Arteria cerebri media, pars sphenoidalis|ar
+V|Insular branches of middle cerebral artery (M2),Insular branches of middle cerebral artery (M2-segment)|Arteră cerebrală mijlocie, segmentul M2 (insular)|Arteria cerebri media, pars insularis|ar
+V|Middle cerebral artery (M3-segment),Middle cerebral artery (M3 segment)|Arteră cerebrală mijlocie, segmentul M3 (opercular)|Arteria cerebri media, pars opercularis|ar
+V|Proximal lateral striate branches|Artere lenticulostriate laterale proximale|Rami striati laterales proximales|ar
+V|Distal lateral striate branches|Artere lenticulostriate laterale distale|Rami striati laterales distales|ar
+V|Prefrontal artery|Arteră prefrontală (MCA)|Arteria prefrontalis|ar
+V|Lateral frontobasal artery|Arteră frontobazală laterală (MCA)|Arteria frontobasalis lateralis|ar
+V|Artery of precentral sulcus|Arteră a șanțului precentral (MCA)|Arteria sulci precentralis|ar
+V|Artery of central sulcus|Arteră a șanțului central (MCA)|Arteria sulci centralis|ar
+V|Postcentral arterial branch|Arteră a șanțului postcentral (MCA)|Arteria sulci postcentralis|ar
+V|Parietal branches of middle cerebral artery|Ramuri parietale (MCA)|Rami parietales arteriae cerebri mediae|ar
+V|Posterior parietal artery|Arteră parietală posterioară (MCA)|Arteria parietalis posterior|ar
+V|Branch to angular gyrus|Arteră a girusului angular (MCA)|Ramus ad gyrum angularem|ar
+V|Temporal branches of middle cerebral artery|Ramuri temporale (MCA)|Rami temporales arteriae cerebri mediae|ar
+V|Anterior temporal branch|Arteră temporală anterioară (MCA)|Ramus temporalis anterior|ar
+V|Posterior temporal branch|Arteră temporală posterioară (MCA)|Ramus temporalis posterior|ar
+V|Temporo-occipital branch|Arteră temporooccipitală (MCA)|Ramus temporooccipitalis|ar
+V|Posterior communicating artery|Arteră comunicantă posterioară|Arteria communicans posterior|ar
+V|Posterior cerebral artery|Arteră cerebrală posterioară|Arteria cerebri posterior|ar
+V|Lateral occipital artery|Arteră occipitală laterală (PCA)|Arteria occipitalis lateralis|ar
+V|Medial occipital artery|Arteră occipitală medială (PCA)|Arteria occipitalis medialis|ar
+V|Parieto-occipital artery|Ram parietooccipital (PCA)|Ramus parietooccipitalis|ar
+V|Vertebral artery|Arteră vertebrală|Arteria vertebralis|ar
+V|Basilar artery|Arteră bazilară|Arteria basilaris|ar
+V|Lateral pontine branches of basilar artery|Artere pontine laterale|Rami pontini laterales|ar
+V|Medial pontine branches of basilar artery|Artere pontine mediale (paramediane)|Rami pontini mediales|ar
+V|Superior cerebellar artery|Arteră cerebeloasă superioară (SCA)|Arteria superior cerebelli|ar
+V|Anterior inferior cerebellar artery|Arteră cerebeloasă anteroinferioară (AICA)|Arteria inferior anterior cerebelli|ar
+V|Posterior inferior cerebellar artery|Arteră cerebeloasă posteroinferioară (PICA)|Arteria inferior posterior cerebelli|ar
+V|Anterior spinal artery|Arteră spinală anterioară|Arteria spinalis anterior|ar
+V|Superior sagittal sinus|Sinus sagital superior|Sinus sagittalis superior|vn
+V|Inferior sagittal sinus|Sinus sagital inferior|Sinus sagittalis inferior|vn
+V|Straight sinus|Sinus drept|Sinus rectus|vn
+V|Occipital sinus|Sinus occipital|Sinus occipitalis|vn
+V|Transverse sinus|Sinus transvers|Sinus transversus|vn
+V|Sigmoid sinus|Sinus sigmoid|Sinus sigmoideus|vn
+V|Cavernous sinus|Sinus cavernos|Sinus cavernosus|vn
+V|Anterior intercavernous sinus|Sinus intercavernos anterior|Sinus intercavernosus anterior|vn
+V|Posterior intercavernous sinus|Sinus intercavernos posterior|Sinus intercavernosus posterior|vn
+V|Superior petrosal sinus|Sinus pietros superior|Sinus petrosus superior|vn
+V|Inferior petrosal sinus|Sinus pietros inferior|Sinus petrosus inferior|vn
+V|Basilar venous plexus|Plex venos bazilar|Plexus venosus basilaris|vn
+V|Superior ophthalmic vein|Venă oftalmică superioară|Vena ophthalmica superior|vn
+V|Inferior ophthalmic vein|Venă oftalmică inferioară|Vena ophthalmica inferior|vn
+V|Internal jugular vein|Venă jugulară internă|Vena jugularis interna|vn
+V|Vertebral vein|Venă vertebrală|Vena vertebralis|vn
+K|Frontal bone|Os frontal|Os frontale|sk
+K|Parietal bone|Os parietal|Os parietale|sk
+K|Occipital bone|Os occipital|Os occipitale|sk
+K|Temporal bone|Os temporal|Os temporale|sk
+K|Sphenoid bone|Os sfenoid|Os sphenoidale|sk
+K|Ethmoid bone|Os etmoid|Os ethmoidale|sk
+K|Maxilla|Maxilă|Maxilla|sk
+K|Zygomatic bone|Os zigomatic|Os zygomaticum|sk
+K|Nasal bone,Lacrimal bone,Palatine bone,Inferior nasal concha bone|Oase mici ale feței (nazal, lacrimal, palatin, cornet inferior)|Os nasale, lacrimale, palatinum, concha nasalis inferior|sk
+K|Vomer|Vomer|Vomer|sk
+K|Mandible|Mandibulă|Mandibula|sk
+K|Hyoid bone|Os hioid|Os hyoideum|so
+K|Atlas (C1)|Atlas (C1)|Atlas|sv
+K|Axis (C2)|Axis (C2)|Axis|sv
+K|Sacrum|Sacru|Os sacrum|sv
+K|Coccyx|Coccige|Os coccygis|sv
+K|Clavicle|Claviculă|Clavicula|so
+K|Scapula|Scapulă|Scapula|so
+K|Humerus|Humerus|Humerus|so
+K|Radius|Radius|Radius|so
+K|Ulna|Ulnă|Ulna|so
+K|@hand|Oasele mâinii|Ossa manus|so
+K|@ribs|Coaste și cartilaje costale|Costae et cartilagines costales|so
+K|Manubrium of sternum,Body of sternum,Xiphoid process|Stern|Sternum|so
+K|Hip bone|Os coxal|Os coxae|so
+K|Femur|Femur|Femur|so
+K|Patella|Rotulă|Patella|so
+K|Tibia|Tibie|Tibia|so
+K|Fibula|Fibulă|Fibula|so
+K|@foot|Oasele piciorului|Ossa pedis|so
+R|@skin|Suprafața corpului|Integumentum commune|tg
