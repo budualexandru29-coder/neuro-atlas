@@ -34,7 +34,6 @@ colliculus-superior|Centru al reflexelor vizuale și al mișcărilor oculare; or
 colliculus-inferior|Stație obligatorie a căii auditive, între lemniscul lateral și corpul geniculat medial.
 habenula|Face parte din epitalamus; primește stria medulară și trimite fasciculul retroflex spre nucleul interpeduncular.
 glandula-pinealis|Pe linia mediană, deasupra coliculilor superiori; secretă melatonină.
-hypothalamus|Formează podeaua și partea inferioară a pereților ventriculului III. Aici este un singur volum, fără nuclei separați.
 corpus-mammillare|Primește fornixul și trimite tractul mamilotalamic spre nucleii anteriori ai talamusului (circuitul Papez).
 adenohypophysis|Lobul anterior, legat de hipotalamus prin sistemul port hipofizar.
 neurohypophysis|Lobul posterior; eliberează vasopresina și oxitocina produse în hipotalamus.
@@ -153,3 +152,18 @@ sinus-cavernosus|De o parte și de alta a șeii turcești; conține carotida int
 sinus-rectus|Primește vena cerebrală mare și sinusul sagital inferior.
 sinus-sigmoideus|Continuă sinusul transvers și se varsă în vena jugulară internă, la foramenul jugular.
 plexus-choroideus-ventriculi-lateralis|Secretă lichidul cefalorahidian.
+hypothalamus|Formează podeaua și partea inferioară a pereților ventriculului III. Nucleii lui sunt structuri separate în acest atlas.
+nucleus-preopticus-medialis|Participă la termoreglare, somn și comportamentul reproductiv. În aria preoptică se află o parte din neuronii care eliberează GnRH.
+nucleus-suprachiasmaticus|Ceasul circadian principal. Primește lumina direct de la retină prin tractul retinohipotalamic și comandă indirect secreția de melatonină a epifizei.
+nucleus-supraopticus|Neuroni magnocelulari care produc mai ales vasopresină, dar și oxitocină, transportate prin axoni până în neurohipofiză.
+nucleus-paraventricularis-hypothalami|Neuronii magnocelulari trimit oxitocină și vasopresină în neurohipofiză. Cei parvocelulari eliberează CRH și TRH în eminența mediană, iar alții controlează sistemul nervos vegetativ.
+area-hypothalamica-anterior|Implicată în pierderea de căldură și în controlul vegetativ, mai ales parasimpatic.
+nucleus-periventricularis-hypothalami|Conține neuroni cu somatostatină, care inhibă hormonul de creștere.
+nucleus-arcuatus-hypothalami|Neuronii cu dopamină inhibă prolactina, iar cei cu GHRH stimulează hormonul de creștere. Neuronii POMC scad foamea, iar cei cu AgRP și NPY o cresc.
+nucleus-ventromedialis-hypothalami|Legat de sațietate și de cheltuiala de energie. Leziunea lui bilaterală duce la hiperfagie și obezitate.
+nucleus-dorsomedialis-hypothalami|Leagă ceasul circadian de alimentație, temperatură și răspunsul cardiovascular la stres.
+area-hypothalamica-lateralis|Conține neuronii cu orexină și cei cu MCH, implicați în foame și veghe. Pierderea neuronilor cu orexină produce narcolepsia de tip 1.
+nucleus-tuberomammillaris|Sursa de histamină a creierului; menține starea de veghe. De aceea antihistaminicele H1 care trec în creier dau somnolență.
+nucleus-posterior-hypothalami|Implicat în conservarea căldurii, în starea de veghe și în activarea simpatică.
+corpus-mammillare|Primește fornixul și trimite tractul mamilotalamic spre nucleul talamic anterior (circuitul Papez). Este afectat în sindromul Wernicke-Korsakoff, prin deficit de tiamină.
+stria-diagonalis|Conține neuroni colinergici care proiectează mai ales spre hipocamp.

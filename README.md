@@ -1,6 +1,6 @@
 # Atlas 3D al sistemului nervos
 
-Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1010 structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
+Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1038 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
 
 Este fundația anatomică a proiectului. Histologia, fiziologia, farmacologia și patologia se vor lega de structurile de aici prin identificatorii lor.
 
@@ -47,7 +47,7 @@ NeuroAtlas.vedere(3)                    // vederile predefinite, de la 0
 | `data/*.bin` | geometria, IRM-ul și etichetele |
 | `construire/` | scripturile Python care au produs datele din surse |
 
-Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă. Creierul ex vivo: `ex_conv`, `ex_seg`, `ex_ter`, `ex_seg2`, `ex_mesh`, `ex_lab L`, `ex_lab R`, `ex_cx`, `ex_cbl`, `ex_suit`, `ex_cbl2`, `ex_sub`, `ex_bs`, `ex_fix`, `ex_allen`, apoi `pack` și `vols2`, în ordinea aceasta.
+Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă. Creierul ex vivo: `ex_conv`, `ex_seg`, `ex_ter`, `ex_seg2`, `ex_mesh`, `ex_lab L`, `ex_lab R`, `ex_cx`, `ex_cbl`, `ex_suit`, `ex_cbl2`, `ex_sub`, `ex_bs`, `ex_fix`, `ex_allen`, `neu0`, `b_hip`, apoi `pack` și `vols2`, în ordinea aceasta.
 
 ## Cât de sigură este fiecare formă
 
@@ -61,7 +61,7 @@ Câmpul `fid` din catalog, afișat și în fișa structurii:
 | `A` | aproximată: sub 20 mm³ în sursă |
 | `P` | poziție schematică (nucleii nervilor cranieni) |
 
-Lipsesc din surse: plexul cervical și nervul frenic, ramurile posterioare ale nervilor spinali, nucleii hipotalamici separați (există cele patru regiuni), nucleii trigeminali, arahnoida, pia mater și cisternele, arterele spinale posterioare, venele cerebrale profunde.
+Lipsesc din surse: plexul cervical și nervul frenic, ramurile posterioare ale nervilor spinali, aria preoptică laterală și eminența mediană, nucleii trigeminali, arahnoida, pia mater și cisternele, arterele spinale posterioare, venele cerebrale profunde.
 
 ## Spațiul de coordonate
 

@@ -71,7 +71,8 @@ for q in('cbl','z'):
     for r in P(q):
         if r['g'] in('bg','di','cbn','ve') and 'f' in r and 'hypophysis' not in r['la'] and (r['la'],r['side']) not in seen and (r['la'],SD[r['side']]) in ID: seen[(r['la'],r['side'])]=dict(r,vol=r.get('vol') or 100)
 asc={e['id'] for e in D if e.get('asc')}
-R=[r for r in seen.values() if D[lab(r)-1]['id'] not in asc];R.sort(key=lambda r:-r['vol'])
+reg=lambda r:'regio' in r['la'] and r['g']=='hy' # regiunile hipotalamusului raman dedesubt, nucleii se scriu peste ele
+R=[r for r in seen.values() if reg(r) or D[lab(r)-1]['id'] not in asc];R.sort(key=lambda r:(not reg(r),-r['vol']))
 for r in R:
     s=solid(r)
     if s is None: continue

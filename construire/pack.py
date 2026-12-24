@@ -17,7 +17,9 @@ RAMP={k:i for i,k in enumerate(['C','T','L','S'])}
 def slug(s):
     s=unicodedata.normalize('NFD',s);s=''.join(c for c in s if unicodedata.category(c)!='Mn').lower()
     return re.sub(r'[^a-z0-9]+','-',s).strip('-')
+HYC={'U19':'#c77dff','U47':'#ff5d8f','U45':'#4cc9f0','U21':'#ffd166','U53':'#7fb069','U31':'#9aa5b1','U23':'#d9c2ff','U29':'#f3722c','U27':'#43aa8b','U37':'#90be6d','U25':'#8d6e63','U49':'#e63946','U51':'#577590','U9':'#f4a6a0'} # nucleii hipotalamusului: vecinii au culori clar diferite
 def col(r,i,n):
+    if r['key'] in HYC: return HYC[r['key']]
     h,s,l=BASE[r['g']]
     if r['g'].startswith('cx'):
         k=int(hashlib.md5(r['key'].encode()).hexdigest(),16);h+=k%17-8;l+=((k>>8)%9-4)/100
@@ -51,7 +53,7 @@ for r in R:
     ids[i]=r['key'];off=len(B)
     e=dict(id=i,ro=r['ro'],la=r['la'],s=sd,g=r['g'],src=r['src'],fid=r['fid'],c=col(r,keyidx[r['g']][r['key']],0),f=fn,o=off)
     if r.get('vol'): e['vol']=round(r['vol'])
-    if i in('hypothalamus','corpus-mammillare-s','corpus-mammillare-d'): e['asc']=1
+    if i=='hypothalamus' or i.startswith('hypothalamus-regio-'): e['asc']=1
     if 'lines' in r:
         P=np.concatenate(r['lines']);n=np.array([len(p) for p in r['lines']]);q,lo,ex=quant(P)
         d=np.diff(q,axis=0,prepend=0);d=((d+32768)%65536)-32768

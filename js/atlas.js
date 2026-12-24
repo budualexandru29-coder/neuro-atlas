@@ -30,6 +30,7 @@ const ENCEFAL = new Set([...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 'hy', 'wp', 'w
 const SURSA = {
   E: 'Creier uman ex vivo, IRM 7T la 100 µm (Edlow 2019), redesenat la 0,2-0,4 mm; numele ariilor după Destrieux, SUIT și MASSP',
   L: 'Allen Human Reference Atlas 3D (Ding 2016, 2020)',
+  U: 'Atlasul hipotalamusului (Neudorfer 2020, 990 de persoane, 0,25 mm)',
   M: 'Atlasul subcortical MASSP 2.0 (7T, 50 de persoane)', T: 'Segmentare FreeSurfer a nucleilor talamici pe șablonul ICBM 2009c',
   H: 'Segmentare FreeSurfer a hipocampului și amigdalei pe șablonul ICBM 2009c', A: 'Segmentare FreeSurfer (aseg) pe șablonul ICBM 2009c',
   B: 'Segmentare FreeSurfer a trunchiului pe șablonul ICBM 2009c', C: 'Atlasul cerebelos SUIT (Diedrichsen 2009)',
@@ -400,9 +401,9 @@ const VEDERI = [
   ['Ansamblu deschis', 'Emisfera dreaptă, cu nucleii și ventriculii la vedere', {gr: [...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 'hy', 've', 'bs', 'cbl', 'wm', 'nc', 'ms', 'pr'], emi: 'd', dir: V3(.86, .16, .5), pe: ['cxf', 'cxo', 'cxp', 'cbl', 'bs'], fara: s => s.g === 'wm' && s.s !== 'd'}],
   ['Suprafața encefalului', 'Girusuri, șanțuri, cerebel, trunchi', {gr: [...CORTEX, 'cbl', 'bs'], dir: V3(.92, .22, .34), pe: ['cxf', 'cxo', 'cxt', 'bs']}],
   ['Substanța albă și cerebelul', 'Fără scoarță: coroana radiată, arborele vieții', {gr: ['wm', 'cbn', 'bs', 'cbl'], emi: 'sd', dir: V3(.9, .25, .4), pe: ['wm', 'bs'], fara: s => s.g === 'cbl' && !/arbor-vitae/.test(s.id)}],
-  ['Nuclei bazali și talamus', 'Prin cortexul transparent', {gr: [...CORTEX, 'bg', 'th', 'di', 'hy', 'bn'], op: {cx: .08}, dir: V3(.6, .28, .75), pe: ['bg', 'th', 'bn']}],
+  ['Nuclei bazali și talamus', 'Prin cortexul transparent', {gr: [...CORTEX, 'bg', 'th', 'di', 'hy', 'bn'], op: {cx: .08}, dir: V3(.6, .28, .75), pe: ['bg', 'th', 'bn'], fara: s => s.id.startsWith('nucleus-olivaris')}],
   ['Sistemul limbic', 'Hipocamp, amigdală, fornix, cingulum', {gr: [...CORTEX, 'hp', 'am', 'th', 'di', 'hy', 'wa', 'bg', 'wc'], op: {cx: .07}, dir: V3(.85, .25, .45), pe: ['hp', 'am', 'th'], iso: s => LIMBIC.test(s.id) || s.g === 'hp' || s.g === 'am', f: 1.7}],
-  ['Hipotalamusul', 'Cele patru regiuni, chiasma, hipofiza', {gr: ['hy', 'di', 'th', 'bs', 've'], op: {th: .16, bs: .16, ve: .12}, dir: V3(.86, .12, .5), pe: ['hy'], z: 2.1}],
+  ['Hipotalamusul', 'Nucleii din dreapta, priviți dinspre linia mediană', {gr: ['hy', 'di', 'th', 'bs'], emi: 'd', op: {th: .2, bs: .16}, dir: V3(.97, .08, .22), pe: ['hy'], z: 1.25, fara: s => s.g === 'hy' && s.s === 's' || /^(stria-medullaris|zona-incerta|nucleus-subthalamicus|habenula|glandula)/.test(s.id)}],
   ['Căile substanței albe', 'Proiecție, asociație, comisuri', {gr: ['wp', 'wa', 'wc', 'wk', 'bs'], op: {bs: .25}, dir: V3(.8, .25, .55), pe: ['wp', 'wa', 'wc']}],
   ['Ventriculii', 'Cavitățile și plexul coroid', {gr: [...CORTEX, 've', 'bs', 'cbl'], op: {cx: .07, bs: .16, cbl: .08}, dir: V3(.75, .3, .6), pe: ['ve'], sari: 'canalis-centralis', f: 1.1}],
   ['Trunchi și nervi cranieni', 'Nucleii III-XII și emergențele', {gr: ['bs', 'bn', 'cn', 'nc', 'th'], op: {bs: .4, th: .35}, dir: V3(.35, -.1, .93), pe: ['bs', 'th'], f: 1.35}],
@@ -430,6 +431,7 @@ function surse() {
 <li>Nervi, vase, schelet, meninge: ${a('Z-Anatomy', 'https://github.com/LluisV/Z-Anatomy')} (CC BY-SA 4.0), derivat din ${a('BodyParts3D', 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html')}, The Database Center for Life Science (CC BY-SA 2.1 JP). Conține și modele de la University of Dundee: nervi cranieni (CC BY 4.0), ureche internă (CC BY-NC-SA 4.0).</li>
 <li>Cortex, cerebel, substanță albă, trunchi, ventriculi, nuclei bazali mari și imaginea din secțiuni: un creier uman real, scanat ex vivo la 7 Tesla cu 100 µm, ${a('Edlow și colab. 2019', 'https://doi.org/10.1038/s41597-019-0254-8')}, ${a('OpenNeuro ds002179', 'https://openneuro.org/datasets/ds002179')} (CC0).</li>
 <li>Numele girusurilor și șanțurilor: parcelarea Destrieux 2010, transferată automat de la 40 de persoane din seturile OpenNeuro ds000001, ds000009 și ds000114.</li>
+<li>Nucleii hipotalamusului: ${a('Neudorfer și colab. 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7492465')}, ${a('atlasul de pe Zenodo', 'https://zenodo.org/records/3942115')} (CC BY 4.0).</li>
 <li>Regiunile hipotalamusului, zona incerta, nucleul ventral posteromedial, tractul mamilotalamic, oliva: ${a('Allen Human Reference Atlas 3D', 'https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405')}, după ${a('Ding și colab. 2016', 'https://doi.org/10.1002/cne.24080')}.</li>
 <li>Nuclei subcorticali: ${a('MASSP 2.0', 'https://doi.org/10.7554/eLife.59430')}, Bazin și colab. (CC BY 4.0).</li>
 <li>Nuclei talamici, hipocamp, amigdală: segmentare FreeSurfer 7.4.1 a șablonului ICBM 2009c, distribuită prin ${a('TemplateFlow', 'https://www.templateflow.org')}.</li>
@@ -440,7 +442,7 @@ function surse() {
 <h3>Cât de sigur este fiecare lucru</h3><ul>${Object.values(PRECIZIE).map(p => `<li>${p[1]}</li>`).join('')}</ul>
 <h3>Ce lipsește sau este simplificat</h3><ul>
 <li>Plexul cervical și nervul frenic nu există în sursă. Nici ramurile posterioare ale nervilor spinali.</li>
-<li>Hipotalamusul este împărțit în patru regiuni, nu în nuclei separați.</li>
+<li>Nucleii hipotalamusului vin din media a 990 de persoane și sunt potriviți la peretele ventriculului III. La RMN limitele dintre ei nu se văd toate direct, deci unele sunt deduse din repere. Aria preoptică laterală și eminența mediană nu sunt separate.</li>
 <li>Nucleii nervilor cranieni au poziție orientativă și formă simplificată. Nucleii trigeminali lipsesc.</li>
 <li>Arahnoida, pia mater, cisternele, arterele spinale posterioare și venele profunde ale creierului nu sunt modelate.</li>
 <li>Scoarța și cerebelul aparțin unei singure persoane, deci forma șanțurilor diferă de la om la om. Limitele dintre arii sunt trasate automat și pot greși cu câțiva milimetri, mai ales la șanțurile mici.</li>
