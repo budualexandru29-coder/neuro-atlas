@@ -1,7 +1,7 @@
 """Textul rostit pentru fiecare pas din simulatoare.
 
 Intrare: un JSON cu lista textelor de pe ecran (argumentul 1) și replici.txt. Ieșire: date/voce/texte.json,
-{textul de pe ecran: [id, textul rostit]}. id este amprenta textului rostit, deci o replică schimbată cere o înregistrare nouă.
+{textul de pe ecran: [id, textul rostit]}. Ordinea din listă este ordinea înregistrării, deci textele cele mai folosite stau primele. id este amprenta textului rostit, deci o replică schimbată cere o înregistrare nouă.
 """
 import hashlib, json, os, re, sys
 AICI = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(AICI, '../../date/voce/texte.json')
@@ -33,6 +33,6 @@ def rostit(t):
     t = re.sub(r'\s+', ' ', t.replace('GABA-A', 'GABA A')).strip(); return (t[0].upper() + t[1:] + '.').replace('..', '.')
 
 if __name__ == '__main__':
-    ecran = json.load(open(sys.argv[1])); D = {t: [hashlib.sha1((r := rostit(t)).encode()).hexdigest()[:10], r] for t in sorted(ecran)}
+    ecran = json.load(open(sys.argv[1])); D = {t: [hashlib.sha1((r := rostit(t)).encode()).hexdigest()[:10], r] for t in ecran}
     json.dump(D, open(OUT, 'w'), ensure_ascii=False, indent=0); fara = [k for k in REPLICI if k not in D]
     print(len(D), 'pași,', len({v[0] for v in D.values()}), 'replici,', sum(len(r) for r in {v[1] for v in D.values()}), 'caractere;', 'nefolosite:', fara)

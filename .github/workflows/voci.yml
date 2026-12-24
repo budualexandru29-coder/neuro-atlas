@@ -17,7 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with: { ref: main } # o rulare care a stat la coadă pornește de la ce s-a înregistrat între timp
       - name: Înregistrează replicile care lipsesc
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
