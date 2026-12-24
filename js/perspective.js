@@ -40,6 +40,12 @@ function construieste() {
   b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h7v13H4zM13 5.5h7v13h-7z"/><path d="M4 9.5h7M13 14.5h7"/></svg><span>Perspective</span>';
   b.onclick = () => comuta();
   $('b-surse').before(b);
+  /* pe telefon, perspectivele intră în aceeași bară de jos ca celelalte panouri */
+  const t = el('button', { type: 'button', role: 'tab', id: 't-perspective', ariaSelected: 'false' });
+  t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h7v13H4zM13 5.5h7v13h-7z"/><path d="M4 9.5h7M13 14.5h7"/></svg><span>Perspective</span>';
+  t.onclick = () => comuta();
+  $('file').append(t);
+  $('file').addEventListener('click', e => { if (e.target.closest('button') !== t && deschis) comuta(false); });
   document.body.append(
     el('aside', { id: 'pr-lista', className: 'pr-pan', hidden: true, ariaLabel: 'Subiectele atlasului' }),
     el('article', { id: 'pr-pag', className: 'pr-pan', hidden: true, ariaLive: 'polite' }));
@@ -48,6 +54,8 @@ function construieste() {
 async function comuta(forta) {
   deschis = forta ?? !deschis;
   $('pr-buton').setAttribute('aria-pressed', String(deschis));
+  $('t-perspective').setAttribute('aria-selected', String(deschis));
+  if (deschis && mobil.matches) { document.querySelectorAll('#file button[data-f]').forEach(b => b.setAttribute('aria-selected', 'false')); $('panou').classList.remove('des'); }
   $('pr-lista').hidden = !deschis;
   if (!deschis) { $('pr-pag').hidden = true; return; }
   await date();

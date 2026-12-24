@@ -62,6 +62,8 @@
 .pr-mic a{color:var(--cy)}
 
 @media (max-width:820px),(max-height:480px){
+ #file{grid-template-columns:repeat(5,1fr)}
+ #file button span{font-size:11px}
  #pr-lista,#pr-pag{inset:auto 6px calc(var(--nav) + 12px);width:auto;max-height:74%;z-index:7}
  #pr-pag{padding:12px 14px 16px}
  #pr-lista{padding:12px}
