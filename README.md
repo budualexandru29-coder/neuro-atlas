@@ -1,6 +1,6 @@
 # Atlas 3D al sistemului nervos
 
-Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Conține 987 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
+Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1010 structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
 
 Este fundația anatomică a proiectului. Histologia, fiziologia, farmacologia și patologia se vor lega de structurile de aici prin identificatorii lor.
 
@@ -47,7 +47,7 @@ NeuroAtlas.vedere(3)                    // vederile predefinite, de la 0
 | `data/*.bin` | geometria, IRM-ul și etichetele |
 | `construire/` | scripturile Python care au produs datele din surse |
 
-Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă.
+Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă. Creierul ex vivo: `ex_conv`, `ex_seg`, `ex_ter`, `ex_seg2`, `ex_mesh`, `ex_lab L`, `ex_lab R`, `ex_cx`, `ex_cbl`, `ex_suit`, `ex_cbl2`, `ex_sub`, `ex_bs`, `ex_fix`, `ex_allen`, apoi `pack` și `vols2`, în ordinea aceasta.
 
 ## Cât de sigură este fiecare formă
 
@@ -61,7 +61,7 @@ Câmpul `fid` din catalog, afișat și în fișa structurii:
 | `A` | aproximată: sub 20 mm³ în sursă |
 | `P` | poziție schematică (nucleii nervilor cranieni) |
 
-Lipsesc din surse: plexul cervical și nervul frenic, ramurile posterioare ale nervilor spinali, nucleii hipotalamici separați, nucleul VPM al talamusului, nucleii trigeminali, arahnoida, pia mater și cisternele, arterele spinale posterioare, venele cerebrale profunde.
+Lipsesc din surse: plexul cervical și nervul frenic, ramurile posterioare ale nervilor spinali, nucleii hipotalamici separați (există cele patru regiuni), nucleii trigeminali, arahnoida, pia mater și cisternele, arterele spinale posterioare, venele cerebrale profunde.
 
 ## Spațiul de coordonate
 
@@ -71,16 +71,17 @@ Totul este în milimetri: x crește spre stânga, y în sus, z în față. `meta
 
 `atlas.json` are `meta` și `structuri`. Câmpurile unei structuri:
 
-`id`, `ro` și `la` (nume), `s` (`s`, `d`, `v` sau gol), `g` (grup), `src` (sursă), `fid`, `c` (culoare), `f` (fișierul `.bin`), `o` (poziția în fișier), `nv` (vârfuri), `nt` (triunghiuri), `ln` (număr de linii, la căi), `nn` (are normale), `b` (colțul minim și dimensiunile cutiei), `p` (centrul în MNI), `vol` (mm³ în sursă), `cnt` (linii de flux), `cp` (pagini din curs), `n` (notă).
+`id`, `ro` și `la` (nume), `s` (`s`, `d`, `v` sau gol), `g` (grup), `src` (sursă), `fid`, `c` (culoare), `f` (fișierul `.bin`), `o` (poziția în fișier), `nv` (vârfuri), `nt` (triunghiuri), `ln` (număr de linii, la căi), `nn` (are normale), `b` (colțul minim și dimensiunile cutiei), `p` (centrul în MNI), `vol` (mm³ în sursă), `cnt` (linii de flux), `cp` (pagini din curs), `n` (notă), `ao` (are umbrire calculată), `w` (4: indicii au 32 de biți), `asc` (ascunsă la pornire, fiindcă există o variantă mai bună; identificatorul rămâne valabil).
 
 Fiecare `.bin` este comprimat gzip. Un șir de n valori pe 16 biți se scrie ca n octeți inferiori, apoi n octeți superiori. De la poziția `o`:
 
 1. la căi, lungimea fiecărei linii (`ln` valori);
 2. x, apoi y, apoi z: diferențe față de vârful precedent, codate zigzag, modulo 65536; valoarea 0…65535 acoperă cutia `b`;
 3. dacă există `nn`, trei șiruri de câte `nv` octeți cu diferențele normalelor;
-4. la suprafețe, trei șiruri de câte `nt` valori: i0 ca diferență față de triunghiul precedent, i1 − i0, i2 − i0.
+4. dacă există `ao`, un șir de `nv` octeți cu diferențele luminii: cât de adânc în șanț este fiecare vârf;
+5. la suprafețe, trei șiruri de câte `nt` valori: i0 ca diferență față de triunghiul precedent, i1 − i0, i2 − i0. Când `w` este 4, fiecare valoare are patru octeți, separați la fel.
 
-`irm.bin` este șablonul T1 pe 8 biți, cu diferențe de-a lungul axei x. `etichete.bin` dă, pentru fiecare voxel, numărul de ordine al structurii în `atlas.json` (de la 1; 0 înseamnă nimic), deci trebuie refăcut dacă ordinea listei se schimbă. Dimensiunile sunt în `irm.json`.
+Imaginea din secțiuni are voxeli de 0,5 mm. `irm.json` dă dimensiunile (`dim`: x, y, z), poziția în MNI a primului voxel (`org`), mărimea voxelului (`pas`) și mozaicul: fiecare `irm-N.webp` conține `col` × `rand` felii orizontale, de jos în sus. `etichete.bin` dă, pentru fiecare voxel, numărul de ordine al structurii în `atlas.json` (de la 1; 0 înseamnă nimic), deci trebuie refăcut cu `construire/vols2.py` dacă ordinea listei se schimbă.
 
 ## Surse și licențe
 

@@ -8,8 +8,8 @@ const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 /* ---------- organizarea atlasului ---------- */
 const SISTEME = [
   ['Cortex cerebral', {cxf: 'Lob frontal', cxp: 'Lob parietal', cxt: 'Lob temporal', cxo: 'Lob occipital', cxi: 'Insulă', cxl: 'Lob limbic'}],
-  ['Nuclei și diencefal', {bg: 'Nuclei bazali și prozencefal bazal', am: 'Corp amigdalian', hp: 'Formațiune hipocampică', th: 'Talamus și metatalamus', di: 'Hipotalamus, epitalamus, subtalamus'}],
-  ['Căi și substanță albă', {wp: 'Fibre de proiecție', wa: 'Fibre de asociație și limbice', wc: 'Fibre comisurale', wk: 'Pedunculi și căi cerebeloase'}],
+  ['Nuclei și diencefal', {bg: 'Nuclei bazali și prozencefal bazal', am: 'Corp amigdalian', hp: 'Formațiune hipocampică', th: 'Talamus și metatalamus', hy: 'Hipotalamus', di: 'Epitalamus, subtalamus, hipofiză'}],
+  ['Căi și substanță albă', {wp: 'Fibre de proiecție', wa: 'Fibre de asociație și limbice', wc: 'Fibre comisurale', wk: 'Pedunculi și căi cerebeloase', wm: 'Substanța albă întreagă'}],
   ['Trunchi cerebral', {bs: 'Părțile trunchiului', bn: 'Nuclei proprii', cn: 'Nucleii nervilor cranieni'}],
   ['Cerebel', {cbl: 'Lobuli', cbn: 'Nuclei cerebeloși'}],
   ['Ventriculi și LCR', {ve: 'Ventriculi și plex coroid'}],
@@ -24,11 +24,12 @@ const SISTEME = [
 ];
 const GRUP = {}; SISTEME.forEach(([s, g]) => Object.entries(g).forEach(([k, n]) => GRUP[k] = {nume: n, sistem: s}));
 const CORTEX = ['cxf', 'cxp', 'cxt', 'cxo', 'cxi', 'cxl'];
-const INVELIS = new Set([...CORTEX, 'cbl', 'sk', 'me', 'tg', 'ms', 'bs']);
-const ENCEFAL = new Set([...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 'wp', 'wa', 'wc', 'wk', 'bs', 'bn', 'cn', 'cbl', 'cbn', 've']);
+const INVELIS = new Set([...CORTEX, 'cbl', 'wm', 'sk', 'me', 'tg', 'ms', 'bs']);
+const ENCEFAL = new Set([...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 'hy', 'wp', 'wa', 'wc', 'wk', 'wm', 'bs', 'bn', 'cn', 'cbl', 'cbn', 've']);
 
 const SURSA = {
-  D: 'Suprafața corticală fsaverage, parcelarea Destrieux, ajustată la IRM ICBM 2009c',
+  E: 'Creier uman ex vivo, IRM 7T la 100 µm (Edlow 2019), redesenat la 0,2-0,4 mm; numele ariilor după Destrieux, SUIT și MASSP',
+  L: 'Allen Human Reference Atlas 3D (Ding 2016, 2020)',
   M: 'Atlasul subcortical MASSP 2.0 (7T, 50 de persoane)', T: 'Segmentare FreeSurfer a nucleilor talamici pe șablonul ICBM 2009c',
   H: 'Segmentare FreeSurfer a hipocampului și amigdalei pe șablonul ICBM 2009c', A: 'Segmentare FreeSurfer (aseg) pe șablonul ICBM 2009c',
   B: 'Segmentare FreeSurfer a trunchiului pe șablonul ICBM 2009c', C: 'Atlasul cerebelos SUIT (Diedrichsen 2009)',
@@ -51,12 +52,13 @@ try { R = new THREE.WebGLRenderer({canvas: cv, antialias: true, stencil: true, p
 catch (e) { $('incarca-t').textContent = 'Browserul nu a putut porni WebGL 2. Încearcă un browser actualizat, cu accelerarea grafică pornită.'; throw e; }
 const mobil = matchMedia('(max-width:820px),(max-height:480px)');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
-R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+const CLAR = Math.min(devicePixelRatio || 1, 2); let clar = CLAR, clarM = CLAR; R.setPixelRatio(CLAR);
+function claritate(q) { if (q !== clar) { clar = q; R.setPixelRatio(q); } }
 R.localClippingEnabled = true;
 const scena = new THREE.Scene(); scena.background = new THREE.Color('#1b1317');
 const cam = new THREE.PerspectiveCamera(32, 1, 1, 12000);
-scena.add(new THREE.HemisphereLight('#fff4ec', '#5b4350', 1.5));
-const lum = new THREE.DirectionalLight('#ffffff', 2.1); lum.position.set(-.5, .8, 1); cam.add(lum, lum.target); lum.target.position.set(0, 0, -1); scena.add(cam);
+scena.add(new THREE.HemisphereLight('#fff4ec', '#46323c', 1.15));
+const lum = new THREE.DirectionalLight('#fffaf4', 2.5); lum.position.set(-.5, .8, 1); cam.add(lum, lum.target); lum.target.position.set(0, 0, -1); scena.add(cam);
 const ctl = new OrbitControls(cam, cv); ctl.enableDamping = !calm.matches; ctl.dampingFactor = .12; ctl.minDistance = 8; ctl.maxDistance = 6000; ctl.zoomToCursor = true;
 const radacina = new THREE.Group(); scena.add(radacina);
 let murdar = true; const redeseneaza = () => { murdar = true; };
@@ -65,7 +67,7 @@ ctl.addEventListener('change', redeseneaza);
 /* ---------- date ---------- */
 const S = new Map(); let LISTA = [], META, Tm, Ti;
 const plan = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
-const st = {gr: new Set(), op: {}, ascunse: new Set(), emi: 'sd', iso: null, sel: null, sec: {ax: '', v: {x: -3, y: -18, z: 4, c: .22}, inv: {x: false, y: false, z: false, c: false}, irm: true, et: true, doar: false}, vedere: null};
+const st = {gr: new Set(), op: {}, ascunse: new Set(), emi: 'sd', iso: null, sel: null, sec: {ax: '', v: {x: -3, y: -18, z: 4, c: .22}, inv: {x: false, y: false, z: false, c: false}, irm: true, et: true, doar: false}, vedere: null, nat: true};
 
 async function octeti(cale, pas) {
   const r = await fetch(cale); if (!r.ok) throw new Error(cale + ': ' + r.status);
@@ -77,7 +79,7 @@ async function octeti(cale, pas) {
 }
 const inLucru = new Map(); let total = 0, primit = 0;
 function progres() { const n = inLucru.size; $('incarca').hidden = !n; $('incarca-b').style.width = (total ? Math.min(100, primit / total * 100) : 0) + '%'; $('incarca-t').textContent = n ? 'Se încarcă ' + [...inLucru.values()].join(', ') + '…' : ''; if (!n) total = primit = 0; }
-const NUMEF = {cortex: 'cortexul', nuclei: 'nucleii', cai: 'căile', trunchi: 'trunchiul', cerebel: 'cerebelul', ventriculi: 'ventriculii', meninge: 'meningele', 'nervi-cranieni': 'nervii cranieni', maduva: 'măduva', 'nervi-spinali': 'nervii spinali', vase: 'vasele', simt: 'organele de simț', schelet: 'scheletul', corp: 'suprafața corpului', irm: 'imaginea IRM'};
+const NUMEF = {cortex: 'cortexul', nuclei: 'nucleii', cai: 'căile', alba: 'substanța albă', trunchi: 'trunchiul', cerebel: 'cerebelul', ventriculi: 'ventriculii', meninge: 'meningele', 'nervi-cranieni': 'nervii cranieni', maduva: 'măduva', 'nervi-spinali': 'nervii spinali', vase: 'vasele', simt: 'organele de simț', schelet: 'scheletul', corp: 'suprafața corpului', irm: 'imaginea IRM'};
 const fisiere = new Map();
 function aduce(f) {
   if (!fisiere.has(f)) {
@@ -115,20 +117,31 @@ function construieste(s, B) {
     m = new THREE.LineSegments(g, matFibre(s.c));
   } else {
     if (s.nn) { const nr = new Int8Array(n * 3); for (let c = 0; c < 3; c++) { let x = 0; for (let i = 0; i < n; i++) { x = (x + B[o++]) & 255; nr[i * 3 + c] = x << 24 >> 24; } } g.setAttribute('normal', new THREE.BufferAttribute(nr, 3, true)); }
-    const t = s.nt, a = u16(t), b = u16(t), c = u16(t), ix = new Uint16Array(t * 3); let x = 0;
+    if (s.ao) { const q = new Uint8Array(n); let x = 0; for (let i = 0; i < n; i++) q[i] = x = (x + B[o++]) & 255; g.setAttribute('ao', new THREE.BufferAttribute(q, 1, true)); }
+    const u32 = k => { const a = new Uint32Array(k); for (let i = 0; i < k; i++) a[i] = B[o + i] | B[o + k + i] << 8 | B[o + 2 * k + i] << 16; o += 4 * k; return a; }, rd = s.w ? u32 : u16;
+    const t = s.nt, a = rd(t), b = rd(t), c = rd(t), ix = new (s.w ? Uint32Array : Uint16Array)(t * 3); let x = 0;
     for (let i = 0; i < t; i++) { x += a[i]; ix[i * 3] = x; ix[i * 3 + 1] = x + b[i]; ix[i * 3 + 2] = x + c[i]; }
     g.setIndex(new THREE.BufferAttribute(ix, 1)); if (!s.nn) g.computeVertexNormals();
-    m = new THREE.Mesh(g, matSolid(s.c));
+    m = new THREE.Mesh(g, matSolid(s.c, s.ao));
   }
   g.boundingBox = new THREE.Box3(new THREE.Vector3(...lo), new THREE.Vector3(bx + ex, by + ey, bz + ez)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
   m.matrixAutoUpdate = false; m.userData.s = s; m.visible = false; s.m = m; radacina.add(m);
 }
-function matSolid(c) {
-  const m = new THREE.MeshStandardMaterial({color: c, roughness: .62, metalness: 0, side: THREE.DoubleSide});
-  /* fața interioară văzută prin tăietură se desenează plat, ca o suprafață secționată */
-  m.onBeforeCompile = p => { p.fragmentShader = p.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n if(!gl_FrontFacing) gl_FragColor.rgb = diffuse*.8 + totalEmissiveRadiance;'); };
+function matSolid(c, ao) {
+  const m = new THREE.MeshStandardMaterial({color: c, roughness: ao ? .5 : .6, metalness: 0, side: THREE.DoubleSide});
+  /* Fața interioară văzută prin tăietură se desenează plat, ca o suprafață secționată.
+     La suprafețele cu relief, `ao` (câtă lumină ajunge în șanț) întunecă și încălzește culoarea. */
+  m.onBeforeCompile = p => {
+    p.fragmentShader = p.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n if(!gl_FrontFacing) gl_FragColor.rgb = diffuse*.8 + totalEmissiveRadiance;');
+    if (!ao) return;
+    p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying float vAo;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vAo=ao;');
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;').replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=mix(vec3(.30,.13,.12),vec3(1.),smoothstep(.12,1.,vAo));').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor=mix(.9,roughnessFactor,vAo);');
+  };
+  m.customProgramCacheKey = () => ao ? 'ao' : 'plin';
   return m;
 }
+const NATURAL = {cxf: '#dcb3a2', cxp: '#dcb3a2', cxt: '#dcb3a2', cxo: '#dcb3a2', cxi: '#dcb3a2', cxl: '#dcb3a2', cbl: '#cfa08f', wm: '#efe3d0', bs: '#ead9c4'};
+const culoare = s => st.nat && s.ao && NATURAL[s.g] || s.c;
 function matFibre(c) {
   const m = new THREE.ShaderMaterial({clipping: true, uniforms: {cul: {value: new THREE.Color(c)}, op: {value: 1}, em: {value: 0}},
     vertexShader: `attribute vec4 tan; varying vec3 vT; varying float vW;\n#include <clipping_planes_pars_vertex>\nvoid main(){ vT=normalMatrix*tan.xyz; vW=tan.w; vec4 mvPosition=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}`,
@@ -151,13 +164,17 @@ function aplica() {
     let o = st.op[s.g] ?? 1; const fant = st.iso && !st.iso.has(s.id); if (fant) o = Math.min(o, m.isLine ? .025 : .06); else if (st.iso) o = 1;
     const sel = st.sel === s, M = m.material, tr = o < .995;
     if (M.transparent !== tr) { M.transparent = tr; M.needsUpdate = true; } M.depthWrite = !tr || o > .6; m.renderOrder = tr ? 5 : 0;
-    if (M.uniforms) { M.uniforms.op.value = o; M.uniforms.em.value = sel ? .85 : 0; } else { M.color.set(sel ? '#74e6d3' : s.c); M.opacity = o; M.emissive.set(sel ? '#1f9c86' : '#000000'); M.emissiveIntensity = sel ? .75 : 0; }
+    if (M.uniforms) { M.uniforms.op.value = o; M.uniforms.em.value = sel ? .85 : 0; } else { M.color.set(sel ? '#74e6d3' : culoare(s)); M.opacity = o; M.emissive.set(sel ? '#1f9c86' : '#000000'); M.emissiveIntensity = sel ? .75 : 0; }
     const cl = taie && !(st.sec.doar && !INVELIS.has(s.g)) ? taie : null; if (M.clippingPlanes !== cl) { const sch = !M.clippingPlanes !== !cl; M.clippingPlanes = cl; if (sch) M.needsUpdate = true; }
     s._o = o;
   }
   if (felie) { const d = st.sec; felie.visible = !!(d.ax && d.ax !== 'c' && d.irm); if (felie.visible) { felie.material.uniforms.et.value = d.et ? 1 : 0; felie.material.uniforms.sel.value = st.sel ? st.sel.nr : 0; } }
+  /* structura aleasă se vede și prin ce o acoperă, ca să găsești un șanț adânc sau un nucleu mic */
+  const am = st.sel && st.sel.m; raze.visible = !!(am && am.isMesh && am.visible); if (raze.visible) { raze.geometry = am.geometry; raze.matrix.copy(am.matrix); raze.matrixWorldNeedsUpdate = true; raze.material.clippingPlanes = am.material.clippingPlanes; }
   aplicaCapace(); redeseneaza();
 }
+const raze = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color: '#74e6d3', transparent: true, opacity: .34, depthWrite: false, depthFunc: THREE.GreaterDepth, side: THREE.FrontSide}));
+raze.matrixAutoUpdate = false; raze.renderOrder = 60; raze.visible = false; raze.frustumCulled = false; scena.add(raze);
 let FIS = {};
 
 /* ---------- fața secțiunii prin măduvă ----------
@@ -185,21 +202,32 @@ let felie = null, felieP = null, etichete = null, IRM = null;
 const LIM = {x: [-72, 72], y: [-108, 76], z: [-76, 82]};
 function incarcaIRM() {
   if (felieP) return felieP;
-  total += 3.8e6; inLucru.set('irm', NUMEF.irm); progres(); let u = 0;
-  felieP = Promise.all([fetch('data/irm.json').then(r => r.json()), octeti('data/irm.bin', n => { primit += n - u; u = n; progres(); }), octeti('data/etichete.bin')]).then(([j, d, e]) => {
-    IRM = j; const [nx, ny, nz] = j.dim, n = nx * ny * nz;
-    for (let i = 0; i < n; i += nx) for (let k = 1; k < nx; k++) d[i + k] = d[i + k] + d[i + k - 1] & 255;
-    etichete = new Uint16Array(n); for (let i = 0; i < n; i++) etichete[i] = e[i] | e[n + i] << 8;
+  // Pe dispozitive cu memorie puțină se citește fiecare al doilea voxel (1 mm în loc de 0,5 mm).
+  const pas2 = (navigator.deviceMemory || 8) <= 4 ? 2 : 1; inLucru.set('irm', NUMEF.irm); progres();
+  felieP = fetch('data/irm.json').then(r => r.json()).then(async j => {
+    total += j.marime; progres(); const [X, Y, Z] = j.dim, [nx, ny, nz] = j.dim.map(k => Math.ceil(k / pas2)), n = nx * ny * nz, d = new Uint8Array(n), luat = f => { let u = 0; return octeti(f, k => { primit += k - u; u = k; progres(); }); };
+    const per = j.col * j.rand, pz = document.createElement('canvas'); pz.width = j.col * X; pz.height = j.rand * Y; const cx = pz.getContext('2d', {willReadFrequently: true});
+    const fis = Array.from({length: j.fis}, (_, f) => luat(`data/irm-${f}.webp`)), pe = luat('data/etichete.bin'); pe.catch(() => {}); fis.forEach(q => q.catch(() => {}));
+    for (let f = 0; f < j.fis; f++) {
+      const im = await createImageBitmap(new Blob([await fis[f]], {type: 'image/webp'}), {colorSpaceConversion: 'none'}); fis[f] = null; cx.drawImage(im, 0, 0); im.close();
+      for (let q = 0; q < per && f * per + q < Z; q++) {
+        const z = f * per + q; if (z % pas2) continue; const px = cx.getImageData(q % j.col * X, Math.floor(q / j.col) * Y, X, Y).data; let o = z / pas2 * nx * ny;
+        for (let y = 0; y < Y; y += pas2) for (let x = 0, a = y * X * 4; x < X; x += pas2, a += 4 * pas2) d[o++] = px[a];
+      }
+    }
+    pz.width = pz.height = 0; const e = await pe, N = X * Y * Z; etichete = new Uint16Array(n); let o = 0;
+    for (let z = 0; z < Z; z += pas2) for (let y = 0; y < Y; y += pas2) for (let x = 0, a = X * (y + Y * z); x < X; x += pas2, a += pas2) etichete[o++] = e[a] | e[N + a] << 8;
+    IRM = {org: j.org, dim: [nx, ny, nz], pas: j.pas * pas2};
     const t = new THREE.Data3DTexture(d, nx, ny, nz); t.format = THREE.RedFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true;
     const q = new THREE.Data3DTexture(etichete, nx, ny, nz); q.format = THREE.RedIntegerFormat; q.type = THREE.UnsignedShortType; q.internalFormat = 'R16UI'; q.minFilter = q.magFilter = THREE.NearestFilter; q.unpackAlignment = 1; q.needsUpdate = true;
     const lut = new Uint8Array(1024 * 4), c = new THREE.Color(); LISTA.forEach((s, i) => { if (i < 1023) { c.set(s.c).convertLinearToSRGB(); lut.set([c.r * 255, c.g * 255, c.b * 255, 255], (i + 1) * 4); } });
     const l = new THREE.DataTexture(lut, 1024, 1); l.needsUpdate = true;
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
-    felie = new THREE.Mesh(g, new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: {irm: {value: t}, eti: {value: q}, lut: {value: l}, org: {value: new THREE.Vector3(...j.org)}, dim: {value: new THREE.Vector3(...j.dim)}, et: {value: 1}, sel: {value: 0}, a: {value: new THREE.Vector3()}, b: {value: new THREE.Vector3()}},
+    felie = new THREE.Mesh(g, new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: {irm: {value: t}, eti: {value: q}, lut: {value: l}, org: {value: new THREE.Vector3(...IRM.org)}, dim: {value: new THREE.Vector3(...IRM.dim)}, pas: {value: IRM.pas}, et: {value: 1}, sel: {value: 0}, a: {value: new THREE.Vector3()}, b: {value: new THREE.Vector3()}},
       vertexShader: 'out vec3 p; void main(){ p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `precision highp float; precision highp sampler3D; precision highp usampler3D; uniform sampler3D irm; uniform usampler3D eti; uniform sampler2D lut; uniform vec3 org,dim,a,b; uniform float et,sel; in vec3 p; out vec4 o;
+      fragmentShader: `precision highp float; precision highp sampler3D; precision highp usampler3D; uniform sampler3D irm; uniform usampler3D eti; uniform sampler2D lut; uniform vec3 org,dim,a,b; uniform float et,sel,pas; in vec3 p; out vec4 o;
 uint L(vec3 q){ ivec3 i=ivec3(floor(q)); if(any(lessThan(i,ivec3(0)))||any(greaterThanEqual(i,ivec3(dim)))) return 0u; return texelFetch(eti,i,0).r; }
-void main(){ vec3 q=p-org+.5; float t=texture(irm,q/dim).r; uint l=L(q); if(t<.075&&l==0u) discard; vec3 c=vec3(pow(t,1.15))*vec3(1.,.97,.95);
+void main(){ vec3 q=(p-org)/pas+.5; float t=texture(irm,q/dim).r; uint l=L(q); if(t<.06&&l==0u) discard; vec3 c=vec3(pow(t,1.15))*vec3(1.,.97,.95);
  if(et>.5&&l>0u){ vec3 k=texelFetch(lut,ivec2(int(l),0),0).rgb; c=mix(c,k*(.35+.9*t),.55); float h=.5; if(L(q+a*h)!=l||L(q-a*h)!=l||L(q+b*h)!=l||L(q-b*h)!=l) c*=.62; }
  if(sel>.5&&l==uint(sel+.5)) c=mix(c,vec3(.45,.9,.83),.75); o=vec4(pow(c,vec3(2.2)),1.);
  o=linearToOutputTexel(o); }`}));
@@ -226,10 +254,10 @@ function sectiune() {
     plan.normal.copy(n).multiplyScalar(sens * (d.ax === 'x' ? -1 : d.ax === 'y' ? -1 : -1)); const s = Math.sign(plan.normal.dot(n)); plan.constant = s * (e[12 + i] - v) / L; d.n = plan.normal.clone().negate();
     $('poz').value = Math.round((v - LIM[d.ax][0]) / (LIM[d.ax][1] - LIM[d.ax][0]) * 1000);
     $('poz-t').textContent = d.ax === 'x' ? (v === 0 ? 'linia mediană' : Math.abs(v) + ' mm ' + (v < 0 ? 'la stânga' : 'la dreapta')) : d.ax.toUpperCase() + ' = ' + v + ' mm (MNI)';
-    $('sec-nota').textContent = 'Atinge o zonă colorată de pe secțiune ca să afli ce structură este.';
+    $('sec-nota').textContent = 'Atinge o zonă colorată ca să afli ce structură este. În această imagine substanța cenușie este mai deschisă decât cea albă.';
     if (d.irm && !felie) incarcaIRM();
     if (felie) {
-      const lo = IRM.org.map(x => x - .4), hi = IRM.org.map((x, k) => x + IRM.dim[k] - .6), a = (i + 1) % 3, b = (i + 2) % 3, P = felie.geometry.attributes.position, w = v + .06 * -s;
+      const lo = IRM.org.map(x => x - .2), hi = IRM.org.map((x, k) => x + (IRM.dim[k] - 1) * IRM.pas + .2), a = (i + 1) % 3, b = (i + 2) % 3, P = felie.geometry.attributes.position, w = v + .06 * -s;
       [[lo[a], lo[b]], [hi[a], lo[b]], [hi[a], hi[b]], [lo[a], hi[b]]].forEach((q, k) => { const c = [0, 0, 0]; c[i] = w; c[a] = q[0]; c[b] = q[1]; P.setXYZ(k, ...c); }); P.needsUpdate = true; felie.geometry.computeBoundingSphere(); felie.geometry.computeBoundingBox();
       const U = felie.material.uniforms; U.a.value.set(0, 0, 0).setComponent(a, 1); U.b.value.set(0, 0, 0).setComponent(b, 1);
     }
@@ -258,11 +286,19 @@ function incadreaza(list, dir, f = 1) {
   const drt = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), sus = dir.clone().cross(drt), sz = b.getSize(new THREE.Vector3()); const pr = v => Math.abs(v.x) * sz.x + Math.abs(v.y) * sz.y + Math.abs(v.z) * sz.z;
   const k = 2 * Math.tan(cam.fov * Math.PI / 360) / innerHeight; mergi(c, dir, Math.max(pr(drt) / (z.w * k), pr(sus) / (z.h * k), 18) * 1.04 * f + pr(dir) * .5);
 }
+/* Dacă telefonul nu ține pasul, imaginea se desenează mai grosier cât se mișcă și la rezoluție plină când stă. */
+let tDes = 0, lent = 0;
+function masoara(t) {
+  const dt = t - tDes; tDes = t; if (dt > 500) { lent = 0; return; }
+  lent = Math.max(0, lent + (dt > 30 ? 1 : -.5)); if (lent > 10 && clarM > 1) { clarM = Math.max(1, clarM * .7); lent = 0; }
+  if (clar > clarM) claritate(clarM);
+}
 function cadru(t) {
   requestAnimationFrame(cadru);
   if (zbor) { const k = Math.min(1, (t - zbor.t) / 650), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; const r = THREE.MathUtils.lerp(zbor.p0.length(), zbor.p1.length(), e), d = zbor.p0.clone().normalize().lerp(zbor.p1.clone().normalize(), e); if (d.lengthSq() < 1e-4) d.set(0, 0, 1); ctl.target.lerpVectors(zbor.c0, zbor.c1, e); cam.position.copy(ctl.target).addScaledVector(d.normalize(), r); if (k >= 1) zbor = null; murdar = true; }
   ctl.update();
-  if (murdar) { murdar = false; const d = cam.position.distanceTo(ctl.target); cam.near = Math.max(.5, d / 60); cam.far = d + 4000; cam.updateProjectionMatrix(); R.render(scena, cam); orientare(); }
+  if (!murdar && clar < CLAR && t - tDes > 180) { claritate(CLAR); murdar = true; tDes = -1e4; }
+  if (murdar) { murdar = false; masoara(t); const d = cam.position.distanceTo(ctl.target); cam.near = Math.max(.5, d / 60); cam.far = d + 4000; cam.updateProjectionMatrix(); R.render(scena, cam); orientare(); }
 }
 
 /* ---------- orientarea: ce parte a corpului se află la marginile ecranului ---------- */
@@ -284,7 +320,7 @@ function sub(x, y) {
     const q = raza.ray.intersectPlane(plan, new THREE.Vector3()), dq = q && q.distanceTo(raza.ray.origin); const nr = new Map();
     if (q && (!h[0] || h[0].distance > dq - .02)) { for (const i of raza.intersectObjects(ok.filter(m => FATA[m.userData.s.g]), false)) if (i.distance > dq) nr.set(i.object, (nr.get(i.object) || 0) + 1); for (const [m, n] of nr) if (n % 2 && m.userData.s.g !== 'ms') return m.userData.s; }
   }
-  let f = null; if (felie && felie.visible) { const q = raza.intersectObject(felie, false)[0]; if (q) { const m = q.point.clone().applyMatrix4(Ti), [nx, ny, nz] = IRM.dim, i = [0, 1, 2].map(k => Math.floor(m.getComponent(k) - IRM.org[k] + .5)); if (i.every((v, k) => v >= 0 && v < IRM.dim[k])) { const n = etichete[i[0] + nx * (i[1] + ny * i[2])]; if (n && (!h[0] || q.distance <= h[0].distance + .3)) f = LISTA[n - 1]; else if (!n && h[0] && q.distance < h[0].distance && felie.material.uniforms.irm.value.image.data[i[0] + nx * (i[1] + ny * i[2])] > 25) return null; } } }
+  let f = null; if (felie && felie.visible) { const q = raza.intersectObject(felie, false)[0]; if (q) { const m = q.point.clone().applyMatrix4(Ti), [nx, ny, nz] = IRM.dim, i = [0, 1, 2].map(k => Math.round((m.getComponent(k) - IRM.org[k]) / IRM.pas)); if (i.every((v, k) => v >= 0 && v < IRM.dim[k])) { const n = etichete[i[0] + nx * (i[1] + ny * i[2])]; if (n && (!h[0] || q.distance <= h[0].distance + .3)) f = LISTA[n - 1]; else if (!n && h[0] && q.distance < h[0].distance && felie.material.uniforms.irm.value.image.data[i[0] + nx * (i[1] + ny * i[2])] > 25) return null; } } }
   return f || (h[0] ? h[0].object.userData.s : null);
 }
 let jos = null; const degete = new Set();
@@ -326,7 +362,7 @@ $('file').addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft
 
 const deschise = new Set();
 function stare(gs) { const n = gs.filter(g => st.gr.has(g)).length; return n === 0 ? 'false' : n === gs.length ? 'true' : 'mixed'; }
-function comuta(gs) { const on = stare(gs) !== 'true'; gs.forEach(g => { on ? st.gr.add(g) : st.gr.delete(g); if (on) { for (const s of LISTA) if (s.g === g) st.ascunse.delete(s.id); if ((st.op[g] ?? 1) < .3) st.op[g] = 1; } }); st.vedere = null; vederi(); arbore(); aplica(); }
+function comuta(gs) { const on = stare(gs) !== 'true'; gs.forEach(g => { on ? st.gr.add(g) : st.gr.delete(g); if (on) { for (const s of LISTA) if (s.g === g && !s.asc) st.ascunse.delete(s.id); if ((st.op[g] ?? 1) < .3) st.op[g] = 1; } }); st.vedere = null; vederi(); arbore(); aplica(); }
 const culGr = g => PRIMA[g]?.c || '#74e6d3'; const PRIMA = {};
 function cap(cheie, nume, gs, frunza) {
   const c = el('button', {type: 'button', className: 'com', role: 'checkbox', ariaChecked: stare(gs), ariaLabel: 'Arată ' + nume, onclick: () => comuta(gs)}, el('span')); c.style.setProperty('--cul', culGr(gs[0]));
@@ -334,7 +370,7 @@ function cap(cheie, nume, gs, frunza) {
 }
 function arbore() {
   const foc = document.activeElement?.dataset?.k;
-  $('emisfere').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === st.emi));
+  $('culori').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === String(+st.nat)))); $('emisfere').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === st.emi));
   $('arbore').replaceChildren(...SISTEME.map(([n, g]) => {
     const gs = Object.keys(g), box = el('div', {className: 'sis'}, cap(n, n, gs)); if (!deschise.has(n)) return box;
     const o = el('input', {type: 'range', min: 5, max: 100, value: Math.round((st.op[gs[0]] ?? 1) * 100), ariaLabel: 'Opacitate ' + n, oninput: e => { gs.forEach(k => st.op[k] = e.target.value / 100); aplica(); }}); box.append(el('label', {className: 'opac'}, 'Opacitate', o));
@@ -344,6 +380,7 @@ function arbore() {
   if (foc) document.querySelector(`[data-k="${CSS.escape(foc)}"]`)?.focus();
 }
 $('emisfere').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.emi = b.dataset.e; arbore(); aplica(); });
+$('culori').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.nat = b.dataset.n === '1'; arbore(); aplica(); });
 $('axe').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const ax = b.dataset.a; st.sec.ax = ax; if (ax === 'c') { ['ms'].forEach(g => st.gr.delete(g)); ['mg', 'mw', 'pr'].forEach(g => { st.gr.add(g); st.op[g] = 1; }); arbore(); } sectiune(); if (ax) privesteSectiunea(); });
 $('poz').addEventListener('input', e => { const d = st.sec, f = e.target.value / 1000; d.v[d.ax] = d.ax === 'c' ? f : Math.round(LIM[d.ax][0] + f * (LIM[d.ax][1] - LIM[d.ax][0])); const p0 = d.p?.clone(); sectiune(); if (d.ax === 'c' && p0) { const q = d.p.clone().sub(p0); cam.position.add(q); ctl.target.add(q); } });
 $('b-priveste').onclick = privesteSectiunea; $('b-intoarce').onclick = () => { const d = st.sec; d.inv[d.ax] = !d.inv[d.ax]; sectiune(); privesteSectiunea(); };
@@ -360,26 +397,28 @@ $('q').addEventListener('input', cauta);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const LIMBIC = /^(cingulum|fornix|fibrae-fornicis|corpus-mammillare|gyrus-cinguli|isthmus|gyrus-parahip|area-subcallosa|stria-terminalis|nuclei-septales|commissura-fornicis|alveus|nucleus-anteroventralis|fimbria)/;
 const VEDERI = [
-  ['Ansamblu deschis', 'Emisfera dreaptă, cu nucleii și ventriculii la vedere', {gr: [...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 've', 'bs', 'cbl', 'nc', 'ms', 'pr'], emi: 'd', dir: V3(.86, .16, .5), pe: ['cxf', 'cxo', 'cxp', 'cbl', 'bs']}],
+  ['Ansamblu deschis', 'Emisfera dreaptă, cu nucleii și ventriculii la vedere', {gr: [...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 'hy', 've', 'bs', 'cbl', 'wm', 'nc', 'ms', 'pr'], emi: 'd', dir: V3(.86, .16, .5), pe: ['cxf', 'cxo', 'cxp', 'cbl', 'bs'], fara: s => s.g === 'wm' && s.s !== 'd'}],
   ['Suprafața encefalului', 'Girusuri, șanțuri, cerebel, trunchi', {gr: [...CORTEX, 'cbl', 'bs'], dir: V3(.92, .22, .34), pe: ['cxf', 'cxo', 'cxt', 'bs']}],
-  ['Nuclei bazali și talamus', 'Prin cortexul transparent', {gr: [...CORTEX, 'bg', 'th', 'di', 'bn'], op: {cx: .08}, dir: V3(.6, .28, .75), pe: ['bg', 'th', 'bn']}],
-  ['Sistemul limbic', 'Hipocamp, amigdală, fornix, cingulum', {gr: [...CORTEX, 'hp', 'am', 'th', 'di', 'wa', 'bg', 'wc'], op: {cx: .07}, dir: V3(.85, .25, .45), pe: ['hp', 'am', 'th'], iso: s => LIMBIC.test(s.id) || s.g === 'hp' || s.g === 'am', f: 1.7}],
+  ['Substanța albă și cerebelul', 'Fără scoarță: coroana radiată, arborele vieții', {gr: ['wm', 'cbn', 'bs', 'cbl'], emi: 'sd', dir: V3(.9, .25, .4), pe: ['wm', 'bs'], fara: s => s.g === 'cbl' && !/arbor-vitae/.test(s.id)}],
+  ['Nuclei bazali și talamus', 'Prin cortexul transparent', {gr: [...CORTEX, 'bg', 'th', 'di', 'hy', 'bn'], op: {cx: .08}, dir: V3(.6, .28, .75), pe: ['bg', 'th', 'bn']}],
+  ['Sistemul limbic', 'Hipocamp, amigdală, fornix, cingulum', {gr: [...CORTEX, 'hp', 'am', 'th', 'di', 'hy', 'wa', 'bg', 'wc'], op: {cx: .07}, dir: V3(.85, .25, .45), pe: ['hp', 'am', 'th'], iso: s => LIMBIC.test(s.id) || s.g === 'hp' || s.g === 'am', f: 1.7}],
+  ['Hipotalamusul', 'Cele patru regiuni, chiasma, hipofiza', {gr: ['hy', 'di', 'th', 'bs', 've'], op: {th: .16, bs: .16, ve: .12}, dir: V3(.86, .12, .5), pe: ['hy'], z: 2.1}],
   ['Căile substanței albe', 'Proiecție, asociație, comisuri', {gr: ['wp', 'wa', 'wc', 'wk', 'bs'], op: {bs: .25}, dir: V3(.8, .25, .55), pe: ['wp', 'wa', 'wc']}],
   ['Ventriculii', 'Cavitățile și plexul coroid', {gr: [...CORTEX, 've', 'bs', 'cbl'], op: {cx: .07, bs: .16, cbl: .08}, dir: V3(.75, .3, .6), pe: ['ve'], sari: 'canalis-centralis', f: 1.1}],
   ['Trunchi și nervi cranieni', 'Nucleii III-XII și emergențele', {gr: ['bs', 'bn', 'cn', 'nc', 'th'], op: {bs: .4, th: .35}, dir: V3(.35, -.1, .93), pe: ['bs', 'th'], f: 1.35}],
   ['Arterele creierului', 'Cercul Willis, văzut de jos', {gr: ['ar', ...CORTEX, 'bs', 'cbl', 'nc'], op: {cx: .22, cbl: .3, bs: .75}, dir: V3(.12, -.86, .5), pe: ['bs', 'cxt', 'cxo'], fara: s => s.g === 'nc' && !/^(nervus-opticus|tractus-opticus|nervus-oculomotorius|nervus-abducens|nervus-trochlearis)/.test(s.id)}],
   ['Dura mater și sinusurile', 'Coasa, cortul, drenajul venos', {gr: ['me', 'vn', 'bs', 'sk'], op: {sk: .1, me: .85}, dir: V3(.8, .4, -.45), pe: ['sk']}],
   ['Măduva în secțiune', 'Tracturi și coarne la C6', {gr: ['mg', 'mw', 'pr'], sec: ['c', .19]}],
-  ['Secțiune coronală cu IRM', 'Structuri numite pe imagine', {gr: [...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 've', 'bs', 'bn', 'cbl', 'cbn'], sec: ['y', -18]}],
+  ['Secțiune coronală cu IRM', 'Structuri numite pe imagine', {gr: [...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 'hy', 've', 'bs', 'bn', 'cbl', 'cbn'], sec: ['y', -18]}],
   ['Sistemul nervos periferic', 'Plexuri și nervi, pe schelet', {gr: ['nc', 'pr', 'pb', 'pi', 'pl', 'ps', 'sy', 'ms', 'sk', 'sv', 'so', 'bs', 'cbl', ...CORTEX], op: {sk: .14, sv: .22, so: .22}, dir: V3(.25, .04, .97), pe: ['so', 'sk']}],
 ];
 function vederi() { $('vederi').replaceChildren(...VEDERI.map(([n, d], i) => el('button', {type: 'button', ariaPressed: String(st.vedere === i), onclick: () => vedere(i)}, n, el('small', {textContent: d})))); }
 function vedere(i, faraPanou) {
-  const v = VEDERI[i][2]; st.vedere = i; st.gr = new Set(v.gr); st.op = {}; st.ascunse.clear(); if (v.fara) LISTA.forEach(s => v.fara(s) && st.ascunse.add(s.id)); if (!v.gr.includes('mg')) st.ascunse.add('canalis-centralis'); st.emi = v.emi || 'sd'; st.sel = null; st.iso = null; $('iso-bara').hidden = true; fisa();
+  const v = VEDERI[i][2]; st.vedere = i; st.gr = new Set(v.gr); st.op = {}; st.ascunse.clear(); LISTA.forEach(s => s.asc && st.ascunse.add(s.id)); if (v.fara) LISTA.forEach(s => v.fara(s) && st.ascunse.add(s.id)); if (!v.gr.includes('mg')) st.ascunse.add('canalis-centralis'); st.emi = v.emi || 'sd'; st.sel = null; st.iso = null; $('iso-bara').hidden = true; fisa();
   for (const [k, o] of Object.entries(v.op || {})) (k === 'cx' ? CORTEX : [k]).forEach(g => st.op[g] = o);
   st.sec.ax = ''; if (v.sec) { st.sec.ax = v.sec[0]; st.sec.v[v.sec[0]] = v.sec[1]; st.sec.inv[v.sec[0]] = false; } if (v.iso) izoleaza(new Set(LISTA.filter(v.iso).map(s => s.id)), 'sistemul limbic');
   if (mobil.matches && !faraPanou) panou(null); vederi(); arbore(); sectiune();
-  if (v.sec) privesteSectiunea(); else incadreaza(LISTA.filter(s => (v.iso ? st.iso.has(s.id) : v.pe.includes(s.g)) && s.id !== v.sari), v.dir, 1);
+  if (v.sec) privesteSectiunea(); else incadreaza(LISTA.filter(s => (v.iso ? st.iso.has(s.id) : v.pe.includes(s.g)) && s.id !== v.sari), v.dir, v.z || 1);
 }
 
 /* ---------- surse ---------- */
@@ -389,20 +428,24 @@ function surse() {
 <p>Toate formele vin din baze de date deschise, aduse în același spațiu. Este un instrument de studiu, nu unul de diagnostic.</p>
 <h3>De unde vin structurile</h3><ul>
 <li>Nervi, vase, schelet, meninge: ${a('Z-Anatomy', 'https://github.com/LluisV/Z-Anatomy')} (CC BY-SA 4.0), derivat din ${a('BodyParts3D', 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html')}, The Database Center for Life Science (CC BY-SA 2.1 JP). Conține și modele de la University of Dundee: nervi cranieni (CC BY 4.0), ureche internă (CC BY-NC-SA 4.0).</li>
-<li>Cortex: suprafața fsaverage, FreeSurfer, parcelarea Destrieux 2009.</li>
+<li>Cortex, cerebel, substanță albă, trunchi, ventriculi, nuclei bazali mari și imaginea din secțiuni: un creier uman real, scanat ex vivo la 7 Tesla cu 100 µm, ${a('Edlow și colab. 2019', 'https://doi.org/10.1038/s41597-019-0254-8')}, ${a('OpenNeuro ds002179', 'https://openneuro.org/datasets/ds002179')} (CC0).</li>
+<li>Numele girusurilor și șanțurilor: parcelarea Destrieux 2010, transferată automat de la 40 de persoane din seturile OpenNeuro ds000001, ds000009 și ds000114.</li>
+<li>Regiunile hipotalamusului, zona incerta, nucleul ventral posteromedial, tractul mamilotalamic, oliva: ${a('Allen Human Reference Atlas 3D', 'https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405')}, după ${a('Ding și colab. 2016', 'https://doi.org/10.1002/cne.24080')}.</li>
 <li>Nuclei subcorticali: ${a('MASSP 2.0', 'https://doi.org/10.7554/eLife.59430')}, Bazin și colab. (CC BY 4.0).</li>
-<li>Nuclei talamici, hipocamp, amigdală, ventriculi, trunchi: segmentare FreeSurfer 7.4.1 a șablonului ICBM 2009c, distribuită prin ${a('TemplateFlow', 'https://www.templateflow.org')}.</li>
-<li>Cerebel: ${a('SUIT', 'https://doi.org/10.1016/j.neuroimage.2006.05.056')}, Diedrichsen și colab. (CC BY-NC 3.0).</li>
+<li>Nuclei talamici, hipocamp, amigdală: segmentare FreeSurfer 7.4.1 a șablonului ICBM 2009c, distribuită prin ${a('TemplateFlow', 'https://www.templateflow.org')}.</li>
+<li>Numele lobulilor cerebelului: ${a('SUIT', 'https://doi.org/10.1016/j.neuroimage.2006.05.056')}, Diedrichsen și colab. (CC BY-NC 3.0).</li>
 <li>Căi: ${a('atlasul HCP1065', 'https://doi.org/10.1038/s41467-022-32595-4')}, Yeh 2022 (CC BY-SA 4.0), din datele Human Connectome Project.</li>
 <li>Măduvă: ${a('PAM50', 'https://pubmed.ncbi.nlm.nih.gov/29061527/')}, De Leener și colab. 2018.</li>
-<li>IRM: ICBM 152 2009c, © 1993-2004 Louis Collins, McConnell Brain Imaging Centre, McGill University.</li></ul>
+<li>Șablonul comun în care sunt aduse toate: ICBM 152 2009c, © 1993-2004 Louis Collins, McConnell Brain Imaging Centre, McGill University.</li></ul>
 <h3>Cât de sigur este fiecare lucru</h3><ul>${Object.values(PRECIZIE).map(p => `<li>${p[1]}</li>`).join('')}</ul>
 <h3>Ce lipsește sau este simplificat</h3><ul>
 <li>Plexul cervical și nervul frenic nu există în sursă. Nici ramurile posterioare ale nervilor spinali.</li>
-<li>Hipotalamusul este un singur volum, fără nuclei separați. Nucleul ventral posteromedial al talamusului nu este separat.</li>
+<li>Hipotalamusul este împărțit în patru regiuni, nu în nuclei separați.</li>
 <li>Nucleii nervilor cranieni au poziție orientativă și formă simplificată. Nucleii trigeminali lipsesc.</li>
 <li>Arahnoida, pia mater, cisternele, arterele spinale posterioare și venele profunde ale creierului nu sunt modelate.</li>
-<li>Creierul este o medie a mai multor persoane, iar corpul este al unui singur bărbat adult. Trunchiul, nervii și vasele din craniu au fost deplasate cu aproximativ 1 cm ca să se potrivească cu IRM.</li></ul>
+<li>Scoarța și cerebelul aparțin unei singure persoane, deci forma șanțurilor diferă de la om la om. Limitele dintre arii sunt trasate automat și pot greși cu câțiva milimetri, mai ales la șanțurile mici.</li>
+<li>Partea de jos a bulbului a fost îndoită în piesa scanată și este completată după alt atlas. Subcâmpurile hipocampului și nucleii talamici vin dintr-un creier mediu și nu urmează perfect imaginea.</li>
+<li>Corpul este al unui singur bărbat adult. Trunchiul, nervii și vasele din craniu au fost deplasate cu aproximativ 1 cm ca să se potrivească cu IRM.</li></ul>
 <form method="dialog"><button>Închide</button></form>`; $('surse').showModal();
 }
 $('b-surse').onclick = surse; $('surse').addEventListener('click', e => { if (e.target === $('surse')) $('surse').close(); });

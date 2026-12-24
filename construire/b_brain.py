@@ -26,11 +26,11 @@ def vnorm(v,f):
 def simp(v,f,target):
     if len(f)<=target: return v,f
     a,b=fs.simplify(v.astype(np.float32),f.astype(np.int32),target_count=int(target),agg=4); return a.astype(float),b
-def mesh(mask,A,xf,tri_mm2=1.1,up=2,sig=.6,it=6):
+def mesh(mask,A,xf,tri_mm2=1.1,up=3,sig=1.,it=8):
     q=np.argwhere(mask); lo=np.maximum(q.min(0)-4,0);hi=np.minimum(q.max(0)+5,mask.shape)
     m=mask[tuple(slice(a,b) for a,b in zip(lo,hi))].astype(np.float32)
     g=zoom(m,up,order=1,grid_mode=True,mode='nearest'); g=gaussian_filter(g,sig*up)
-    n=int(m.sum()*up**3); th=np.partition(g.ravel(),-n)[-n]; th=min(max(th,.12 if n>160 else .02),.6)
+    n=int(m.sum()*up**3); th=np.partition(g.ravel(),-n)[-n]; th=min(max(th,.12 if n>160 else .02),.6,.55*float(g.max()))
     v,f,_,_=marching_cubes(g,th); v=(v+.5)/up-.5+lo
     v=taubin(v,f,it); v=ap(A,v)
     vol=float(m.sum()*abs(np.linalg.det(A[:3,:3])))
@@ -86,17 +86,17 @@ elif part=='sub':
     E='caudate caudate subthalamic-nuclei subthalamic-nuclei substantia-nigra substantia-nigra red-nucleus red-nucleus globus-pallidus-interna globus-pallidus-interna globus-pallidus-externa globus-pallidus-externa'.split()
     L={1:'caudate',3:'subthalamic-nuclei',5:'substantia-nigra',7:'red-nucleus',9:'globus-pallidus-interna',11:'globus-pallidus-externa',21:'internal-capsule',23:'ventral-tegmental-area',28:'pedunculopontine-nucleus',30:'claustrum',32:'inferior-colliculus',34:'superior-colliculus',36:'lateral-habenula',38:'putamen',40:'nucleus-accumbens',56:'cholinergic-forebrain-nuclei'}
     for i,k in L.items():
-        for j,s in((i,'l'),(i+1,'r')): add('M',k,s,*(lambda r:(r[0],r[1]))(R:=mesh(V==j,A,mni,.8)),'S',vol=R[2])
+        for j,s in((i,'l'),(i+1,'r')): add('M',k,s,*(lambda r:(r[0],r[1]))(R:=mesh(V==j,A,mni,.45)),'S',vol=R[2])
     for i,k in{25:'fornix',54:'anterior-commissure',55:'posterior-commissure',58:'dorsal-raphe-nuclei',59:'median-raphe-nuclei'}.items():
-        R=mesh(V==i,A,mni,.8);add('M',k,'m',R[0],R[1],'S',vol=R[2])
-    R=mesh(np.isin(V,[26,27]),A,mni,.8);add('M','periaqueductal-grey','m',R[0],R[1],'S',vol=R[2])
+        R=mesh(V==i,A,mni,.45);add('M',k,'m',R[0],R[1],'S',vol=R[2])
+    R=mesh(np.isin(V,[26,27]),A,mni,.45);add('M','periaqueductal-grey','m',R[0],R[1],'S',vol=R[2])
     V,A=vol('tpl-MNI152NLin2009cAsym_seg-thalamicNuclei_res-1_dseg.nii.gz')
     tb={l.split('\t')[1]:int(l.split('\t')[0]) for l in open(TF+'tpl-MNI152NLin2009cAsym_seg-thalamicNuclei_dseg.tsv').read().splitlines()[1:]}
     for (s_,k) in NM:
         if s_=='T':
             for p,s in(('Left-','l'),('Right-','r')):
                 m=V==tb[p+k]; print(k,s,int(m.sum())) if m.sum()<40 else None
-                R=mesh(m,A,mni,.7);add('T',k,s,R[0],R[1],'S',vol=R[2])
+                R=mesh(m,A,mni,.4);add('T',k,s,R[0],R[1],'S',vol=R[2])
     V,A=vol('tpl-MNI152NLin2009cAsym_seg-hippocampusAmygdala_res-1_dseg.nii.gz')
     X=ap(A,np.stack(np.meshgrid(*[np.arange(n) for n in V.shape],indexing='ij'),-1).reshape(-1,3))[:,0].reshape(V.shape)
     for (s_,k) in NM:
@@ -104,13 +104,13 @@ elif part=='sub':
             for s,sg in(('l',-1),('r',1)):
                 m=np.isin(V,[int(x) for x in k.split(',')])&(X*sg>0)
                 if m.sum()<5: print('mic',k,s,m.sum());continue
-                R=mesh(m,A,mni,.7);add('H',k,s,R[0],R[1],'S',vol=R[2])
+                R=mesh(m,A,mni,.4);add('H',k,s,R[0],R[1],'S',vol=R[2])
     V,A=vol('tpl-MNI152NLin2009cAsym_seg-aseg_res-1_dseg.nii.gz')
     for (s_,k) in NM:
         if s_=='A':
             p=k.split('/')
             for q,s in zip(p,'lr' if len(p)>1 else 'm'):
-                R=mesh(np.isin(V,[int(x) for x in q.split(',')]),A,mni,1.);add('A',k,s,R[0],R[1],'S',vol=R[2])
+                R=mesh(np.isin(V,[int(x) for x in q.split(',')]),A,mni,.6);add('A',k,s,R[0],R[1],'S',vol=R[2])
     V,A=vol('tpl-MNI152NLin2009cAsym_seg-brainstem_res-1_dseg.nii.gz')
     for k in('173','174','175'):
         m=V==int(k); R=mesh(m,A,mni,.9,it=8,sig=.8);add('B',k,'m',R[0],R[1],'S',vol=R[2])

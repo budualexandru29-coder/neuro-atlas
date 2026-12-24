@@ -3,10 +3,16 @@ from common import *
 import json,gzip,unicodedata,colorsys,hashlib
 OUT='/home/user/w/site/';os.makedirs(OUT+'data',exist_ok=True)
 R=[]
-for p in('cortex','sub','cbl','tracts','cord','z'): R+=pickle.load(open(W+f'out/b_{p}.pkl','rb'))
-FILE={**{g:'cortex' for g in('cxf','cxp','cxt','cxo','cxi','cxl')},**{g:'nuclei' for g in('bg','am','hp','th','di','bn')},**{g:'cai' for g in('wa','wp','wc','wk')},'bs':'trunchi','cn':'trunchi','cbl':'cerebel','cbn':'cerebel','ve':'ventriculi','me':'meninge','nc':'nervi-cranieni','ms':'maduva','mg':'maduva','mw':'maduva','pr':'nervi-spinali','pb':'nervi-spinali','pi':'nervi-spinali','pl':'nervi-spinali','ps':'nervi-spinali','sy':'nervi-spinali','ar':'vase','vn':'vase','ey':'simt','er':'simt','sk':'schelet','sv':'schelet','so':'schelet','tg':'corp'}
-BASE={'cxf':(12,.52,.70),'cxp':(208,.38,.68),'cxt':(96,.28,.63),'cxo':(276,.30,.70),'cxi':(44,.62,.62),'cxl':(330,.38,.68),'bg':(262,.42,.64),'am':(350,.52,.62),'hp':(150,.34,.58),'th':(190,.5,.58),'di':(28,.62,.6),'bn':(300,.38,.56),'wa':(48,.55,.66),'wp':(200,.6,.62),'wc':(338,.5,.68),'wk':(110,.42,.6),'bs':(26,.36,.70),'cn':(4,.72,.6),'cbl':(18,.42,.62),'cbn':(320,.5,.55),'ve':(196,.62,.62),'me':(36,.22,.78),'nc':(50,.86,.62),'ms':(34,.38,.74),'mg':(338,.34,.58),'mw':(200,.55,.6),'pr':(46,.8,.64),'pb':(50,.85,.6),'pi':(54,.7,.62),'pl':(44,.85,.6),'ps':(40,.85,.58),'sy':(24,.8,.62),'ar':(2,.72,.54),'vn':(218,.55,.55),'ey':(200,.25,.78),'er':(30,.35,.7),'sk':(42,.26,.80),'sv':(42,.26,.78),'so':(42,.24,.78),'tg':(22,.38,.72)}
-SPREAD={'th':170,'mw':150,'cn':60,'bg':70,'am':60,'hp':110,'di':60,'bn':90,'wp':130,'wa':60,'wc':50,'wk':90,'cbl':46,'nc':24,'ms':0,'ar':14,'vn':24,'pb':22,'ps':20,'pl':14,'cbn':50,'ey':80,'er':40,'bs':24}
+vaz=set() # sursele noi (creierul ex vivo) au prioritate fata de cele vechi pentru aceeasi structura
+for p in('cortex','bs','ex','cbl2','allen','hip','sub','cbl','tracts','cord','z'):
+    if not os.path.exists(W+f'out/b_{p}.pkl'): continue
+    q=[r for r in pickle.load(open(W+f'out/b_{p}.pkl','rb')) if (r['la'],r['side']) not in vaz]
+    if p in('cortex','bs','ex','cbl2','hip'): vaz|={(r['la'],r['side']) for r in q}
+    R+=q
+ORD=['cxf','cxp','cxt','cxo','cxi','cxl'];R.sort(key=lambda r:0) # ordinea din fisiere se pastreaza
+FILE={**{g:'cortex' for g in('cxf','cxp','cxt','cxo','cxi','cxl')},**{g:'nuclei' for g in('bg','am','hp','th','di','hy','bn')},**{g:'cai' for g in('wa','wp','wc','wk')},'bs':'trunchi','cn':'trunchi','cbl':'cerebel','cbn':'cerebel','ve':'ventriculi','wm':'alba','me':'meninge','nc':'nervi-cranieni','ms':'maduva','mg':'maduva','mw':'maduva','pr':'nervi-spinali','pb':'nervi-spinali','pi':'nervi-spinali','pl':'nervi-spinali','ps':'nervi-spinali','sy':'nervi-spinali','ar':'vase','vn':'vase','ey':'simt','er':'simt','sk':'schelet','sv':'schelet','so':'schelet','tg':'corp'}
+BASE={'cxf':(12,.52,.70),'cxp':(208,.38,.68),'cxt':(96,.28,.63),'cxo':(276,.30,.70),'cxi':(44,.62,.62),'cxl':(330,.38,.68),'bg':(262,.42,.64),'am':(350,.52,.62),'hp':(150,.34,.58),'th':(190,.5,.58),'di':(28,.62,.6),'hy':(18,.66,.6),'bn':(300,.38,.56),'wa':(48,.55,.66),'wp':(200,.6,.62),'wc':(338,.5,.68),'wk':(110,.42,.6),'wm':(40,.42,.80),'bs':(26,.36,.70),'cn':(4,.72,.6),'cbl':(18,.42,.62),'cbn':(320,.5,.55),'ve':(196,.62,.62),'me':(36,.22,.78),'nc':(50,.86,.62),'ms':(34,.38,.74),'mg':(338,.34,.58),'mw':(200,.55,.6),'pr':(46,.8,.64),'pb':(50,.85,.6),'pi':(54,.7,.62),'pl':(44,.85,.6),'ps':(40,.85,.58),'sy':(24,.8,.62),'ar':(2,.72,.54),'vn':(218,.55,.55),'ey':(200,.25,.78),'er':(30,.35,.7),'sk':(42,.26,.80),'sv':(42,.26,.78),'so':(42,.24,.78),'tg':(22,.38,.72)}
+SPREAD={'th':170,'mw':150,'cn':60,'bg':70,'am':60,'hp':110,'di':60,'hy':130,'bn':90,'wp':130,'wa':60,'wc':50,'wk':90,'cbl':46,'nc':24,'ms':0,'ar':14,'vn':24,'pb':22,'ps':20,'pl':14,'cbn':50,'ey':80,'er':40,'bs':24}
 RAMP={k:i for i,k in enumerate(['C','T','L','S'])}
 def slug(s):
     s=unicodedata.normalize('NFD',s);s=''.join(c for c in s if unicodedata.category(c)!='Mn').lower()
@@ -45,6 +51,7 @@ for r in R:
     ids[i]=r['key'];off=len(B)
     e=dict(id=i,ro=r['ro'],la=r['la'],s=sd,g=r['g'],src=r['src'],fid=r['fid'],c=col(r,keyidx[r['g']][r['key']],0),f=fn,o=off)
     if r.get('vol'): e['vol']=round(r['vol'])
+    if i in('hypothalamus','corpus-mammillare-s','corpus-mammillare-d'): e['asc']=1
     if 'lines' in r:
         P=np.concatenate(r['lines']);n=np.array([len(p) for p in r['lines']]);q,lo,ex=quant(P)
         d=np.diff(q,axis=0,prepend=0);d=((d+32768)%65536)-32768
@@ -57,8 +64,10 @@ for r in R:
         B+=b''.join(split(zz_(d[:,c])&np.uint64(65535),2) for c in range(3))
         if n is not None:
             nn=np.clip(np.round(n[o]*127),-127,127).astype(np.int64);B+=b''.join((np.diff(nn[:,c],prepend=0)&255).astype(np.uint8).tobytes() for c in range(3));e['nn']=1
-        w=2 if len(v)<65536 else 4;assert w==2,(i,len(v))
-        B+=split(np.diff(f[:,0],prepend=0),2)+split(f[:,1]-f[:,0],2)+split(f[:,2]-f[:,0],2)
+        if r.get('ao') is not None: qa=np.round(np.clip(r['ao'][u][o],0,1)*255).astype(np.int64);B+=(np.diff(qa,prepend=0)&255).astype(np.uint8).tobytes();e['ao']=1
+        w=2 if len(v)<65536 else 4
+        if w==4: e['w']=4
+        B+=split(np.diff(f[:,0],prepend=0),w)+split(f[:,1]-f[:,0],w)+split(f[:,2]-f[:,0],w)
         e['nv']=len(v);e['nt']=len(f);cen=v.mean(0);tot+=len(f)
     e['b']=[round(float(x),2) for x in np.r_[lo,ex]];e['p']=[round(float(x)) for x in ap(Ti,cen[None])[0]];S.append(e)
 # pagini din curs

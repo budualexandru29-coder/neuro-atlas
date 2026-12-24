@@ -6,13 +6,16 @@ Fiecare set de date își păstrează licența. Sursa fiecărei structuri este �
 |---|---|---|---|
 | `N`, `V`, `K`, `G`, `R` | nervi, vase, meninge, schelet, organe de simț, suprafața corpului | [Z-Anatomy](https://github.com/LluisV/Z-Anatomy), derivat din BodyParts3D, © The Database Center for Life Science | CC BY-SA 4.0 (BodyParts3D: CC BY-SA 2.1 JP) |
 | | unele modele incluse în Z-Anatomy, University of Dundee | nervi cranieni; ureche internă | CC BY 4.0; CC BY-NC-SA 4.0 |
-| `D` | cortex | fsaverage, FreeSurfer; parcelarea Destrieux și colab. 2010 | FreeSurfer Software License |
+| `E` | forma cortexului, cerebelului, substanței albe, trunchiului, ventriculilor și nucleilor bazali mari | [OpenNeuro ds002179](https://doi.org/10.18112/openneuro.ds002179.v1.1.0), [Edlow și colab. 2019](https://doi.org/10.1038/s41597-019-0254-8), 7 Tesla MRI of the ex vivo human brain at 100 micron resolution | CC0 |
+| `E` | numele girusurilor și șanțurilor | parcelarea Destrieux și colab. 2010, prin prelucrările FreeSurfer publice ale seturilor OpenNeuro ds000001, ds000009 și ds000114 | CC0 (seturile OpenNeuro); FreeSurfer Software License (atlasul) |
+| `L` | regiunile hipotalamusului, zona incerta, VPM, aria pretectală, nucleul striei terminale, tractul mamilotalamic, oliva | © 2019 Allen Institute for Brain Science. Ding S-L, Royall JJ, Sunkin SM, Facer BAC, Lesnar P, Bernard A, Ng L, Lein ES (2020), [Allen Human Reference Atlas – 3D, 2020](https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405), RRID:SCR_017764, v1.0.0; după [Ding și colab. 2016](https://doi.org/10.1002/cne.24080) | CC BY 4.0 pe pagina setului; se citează după regulile Allen Institute |
 | `M` | nuclei subcorticali | MASSP 2.0, [Bazin și colab. 2020](https://doi.org/10.7554/eLife.59430) | CC BY 4.0 |
-| `A`, `B`, `T`, `H` | ventriculi, trunchi, nuclei talamici, hipocamp și amigdală | segmentare FreeSurfer a șablonului ICBM 2009c, prin [TemplateFlow](https://www.templateflow.org) | vezi TemplateFlow, FreeSurfer și nota MNI |
-| `C` | cerebel | [SUIT](https://doi.org/10.1016/j.neuroimage.2006.05.056), Diedrichsen și colab. | CC BY-NC 3.0 |
+| `A`, `B`, `T`, `H` | nuclei talamici, hipocamp și amigdală, limitele trunchiului, chiasma | segmentare FreeSurfer a șablonului ICBM 2009c, prin [TemplateFlow](https://www.templateflow.org) | vezi TemplateFlow, FreeSurfer și nota MNI |
+| `C` | numele lobulilor cerebelului, nucleii interpus și fastigial | [SUIT](https://doi.org/10.1016/j.neuroimage.2006.05.056), Diedrichsen și colab. | CC BY-NC 3.0 |
 | `F` | căile substanței albe | HCP1065, [Yeh 2022](https://doi.org/10.1038/s41467-022-32595-4), din datele Human Connectome Project | CC BY-SA 4.0 |
 | `P` | măduva spinării | [PAM50](https://github.com/spinalcordtoolbox/PAM50), De Leener și colab. 2018 | repository-ul sursă nu are fișier de licență; se citează articolul |
-| `irm.bin` | imaginea IRM | ICBM 152 Nonlinear 2009c | nota MNI de mai jos |
+| `irm-*.webp` | imaginea din secțiuni | OpenNeuro ds002179, adusă în spațiul MNI | CC0 |
+| | șablonul comun și segmentările făcute pe el | ICBM 152 Nonlinear 2009c | nota MNI de mai jos |
 
 Cerebelul și urechea internă au licențe care nu permit folosirea comercială, deci atlasul întreg este pentru uz necomercial. Datele derivate din surse CC BY-SA se distribuie mai departe sub aceeași licență.
 
