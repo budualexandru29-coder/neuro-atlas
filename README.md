@@ -115,7 +115,7 @@ Fiecare pagină are un rezumat, afirmații cu sursa citată lângă fiecare, ce 
 | `date/surse.json` | sursele, cu adresă; cele marcate `curs` sunt materialele de la facultate și nu sunt republicate |
 | `date/farmacologie.json` | 105 afinități măsurate pe receptori umani, din Guide to Pharmacology 2026.4 (CC BY-SA) |
 | `date/allen/` | 8 neuroni umani din Allen Cell Types: înregistrări patch-clamp și morfologii (uz necomercial, cu citare) |
-| `date/lame/` | 100 de lame de histologie și patologie: din articole CC BY de pe PubMed Central și de pe Wikimedia Commons (domeniu public, CC0, CC BY, CC BY-SA). Limitele rămase sunt în `date/lame/lipsuri.md` |
+| `date/lame/` | 71 de lame de histologie și patologie: din articole CC BY de pe PubMed Central și de pe Wikimedia Commons (domeniu public, CC0, CC BY, CC BY-SA); unele apar pe mai multe pagini, în total 100 de apariții. Limitele rămase sunt în `date/lame/lipsuri.md` |
 | `date/modeldb/` | fișe ale modelelor ModelDB citite ca referință; codul original nu este republicat |
 | `sim/` | simulările, scrise din ecuații: Hodgkin-Huxley, Nernst și Goldman, cinetică sinaptică, Hill cu antagonism competitiv, nucleii bazali, ionizarea anestezicelor |
 | `verificare/` | cele patru verificări cerute și raportul lor |
