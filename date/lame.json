@@ -1,8 +1,23 @@
 {
- "nota": "Imaginile nu vin de pe Wikimedia Commons: serverul de imagini a refuzat descarcarea. Toate au fost privite; titlul si coloratia vin din legenda articolului. La afisare: autor, articol, licenta si, unde e cazul, mentiunea ca imaginea a fost decupata.",
- "sursa": "Articole CC BY din PubMed Central Open Access (setul public AWS pmc-oa-opendata)",
+ "nota": "Toate imaginile au fost privite. Titlul si coloratia vin din legenda articolului sau din pagina Commons; unde Commons nu precizeaza, scrie \"dupa aspect\". La afisare: autor, sursa, licenta cu link si, unde e cazul, mentiunea ca imaginea a fost modificata. Imaginile CC BY-SA modificate se redistribuie sub aceeasi licenta.",
+ "sursa": "Articole CC BY din PubMed Central Open Access (setul public AWS pmc-oa-opendata) si Wikimedia Commons",
  "pagini": {
   "histologie/piramidal": [
+   {
+    "fisier": "histologie/neuron-piramidal-golgi_Commons1.jpg",
+    "titlu": "Neuron piramidal din hipocampul uman, cu spini dendritici vizibili",
+    "autor": "MethoxyRoxy",
+    "licenta": "CC BY-SA 2.5",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg",
+    "coloratie": "impregnare Golgi",
+    "observatii": "Pacient cu epilepsie.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     975
+    ]
+   },
    {
     "fisier": "histologie/neuron-piramidal-golgi_PMC9159751_figsupp2.jpg",
     "titlu": "Neuroni piramidali din cortexul temporal uman, impregnare Golgi",
@@ -11,7 +26,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "eLife. 2022 Apr 20;11:e76101. doi: 10.7554/eLife.76101",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9159751/",
-    "coloratie": "impregnare Golgi"
+    "coloratie": "impregnare Golgi",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     780,
+     1101
+    ]
    },
    {
     "fisier": "histologie/neuron-piramidal-golgi_PMC10952528_g005_decupat.png",
@@ -22,11 +42,31 @@
     "citare": "J Comp Neurol. 2024 Jan 21;532(1):e25567. doi: 10.1002/cne.25567",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952528/",
     "coloratie": "H&E (a); imunohistochimie NeuN (b) si SMI 311 (c)",
-    "observatii": "Decupata: pastrate a-c; d-f excluse, pentru ca proveneau dintr-un alt articol, cu permisiune separata."
+    "observatii": "Decupata: pastrate a-c; d-f excluse, pentru ca proveneau dintr-un alt articol, cu permisiune separata.",
+    "modificari": "decupata",
+    "dimensiuni": [
+     720,
+     366
+    ]
    }
   ],
   "histologie/neuron": [
    {
+    "fisier": "histologie/neuron-piramidal-golgi_Commons1.jpg",
+    "titlu": "Neuron piramidal din hipocampul uman, cu spini dendritici vizibili",
+    "autor": "MethoxyRoxy",
+    "licenta": "CC BY-SA 2.5",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg",
+    "coloratie": "impregnare Golgi",
+    "observatii": "Pacient cu epilepsie.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     975
+    ]
+   },
+   {
     "fisier": "histologie/neuron-piramidal-golgi_PMC9159751_figsupp2.jpg",
     "titlu": "Neuroni piramidali din cortexul temporal uman, impregnare Golgi",
     "autor": "Petra Wahle et al.",
@@ -34,7 +74,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "eLife. 2022 Apr 20;11:e76101. doi: 10.7554/eLife.76101",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9159751/",
-    "coloratie": "impregnare Golgi"
+    "coloratie": "impregnare Golgi",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     780,
+     1101
+    ]
    },
    {
     "fisier": "histologie/neuron-piramidal-golgi_PMC10952528_g005_decupat.png",
@@ -45,10 +90,30 @@
     "citare": "J Comp Neurol. 2024 Jan 21;532(1):e25567. doi: 10.1002/cne.25567",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952528/",
     "coloratie": "H&E (a); imunohistochimie NeuN (b) si SMI 311 (c)",
-    "observatii": "Decupata: pastrate a-c; d-f excluse, pentru ca proveneau dintr-un alt articol, cu permisiune separata."
+    "observatii": "Decupata: pastrate a-c; d-f excluse, pentru ca proveneau dintr-un alt articol, cu permisiune separata.",
+    "modificari": "decupata",
+    "dimensiuni": [
+     720,
+     366
+    ]
    }
   ],
   "histologie/glia": [
+   {
+    "fisier": "histologie/oligodendrocit_Commons1.jpg",
+    "titlu": "Oligodendrocite umane cu aspect de \"ou prajit\"",
+    "autor": "Jensflorian",
+    "licenta": "CC BY-SA 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Oligodendrocyte_HE_stain_high_mag.jpg",
+    "coloratie": "H&E",
+    "observatii": "Halourile clare sunt artefact de fixare in parafina.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     949
+    ]
+   },
    {
     "fisier": "histologie/astrocit_PMC4973113_Fig4.jpg",
     "titlu": "Glia in creierul uman: GFAP (astrocite), TPPP (oligodendrocite, sageti in D), Iba1 (microglie)",
@@ -58,7 +123,12 @@
     "citare": "Mol Neurodegener. 2016 Aug 3;11:59. doi: 10.1186/s13024-016-0124-1",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4973113/",
     "coloratie": "imunohistochimie",
-    "observatii": "Oligodendrocitul: panoul D, TPPP. Astrocitul: panourile E si F, GFAP. Restul panourilor arata proteina BIN1."
+    "observatii": "Oligodendrocitul: panoul D, TPPP. Astrocitul: panourile E si F, GFAP. Restul panourilor arata proteina BIN1.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     709,
+     847
+    ]
    },
    {
     "fisier": "histologie/microglie_PMC3906907_2.jpg",
@@ -68,10 +138,74 @@
     "licenta_url": "http://creativecommons.org/licenses/by/2.0",
     "citare": "J Neuroinflammation. 2014 Jan 21;11:12. doi: 10.1186/1742-2094-11-12",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3906907/",
-    "coloratie": "imunohistochimie IBA1, contracolorare violet de cresil"
+    "coloratie": "imunohistochimie IBA1, contracolorare violet de cresil",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     600,
+     643
+    ]
+   },
+   {
+    "fisier": "histologie/astrocit_Commons1.png",
+    "titlu": "Astrocit uman in cultura, GFAP",
+    "autor": "Bruno Pascal",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Human_astrocyte.png",
+    "coloratie": "imunofluorescenta GFAP",
+    "observatii": "Cultura celulara (\"23 week human culture\"), nu sectiune de tesut.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     929
+    ]
+   },
+   {
+    "fisier": "histologie/microglie_Commons1.jpg",
+    "titlu": "Microglie ramificata",
+    "autor": "Grzegorz Wicher",
+    "licenta": "Public domain",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Mikroglej_1.jpg",
+    "coloratie": "histochimie cu lectine",
+    "observatii": "Specia nu este precizata; imagine mica. Autorul este dedus de Commons din pagina fisierului.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     480,
+     357
+    ]
+   },
+   {
+    "fisier": "histologie/microglie_Commons2.jpg",
+    "titlu": "Microglie (verde) si prelungiri neuronale (rosu) in cultura",
+    "autor": "GerryShaw",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Microglia_and_neurons.jpg",
+    "coloratie": "imunofluorescenta coronina 1a si alfa-internexina",
+    "observatii": "Cultura mixta de creier de sobolan.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     960
+    ]
    }
   ],
   "histologie/medulara": [
+   {
+    "fisier": "histologie/medulara_Commons1.jpg",
+    "titlu": "Maduva spinarii, sectiune transversala: substanta cenusie in forma de H si substanta alba",
+    "autor": "OpenStax",
+    "licenta": "CC BY 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:1313_Spinal_Cord_Cross_Section.jpg",
+    "coloratie": "coloratie de mielina (tipul exact nu este precizat pe Commons)",
+    "observatii": "Decupata: pastrata numai micrografia, fara desenul de deasupra. Conform AnatomyTOOL (anatomytool.org/node/59255, CC BY), lama provine de la University of Michigan Medical School; la afisare se scrie: \"OpenStax; Micrograph provided by the Regents of University of Michigan Medical School (c) 2012\".",
+    "modificari": "decupata si redimensionata",
+    "dimensiuni": [
+     890,
+     640
+    ]
+   },
    {
     "fisier": "histologie/medulara_PMC5852003_Fig3.jpg",
     "titlu": "Maduva spinarii umana, sectiune transversala cu laminele Rexed marcate (a)",
@@ -81,7 +215,12 @@
     "citare": "Nat Commun. 2018 Mar 14;9:1066. doi: 10.1038/s41467-018-03359-w",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5852003/",
     "coloratie": "imunofluorescenta neurofilament, tesut clarificat",
-    "observatii": "Fluorescenta 3D, nu lama clasica H&E sau Nissl. Panoul b este cerebel."
+    "observatii": "Fluorescenta 3D, nu lama clasica H&E sau Nissl. Panoul b este cerebel.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     775,
+     1187
+    ]
    },
    {
     "fisier": "histologie/medulara_PMC8202449_i01.jpg",
@@ -92,10 +231,59 @@
     "citare": "Cureus. 2021 May 13;13(5):e14999. doi: 10.7759/cureus.14999",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8202449/",
     "coloratie": "H&E; luxol fast blue",
-    "observatii": "Tesut patologic (SLA), cu atrofie si demielinizare; nu se prezinta ca maduva normala."
+    "observatii": "Tesut patologic (SLA), cu atrofie si demielinizare; nu se prezinta ca maduva normala.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     750,
+     422
+    ]
+   },
+   {
+    "fisier": "histologie/medulara_Commons2.jpg",
+    "titlu": "Neuroni multipolari din maduva spinarii",
+    "autor": "Falty14",
+    "licenta": "CC BY-SA 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Multipol%C3%A1rne_neur%C3%B3ny,_Multipolar_neurons_-_medulla_spinalis.jpg",
+    "coloratie": "H&E",
+    "observatii": "Specia nu este precizata.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     1120
+    ]
    }
   ],
   "histologie/cerebel": [
+   {
+    "fisier": "histologie/cerebel_Commons1.jpg",
+    "titlu": "Cortexul cerebelos: strat granular, celule Purkinje, strat molecular",
+    "autor": "Sbrandner",
+    "licenta": "Public domain",
+    "sursa": "https://commons.wikimedia.org/wiki/File:CEREBELLUM_HE.jpg",
+    "coloratie": "H&E",
+    "observatii": "Etichete in germana: Koernerschicht = strat granular, Molekularschicht = strat molecular.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     960
+    ]
+   },
+   {
+    "fisier": "histologie/cerebel_Commons2.jpg",
+    "titlu": "Celule Purkinje cu arborizatie dendritica",
+    "autor": "Lazar.zenit",
+    "licenta": "CC BY-SA 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Cerebellum_silver_stain.jpg",
+    "coloratie": "impregnare argentica",
+    "observatii": "Specia nu este precizata. Imagine compusa din 31 de planuri focale.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
+   },
    {
     "fisier": "histologie/cerebel_PMC12721976_2.jpg",
     "titlu": "Cortexul cerebelos: lama H&E (A) si schema straturilor (B)",
@@ -105,7 +293,12 @@
     "citare": "Arq Neuropsiquiatr. 2025 Dec 22;83(12):s00451814379. doi: 10.1055/s-0045-1814379",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721976/",
     "coloratie": "H&E",
-    "observatii": "Panoul B este desen, nu microscopie."
+    "observatii": "Panoul B este desen, nu microscopie.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     800,
+     832
+    ]
    }
   ],
   "histologie/ganglion-spinal": [
@@ -117,7 +310,27 @@
     "licenta_url": "http://creativecommons.org/licenses/by/4.0/",
     "citare": "Front Cell Neurosci. 2019 Jun 19;13:271. doi: 10.3389/fncel.2019.00271",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6598622/",
-    "coloratie": "H&E; C imunohistochimie"
+    "coloratie": "H&E; C imunohistochimie",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     800,
+     451
+    ]
+   },
+   {
+    "fisier": "histologie/ganglion-spinal_Commons1.jpg",
+    "titlu": "Ganglion spinal: corpii neuronilor senzitivi si celule satelite",
+    "autor": "OpenStax",
+    "licenta": "CC BY 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:1318b_DRG.jpg",
+    "coloratie": "H&E (dupa aspect; Commons nu precizeaza)",
+    "observatii": "Etichete in engleza. Micrografiile OpenStax vecine sunt creditate University of Michigan Medical School; pentru aceasta figura creditul nu a fost verificat, asa ca se citeaza OpenStax.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     678
+    ]
    }
   ],
   "histologie/ganglion-veg": [
@@ -129,7 +342,41 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Brain Behav. 2016 Dec 29;7(2):e00619. doi: 10.1002/brb3.619",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5318372/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     709,
+     1902
+    ]
+   },
+   {
+    "fisier": "histologie/ganglion-vegetativ_Commons1.jpg",
+    "titlu": "Ganglion parasimpatic uman, periprostatic",
+    "autor": "Ed Uthman from Houston, TX, USA",
+    "licenta": "CC BY 2.0",
+    "licenta_url": "https://creativecommons.org/licenses/by/2.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Parasympathetic_ganglion_(2830211471).jpg",
+    "coloratie": "H&E (dupa aspect; Commons nu precizeaza)",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     960,
+     844
+    ]
+   },
+   {
+    "fisier": "histologie/ganglion-vegetativ_Commons2.jpg",
+    "titlu": "Ganglion uman din piesa de prostatectomie",
+    "autor": "Nephron",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Ganglion_high_mag.jpg",
+    "coloratie": "H&E",
+    "observatii": "Descrierea spune doar \"ganglion\"; localizarea indica un ganglion vegetativ.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     1920
+    ]
    }
   ],
   "histologie/nerv": [
@@ -142,7 +389,27 @@
     "citare": "Clin Neuropathol. 2011 Dec 27;31(1):7–23. doi: 10.5414/NP300468",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3663462/",
     "coloratie": "sectiuni semifine, albastru de toluidina; microscopie electronica",
-    "observatii": "Doar panourile descrise ca normale in legenda se folosesc la histologie."
+    "observatii": "Doar panourile descrise ca normale in legenda se folosesc la histologie.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     606,
+     729
+    ]
+   },
+   {
+    "fisier": "histologie/nerv-periferic_Commons1.jpg",
+    "titlu": "Fibre nervoase cu noduri Ranvier",
+    "autor": "Marek M",
+    "licenta": "CC BY-SA 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Przew%C4%99%C5%BCenie_Ranviera.jpg",
+    "coloratie": "impregnare (dupa aspect; Commons nu precizeaza)",
+    "observatii": "Specia nu este precizata.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     960
+    ]
    }
   ],
   "fiziopatologie/snp": [
@@ -155,7 +422,27 @@
     "citare": "Clin Neuropathol. 2011 Dec 27;31(1):7–23. doi: 10.5414/NP300468",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3663462/",
     "coloratie": "sectiuni semifine, albastru de toluidina; microscopie electronica",
-    "observatii": "Doar panourile descrise ca normale in legenda se folosesc la histologie."
+    "observatii": "Doar panourile descrise ca normale in legenda se folosesc la histologie.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     606,
+     729
+    ]
+   },
+   {
+    "fisier": "histologie/nerv-periferic_Commons1.jpg",
+    "titlu": "Fibre nervoase cu noduri Ranvier",
+    "autor": "Marek M",
+    "licenta": "CC BY-SA 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Przew%C4%99%C5%BCenie_Ranviera.jpg",
+    "coloratie": "impregnare (dupa aspect; Commons nu precizeaza)",
+    "observatii": "Specia nu este precizata.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     960
+    ]
    }
   ],
   "histologie/sinapsa-em": [
@@ -168,7 +455,27 @@
     "citare": "Front Neuroanat. 2026 Nov 4;20:1940715. doi: 10.3389/fnana.2026.1940715",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13777968/",
     "coloratie": "microscopie electronica de transmisie",
-    "observatii": "Pentru sinapse normale se foloseste panoul B; panoul A provine din tesut cu corpi amilacei."
+    "observatii": "Pentru sinapse normale se foloseste panoul B; panoul A provine din tesut cu corpi amilacei.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     1417,
+     1541
+    ]
+   },
+   {
+    "fisier": "histologie/sinapsa-la-microscop-electronic_Commons1.png",
+    "titlu": "Sinapsa chimica: vezicule presinaptice si densitate postsinaptica",
+    "autor": "Savant-fou",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Synapse_neuro-neuronale.png",
+    "coloratie": "microscopie electronica de transmisie",
+    "observatii": "Specia nu este precizata.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     500,
+     401
+    ]
    }
   ],
   "histologie/cortex": [
@@ -180,7 +487,26 @@
     "licenta_url": "http://creativecommons.org/licenses/by/4.0/",
     "citare": "Front Neuroanat. 2020 Dec 7;14:576015. doi: 10.3389/fnana.2020.576015",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7750391/",
-    "coloratie": "Nissl"
+    "coloratie": "Nissl",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     784,
+     999
+    ]
+   },
+   {
+    "fisier": "histologie/neocortex_Commons1.jpg",
+    "titlu": "Cortexul vizual cu stria Gennari",
+    "autor": "Nephron",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Visual_cortex_-_intermed_mag.jpg",
+    "coloratie": "luxol fast blue",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     1920
+    ]
    }
   ],
   "histologie/hipocamp": [
@@ -192,7 +518,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Front Neuroanat. 2023 Feb 9;17:1114757. doi: 10.3389/fnana.2023.1114757",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9947247/",
-    "coloratie": "Nissl"
+    "coloratie": "Nissl",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     708,
+     372
+    ]
    }
   ],
   "histologie/retina": [
@@ -205,7 +536,26 @@
     "citare": "Front Immunol. 2017 Apr 28;8:505. doi: 10.3389/fimmu.2017.00505",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5408022/",
     "coloratie": "H&E",
-    "observatii": "Jumatatea de sus este schema."
+    "observatii": "Jumatatea de sus este schema.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     596,
+     601
+    ]
+   },
+   {
+    "fisier": "histologie/retina_Commons1.jpg",
+    "titlu": "Straturile retinei",
+    "autor": "Wei Li, National Eye Institute, NIH",
+    "licenta": "Public domain",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Layers_of_nerve_cells_in_the_retina.jpg",
+    "coloratie": "imunofluorescenta",
+    "observatii": "Culori de fluorescenta, nu coloratie clasica; vezi legenda.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     887
+    ]
    }
   ],
   "histologie/corti": [
@@ -218,7 +568,12 @@
     "citare": "Front Neurol. 2022 Jun 24;13:890256. doi: 10.3389/fneur.2022.890256",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9263128/",
     "coloratie": "H&E, parafina",
-    "observatii": "Soarece, nu om. Panourile A, C, E, G: fenotip normal; B, D, F, H: mutant."
+    "observatii": "Soarece, nu om. Panourile A, C, E, G: fenotip normal; B, D, F, H: mutant.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     708,
+     320
+    ]
    }
   ],
   "histologie/placa": [
@@ -230,7 +585,26 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Cell Rep Methods. 2025 Jun 16;5(6):101082. doi: 10.1016/j.crmeth.2025.101082",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12272245/",
-    "coloratie": "microscopie confocala de expansiune: alfa-bungarotoxina, SV2, NaV"
+    "coloratie": "microscopie confocala de expansiune: alfa-bungarotoxina, SV2, NaV",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     738,
+     461
+    ]
+   },
+   {
+    "fisier": "histologie/placa-motorie_Commons1.jpg",
+    "titlu": "Jonctiunea neuromusculara: terminal axonal (T), fibra musculara (M), pliuri jonctionale (sageata)",
+    "autor": "National Institute of Mental Health (Synapse Web)",
+    "licenta": "Public domain",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Electron_micrograph_of_neuromuscular_junction_(cross-section).jpg",
+    "coloratie": "microscopie electronica de transmisie",
+    "observatii": "Imagine mica. Scara 0,3 micrometri.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     330,
+     220
+    ]
    }
   ],
   "fiziopatologie/miastenia": [
@@ -242,7 +616,26 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Cell Rep Methods. 2025 Jun 16;5(6):101082. doi: 10.1016/j.crmeth.2025.101082",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12272245/",
-    "coloratie": "microscopie confocala de expansiune: alfa-bungarotoxina, SV2, NaV"
+    "coloratie": "microscopie confocala de expansiune: alfa-bungarotoxina, SV2, NaV",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     738,
+     461
+    ]
+   },
+   {
+    "fisier": "histologie/placa-motorie_Commons1.jpg",
+    "titlu": "Jonctiunea neuromusculara: terminal axonal (T), fibra musculara (M), pliuri jonctionale (sageata)",
+    "autor": "National Institute of Mental Health (Synapse Web)",
+    "licenta": "Public domain",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Electron_micrograph_of_neuromuscular_junction_(cross-section).jpg",
+    "coloratie": "microscopie electronica de transmisie",
+    "observatii": "Imagine mica. Scara 0,3 micrometri.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     330,
+     220
+    ]
    }
   ],
   "histologie/bhe": [
@@ -254,7 +647,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Turk Patoloji Derg. 2023 May 15;39(2):109–16. doi: 10.5146/tjpath.2022.01581",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10518196/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     753,
+     313
+    ]
    }
   ],
   "fiziologie/lcr": [
@@ -266,10 +664,30 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Turk Patoloji Derg. 2023 May 15;39(2):109–16. doi: 10.5146/tjpath.2022.01581",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10518196/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     753,
+     313
+    ]
    }
   ],
   "morfopatologie/infarct": [
+   {
+    "fisier": "patologie/neuroni-rosii_Commons1.jpg",
+    "titlu": "Neuron normal si neuron rosu in infarct talamic la aproximativ 24 de ore, cu neutrofile",
+    "autor": "Mikael Häggström, M.D.",
+    "licenta": "CC0",
+    "licenta_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Histopathology_of_thalamus_infarction_at_approximately_24_hours,_high_magnification,_annotated.jpg",
+    "coloratie": "H&E",
+    "observatii": "Etichete in engleza.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     960,
+     532
+    ]
+   },
    {
     "fisier": "patologie/neuroni-rosii_PMC12468113_g004.jpg",
     "titlu": "Neuroni rosii in infarct cerebral acut",
@@ -278,7 +696,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Diagnostics (Basel). 2025 Sep 9;15(18):2287. doi: 10.3390/diagnostics15182287",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12468113/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     791,
+     596
+    ]
    },
    {
     "fisier": "patologie/neuroni-rosii_PMC6689697_g002.jpg",
@@ -288,7 +711,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Ann Clin Transl Neurol. 2019 Jul 13;6(8):1465–79. doi: 10.1002/acn3.50842",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6689697/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     709,
+     334
+    ]
    },
    {
     "fisier": "patologie/infarct_PMC12468113_g005.jpg",
@@ -298,7 +726,40 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Diagnostics (Basel). 2025 Sep 9;15(18):2287. doi: 10.3390/diagnostics15182287",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12468113/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     782,
+     590
+    ]
+   },
+   {
+    "fisier": "patologie/infarct_Commons1.jpg",
+    "titlu": "Infarct lacunar talamic",
+    "autor": "Mikael Häggström, M.D.",
+    "licenta": "CC0",
+    "licenta_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_lacunar_cerebral_infarct.jpg",
+    "coloratie": "H&E (dupa aspect; Commons nu precizeaza)",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     1165
+    ]
+   },
+   {
+    "fisier": "patologie/infarct_Commons2.jpg",
+    "titlu": "Infarct ischemic in organizare, cu macrofage",
+    "autor": "Patho",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Organizing_ischemic_cerebral_infarction,_HE_3.JPG",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
    }
   ],
   "fiziopatologie/avc": [
@@ -310,7 +771,40 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Diagnostics (Basel). 2025 Sep 9;15(18):2287. doi: 10.3390/diagnostics15182287",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12468113/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     782,
+     590
+    ]
+   },
+   {
+    "fisier": "patologie/infarct_Commons1.jpg",
+    "titlu": "Infarct lacunar talamic",
+    "autor": "Mikael Häggström, M.D.",
+    "licenta": "CC0",
+    "licenta_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_lacunar_cerebral_infarct.jpg",
+    "coloratie": "H&E (dupa aspect; Commons nu precizeaza)",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     1165
+    ]
+   },
+   {
+    "fisier": "patologie/infarct_Commons2.jpg",
+    "titlu": "Infarct ischemic in organizare, cu macrofage",
+    "autor": "Patho",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Organizing_ischemic_cerebral_infarction,_HE_3.JPG",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
    }
   ],
   "morfopatologie/hemoragie": [
@@ -323,7 +817,26 @@
     "citare": "Ann Clin Transl Neurol. 2019 Jul 13;6(8):1465–79. doi: 10.1002/acn3.50842",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6689697/",
     "coloratie": "CT; macroscopie; H&E",
-    "observatii": "Microscopie doar in panoul D."
+    "observatii": "Microscopie doar in panoul D.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     709,
+     734
+    ]
+   },
+   {
+    "fisier": "patologie/hemoragie_Commons1.jpg",
+    "titlu": "Hemoragie intracerebrala in angiopatie amiloida, cu pereti vasculari hialinizati",
+    "autor": "Jensflorian",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:CAA_hemorrhage_HE.jpg",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     949
+    ]
    }
   ],
   "fiziopatologie/avc-h": [
@@ -336,10 +849,44 @@
     "citare": "Ann Clin Transl Neurol. 2019 Jul 13;6(8):1465–79. doi: 10.1002/acn3.50842",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6689697/",
     "coloratie": "CT; macroscopie; H&E",
-    "observatii": "Microscopie doar in panoul D."
+    "observatii": "Microscopie doar in panoul D.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     709,
+     734
+    ]
+   },
+   {
+    "fisier": "patologie/hemoragie_Commons1.jpg",
+    "titlu": "Hemoragie intracerebrala in angiopatie amiloida, cu pereti vasculari hialinizati",
+    "autor": "Jensflorian",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:CAA_hemorrhage_HE.jpg",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     949
+    ]
    }
   ],
   "morfopatologie/infectii": [
+   {
+    "fisier": "patologie/meningita-bacteriana_Commons1.jpg",
+    "titlu": "Meningita pneumococica: infiltrat neutrofilic leptomeningeal",
+    "autor": "Marvin 101",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Meningitis_Histopathology.jpg",
+    "coloratie": "H&E",
+    "observatii": "Medalionul arata neutrofilele la marire mai mare.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     960
+    ]
+   },
    {
     "fisier": "patologie/meningita-bacteriana_PMC4802600_Fig3.jpg",
     "titlu": "Meningita pneumococica: inflamatie meningeala, vasculita, infarct, hemoragie",
@@ -349,7 +896,12 @@
     "citare": "Acta Neuropathol Commun. 2016 Mar 22;4:26. doi: 10.1186/s40478-016-0297-4",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4802600/",
     "coloratie": "H&E",
-    "observatii": "Panouri mici; de marit cu grija."
+    "observatii": "Panouri mici; de marit cu grija.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     473,
+     932
+    ]
    },
    {
     "fisier": "patologie/encefalita-herpetica_PMC4992034_Fig1.jpg",
@@ -359,7 +911,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Acta Neuropathol. 2016 Jul 25;132:433–51. doi: 10.1007/s00401-016-1597-2",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4992034/",
-    "coloratie": "H&E; imunohistochimie"
+    "coloratie": "H&E; imunohistochimie",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     708,
+     806
+    ]
    },
    {
     "fisier": "patologie/encefalita-herpetica_PMC5071176_i04.jpg",
@@ -369,11 +926,44 @@
     "licenta_url": "http://creativecommons.org/licenses/by/3.0/",
     "citare": "Cureus. 2016 Sep 16;8(9):e785. doi: 10.7759/cureus.785",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5071176/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     682,
+     512
+    ]
    }
   ],
   "morfopatologie/sm": [
    {
+    "fisier": "patologie/placa-de-scleroza-multipla_Commons1.jpg",
+    "titlu": "Placa de demielinizare cu margine neta",
+    "autor": "Marvin 101",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sursa": "https://commons.wikimedia.org/wiki/File:MS_Demyelinisation_KB_10x.jpg",
+    "coloratie": "Kluver-Barrera",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     950
+    ]
+   },
+   {
+    "fisier": "patologie/placa-de-scleroza-multipla_Commons2.jpg",
+    "titlu": "Macrofage in placa de demielinizare",
+    "autor": "Marvin 101",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sursa": "https://commons.wikimedia.org/wiki/File:MS_Demyelinisation_CD68_10xv2.jpg",
+    "coloratie": "imunohistochimie CD68",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     950
+    ]
+   },
+   {
     "fisier": "patologie/placa-de-scleroza-multipla_PMC7424408_Fig4.jpg",
     "titlu": "Leziune inactiva demielinizata (a) si placa umbra remielinizata (b)",
     "autor": "Katharina Heß et al.",
@@ -382,7 +972,12 @@
     "citare": "Acta Neuropathol. 2020 Jul 24;140(3):359–75. doi: 10.1007/s00401-020-02189-9",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7424408/",
     "coloratie": "imunohistochimie MBP; LFB-PAS",
-    "observatii": "Panoul c este grafic."
+    "observatii": "Panoul c este grafic.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     708,
+     274
+    ]
    },
    {
     "fisier": "patologie/placa-de-scleroza-multipla_PMC12176629_Fig6.jpg",
@@ -393,11 +988,59 @@
     "citare": "Nat Med. 2025 Apr 29;31(6):2016–26. doi: 10.1038/s41591-025-03625-7",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176629/",
     "coloratie": "imunohistochimie MBP, HLA-DR, CD68 si altele",
-    "observatii": "Panoul c este grafic."
+    "observatii": "Panoul c este grafic.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     786,
+     403
+    ]
    }
   ],
   "fiziologie/fibre": [
    {
+    "fisier": "histologie/oligodendrocit_Commons1.jpg",
+    "titlu": "Oligodendrocite umane cu aspect de \"ou prajit\"",
+    "autor": "Jensflorian",
+    "licenta": "CC BY-SA 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Oligodendrocyte_HE_stain_high_mag.jpg",
+    "coloratie": "H&E",
+    "observatii": "Halourile clare sunt artefact de fixare in parafina.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     949
+    ]
+   },
+   {
+    "fisier": "patologie/placa-de-scleroza-multipla_Commons1.jpg",
+    "titlu": "Placa de demielinizare cu margine neta",
+    "autor": "Marvin 101",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sursa": "https://commons.wikimedia.org/wiki/File:MS_Demyelinisation_KB_10x.jpg",
+    "coloratie": "Kluver-Barrera",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     950
+    ]
+   },
+   {
+    "fisier": "patologie/placa-de-scleroza-multipla_Commons2.jpg",
+    "titlu": "Macrofage in placa de demielinizare",
+    "autor": "Marvin 101",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sursa": "https://commons.wikimedia.org/wiki/File:MS_Demyelinisation_CD68_10xv2.jpg",
+    "coloratie": "imunohistochimie CD68",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     950
+    ]
+   },
+   {
     "fisier": "patologie/placa-de-scleroza-multipla_PMC7424408_Fig4.jpg",
     "titlu": "Leziune inactiva demielinizata (a) si placa umbra remielinizata (b)",
     "autor": "Katharina Heß et al.",
@@ -406,7 +1049,12 @@
     "citare": "Acta Neuropathol. 2020 Jul 24;140(3):359–75. doi: 10.1007/s00401-020-02189-9",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7424408/",
     "coloratie": "imunohistochimie MBP; LFB-PAS",
-    "observatii": "Panoul c este grafic."
+    "observatii": "Panoul c este grafic.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     708,
+     274
+    ]
    },
    {
     "fisier": "patologie/placa-de-scleroza-multipla_PMC12176629_Fig6.jpg",
@@ -417,7 +1065,12 @@
     "citare": "Nat Med. 2025 Apr 29;31(6):2016–26. doi: 10.1038/s41591-025-03625-7",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176629/",
     "coloratie": "imunohistochimie MBP, HLA-DR, CD68 si altele",
-    "observatii": "Panoul c este grafic."
+    "observatii": "Panoul c este grafic.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     786,
+     403
+    ]
    }
   ],
   "morfopatologie/tumori": [
@@ -429,7 +1082,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Cureus. 2026 Jun 8;18(6):e110449. doi: 10.7759/cureus.110449",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13344135/",
-    "coloratie": "H&E; GFAP; Ki-67, vezi legenda"
+    "coloratie": "H&E; GFAP; Ki-67, vezi legenda",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     750,
+     498
+    ]
    },
    {
     "fisier": "patologie/meningiom_PMC12777031_Fig2.jpg",
@@ -440,7 +1098,40 @@
     "citare": "BMC Neurol. 2025 Dec 2;26:14. doi: 10.1186/s12883-025-04550-5",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12777031/",
     "coloratie": "H&E",
-    "observatii": "Localizare spinala cervicala."
+    "observatii": "Localizare spinala cervicala.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     744,
+     496
+    ]
+   },
+   {
+    "fisier": "patologie/glioblastom_Commons1.jpg",
+    "titlu": "Glioblastom: necroza, celularitate mare, pleomorfism nuclear",
+    "autor": "Nephron",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Glioblastoma_-_high_mag.jpg",
+    "coloratie": "HPS",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
+   },
+   {
+    "fisier": "patologie/meningiom_Commons1.jpg",
+    "titlu": "Meningiom cu dispozitie in vartejuri",
+    "autor": "Nephron",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Meningioma_high_mag.jpg",
+    "coloratie": "HPS",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
    }
   ],
   "fiziopatologie/tumori": [
@@ -452,10 +1143,44 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Cureus. 2026 Jun 8;18(6):e110449. doi: 10.7759/cureus.110449",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13344135/",
-    "coloratie": "H&E; GFAP; Ki-67, vezi legenda"
+    "coloratie": "H&E; GFAP; Ki-67, vezi legenda",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     750,
+     498
+    ]
+   },
+   {
+    "fisier": "patologie/glioblastom_Commons1.jpg",
+    "titlu": "Glioblastom: necroza, celularitate mare, pleomorfism nuclear",
+    "autor": "Nephron",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Glioblastoma_-_high_mag.jpg",
+    "coloratie": "HPS",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
    }
   ],
   "morfopatologie/neurodegenerare": [
+   {
+    "fisier": "patologie/corpi-lewy_Commons1.jpg",
+    "titlu": "Corp Lewy intr-un neuron cu neuromelanina din substanta neagra",
+    "autor": "Tulemo",
+    "licenta": "CC BY-SA 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Lewy_body_in_the_substantia_nigra_from_a_person_with_Parkinson%27s_disease.jpg",
+    "coloratie": "H&E",
+    "observatii": "Scara 20 micrometri.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     500,
+     437
+    ]
+   },
    {
     "fisier": "patologie/corpi-lewy_PMC8684287_Fig4.jpg",
     "titlu": "Corpi Lewy: tip trunchi cerebral si tip cortical",
@@ -464,7 +1189,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Mol Neurodegener. 2021 Dec 18;16:83. doi: 10.1186/s13024-021-00501-z",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8684287/",
-    "coloratie": "H&E; imunohistochimie alfa-sinucleina"
+    "coloratie": "H&E; imunohistochimie alfa-sinucleina",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     778,
+     388
+    ]
    },
    {
     "fisier": "patologie/placi-amiloide_PMC6679484_Fig2.jpg",
@@ -474,7 +1204,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Mol Neurodegener. 2019 Aug 2;14:32. doi: 10.1186/s13024-019-0333-5",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679484/",
-    "coloratie": "imunohistochimie Abeta; argint; tioflavina S"
+    "coloratie": "imunohistochimie Abeta; argint; tioflavina S",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     709,
+     533
+    ]
    },
    {
     "fisier": "patologie/degenerescenta-neurofibrilara_PMC6679484_Fig4.jpg",
@@ -484,10 +1219,86 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Mol Neurodegener. 2019 Aug 2;14:32. doi: 10.1186/s13024-019-0333-5",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679484/",
-    "coloratie": "argint; tioflavina S; imunohistochimie tau"
+    "coloratie": "argint; tioflavina S; imunohistochimie tau",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     709,
+     534
+    ]
+   },
+   {
+    "fisier": "patologie/corpi-lewy_Commons2.jpg",
+    "titlu": "Corp Lewy intraneuronal, alfa-sinucleina",
+    "autor": "Marvin 101",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Lewy_Body_alphaSynuclein.jpg",
+    "coloratie": "imunohistochimie alfa-sinucleina",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     500,
+     414
+    ]
+   },
+   {
+    "fisier": "patologie/placi-amiloide_Commons1.jpg",
+    "titlu": "Placi amiloide in boala Alzheimer",
+    "autor": "Jensflorian",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Amyloid_plaques_alzheimer_disease_HE_stain.jpg",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     949
+    ]
+   },
+   {
+    "fisier": "patologie/placi-amiloide_Commons2.jpg",
+    "titlu": "Placa neuritica in boala Alzheimer",
+    "autor": "Jensflorian",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Alzheimer_neuritic_plaque_gallyas_stain.jpg",
+    "coloratie": "argint Gallyas",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     949
+    ]
+   },
+   {
+    "fisier": "patologie/degenerescenta-neurofibrilara_Commons1.jpg",
+    "titlu": "Degenerescenta neurofibrilara in hipocamp",
+    "autor": "Patho",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Neurofibrillary_tangles_in_the_Hippocampus_of_an_old_person_with_Alzheimer-related_pathology,_HE_3.JPG",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
    }
   ],
   "fiziopatologie/parkinson": [
+   {
+    "fisier": "patologie/corpi-lewy_Commons1.jpg",
+    "titlu": "Corp Lewy intr-un neuron cu neuromelanina din substanta neagra",
+    "autor": "Tulemo",
+    "licenta": "CC BY-SA 4.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Lewy_body_in_the_substantia_nigra_from_a_person_with_Parkinson%27s_disease.jpg",
+    "coloratie": "H&E",
+    "observatii": "Scara 20 micrometri.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     500,
+     437
+    ]
+   },
    {
     "fisier": "patologie/corpi-lewy_PMC8684287_Fig4.jpg",
     "titlu": "Corpi Lewy: tip trunchi cerebral si tip cortical",
@@ -496,7 +1307,26 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Mol Neurodegener. 2021 Dec 18;16:83. doi: 10.1186/s13024-021-00501-z",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8684287/",
-    "coloratie": "H&E; imunohistochimie alfa-sinucleina"
+    "coloratie": "H&E; imunohistochimie alfa-sinucleina",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     778,
+     388
+    ]
+   },
+   {
+    "fisier": "patologie/corpi-lewy_Commons2.jpg",
+    "titlu": "Corp Lewy intraneuronal, alfa-sinucleina",
+    "autor": "Marvin 101",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Lewy_Body_alphaSynuclein.jpg",
+    "coloratie": "imunohistochimie alfa-sinucleina",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     500,
+     414
+    ]
    }
   ],
   "farmacologie/antialzheimer": [
@@ -508,10 +1338,57 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Mol Neurodegener. 2019 Aug 2;14:32. doi: 10.1186/s13024-019-0333-5",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679484/",
-    "coloratie": "imunohistochimie Abeta; argint; tioflavina S"
+    "coloratie": "imunohistochimie Abeta; argint; tioflavina S",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     709,
+     533
+    ]
+   },
+   {
+    "fisier": "patologie/placi-amiloide_Commons1.jpg",
+    "titlu": "Placi amiloide in boala Alzheimer",
+    "autor": "Jensflorian",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Amyloid_plaques_alzheimer_disease_HE_stain.jpg",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     949
+    ]
+   },
+   {
+    "fisier": "patologie/placi-amiloide_Commons2.jpg",
+    "titlu": "Placa neuritica in boala Alzheimer",
+    "autor": "Jensflorian",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Alzheimer_neuritic_plaque_gallyas_stain.jpg",
+    "coloratie": "argint Gallyas",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     949
+    ]
    }
   ],
   "fiziopatologie/duchenne": [
+   {
+    "fisier": "patologie/distrofie-duchenne_Commons1.jpg",
+    "titlu": "Distrofie Duchenne: fibre musculare inlocuite de tesut adipos (gastrocnemian)",
+    "autor": "Dr. Edwin P. Ewing, Jr.",
+    "licenta": "Public domain",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Duchenne-muscular-dystrophy.jpg",
+    "coloratie": "H&E (dupa aspect; Commons nu precizeaza)",
+    "observatii": "Stadiu avansat.",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     852
+    ]
+   },
    {
     "fisier": "patologie/distrofie-duchenne_PMC11727156_g002_decupat.png",
     "titlu": "Biopsie musculara, distrofie Duchenne (pacientul 4 din articol)",
@@ -521,7 +1398,12 @@
     "citare": "Biomedicines. 2024 Nov 29;12(12):2738. doi: 10.3390/biomedicines12122738",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727156/",
     "coloratie": "H&E (sus); tricrom Gomori (jos)",
-    "observatii": "Decupata: pastrat numai panoul B, singurul pacient cu fenotip Duchenne confirmat clinic. Imagine mica (252 x 366 px)."
+    "observatii": "Decupata: pastrat numai panoul B, singurul pacient cu fenotip Duchenne confirmat clinic. Imagine mica (252 x 366 px).",
+    "modificari": "decupata",
+    "dimensiuni": [
+     252,
+     366
+    ]
    }
   ],
   "morfopatologie/osteomielita": [
@@ -534,7 +1416,12 @@
     "citare": "J Bone Jt Infect. 2026 Jan 15;11(1):43–52. doi: 10.5194/jbji-11-43-2026",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823157/",
     "coloratie": "H&E",
-    "observatii": "Os periprotetic (proteza de sold infectata)."
+    "observatii": "Os periprotetic (proteza de sold infectata).",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     689,
+     463
+    ]
    }
   ],
   "morfopatologie/os-tumori": [
@@ -546,7 +1433,12 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Diagnostics (Basel). 2025 May 28;15(11):1355. doi: 10.3390/diagnostics15111355",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12154195/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     672,
+     888
+    ]
    },
    {
     "fisier": "patologie/osteosarcom_PMC12041645_7428891.008.jpg",
@@ -557,7 +1449,26 @@
     "citare": "Case Rep Dent. 2025 Apr 22;2025:7428891. doi: 10.1155/crid/7428891",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12041645/",
     "coloratie": "H&E",
-    "observatii": "Localizare mandibulara, pacienta de 12 ani."
+    "observatii": "Localizare mandibulara, pacienta de 12 ani.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     454,
+     326
+    ]
+   },
+   {
+    "fisier": "patologie/osteosarcom_Commons1.jpg",
+    "titlu": "Osteosarcom de grad inalt, cu osteoid",
+    "autor": "Nephron",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Osteosarcoma_-_high_mag.jpg",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
    }
   ],
   "morfopatologie/guta": [
@@ -570,7 +1481,12 @@
     "citare": "Cureus. 2026 Apr 21;18(4):e107469. doi: 10.7759/cureus.107469",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13192700/",
     "coloratie": "H&E",
-    "observatii": "Cristalele de urat se dizolva la prelucrarea obisnuita; raman spatii palide."
+    "observatii": "Cristalele de urat se dizolva la prelucrarea obisnuita; raman spatii palide.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     750,
+     977
+    ]
    },
    {
     "fisier": "patologie/guta_PMC13806713_g002.webp",
@@ -580,7 +1496,26 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Neurol Int. 2026 Oct 27;18(11):206. doi: 10.3390/neurolint18110206",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13806713/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     1600,
+     1269
+    ]
+   },
+   {
+    "fisier": "patologie/guta_Commons1.jpg",
+    "titlu": "Tof gutos cu celule gigante",
+    "autor": "Nephron",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Gouty_tophus_-_very_high_mag.jpg",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
    }
   ],
   "fiziopatologie/osteoarticular": [
@@ -593,7 +1528,12 @@
     "citare": "Cureus. 2026 Apr 21;18(4):e107469. doi: 10.7759/cureus.107469",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13192700/",
     "coloratie": "H&E",
-    "observatii": "Cristalele de urat se dizolva la prelucrarea obisnuita; raman spatii palide."
+    "observatii": "Cristalele de urat se dizolva la prelucrarea obisnuita; raman spatii palide.",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     750,
+     977
+    ]
    },
    {
     "fisier": "patologie/guta_PMC13806713_g002.webp",
@@ -603,7 +1543,26 @@
     "licenta_url": "https://creativecommons.org/licenses/by/4.0/",
     "citare": "Neurol Int. 2026 Oct 27;18(11):206. doi: 10.3390/neurolint18110206",
     "sursa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13806713/",
-    "coloratie": "H&E"
+    "coloratie": "H&E",
+    "modificari": "niciuna",
+    "dimensiuni": [
+     1600,
+     1269
+    ]
+   },
+   {
+    "fisier": "patologie/guta_Commons1.jpg",
+    "titlu": "Tof gutos cu celule gigante",
+    "autor": "Nephron",
+    "licenta": "CC BY-SA 3.0",
+    "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sursa": "https://commons.wikimedia.org/wiki/File:Gouty_tophus_-_very_high_mag.jpg",
+    "coloratie": "H&E",
+    "modificari": "redimensionata (miniatura Wikimedia)",
+    "dimensiuni": [
+     1280,
+     853
+    ]
    }
   ]
  }

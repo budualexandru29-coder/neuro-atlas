@@ -1,6 +1,6 @@
 {
- "sursa": "Articole CC BY din PubMed Central Open Access (setul public AWS pmc-oa-opendata)",
- "nota": "Imaginile nu vin de pe Wikimedia Commons: serverul de imagini a refuzat descarcarea. Toate au fost privite; titlul si coloratia vin din legenda articolului. La afisare: autor, articol, licenta si, unde e cazul, mentiunea ca imaginea a fost decupata.",
+ "sursa": "Articole CC BY din PubMed Central Open Access (setul public AWS pmc-oa-opendata) si Wikimedia Commons",
+ "nota": "Toate imaginile au fost privite. Titlul si coloratia vin din legenda articolului sau din pagina Commons; unde Commons nu precizeaza, scrie \"dupa aspect\". La afisare: autor, sursa, licenta cu link si, unde e cazul, mentiunea ca imaginea a fost modificata. Imaginile CC BY-SA modificate se redistribuie sub aceeasi licenta.",
  "fisiere": [
   {
    "fisier": "histologie/neuron-piramidal-golgi_PMC9159751_figsupp2.jpg",
@@ -1171,6 +1171,788 @@
    "modificari": "niciuna",
    "observatii": "",
    "legenda_originala": "Figure 2 Histopathological evaluation of the resected thoracic mass (H&E stain, 100× magnification). Micrograph showing pale, amorphous spaces marked by white asterisks (*), representing monosodium urate crystal deposits dissolved during aqueous formalin fixation. The crystalline clefts are surrounded by a chronic granulomatous reaction with multinucleated foreign-body giant cells (black arrows) and vascularized fibrous stroma (white arrowheads)."
+  },
+  {
+   "fisier": "histologie/neuron-piramidal-golgi_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "neuron piramidal Golgi",
+   "titlu": "Neuron piramidal din hipocampul uman, cu spini dendritici vizibili",
+   "autor": "MethoxyRoxy",
+   "autori": [
+    "MethoxyRoxy"
+   ],
+   "licenta": "CC BY-SA 2.5",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg",
+   "fisier_original": "Pyramidal hippocampal neuron 40x.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "impregnare Golgi",
+   "dimensiuni": [
+    1280,
+    975
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Pacient cu epilepsie.",
+   "legenda_originala": "Golgi stained pyramidal neuron in the hippocampus of an epileptic patient. 40 times magnification."
+  },
+  {
+   "fisier": "histologie/astrocit_Commons1.png",
+   "categorie": "histologie",
+   "subiect": "astrocit",
+   "titlu": "Astrocit uman in cultura, GFAP",
+   "autor": "Bruno Pascal",
+   "autori": [
+    "Bruno Pascal"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Human_astrocyte.png",
+   "fisier_original": "Human astrocyte.png",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "imunofluorescenta GFAP",
+   "dimensiuni": [
+    1280,
+    929
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Cultura celulara (\"23 week human culture\"), nu sectiune de tesut.",
+   "legenda_originala": "23 week human culture astrocyte stained for GFAP"
+  },
+  {
+   "fisier": "histologie/oligodendrocit_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "oligodendrocit",
+   "titlu": "Oligodendrocite umane cu aspect de \"ou prajit\"",
+   "autor": "Jensflorian",
+   "autori": [
+    "Jensflorian"
+   ],
+   "licenta": "CC BY-SA 4.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Oligodendrocyte_HE_stain_high_mag.jpg",
+   "fisier_original": "Oligodendrocyte HE stain high mag.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    949
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Halourile clare sunt artefact de fixare in parafina.",
+   "legenda_originala": "Histology: HE stain of brain autopsy specimen (formalin-fixated, paraffin embedded) showing oligodendrocytes with fried-egg apperarance."
+  },
+  {
+   "fisier": "histologie/microglie_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "microglie",
+   "titlu": "Microglie ramificata",
+   "autor": "Grzegorz Wicher",
+   "autori": [
+    "Grzegorz Wicher"
+   ],
+   "licenta": "Public domain",
+   "licenta_url": "",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Mikroglej_1.jpg",
+   "fisier_original": "Mikroglej 1.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "histochimie cu lectine",
+   "dimensiuni": [
+    480,
+    357
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Specia nu este precizata; imagine mica. Autorul este dedus de Commons din pagina fisierului.",
+   "legenda_originala": "Microglia cells positive for lectins (brown). (Author: Grzegorz Wicher)"
+  },
+  {
+   "fisier": "histologie/microglie_Commons2.jpg",
+   "categorie": "histologie",
+   "subiect": "microglie",
+   "titlu": "Microglie (verde) si prelungiri neuronale (rosu) in cultura",
+   "autor": "GerryShaw",
+   "autori": [
+    "GerryShaw"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Microglia_and_neurons.jpg",
+   "fisier_original": "Microglia and neurons.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "imunofluorescenta coronina 1a si alfa-internexina",
+   "dimensiuni": [
+    1280,
+    960
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Cultura mixta de creier de sobolan.",
+   "legenda_originala": "Mixed rat brain cultures stained for coronin 1a, found in microglia here in green, and alpha-internexin, in red, found in neuronal processes. Antibodies and image generated by EnCor Biotechnology Inc."
+  },
+  {
+   "fisier": "histologie/medulara_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "medulara",
+   "titlu": "Maduva spinarii, sectiune transversala: substanta cenusie in forma de H si substanta alba",
+   "autor": "OpenStax",
+   "autori": [
+    "OpenStax"
+   ],
+   "licenta": "CC BY 4.0",
+   "licenta_url": "https://creativecommons.org/licenses/by/4.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:1313_Spinal_Cord_Cross_Section.jpg",
+   "fisier_original": "1313 Spinal Cord Cross Section.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "coloratie de mielina (tipul exact nu este precizat pe Commons)",
+   "dimensiuni": [
+    890,
+    640
+   ],
+   "modificari": "decupata si redimensionata",
+   "observatii": "Decupata: pastrata numai micrografia, fara desenul de deasupra. Conform AnatomyTOOL (anatomytool.org/node/59255, CC BY), lama provine de la University of Michigan Medical School; la afisare se scrie: \"OpenStax; Micrograph provided by the Regents of University of Michigan Medical School (c) 2012\".",
+   "legenda_originala": "Version 8.25 from the Textbook OpenStax Anatomy and Physiology Published May 18, 2016"
+  },
+  {
+   "fisier": "histologie/medulara_Commons2.jpg",
+   "categorie": "histologie",
+   "subiect": "medulara",
+   "titlu": "Neuroni multipolari din maduva spinarii",
+   "autor": "Falty14",
+   "autori": [
+    "Falty14"
+   ],
+   "licenta": "CC BY-SA 4.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Multipol%C3%A1rne_neur%C3%B3ny,_Multipolar_neurons_-_medulla_spinalis.jpg",
+   "fisier_original": "Multipolárne neuróny, Multipolar neurons - medulla spinalis.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    1120
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Specia nu este precizata.",
+   "legenda_originala": "Multipolar neurons - medulla spinalis (HE)"
+  },
+  {
+   "fisier": "histologie/cerebel_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "cerebel",
+   "titlu": "Cortexul cerebelos: strat granular, celule Purkinje, strat molecular",
+   "autor": "Sbrandner",
+   "autori": [
+    "Sbrandner"
+   ],
+   "licenta": "Public domain",
+   "licenta_url": "",
+   "sursa": "https://commons.wikimedia.org/wiki/File:CEREBELLUM_HE.jpg",
+   "fisier_original": "CEREBELLUM HE.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    960
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Etichete in germana: Koernerschicht = strat granular, Molekularschicht = strat molecular.",
+   "legenda_originala": "Cerebellum H&E Staining"
+  },
+  {
+   "fisier": "histologie/cerebel_Commons2.jpg",
+   "categorie": "histologie",
+   "subiect": "cerebel",
+   "titlu": "Celule Purkinje cu arborizatie dendritica",
+   "autor": "Lazar.zenit",
+   "autori": [
+    "Lazar.zenit"
+   ],
+   "licenta": "CC BY-SA 4.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Cerebellum_silver_stain.jpg",
+   "fisier_original": "Cerebellum silver stain.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "impregnare argentica",
+   "dimensiuni": [
+    1280,
+    853
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Specia nu este precizata. Imagine compusa din 31 de planuri focale.",
+   "legenda_originala": "Silver stain of cerebellum tissue sample. Purkinje cells clearly visible. Stain shows intermediate filaments from dendritic extensions. In lower right corner white matter is visible. Photographed through eyepiece of Nikon YS100 microscope with Nikon D7100 with 18-55mm kit lens. Stack of 31 images modified with CombineZP."
+  },
+  {
+   "fisier": "histologie/ganglion-spinal_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "ganglion spinal",
+   "titlu": "Ganglion spinal: corpii neuronilor senzitivi si celule satelite",
+   "autor": "OpenStax",
+   "autori": [
+    "OpenStax"
+   ],
+   "licenta": "CC BY 4.0",
+   "licenta_url": "https://creativecommons.org/licenses/by/4.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:1318b_DRG.jpg",
+   "fisier_original": "1318b DRG.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E (dupa aspect; Commons nu precizeaza)",
+   "dimensiuni": [
+    1280,
+    678
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Etichete in engleza. Micrografiile OpenStax vecine sunt creditate University of Michigan Medical School; pentru aceasta figura creditul nu a fost verificat, asa ca se citeaza OpenStax.",
+   "legenda_originala": "Version 8.25 from the Textbook OpenStax Anatomy and Physiology Published May 18, 2016"
+  },
+  {
+   "fisier": "histologie/ganglion-vegetativ_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "ganglion vegetativ",
+   "titlu": "Ganglion parasimpatic uman, periprostatic",
+   "autor": "Ed Uthman from Houston, TX, USA",
+   "autori": [
+    "Ed Uthman from Houston, TX, USA"
+   ],
+   "licenta": "CC BY 2.0",
+   "licenta_url": "https://creativecommons.org/licenses/by/2.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Parasympathetic_ganglion_(2830211471).jpg",
+   "fisier_original": "Parasympathetic ganglion (2830211471).jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E (dupa aspect; Commons nu precizeaza)",
+   "dimensiuni": [
+    960,
+    844
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "In adipose tissue, just outside the prostatic capsule in a radical prostectomy specimen. Pathological and histological images courtesy of Ed Uthman at flickr."
+  },
+  {
+   "fisier": "histologie/ganglion-vegetativ_Commons2.jpg",
+   "categorie": "histologie",
+   "subiect": "ganglion vegetativ",
+   "titlu": "Ganglion uman din piesa de prostatectomie",
+   "autor": "Nephron",
+   "autori": [
+    "Nephron"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Ganglion_high_mag.jpg",
+   "fisier_original": "Ganglion high mag.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    1920
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Descrierea spune doar \"ganglion\"; localizarea indica un ganglion vegetativ.",
+   "legenda_originala": "High magnification micrograph of a ganglion. Prostatectomy specimen. H&E stain. Related images Intermed. mag. High mag. Very high mag."
+  },
+  {
+   "fisier": "histologie/nerv-periferic_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "nerv periferic",
+   "titlu": "Fibre nervoase cu noduri Ranvier",
+   "autor": "Marek M",
+   "autori": [
+    "Marek M"
+   ],
+   "licenta": "CC BY-SA 4.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Przew%C4%99%C5%BCenie_Ranviera.jpg",
+   "fisier_original": "Przewężenie Ranviera.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "impregnare (dupa aspect; Commons nu precizeaza)",
+   "dimensiuni": [
+    1280,
+    960
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Specia nu este precizata.",
+   "legenda_originala": "Nodes of Ranvier"
+  },
+  {
+   "fisier": "histologie/sinapsa-la-microscop-electronic_Commons1.png",
+   "categorie": "histologie",
+   "subiect": "sinapsa la microscop electronic",
+   "titlu": "Sinapsa chimica: vezicule presinaptice si densitate postsinaptica",
+   "autor": "Savant-fou",
+   "autori": [
+    "Savant-fou"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Synapse_neuro-neuronale.png",
+   "fisier_original": "Synapse neuro-neuronale.png",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "microscopie electronica de transmisie",
+   "dimensiuni": [
+    500,
+    401
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Specia nu este precizata.",
+   "legenda_originala": "Synapse neuro-neuronale au microscope électronique en transmission."
+  },
+  {
+   "fisier": "histologie/neocortex_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "neocortex",
+   "titlu": "Cortexul vizual cu stria Gennari",
+   "autor": "Nephron",
+   "autori": [
+    "Nephron"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Visual_cortex_-_intermed_mag.jpg",
+   "fisier_original": "Visual cortex - intermed mag.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "luxol fast blue",
+   "dimensiuni": [
+    1280,
+    1920
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Intermediate magnification micrograph of visual cortex showing the bands of Baillarger / line of Gennari. LFB stain. Related images Different case - low mag. Drawings of the cerebral cortex."
+  },
+  {
+   "fisier": "histologie/retina_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "retina",
+   "titlu": "Straturile retinei",
+   "autor": "Wei Li, National Eye Institute, NIH",
+   "autori": [
+    "Wei Li, National Eye Institute, NIH"
+   ],
+   "licenta": "Public domain",
+   "licenta_url": "",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Layers_of_nerve_cells_in_the_retina.jpg",
+   "fisier_original": "Layers of nerve cells in the retina.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "imunofluorescenta",
+   "dimensiuni": [
+    1280,
+    887
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Culori de fluorescenta, nu coloratie clasica; vezi legenda.",
+   "legenda_originala": "This image captures the many layers of nerve cells in the retina. The top layer (green) is made up of cells called photoreceptors that convert light into electrical signals to relay to the brain. The two best-known types of photoreceptor cells are rod- and cone-shaped. Rods help us see under low-light conditions but can't help us distinguish colors. Cones don't function well in the dark but allow us to see vibrant colors in daylight. Credit: Wei Li, National Eye Institute, National Institutes of Health Life Magnified images: www.nigms.nih.gov/education/life-magnified/Pages/9_bottom..."
+  },
+  {
+   "fisier": "histologie/placa-motorie_Commons1.jpg",
+   "categorie": "histologie",
+   "subiect": "placa motorie",
+   "titlu": "Jonctiunea neuromusculara: terminal axonal (T), fibra musculara (M), pliuri jonctionale (sageata)",
+   "autor": "National Institute of Mental Health (Synapse Web)",
+   "autori": [
+    "National Institute of Mental Health (Synapse Web)"
+   ],
+   "licenta": "Public domain",
+   "licenta_url": "",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Electron_micrograph_of_neuromuscular_junction_(cross-section).jpg",
+   "fisier_original": "Electron micrograph of neuromuscular junction (cross-section).jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "microscopie electronica de transmisie",
+   "dimensiuni": [
+    330,
+    220
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Imagine mica. Scara 0,3 micrometri.",
+   "legenda_originala": "Electron micrograph showing a cross-section through the neuromuscular junction. T is the axon terminal, M is the muscle fiber. The arrow shows junctional folds with basal lamina. Postsynaptic densities are visible on the tips between the folds. The scale is 0.3 µm."
+  },
+  {
+   "fisier": "patologie/neuroni-rosii_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "neuroni rosii",
+   "titlu": "Neuron normal si neuron rosu in infarct talamic la aproximativ 24 de ore, cu neutrofile",
+   "autor": "Mikael Häggström, M.D.",
+   "autori": [
+    "Mikael Häggström, M.D."
+   ],
+   "licenta": "CC0",
+   "licenta_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Histopathology_of_thalamus_infarction_at_approximately_24_hours,_high_magnification,_annotated.jpg",
+   "fisier_original": "Histopathology of thalamus infarction at approximately 24 hours, high magnification, annotated.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    960,
+    532
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Etichete in engleza.",
+   "legenda_originala": "Histopathology of the thalamus at high magnification, showing a normal neuron at left, and in an infarction at approximately 24 hours at right, with a hypereosinophilic neuron, as well as an infiltrate of neutrophils. The surrounding neuropil has slight edema and loss of the normal architecture. H&E stain."
+  },
+  {
+   "fisier": "patologie/infarct_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "infarct",
+   "titlu": "Infarct lacunar talamic",
+   "autor": "Mikael Häggström, M.D.",
+   "autori": [
+    "Mikael Häggström, M.D."
+   ],
+   "licenta": "CC0",
+   "licenta_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_lacunar_cerebral_infarct.jpg",
+   "fisier_original": "Histopathology of a lacunar cerebral infarct.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E (dupa aspect; Commons nu precizeaza)",
+   "dimensiuni": [
+    1280,
+    1165
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Histopathology of a lacunar cerebral infarct, in the thalamus."
+  },
+  {
+   "fisier": "patologie/infarct_Commons2.jpg",
+   "categorie": "patologie",
+   "subiect": "infarct",
+   "titlu": "Infarct ischemic in organizare, cu macrofage",
+   "autor": "Patho",
+   "autori": [
+    "Patho"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Organizing_ischemic_cerebral_infarction,_HE_3.JPG",
+   "fisier_original": "Organizing ischemic cerebral infarction, HE 3.JPG",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    853
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Organizing ischemic cerebral infarction."
+  },
+  {
+   "fisier": "patologie/hemoragie_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "hemoragie",
+   "titlu": "Hemoragie intracerebrala in angiopatie amiloida, cu pereti vasculari hialinizati",
+   "autor": "Jensflorian",
+   "autori": [
+    "Jensflorian"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:CAA_hemorrhage_HE.jpg",
+   "fisier_original": "CAA hemorrhage HE.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    949
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Intracerebral hemorrhage in a case of cerebral amyloid angiopathy (HE) stain. The vessels are hyalinized due to amyloid deposits"
+  },
+  {
+   "fisier": "patologie/meningita-bacteriana_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "meningita bacteriana",
+   "titlu": "Meningita pneumococica: infiltrat neutrofilic leptomeningeal",
+   "autor": "Marvin 101",
+   "autori": [
+    "Marvin 101"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Meningitis_Histopathology.jpg",
+   "fisier_original": "Meningitis Histopathology.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    960
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Medalionul arata neutrofilele la marire mai mare.",
+   "legenda_originala": "Histopathology of bacterial Meningitis: autopsy case of a patient with pneumococcal meningitis showing leptomeningeal inflammatory infiltrates consisting of neutrophilic granulocytes (inset, higher magnification). Hematoxylin-Eosin - stain."
+  },
+  {
+   "fisier": "patologie/placa-de-scleroza-multipla_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "placa de scleroza multipla",
+   "titlu": "Placa de demielinizare cu margine neta",
+   "autor": "Marvin 101",
+   "autori": [
+    "Marvin 101"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "sursa": "https://commons.wikimedia.org/wiki/File:MS_Demyelinisation_KB_10x.jpg",
+   "fisier_original": "MS Demyelinisation KB 10x.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "Kluver-Barrera",
+   "dimensiuni": [
+    1280,
+    950
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Photomicrograph of a demyelinating MS-Lesion. Klüver-Barerra-Stain. Original Magnification 10x"
+  },
+  {
+   "fisier": "patologie/placa-de-scleroza-multipla_Commons2.jpg",
+   "categorie": "patologie",
+   "subiect": "placa de scleroza multipla",
+   "titlu": "Macrofage in placa de demielinizare",
+   "autor": "Marvin 101",
+   "autori": [
+    "Marvin 101"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "sursa": "https://commons.wikimedia.org/wiki/File:MS_Demyelinisation_CD68_10xv2.jpg",
+   "fisier_original": "MS Demyelinisation CD68 10xv2.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "imunohistochimie CD68",
+   "dimensiuni": [
+    1280,
+    950
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Photomicrograph of a demyelinating MS-Lesion. Immunohistochemical staining for CD68 highlights numerous macrophages (brown) . Original Magnification 10x"
+  },
+  {
+   "fisier": "patologie/glioblastom_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "glioblastom",
+   "titlu": "Glioblastom: necroza, celularitate mare, pleomorfism nuclear",
+   "autor": "Nephron",
+   "autori": [
+    "Nephron"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Glioblastoma_-_high_mag.jpg",
+   "fisier_original": "Glioblastoma - high mag.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "HPS",
+   "dimensiuni": [
+    1280,
+    853
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "High magnification micrograph of a glioblastoma, previously glioblastoma multiforme (abbreviated GBM). HPS stain. The images show the characteristic features of glioblastoma: necrosis, cells with astrocyte-like processes and marked nuclear pleomorphism, mitoses and microvascular proliferation. A piece of near-normal white matter is present on the left aspect of the lower power images. Related images Low mag. Intermed. mag. High mag. Very high mag."
+  },
+  {
+   "fisier": "patologie/meningiom_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "meningiom",
+   "titlu": "Meningiom cu dispozitie in vartejuri",
+   "autor": "Nephron",
+   "autori": [
+    "Nephron"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Meningioma_high_mag.jpg",
+   "fisier_original": "Meningioma high mag.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "HPS",
+   "dimensiuni": [
+    1280,
+    853
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "High magnification micrograph of a meningioma. HPS stain. Features: Calcification (not seen on image). Whorled appearance. Related images Intermed. mag."
+  },
+  {
+   "fisier": "patologie/corpi-lewy_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "corpi Lewy",
+   "titlu": "Corp Lewy intr-un neuron cu neuromelanina din substanta neagra",
+   "autor": "Tulemo",
+   "autori": [
+    "Tulemo"
+   ],
+   "licenta": "CC BY-SA 4.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Lewy_body_in_the_substantia_nigra_from_a_person_with_Parkinson%27s_disease.jpg",
+   "fisier_original": "Lewy body in the substantia nigra from a person with Parkinson's disease.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    500,
+    437
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Scara 20 micrometri.",
+   "legenda_originala": "Photomicrograph of a Lewy body (adjacent to the arrowhead) in the cytoplasm of a neuron in the substantia nigra from a person who had died with Parkinson's disease. The tissue section was stained with hematoxylin and eosin (purple and pink, respectively). The brown material is neuromelanin, which occurs naturally in neurons of the human substantia nigra. The scale bar at the bottom right is 20 microns (0.02mm) in length."
+  },
+  {
+   "fisier": "patologie/corpi-lewy_Commons2.jpg",
+   "categorie": "patologie",
+   "subiect": "corpi Lewy",
+   "titlu": "Corp Lewy intraneuronal, alfa-sinucleina",
+   "autor": "Marvin 101",
+   "autori": [
+    "Marvin 101"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Lewy_Body_alphaSynuclein.jpg",
+   "fisier_original": "Lewy Body alphaSynuclein.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "imunohistochimie alfa-sinucleina",
+   "dimensiuni": [
+    500,
+    414
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Immunohistochemistry for alpha-synuclein showing positive staining (brown) of an intraneural Lewy-body in the Substantia nigra in Parkinson's disease."
+  },
+  {
+   "fisier": "patologie/placi-amiloide_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "placi amiloide",
+   "titlu": "Placi amiloide in boala Alzheimer",
+   "autor": "Jensflorian",
+   "autori": [
+    "Jensflorian"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Amyloid_plaques_alzheimer_disease_HE_stain.jpg",
+   "fisier_original": "Amyloid plaques alzheimer disease HE stain.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    949
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Cerebral autopsy specimen of a patient diagosed having Alzheimer Disease. In the HE stain numerous plaque formations within the neuropil background are visible."
+  },
+  {
+   "fisier": "patologie/placi-amiloide_Commons2.jpg",
+   "categorie": "patologie",
+   "subiect": "placi amiloide",
+   "titlu": "Placa neuritica in boala Alzheimer",
+   "autor": "Jensflorian",
+   "autori": [
+    "Jensflorian"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Alzheimer_neuritic_plaque_gallyas_stain.jpg",
+   "fisier_original": "Alzheimer neuritic plaque gallyas stain.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "argint Gallyas",
+   "dimensiuni": [
+    1280,
+    949
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Gallays silver stain in a brain tissue specimen displaying a neuritic plaque in the center (black, Gallyas stain)"
+  },
+  {
+   "fisier": "patologie/degenerescenta-neurofibrilara_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "degenerescenta neurofibrilara",
+   "titlu": "Degenerescenta neurofibrilara in hipocamp",
+   "autor": "Patho",
+   "autori": [
+    "Patho"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Neurofibrillary_tangles_in_the_Hippocampus_of_an_old_person_with_Alzheimer-related_pathology,_HE_3.JPG",
+   "fisier_original": "Neurofibrillary tangles in the Hippocampus of an old person with Alzheimer-related pathology, HE 3.JPG",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    853
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Neurofibrillary tangles in the Hippocampus of an old person with Alzheimer-related pathology."
+  },
+  {
+   "fisier": "patologie/distrofie-duchenne_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "distrofie Duchenne",
+   "titlu": "Distrofie Duchenne: fibre musculare inlocuite de tesut adipos (gastrocnemian)",
+   "autor": "Dr. Edwin P. Ewing, Jr.",
+   "autori": [
+    "Dr. Edwin P. Ewing, Jr."
+   ],
+   "licenta": "Public domain",
+   "licenta_url": "",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Duchenne-muscular-dystrophy.jpg",
+   "fisier_original": "Duchenne-muscular-dystrophy.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E (dupa aspect; Commons nu precizeaza)",
+   "dimensiuni": [
+    1280,
+    852
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "Stadiu avansat.",
+   "legenda_originala": "Histopathology of gastrocnemius muscle from patient who died of pseudohypertrophic muscular dystrophy, Duchenne type. Cross section of muscle shows extensive replacement of muscle fibers by adipose cells."
+  },
+  {
+   "fisier": "patologie/osteosarcom_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "osteosarcom",
+   "titlu": "Osteosarcom de grad inalt, cu osteoid",
+   "autor": "Nephron",
+   "autori": [
+    "Nephron"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Osteosarcoma_-_high_mag.jpg",
+   "fisier_original": "Osteosarcoma - high mag.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    853
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "High magnification micrograph of a high-grade osteosarcoma. H&E stain. By definition, osteosarcomas form osteoid (the organic extracellular component of bone), which is pink, bland/homogenous on H&E staining. Related images Low mag. Intermed. mag. High mag. Very high mag."
+  },
+  {
+   "fisier": "patologie/guta_Commons1.jpg",
+   "categorie": "patologie",
+   "subiect": "guta",
+   "titlu": "Tof gutos cu celule gigante",
+   "autor": "Nephron",
+   "autori": [
+    "Nephron"
+   ],
+   "licenta": "CC BY-SA 3.0",
+   "licenta_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sursa": "https://commons.wikimedia.org/wiki/File:Gouty_tophus_-_very_high_mag.jpg",
+   "fisier_original": "Gouty tophus - very high mag.jpg",
+   "data_descarcarii": "2026-12-24",
+   "coloratie": "H&E",
+   "dimensiuni": [
+    1280,
+    853
+   ],
+   "modificari": "redimensionata (miniatura Wikimedia)",
+   "observatii": "",
+   "legenda_originala": "Very high magnification micrograph of a gouty tophus. H&E stain. See also Gout. Tophus. Related images Low mag. Intermed. mag. High mag. Very high mag."
   }
  ]
 }

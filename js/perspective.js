@@ -128,10 +128,11 @@ async function arata(id) {
         el('figcaption', {},
           im.titlu + (im.coloratie ? ' — ' + im.coloratie : '') + '. ',
           im.observatii ? im.observatii + ' ' : '',
-          (im.decupat || im.modificata) ? 'Imaginea a fost decupată. ' : '',
-          el('a', { href: im.sursa, target: '_blank', rel: 'noopener', textContent: im.autor }),
-          ', ' + (im.citare || '') + ' ',
-          el('a', { href: im.licenta_url || 'https://creativecommons.org/licenses/by/4.0/', target: '_blank', rel: 'noopener', textContent: im.licenta || 'CC BY' }))));
+          im.modificari && !/^nici/i.test(im.modificari) ? 'Imaginea a fost ' + im.modificari + '. ' : (im.decupat || im.modificata) ? 'Imaginea a fost decupată. ' : '',
+          el('a', { href: im.sursa, target: '_blank', rel: 'noopener', textContent: im.autor || 'sursa' }),
+          im.citare ? ', ' + im.citare + ' ' : ' ',
+          im.licenta_url ? el('a', { href: im.licenta_url, target: '_blank', rel: 'noopener', textContent: im.licenta }) : el('span', { textContent: im.licenta || '' }),
+          /CC BY-SA/.test(im.licenta || '') && im.modificari ? el('span', { textContent: ' (versiunea modificată se redistribuie sub aceeași licență)' }) : null)));
     }
   }
   if (c.simulare || id === 'fiziologie/pa' || id === 'fiziologie/repaus' || id === 'histologie/neuron' || id === 'histologie/piramidal') {
