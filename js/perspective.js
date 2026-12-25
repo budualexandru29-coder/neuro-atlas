@@ -38,12 +38,12 @@ const allen = async (id) => (ALLEN[id] ??= (await fetch(`date/allen/${id}.json`)
 /* ---------- interfață ---------- */
 function construieste() {
   const b = el('button', { type: 'button', id: 'pr-buton', ariaPressed: 'false', title: 'Histologie, fiziologie, farmacologie, morfopatologie, fiziopatologie' });
-  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h7v13H4zM13 5.5h7v13h-7z"/><path d="M4 9.5h7M13 14.5h7"/></svg><span>Perspective</span>';
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h7v13H4zM13 5.5h7v13h-7z"/><path d="M4 9.5h7M13 14.5h7"/></svg><span>Subiecte</span>';
   b.onclick = () => comuta();
   $('b-surse').before(b);
-  /* pe telefon, perspectivele intră în aceeași bară de jos ca celelalte panouri */
+  /* pe telefon, subiectele intră în aceeași bară de jos ca celelalte panouri */
   const t = el('button', { type: 'button', role: 'tab', id: 't-perspective', ariaSelected: 'false' });
-  t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h7v13H4zM13 5.5h7v13h-7z"/><path d="M4 9.5h7M13 14.5h7"/></svg><span>Perspective</span>';
+  t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h7v13H4zM13 5.5h7v13h-7z"/><path d="M4 9.5h7M13 14.5h7"/></svg><span>Subiecte</span>';
   t.onclick = () => comuta();
   $('file').append(t);
   $('file').addEventListener('click', e => { if (e.target.closest('button') !== t && deschis) comuta(false); });
@@ -63,30 +63,34 @@ async function comuta(forta) {
   lista();
 }
 
+/* subiectele, grupate pe teme care trec prin mai multe discipline sau pe discipline */
+let grup = 'teme';
 function lista(filtru = '') {
   const L = $('pr-lista'), f = norm(filtru.trim());
-  const cautare = el('input', { type: 'search', id: 'pr-cauta', placeholder: 'Caută un subiect: sinapsă, AVC, gută…', autocomplete: 'off', value: filtru });
+  const cautare = el('input', { type: 'search', id: 'pr-cauta', placeholder: 'Caută: sinapsă, AVC, gută…', ariaLabel: 'Caută un subiect', autocomplete: 'off', value: filtru });
   cautare.oninput = () => { const v = cautare.value, p = cautare.selectionStart; lista(v); const n = $('pr-cauta'); n.focus(); n.setSelectionRange(p, p); };
+  const rand = (id, eticheta) => {
+    const m = DISC[id.split('/')[0]], b = el('button', { type: 'button', onclick: () => intra(id) }, eticheta ? el('small', { textContent: m.nume }) : null, PAG[id].titlu);
+    b.style.setProperty('--cul', m.cul); if (id === curent) b.setAttribute('aria-current', 'true'); return el('li', {}, b);
+  };
   const corp = [cautare];
-  let gasite = 0;
-  for (const [d, meta] of Object.entries(DISC)) {
-    const subiecte = HARTA.subiecte.filter(s => s.disciplina === d && (!f || norm(s.titlu + ' ' + s.id).includes(f)));
-    gasite += subiecte.length;
-    if (!subiecte.length) continue;
-    const ul = el('ul', { hidden: !f && d !== (curent ? curent.split('/')[0] : 'histologie') },
-      ...subiecte.map(s => el('li', {}, (() => {
-        const b = bt(s.titlu, () => intra(s.id));
-        if (s.id === curent) b.setAttribute('aria-current', 'true');
-        return b;
-      })())));
-    const cap = el('button', { type: 'button', ariaExpanded: String(!ul.hidden) },
-      el('i'), meta.nume, el('small', { textContent: subiecte.length + (f ? ' găsite' : ' pagini') }));
-    cap.firstChild.style.setProperty('--cul', meta.cul);
-    cap.onclick = () => { ul.hidden = !ul.hidden; cap.setAttribute('aria-expanded', String(!ul.hidden)); };
-    corp.push(el('section', { className: 'pr-disc' }, cap, ul));
+  if (f) {
+    const g = HARTA.subiecte.filter(s => norm(s.titlu + ' ' + s.id + ' ' + HARTA.lanturi.filter(l => l.lant.includes(s.id)).map(l => l.tema).join(' ')).includes(f));
+    corp.push(g.length ? el('ul', { className: 'pr-fir' }, ...g.map(s => rand(s.id, true))) : el('p', { className: 'pr-mic', textContent: 'Niciun subiect nu se potrivește.' }));
+  } else {
+    corp.push(el('div', { className: 'seg', role: 'group', ariaLabel: 'Cum sunt grupate subiectele' }, ...[['teme', 'Pe teme'], ['disc', 'Pe discipline']].map(([k, n]) => { const b = bt(n, () => { grup = k; lista(); }); b.setAttribute('aria-pressed', String(grup === k)); return b; })));
+    const grupuri = grup === 'teme' ? HARTA.lanturi.map(l => ({ nume: l.tema, ids: l.lant.filter(k => PAG[k]) })) : Object.entries(DISC).map(([d, m]) => ({ nume: m.nume, cul: m.cul, ids: HARTA.subiecte.filter(s => s.disciplina === d).map(s => s.id) }));
+    const des = curent ? grupuri.findIndex(g => g.ids.includes(curent)) : -1;
+    grupuri.forEach((g, i) => {
+      const ul = el('ul', { hidden: i !== des, className: grup === 'teme' ? 'pr-fir' : '' }, ...g.ids.map(k => rand(k, grup === 'teme')));
+      const pct = el('span', { className: 'pr-pct', ariaHidden: 'true' }, ...(g.cul ? [g.cul] : [...new Set(g.ids.map(k => DISC[k.split('/')[0]].cul))]).map(c => { const x = el('i'); x.style.setProperty('--cul', c); return x; }));
+      const cap = el('button', { type: 'button', ariaExpanded: String(!ul.hidden) }, el('span', { textContent: g.nume }), pct);
+      cap.onclick = () => { ul.hidden = !ul.hidden; cap.setAttribute('aria-expanded', String(!ul.hidden)); };
+      corp.push(el('section', { className: 'pr-disc' }, cap, ul));
+    });
+    if (grup === 'teme') corp.push(el('p', { className: 'pr-mic', textContent: 'O temă urmărește același lucru de la normal la boală și tratament. Punctele colorate arată disciplinele prin care trece.' }));
   }
-  if (!gasite) corp.push(el('p', { className: 'pr-mic', textContent: 'Niciun subiect nu se potrivește.' }));
-  L.replaceChildren(el('h2', { textContent: 'Cele cinci perspective' }), ...corp);
+  L.replaceChildren(el('h2', { textContent: 'Subiecte' }), ...corp);
 }
 
 /* ---------- o pagină ---------- */
@@ -99,6 +103,20 @@ function surseChip(ids) {
     else s.append(el('span', { className: x.curs ? 'curs' : '', textContent: id, title: x.titlu }));
   }
   return s;
+}
+
+/* preparatele reale ale unei pagini, cu autor și licență */
+function figuri(id) {
+  return (LAME?.pagini[id] || []).map(im => el('figure', { className: 'pr-fig' },
+        el('img', { src: 'date/lame/' + im.fisier, alt: im.titlu, loading: 'lazy', className: 'pr-lama' }),
+        el('figcaption', {},
+          im.titlu + (im.coloratie ? ' — ' + im.coloratie : '') + '. ',
+          im.observatii ? im.observatii + ' ' : '',
+          im.modificari && !/^nici/i.test(im.modificari) ? 'Imaginea a fost ' + im.modificari + '. ' : (im.decupat || im.modificata) ? 'Imaginea a fost decupată. ' : '',
+          el('a', { href: im.sursa, target: '_blank', rel: 'noopener', textContent: im.autor || 'sursa' }),
+          im.citare ? ', ' + im.citare + ' ' : ' ',
+          im.licenta_url ? el('a', { href: im.licenta_url, target: '_blank', rel: 'noopener', textContent: im.licenta }) : el('span', { textContent: im.licenta || '' }),
+          /CC BY-SA/.test(im.licenta || '') && im.modificari ? el('span', { textContent: ' (versiunea modificată se redistribuie sub aceeași licență)' }) : null)));
 }
 
 async function arata(id) {
@@ -127,22 +145,8 @@ async function arata(id) {
   }
   corp.push(el('h4', { textContent: 'Ce se știe, cu sursa' }),
     el('ul', { className: 'pr-p' }, ...c.puncte.map(p => el('li', {}, p.text, surseChip(p.surse)))));
-  const lame = LAME.pagini[id];
-  if (lame?.length) {
-    corp.push(el('h4', { textContent: lame.length > 1 ? 'Lame și preparate reale' : 'Lamă reală' }));
-    for (const im of lame) {
-      corp.push(el('figure', { className: 'pr-fig' },
-        el('img', { src: 'date/lame/' + im.fisier, alt: im.titlu, loading: 'lazy', className: 'pr-lama' }),
-        el('figcaption', {},
-          im.titlu + (im.coloratie ? ' — ' + im.coloratie : '') + '. ',
-          im.observatii ? im.observatii + ' ' : '',
-          im.modificari && !/^nici/i.test(im.modificari) ? 'Imaginea a fost ' + im.modificari + '. ' : (im.decupat || im.modificata) ? 'Imaginea a fost decupată. ' : '',
-          el('a', { href: im.sursa, target: '_blank', rel: 'noopener', textContent: im.autor || 'sursa' }),
-          im.citare ? ', ' + im.citare + ' ' : ' ',
-          im.licenta_url ? el('a', { href: im.licenta_url, target: '_blank', rel: 'noopener', textContent: im.licenta }) : el('span', { textContent: im.licenta || '' }),
-          /CC BY-SA/.test(im.licenta || '') && im.modificari ? el('span', { textContent: ' (versiunea modificată se redistribuie sub aceeași licență)' }) : null)));
-    }
-  }
+  const lame = figuri(id);
+  if (lame.length) corp.push(el('h4', { textContent: lame.length > 1 ? 'Lame și preparate reale' : 'Lamă reală' }), ...lame);
   if (c.simulare || id === 'fiziologie/pa' || id === 'fiziologie/repaus' || id === 'histologie/neuron' || id === 'histologie/piramidal') {
     corp.push(el('h4', { textContent: 'Simulare și date măsurate' }), el('div', { id: 'pr-sim' }));
   }
@@ -155,7 +159,7 @@ async function arata(id) {
       corp.push(el('p', { className: 'pr-mic', textContent: l.tema }));
       for (const alt of l.lant) {
         if (alt === id || !PAG[alt]) continue;
-        const dd = DISC[alt.split('/')[0]], b = el('button', { type: 'button', className: 'pr-leg', onclick: () => intra(alt) }, el('em', { textContent: dd.nume }), PAG[alt].titlu);
+        const dd = DISC[alt.split('/')[0]], b = el('button', { type: 'button', className: 'pr-leg', onclick: () => dinText(alt) }, el('em', { textContent: dd.nume }), PAG[alt].titlu);
         corp.push(b);
       }
     }
@@ -163,8 +167,10 @@ async function arata(id) {
   P.replaceChildren(...corp);
   P.scrollTop = 0;
   if ($('pr-sim')) simulare(id, c.simulare, $('pr-sim'));
-  if (location.hash.slice(1) !== 'p/' + id) history.replaceState(null, '', '#p/' + id);
+  if (!location.hash.startsWith('#p/' + id)) history.replaceState(history.state, '', '#p/' + id);
 }
+/* o legătură din text păstrează structura din care s-a pornit, dacă subiectul are ce arăta în ea */
+function dinText(id) { const o = window.Microscop?.stare()?.opt, s = o?.structura && window.NeuroAtlas.dupaId(o.structura); intra(id, s && window.Microscop.pagini(s).includes(id) ? { structura: o.structura } : {}); }
 
 /* ---------- drumul spre scenele 3D ---------- */
 /* deschide scena subiectului; textul lui stă la un buton distanță, în „Citește” */
@@ -172,8 +178,9 @@ async function intra(id, opt = {}) {
   await date();
   const c = PAG[id]; if (!c) return;
   curent = id; ascunde();
-  $('pr-lista').hidden = true; $('panou').classList.remove('des'); if (opt.structura === undefined) $('fisa').hidden = true;
-  if (location.hash.slice(1) !== 'p/' + id) history.replaceState(null, '', '#p/' + id);
+  $('pr-lista').hidden = true; $('panou').classList.remove('des'); /* fișa închisă nu mai împinge modelul spre marginea de sus */ $('fisa').hidden = true; if (!window.Microscop.stare()) dispatchEvent(new Event('resize'));
+  /* butonul Înapoi al telefonului iese din scenă, nu din site */
+  const adr = '#p/' + id + (opt.structura ? '@' + opt.structura : ''); if (window.Microscop.stare() || history.state?.mic) history.replaceState({ mic: 1 }, '', adr); else history.pushState({ mic: 1 }, '', adr);
   await window.Microscop.deschide(id, c.titlu, c, opt);
 }
 async function citeste(id, laCalcul) {
@@ -182,16 +189,19 @@ async function citeste(id, laCalcul) {
 }
 function ascunde() { document.body.classList.remove('mic-text'); $('pr-pag').hidden = true; }
 /* subiectele legate de o pagină și de structura atinsă, grupate pe discipline; cele mai apropiate sunt primele */
-function lentile(id, structura) {
+function lentile(id, structura, fir) {
   if (!PAG) return [];
   const s = structura && window.NeuroAtlas?.dupaId(structura), c = PAG[id], scor = new Map(), pune = (k, n) => scor.set(k, Math.max(scor.get(k) || 0, n));
-  if (c) pune(id, 1e3);
+  if (c && !s) pune(id, 1e3);
+  /* seria pornită dintr-un subiect rămâne aceeași cât se trece de la o disciplină la alta */
+  if (fir && PAG[fir] && fir !== id && !s) return lentile(fir).map(x => id.startsWith(x.d + '/') && !x.pagini.some(p => p.id === id) ? { ...x, pagini: [{ id, titlu: c.titlu }, ...x.pagini] } : x);
   /* din model se ajunge doar la paginile care au ce arăta în acel loc */
   if (s) window.Microscop?.pagini(s).filter(k => PAG[k]).forEach((k, i) => pune(k, 90 - i));
+  if (c && s && !scor.has(id)) pune(id, 1);
   for (const l of HARTA.lanturi) if (id && !s && l.lant.includes(id)) l.lant.forEach(k => { if (PAG[k]) pune(k, 100); });
   if (c && !s) for (const x of Object.values(PAG)) { const n = x.ids?.filter(i => c.ids?.includes(i)).length; if (n) pune(x.id, 20 + n / x.ids.length * 10); }
   if (c && !s) for (const i of c.ids || []) { const o = window.NeuroAtlas?.dupaId(i); if (o) pentruStructura(o).forEach((x, k) => pune(x.id, 15 - k * .1)); }
-  return Object.entries(DISC).map(([d, m]) => ({ d, nume: m.nume, cul: m.cul, pagini: [...scor].filter(([k]) => k.startsWith(d + '/')).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => ({ id: k, titlu: PAG[k].titlu })) })).filter(x => x.pagini.length);
+  return Object.entries(DISC).map(([d, m]) => ({ d, nume: m.nume, cul: m.cul, pagini: [...scor].filter(([k]) => k.startsWith(d + '/')).sort((a, b) => b[1] - a[1]).slice(0, s ? 12 : 6).map(([k]) => ({ id: k, titlu: PAG[k].titlu })) }));
 }
 
 /* ---------- grafic cu linii, cu cursor și tabel ---------- */
@@ -288,8 +298,8 @@ function bare(parinte, { date, ylab, titlu, cul = CULORI[0], max }) {
     const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth || 300, H = cv.height / dpr || cv.clientHeight;
     cv.width = W * dpr; cv.height = (20 + date.length * 26) * dpr;
     const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.font = '12px "JetBrains Mono",monospace'; g.textBaseline = 'middle';
-    const L = Math.min(132, W * 0.42);
+    g.font = '12px "IBM Plex Sans",system-ui,sans-serif'; g.textBaseline = 'middle';
+    const L = Math.min(Math.max(...date.map(d => g.measureText(d.nume).width)) + 12, W * .55);
     date.forEach((d, i) => {
       const y = 14 + i * 26, w = Math.max(2, ((d.v / M) * (W - L - 54)));
       g.fillStyle = '#93a0b8'; g.textAlign = 'right'; g.fillText(d.nume, L - 8, y);
@@ -484,13 +494,13 @@ function pentruStructura(s) {
   const N = window.NeuroAtlas, larg = i => i === s.id ? 0 : s.parti?.some(x => x.id === i) ? 1 : N.intreguri.get(i)?.set?.has(s.id) ? N.intreguri.get(i).set.size : 1e9;
   return Object.values(PAG).map(c => [Math.min(...(c.ids || []).map(larg)), c.ids?.length || 0, c]).filter(x => x[0] < 1e9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 }
-const coboara = (s, d) => { const L = lentile(null, s.id), x = L.find(y => y.d === d) || L[0]; if (x) intra(x.pagini[0].id, { structura: s.id }); };
+const coboara = (s, d) => { const L = lentile(null, s.id), x = (d && L.find(y => y.d === d)) || L.find(y => y.pagini.length); if (x?.pagini.length) intra(x.pagini[0].id, { structura: s.id }); };
 /* în fișa unei structuri: cele cinci lentile prin care se poate coborî în ea */
 function inFisa() {
   const s = window.NeuroAtlas?.stare?.sel, f = $('fisa');
   if (!s || f.hidden || $('pr-in-fisa') || !PAG) return;
-  const L = lentile(null, s.id); if (!L.length) return;
-  const d = el('div', { id: 'pr-in-fisa' }, el('p', { textContent: 'Coboară în structură' }), el('div', { className: 'pr-lentile' }, ...L.map(x => { const b = bt(x.nume, () => coboara(s, x.d)); b.style.setProperty('--cul', x.cul); b.title = x.pagini[0].titlu; return b; })));
+  const L = lentile(null, s.id); if (!L.some(x => x.pagini.length)) return;
+  const d = el('div', { id: 'pr-in-fisa' }, el('p', { textContent: 'Coboară în structură' }), el('div', { className: 'pr-lentile' }, ...L.map(x => { const b = bt(x.nume, () => coboara(s, x.d)); b.style.setProperty('--cul', x.cul); if (x.pagini.length) b.title = x.pagini[0].titlu; else { b.disabled = true; b.title = 'Fără un subiect pentru acest loc'; } return b; })));
   (f.querySelector('.la') || f.querySelector('h2')).after(d);
 }
 /* zoomul din atlas nu se oprește la suprafață: cine continuă să apropie intră în țesut */
@@ -511,9 +521,11 @@ function urmareste() { date().then(() => { inFisa(); new MutationObserver(inFisa
 
 /* ---------- pornire ---------- */
 construieste();
-addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('p/')) intra(h.slice(2)); });
+const dinAdresa = h => { const [id, st] = h.slice(2).split('@'); return intra(id, st ? { structura: st } : {}); };
+addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('p/')) dinAdresa(h); else if (window.Microscop?.stare()) window.Microscop.inchide(); });
 const start = decodeURIComponent(location.hash.slice(1));
-addEventListener('mic-inchis', () => { ascunde(); curent = null; if (location.hash.startsWith('#p/')) history.replaceState(null, '', location.pathname + location.search); if (deschis) { $('pr-lista').hidden = false; lista(); } else if (window.NeuroAtlas.stare.sel) $('fisa').hidden = false; });
-const porneste = async () => { urmareste(); if (start.startsWith('p/')) { while (!window.NeuroAtlas._.gata()) await new Promise(r => setTimeout(r, 120)); intra(start.slice(2)); } };
-if (window.NeuroAtlas) porneste(); else addEventListener('load', porneste);
-window.NeuroAtlasPerspective = { arata, intra, citeste, ascunde, lentile, comuta, pentruStructura, date };
+addEventListener('mic-inchis', () => { ascunde(); curent = null; if (history.state?.mic) history.back(); else if (location.hash.startsWith('#p/')) history.replaceState(null, '', location.pathname + location.search); if (deschis) { $('pr-lista').hidden = false; lista(); } else if (window.NeuroAtlas.stare.sel) { $('fisa').hidden = false; dispatchEvent(new Event('resize')); } });
+const porneste = async () => { urmareste(); if (start.startsWith('p/')) { while (!window.NeuroAtlas._.gata()) await new Promise(r => setTimeout(r, 120)); history.replaceState(null, '', location.pathname + location.search); dinAdresa(start); } };
+/* pe un telefon lent modelul poate porni după pagină, deci așteptăm chiar modelul */
+const asteapta = () => window.NeuroAtlas?._ ? porneste() : setTimeout(asteapta, 100); asteapta();
+window.NeuroAtlasPerspective = { arata, intra, citeste, ascunde, lentile, lame: figuri, comuta, pentruStructura, date };

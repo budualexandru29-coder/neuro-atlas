@@ -5,21 +5,20 @@
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--fond);color:var(--text);font:15px/1.45 var(--f-text)}
 button,input{font:inherit;color:inherit}
-button,h1,h2,h3,.rand,.bifa,.bara,.drum,dt,#sec-corp label,#q,#rez{font-family:var(--f-date)}
-/* titlurile, straturile și butoanele: majuscule spațiate, ca pe un tablou de bord */
-button,h2,.rand>span,.bifa,.bara,.opac,#cifre dt{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+/* un singur font pentru tot ce se citește, în tot atlasul; cel cu lățime fixă rămâne la cifre și la scară */
+button,h2,.rand>span,.bifa,.bara,.opac,#cifre dt{font-size:14px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 button{background:var(--pan2);border:1px solid var(--lin);border-radius:var(--raza);min-height:36px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
 button:hover{border-color:var(--lin2);background:#1c2238}
 :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-h2{font-weight:500;line-height:1.2;letter-spacing:.14em;margin:0 0 10px}
+h2{font-weight:600;font-size:16px;line-height:1.2;margin:0 0 10px}
 #scena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-3px}
 .pan,#p-straturi,#p-sectiune,#p-vederi,#fisa,.bara,#rapid .seg{background:var(--pan);border:1px solid var(--lin);border-radius:var(--raza-p);backdrop-filter:blur(8px)}
 .seg.ic,.seg{border-radius:12px!important}
 
 header{position:fixed;inset:0 0 auto;height:var(--sus);display:flex;align-items:center;gap:14px;padding:0 12px;background:linear-gradient(var(--fond) 40%,transparent);pointer-events:none;z-index:4}
 header button{pointer-events:auto;display:flex;align-items:center;gap:8px;border-radius:19px;background:var(--pan);min-height:38px}header svg{color:var(--cy)}
-h1{font-weight:700;font-size:16px;line-height:1.15;letter-spacing:.02em;margin:0;color:var(--acc);text-wrap:balance}
+h1{font-weight:600;font-size:17px;line-height:1.15;margin:0;color:var(--text);text-wrap:balance}
 #stare{margin:0 0 0 auto;font:13px/1 var(--f-date);color:var(--sec);white-space:nowrap}#stare b{color:var(--cy);font-weight:500}
 
 /* laptop: panouri fixe în jurul modelului */
@@ -40,7 +39,8 @@ h1{font-weight:700;font-size:16px;line-height:1.15;letter-spacing:.02em;margin:0
  #rapid{left:calc(var(--col) + 24px);bottom:calc(var(--jos-v) + 8px)}
  #scara{right:calc(var(--col) + 32px);bottom:calc(var(--jos-v) + 18px)}
 }
-@media (min-width:821px) and (max-width:1180px){#p-vederi{right:12px}#p-sectiune{bottom:calc(var(--jos-v) + 12px)}#fisa{max-height:calc(100% - var(--sus) - 28px - var(--jos-v) - var(--sec-h,90px))}#p-cauta{width:260px}#stare{display:none}#b-reset{margin-left:auto}}
+@media (max-width:1420px){#stare{display:none}h1{margin-right:auto}}
+@media (min-width:821px) and (max-width:1180px){#p-vederi{right:12px}#p-sectiune{bottom:calc(var(--jos-v) + 12px)}#fisa{max-height:calc(100% - var(--sus) - 28px - var(--jos-v) - var(--sec-h,90px))}#p-cauta{width:230px}}
 
 #vederi button{text-align:left;display:grid;gap:1px;align-content:center;line-height:1.25}
 #vederi b{font-weight:500}
@@ -100,7 +100,7 @@ input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px;margin:0;fle
 #fisa{position:fixed;overflow-y:auto;padding:12px 14px 14px;z-index:3}
 #p-straturi,#fisa,#panou{scrollbar-width:thin;scrollbar-color:var(--lin2) transparent}
 #fisa h2{font:600 21px/1.18 var(--f-text);text-transform:none;letter-spacing:0;margin:0 0 2px;text-wrap:balance}
-#fisa h3{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--sec);margin:14px 0 6px}
+#fisa h3{font-size:14px;font-weight:600;color:var(--sec);margin:14px 0 6px}
 #fisa .la{font-style:italic;color:var(--sec);margin:0 0 8px}
 #fisa .x{position:absolute;right:6px;top:6px;width:36px;padding:0;background:none;border:0;font-size:22px;line-height:1}
 #fisa p{margin:0 0 10px}
@@ -114,7 +114,7 @@ input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px;margin:0;fle
 #fisa dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:14px}
 #fisa dt{color:var(--sec)}#fisa dd{margin:0;overflow-wrap:anywhere}
 
-#orientare b{position:fixed;left:0;top:0;pointer-events:none;font:500 13px/1 var(--f-date);color:var(--sec);text-shadow:0 0 4px var(--fond),0 0 8px var(--fond);white-space:nowrap}
+#orientare b{position:fixed;left:0;top:0;pointer-events:none;font:500 13px/1 var(--f-text);color:var(--sec);text-shadow:0 0 4px var(--fond),0 0 8px var(--fond);white-space:nowrap}
 #o-dr{translate:-100% -50%}#o-st{translate:0 -50%}#o-su{translate:-50% 0}#o-jo{translate:-50% -100%}
 #scara{position:fixed;height:6px;border:solid var(--sec);border-width:0 1px 1px;pointer-events:none}
 #scara span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:12px/1 var(--f-date);color:var(--sec);white-space:nowrap}
@@ -126,7 +126,7 @@ input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px;margin:0;fle
 #mad-cap span{position:fixed;left:0;top:0;pointer-events:none;font:600 14px/1.2 var(--f-date);letter-spacing:.06em;text-transform:uppercase}#mad-cap small{display:block;font-size:11px;font-weight:400;letter-spacing:.04em}#mad-cap .mot{color:#ff6b74}#mad-cap .sen{color:#5cb8ff;text-align:right}
 #nume button.med{white-space:normal;text-align:left;line-height:1.2;padding:3px 8px;border-left-width:1px;max-width:190px}#nume button.mot{color:#ff9aa0;border-left:3px solid #e23a48}#nume button.sen{color:#93d0ff;text-align:right;border-right:3px solid #2f8fdc}
 #linii .mot{stroke:#ff9aa0;stroke-opacity:.85}#linii .sen{stroke:#93d0ff;stroke-opacity:.85}
-#o-st,#o-dr,#o-su,#o-jo{text-transform:uppercase;letter-spacing:.1em;font-size:12px!important}
+#o-st,#o-dr,#o-su,#o-jo{font-size:13px!important}
 #eticheta{position:fixed;z-index:6;pointer-events:none;background:var(--text);color:#0a0f18;border-radius:var(--raza);padding:3px 9px;font-size:14px;max-width:280px;line-height:1.3}
 #bare{position:fixed;left:50%;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;z-index:3;width:max-content;max-width:calc(100% - 16px)}
 .bara{display:flex;gap:8px;align-items:center;padding:5px 5px 5px 14px}

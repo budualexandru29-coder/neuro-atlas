@@ -8,7 +8,7 @@ import { scenaSinapsa, scenaMembrana, scenaVas, scenaSenzor } from './sinapsa.js
 import { TESUT } from './tesut.js';
 import { Anatomie } from './anatomie.js';
 import { traseu, FARA_SIT } from './trasee.js';
-import { traseuLoc, pagini } from './loc.js';
+import { traseuLoc, pagini, intrare } from './loc.js';
 import * as voce from './voce.js';
 
 const FAB = { neuron: scenaNeuron, glie: scenaGlie, axon: scenaAxon, sinapsa: scenaSinapsa, membrana: scenaMembrana, vas: scenaVas, senzor: scenaSenzor, receptor: scenaReceptor, sit: scenaSit };
@@ -17,20 +17,21 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const el = (t, p = {}, ...c) => { const n = document.createElement(t); for (const [k, v] of Object.entries(p)) k in n ? n[k] = v : n.setAttribute(k, v); n.append(...c.filter(x => x != null)); return n; };
 const bt = (t, f, c = '') => el('button', { type: 'button', onclick: f, className: c, textContent: t });
 const nr = (x, z = 1) => x.toFixed(z).replace('.', ',');
+const VIT = { 1: '1×', .5: '½×', 1.5: '1,5×' };
 let D = null, R = null, cam = null, rtA, rtB, rtO, comp = null, M = null, raf = 0;
 
 function pagina() {
   if (D) return; const q = id => D.r.querySelector('#' + id); D = { r: el('div', { id: 'mic', hidden: true }) };
   D.r.innerHTML = `<div id="mic-fund"><canvas id="mic-cv" tabindex="0" aria-label="Scenă 3D animată. Trage pentru a roti, ciupește sau folosește rotița pentru a coborî sau a urca un nivel."></canvas></div><div id="mic-et" aria-hidden="true"></div>
-<div id="mic-sus"><button type="button" id="mic-x" aria-label="Înapoi la atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="mic-tit"></h2><button type="button" id="mic-niv" aria-expanded="false"></button></div><button type="button" id="mic-voce" aria-label="Voce" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="und" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="nu" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button type="button" id="mic-text">Citește</button></div>
-<div id="mic-lent" role="group" aria-label="Aceeași structură, privită de altă disciplină"></div>
-<div id="mic-teme" class="mic-foaie" hidden></div><aside id="mic-surse" class="mic-foaie" hidden></aside>
+<div id="mic-sus"><button type="button" id="mic-x" aria-label="Înapoi la atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="mic-tit"></h2><p id="mic-niv"></p></div><button type="button" id="mic-voce" aria-label="Voce" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="und" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="nu" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button type="button" id="mic-text">Citește</button></div>
+<div id="mic-cap"><div id="mic-lent" role="group" aria-label="Aceeași structură, privită de altă disciplină"></div><div id="mic-sub" role="group" aria-label="Subiectele disciplinei"></div></div>
+<button type="button" id="mic-lama" hidden><img alt=""><span></span></button><aside id="mic-lame" class="mic-foaie" hidden></aside><aside id="mic-surse" class="mic-foaie" hidden></aside>
 <nav id="mic-rail" aria-label="Nivelul de mărire"></nav><div id="mic-sc" aria-hidden="true"><i></i><span></span></div>
 <div id="mic-regl" class="mic-foaie" hidden><figure id="mic-gr" hidden><canvas width="440" height="190"></canvas><figcaption></figcaption></figure><div id="mic-gls"></div></div>
 <div id="mic-jos"><div id="mic-cmd"></div><p id="mic-faza" aria-live="polite"></p><div id="mic-timp"><button type="button" id="mic-joaca" aria-label="Pauză"></button><div id="mic-poz" role="slider" tabindex="0" aria-label="Pasul din animație" aria-valuemin="1"></div><button type="button" id="mic-vit" aria-label="Viteza animației">1×</button></div></div><div id="mic-inc" role="status" hidden>Se pregătește nivelul…</div>`;
-  document.body.append(D.r); for (const k of ['fund', 'cv', 'et', 'niv', 'tit', 'text', 'voce', 'x', 'sc', 'gr', 'surse', 'faza', 'joaca', 'poz', 'vit', 'cmd', 'rail', 'inc', 'jos', 'timp', 'lent', 'teme', 'regl', 'gls']) D[k] = q('mic-' + k);
-  D.x.onclick = () => inchide(); D.niv.onclick = () => foaie('teme'); D.text.onclick = () => { foaie(null); window.NeuroAtlasPerspective?.citeste(M.id); };
-  D.joaca.onclick = () => joaca(!M.joaca); D.vit.onclick = () => { M.vit = M.vit === 1 ? 1.5 : M.vit === 1.5 ? .5 : 1; D.vit.textContent = { 1: '1×', .5: '½×', 1.5: '1,5×' }[M.vit]; };
+  document.body.append(D.r); for (const k of ['fund', 'cv', 'et', 'niv', 'tit', 'text', 'voce', 'x', 'sc', 'gr', 'surse', 'faza', 'joaca', 'poz', 'vit', 'cmd', 'rail', 'inc', 'jos', 'timp', 'sus', 'cap', 'lent', 'sub', 'lama', 'lame', 'regl', 'gls']) D[k] = q('mic-' + k);
+  D.x.onclick = () => inchide(); D.lama.onclick = () => foaie('lame'); D.text.onclick = () => { foaie(null); window.NeuroAtlasPerspective?.citeste(M.id); };
+  D.joaca.onclick = () => joaca(!M.joaca); D.vit.onclick = () => { M.vit = M.vit === 1 ? 1.5 : M.vit === 1.5 ? .5 : 1; D.vit.textContent = VIT[M.vit]; };
   const arataVoce = () => D.voce.setAttribute('aria-pressed', String(voce.activa())); arataVoce(); D.voce.onclick = async () => { const er = await voce.comuta(); arataVoce(); if (!M) return; M.spus = null; M.mesaj = er && { t: er, p: performance.now() + 4000 }; if (voce.activa() && !M.joaca) joaca(true); };
   /* bara de pași: câte un segment pentru fiecare moment; se poate atinge sau trage */
   let trag = 0, x0 = 0; const laX = e => { const b = D.poz.getBoundingClientRect(), z = faze(), n = z.length, x = taie((e.clientX - b.left) / b.width, 0, .9999) * n, i = Math.floor(x); M.faza[nivel() + 1] = Math.min(.999, lin(z[i][0], z[i + 1]?.[0] ?? 1, trag === 2 ? x - i : .02)); };
@@ -41,7 +42,7 @@ function pagina() {
   cv.addEventListener('pointermove', e => { const a = P.get(e.pointerId); if (!a || !M) return; if (P.size === 1) { M.yT += (e.clientX - a[0]) * .0075; M.pT = taie(M.pT + (e.clientY - a[1]) * .006, -1.25, 1.35); } P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 2) { const [p, q2] = [...P.values()], d = Math.hypot(p[0] - q2[0], p[1] - q2[1]); liber(u0 + Math.log2(d / d0) * .55); } });
   const gata = e => { P.delete(e.pointerId); if (P.size < 2 && M) M.atins = performance.now(); }; cv.addEventListener('pointerup', gata); cv.addEventListener('pointercancel', gata);
   cv.addEventListener('wheel', e => { e.preventDefault(); if (M) liber(M.uT - Math.sign(e.deltaY) * Math.min(.12, Math.abs(e.deltaY) * .0011)); }, { passive: false });
-  addEventListener('keydown', e => { if (!M || /INPUT|SELECT/.test(e.target.tagName) && e.key !== 'Escape') return; if (e.key === 'Escape') { if (document.body.classList.contains('mic-text')) window.NeuroAtlasPerspective?.ascunde(); else if (['teme', 'surse', 'regl'].some(k => !D[k].hidden)) foaie(null); else inchide(); } else if (e.key === '+' || e.key === '=' || e.key === 'PageDown') mergi(nivel() + 1); else if (e.key === '-' || e.key === 'PageUp') mergi(nivel() - 1); else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); joaca(!M.joaca); } else if (e.key === 'ArrowLeft') M.yT -= .2; else if (e.key === 'ArrowRight') M.yT += .2; });
+  addEventListener('keydown', e => { if (!M || /INPUT|SELECT/.test(e.target.tagName) && e.key !== 'Escape') return; if (e.key === 'Escape') { if (document.body.classList.contains('mic-text')) window.NeuroAtlasPerspective?.ascunde(); else if (['lame', 'surse', 'regl'].some(k => !D[k].hidden)) foaie(null); else inchide(); } else if (e.key === '+' || e.key === '=' || e.key === 'PageDown') mergi(nivel() + 1); else if (e.key === '-' || e.key === 'PageUp') mergi(nivel() - 1); else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); joaca(!M.joaca); } else if (e.key === 'ArrowLeft') M.yT -= .2; else if (e.key === 'ArrowRight') M.yT += .2; });
   addEventListener('resize', () => M && dim());
 }
 /* umbra de contact, la jumătate de rezoluție: dă volum și separă formele apropiate. Roșu pentru nivelul a, verde pentru b */
@@ -68,12 +69,12 @@ function pregateste() {
   rtO = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }); const uniforms = { a: { value: rtA.texture }, b: { value: rtB.texture }, o: { value: rtO.texture }, da: { value: rtA.depthTexture }, db: { value: rtB.depthTexture }, wa: { value: 1 }, wb: { value: 0 }, px: { value: new THREE.Vector2() }, nf: { value: new THREE.Vector2() }, pr: { value: new THREE.Vector4() }, cd: { value: new THREE.Vector4() } }, vertexShader = 'varying vec2 q; void main(){ q=uv; gl_Position=vec4(position.xy,0.,1.); }';
   comp = { s: new THREE.Scene(), c: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), o: new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms, vertexShader, fragmentShader: UMBRA }), m: new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms, vertexShader, fragmentShader: COMPUNE }) }; comp.q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), comp.m); comp.q.frustumCulled = false; comp.s.add(comp.q);
 }
-function dim() { M.dpr = M.dpr || Math.min(MOBIL ? 2 : devicePixelRatio || 1, 2); R.setPixelRatio(M.dpr); R.setSize(innerWidth, innerHeight, false); const w = Math.round(innerWidth * M.dpr), h = Math.round(innerHeight * M.dpr); rtA.setSize(w, h); rtB.setSize(w, h); rtO.setSize(Math.ceil(w / 2), Math.ceil(h / 2)); cam.aspect = innerWidth / innerHeight; M.jos = D.jos.offsetHeight + 12; D.r.style.setProperty("--jos-mic", M.jos + "px"); const cap = D.lent.offsetTop + D.lent.offsetHeight; M.cap = cap; const lib = innerHeight - cap - M.jos; const sus = cap + lib / 2 - innerHeight / 2; cam.setViewOffset(innerWidth, innerHeight, 0, -sus, innerWidth, innerHeight); cam.updateProjectionMatrix(); const f = Math.tan(cam.fov * Math.PI / 360) * 2; M.dist = Math.max(20.5 / (f * lib / innerHeight), 15.5 / (f * cam.aspect)); }
+function dim() { M.dpr = M.dpr || Math.min(MOBIL ? 2 : devicePixelRatio || 1, 2); const w = Math.round(innerWidth * M.dpr), h = Math.round(innerHeight * M.dpr); /* redimensionarea golește imaginea, deci se face numai când chiar s-a schimbat ceva */ if (D.marime !== w + 'x' + h) { D.marime = w + 'x' + h; R.setPixelRatio(M.dpr); R.setSize(innerWidth, innerHeight, false); rtA.setSize(w, h); rtB.setSize(w, h); rtO.setSize(Math.ceil(w / 2), Math.ceil(h / 2)); } cam.aspect = innerWidth / innerHeight; M.jos = D.jos.offsetHeight + 12; D.r.style.setProperty("--jos-mic", M.jos + "px"); const cap = D.cap.offsetTop + D.cap.offsetHeight; M.cap = cap; const lib = innerHeight - cap - M.jos; const sus = cap + lib / 2 - innerHeight / 2; cam.setViewOffset(innerWidth, innerHeight, 0, -sus, innerWidth, innerHeight); cam.updateProjectionMatrix(); const f = Math.tan(cam.fov * Math.PI / 360) * 2; M.dist = Math.max(20.5 / (f * lib / innerHeight), 15.5 / (f * cam.aspect)); }
 
 /* ultimul nivel posibil: unele molecule nu au un ligand legat în structură */
 const ultim = () => M.L.length - 1 - (M.L[M.L.length - 1].d[0] === 'sit' && FARA_SIT.has(M.var?.receptor?.mol) ? 1 : 0);
 /* foile mici: subiecte, surse, reglaje; una singură deschisă */
-function foaie(k) { for (const x of ['teme', 'surse', 'regl']) D[x].hidden = x !== k || !D[x].hidden; D.niv.setAttribute('aria-expanded', String(!D.teme.hidden)); if (k === 'regl') grafic(M.L[nivel()]?.s, true); }
+function foaie(k) { for (const x of ['lame', 'surse', 'regl']) D[x].hidden = x !== k || !D[x].hidden; if (k === 'regl') grafic(M.L[nivel()]?.s, true); }
 /* pașii povestii de la nivelul curent */
 const faze = () => { const n = nivel(), s = M.L[n]?.s, e = M.T.anat.etape; if (n < 0) return e ? e.map((x, i) => [i / e.length, x.nume]) : [[0, '']]; if (!s) return [[0, '']]; return M.S.med > .5 ? s.fazeMed || s.faze : s.fazeFara || s.faze; };
 const pasActual = z => { const q = M.faza[nivel() + 1]; let i = 0; z.forEach((x, k) => { if (q >= x[0]) i = k; }); return i; };
@@ -84,22 +85,24 @@ function joaca(b) { const k = nivel() + 1; if (b && !M.joaca && M.faza[k] > .998
 
 /* construiește un nivel la nevoie */
 function aduNivel(i) {
-  const L = M?.L[i]; if (!L || L.s || L.p) return L?.p; const m = M; L.p = (async () => { const [tip, par] = L.d, p = { ...par, ...(m.var?.[tip] || (tip === 'sit' && m.var?.receptor) || {}) }, s = tip === 'tesut' ? await TESUT[p.tip](p) : await FAB[tip](p); if (M !== m || !s) return null; const S = new THREE.Scene(); lumini(S); L.par = new THREE.Group(); L.par.add(s.grup); S.add(L.par); s.scena = S; s.par = p; const u = m.L[i + 1]?.d[0]; if (tip === 'tesut' && u !== 'neuron') s.raport = Math.min(.12, Math.max(.05, s.raport)); L.s = s; L.int = s.intro ? Math.max(4, 1.6 + s.intro.split(' ').length * .34) : 0; if (Math.round(m.uT) === i) interfata(); return s; })().catch(e => { console.error('microscop', L.d[0], e); L.p = null; L.er = true; }); return L.p;
+  const L = M?.L[i]; if (!L || L.s || L.p) return L?.p; const m = M; L.p = (async () => { const [tip, par] = L.d, p = { ...par, ...(m.var?.[tip] || (tip === 'sit' && m.var?.receptor) || {}) }, s = tip === 'tesut' ? await TESUT[p.tip](p) : await FAB[tip](p); if (M !== m || !s) return null; const S = new THREE.Scene(); lumini(S); L.par = new THREE.Group(); L.par.add(s.grup); S.add(L.par); s.scena = S; s.par = p; const u = m.L[i + 1]?.d[0]; if (tip === 'tesut' && u !== 'neuron') s.raport = Math.min(.12, Math.max(.05, s.raport)); L.s = s; /* la primul nivel deschis, introducerea este ideea subiectului, spusă din perspectiva disciplinei */ if (m.rez == null && m.pag?.rezumat && i === Math.max(0, Math.round(m.uT))) m.rez = i; const intr = m.rez === i ? m.pag.rezumat : s.intro; L.int = intr ? Math.max(4, 1.6 + intr.split(' ').length * .34) : 0; if (Math.round(m.uT) === i) interfata(); return s; })().catch(e => { console.error('microscop', L.d[0], e); L.p = null; L.er = true; }); return L.p;
 }
 function elibereaza(i) { const L = M.L[i]; if (L?.s) { arunca(L.s.scena); L.s = null; } if (L) L.p = null; }
 
 const fundal = { n: -9 };
-/* opt: {structura: id-ul atins în model, tip: nivelul la care se rămâne când se schimbă disciplina} */
+/* opt: {structura: id-ul atins în model, din: ce era pe ecran când s-a schimbat subiectul, fir: pagina de la care a pornit seria de subiecte} */
 export async function deschide(id, titlu, pag, opt = {}) {
   let T = traseu(id, pag); if (!T) return; pagina(); if (M) inchide(true); foaie(null); const N = window.NeuroAtlas;
   /* structura atinsă devine poarta de intrare, iar primul nivel este țesutul ei (loc.js) */
   const st = opt.structura && N?.dupaId(opt.structura); if (st) T = traseuLoc(id, st);
-  M = { id, titlu, pag, T, opt, len: window.NeuroAtlasPerspective?.lentile(id, opt.structura) || [], L: T.niveluri.map(d => ({ d })), u: -1, uT: -1, y: .5, yT: .5, p: .16, pT: .16, faza: Array(T.niveluri.length + 1).fill(0), t: 0, vit: 1, joaca: true, S: { conc: .8, med: 1, boala: .75, faza0: 0 }, Sv: { conc: .8, med: T.med0 ?? 1, boala: T.anat.etape ? .02 : .75 }, var: T.variante?.[0]?.par, vi: 0, atins: -1e9, ultim: 0 };
+  M = { id, titlu, pag, T, opt, loc: st?.ro.replace(/ \(.*\)$/, ''), len: window.NeuroAtlasPerspective?.lentile(id, opt.structura, opt.fir) || [], L: T.niveluri.map(d => ({ d })), u: -1, uT: -1, y: .5, yT: .5, p: .16, pT: .16, faza: Array(T.niveluri.length + 1).fill(0), t: 0, vit: 1, joaca: true, S: { conc: .8, med: 1, boala: .75, faza0: 0 }, Sv: { conc: .8, med: T.med0 ?? 1, boala: T.anat.etape ? .02 : .75 }, var: T.variante?.[0]?.par, vi: 0, atins: -1e9, ultim: 0 };
   document.body.classList.add('mic-on'); D.r.hidden = false; D.fund.style.opacity = 0; D.vit.textContent = '1×'; pregateste(); joaca(!calm.matches); interfata(); dim();
-  const m = M; M.anat = N ? new Anatomie(T.anat, calm.matches) : null; if (!M.anat) M.u = M.uT = 0; raf = requestAnimationFrame(cadru); aduNivel(0);
-  if (M.anat) { D.inc.hidden = false; D.inc.textContent = 'Se încarcă structurile din model…'; await M.anat.porneste().catch(e => console.error(e)); if (M !== m) return; D.inc.hidden = true; }
+  const m = M; const din = opt.din, laPoveste = din && din.tip == null && T.anat.etape, i0 = din && !laPoveste ? intrare(id, T.niveluri, din.niveluri, din.tip) : -1;
+  if (i0 >= 0) { M.u = M.uT = M.ux = i0; M.asteapta = true; M.S.boala = M.Sv.boala = .75; M.y = M.yT = din.y; M.p = M.pT = din.p; M.vit = din.vit; D.vit.textContent = VIT[M.vit]; D.fund.style.opacity = 1; interfata(); }
+  M.anat = N ? new Anatomie(T.anat, calm.matches) : null; if (!M.anat && i0 < 0) M.u = M.uT = 0; raf = requestAnimationFrame(cadru); aduNivel(Math.max(0, i0));
+  if (M.anat) { D.inc.hidden = false; D.inc.textContent = i0 < 0 ? 'Se încarcă structurile din model…' : 'Se pregătește nivelul…'; await M.anat.porneste().catch(e => console.error(e)); if (M !== m) return; D.inc.hidden = true; }
   M.gata = true;
-  if (opt.tip) { const i = T.niveluri.findIndex(x => x[0] === opt.tip); if (i >= 0) { await aduNivel(i); if (M !== m) return; if (M.anat) M.anat.termina(); M.u = M.uT = i; interfata(); return; } }
+  if (i0 >= 0) { D.inc.hidden = false; await aduNivel(i0); if (M !== m) return; M.anat?.termina(); M.asteapta = false; interfata(); return; }
   interfata(); if (T.anat.etape && !T.anat.simultan) { M.crestere = performance.now(); return; }
   const tinta = T.start ?? 0; const plec = async () => { if (M !== m || m.uT !== -1) return; if (voce.vorbeste()) { m.auto = setTimeout(plec, 300); return; } await aduNivel(0); if (M === m && m.uT === -1) mergi(0, 3800); }; m.auto = setTimeout(plec, calm.matches ? 200 : Math.min(7000, citit(T.anat.text || '') * 900));
 }
@@ -110,13 +113,15 @@ const glis = (nume, cheie, scrie) => { const o = el('output', {}), i = el('input
 const fractie = (a, b) => v => v < .04 ? a : v > .96 ? b : Math.round(v * 100) + ' %';
 function interfata() {
   if (!M) return; const n = nivel(), an = n < 0, L = M.L[n], s = L?.s, T = M.T, p = s?.par || L?.d[1] || {}, tip = L?.d[0], act = M.len.find(x => x.d === M.id.split('/')[0]);
-  D.tit.textContent = (an ? (T.anat.titlu || M.titlu) : s?.titlu || M.titlu).replace(/-/g, '\u2011'); if (M.ux !== n && M.oprit) joaca(true); /* naratorul a încheiat nivelul de dinainte */ M.ux = n; D.r.dataset.niv = an ? 'anat' : 'mic';
-  /* a doua linie: subiectul, care deschide lista subiectelor pentru aceeași structură */
-  D.niv.textContent = (an && !T.anat.titlu ? act?.nume || 'Subiecte' : M.titlu) + ' ▾';
-  const du = pg => window.NeuroAtlasPerspective.intra(pg.id, { structura: M.opt.structura, tip: nivel() < 0 ? null : M.L[nivel()]?.d[0] });
-  D.lent.replaceChildren(...(M.len.length < 2 ? [] : M.len).map(x => { const b = bt(x.nume, () => x === act ? foaie('teme') : du(x.pagini[0])); b.style.setProperty('--cul', x.cul); b.setAttribute('aria-pressed', String(x === act)); return b; })); const ap = D.lent.querySelector('[aria-pressed=true]'); if (ap) D.lent.scrollLeft = ap.offsetLeft - 60;
-  D.lent.style.top = innerWidth < 1180 && innerHeight > 480 ? D.lent.parentNode.querySelector('#mic-sus').offsetTop + D.lent.parentNode.querySelector('#mic-sus').offsetHeight + 'px' : '';
-  D.teme.replaceChildren(el('h3', { textContent: 'Subiecte legate de ce vezi' }), ...M.len.flatMap(x => x.pagini.map(pg => { const b = bt('', () => du(pg)); b.append(el('em', { textContent: x.nume }), pg.titlu); b.style.setProperty('--cul', x.cul); b.setAttribute('aria-current', String(pg.id === M.id)); return b; })), bt('Toate cele 101 subiecte', () => { inchide(true); window.NeuroAtlasPerspective?.comuta(true); }, 'mic-toate'));
+  /* titlul este structura atinsă și nu se schimbă de la o disciplină la alta; dedesubt stă ce se vede acum */ const cine = M.loc || M.titlu, ce = an ? (T.anat.titlu || 'Modelul anatomic') : s?.titlu || NUME[tip]; D.tit.textContent = cine.replace(/-/g, '\u2011'); D.niv.textContent = ce.replace(/(ul|le|a)$/, '') === cine.replace(/(ul|le|a)$/, '') ? NUME[tip] : ce; if (M.ux !== n && M.oprit) joaca(true); /* naratorul a încheiat nivelul de dinainte */ M.ux = n; D.r.dataset.niv = an ? 'anat' : 'mic';
+  const du = pg => window.NeuroAtlasPerspective.intra(pg.id, { structura: M.opt.structura, fir: M.opt.fir || M.id, din: { tip: nivel() < 0 ? null : M.L[nivel()].d[0], niveluri: nivel() < 0 ? [] : M.L.map(l => l.d), y: M.y, p: M.p, vit: M.vit } });
+  if (M.capPt !== M.id) {
+    M.capPt = M.id; D.lent.replaceChildren(...M.len.map(x => { const b = bt(x.nume, () => x !== act && du(x.pagini[0])); b.style.setProperty('--cul', x.cul); b.setAttribute('aria-pressed', String(x === act)); if (!x.pagini.length) { b.disabled = true; b.title = 'Fără un subiect pentru acest loc'; } return b; }));
+    D.sub.style.setProperty('--cul', act?.cul || 'var(--acc)'); D.sub.replaceChildren(...(act?.pagini || []).map(pg => { const b = bt(pg.titlu, () => pg.id !== M.id && du(pg)); b.setAttribute('aria-pressed', String(pg.id === M.id)); return b; }), bt('Toate subiectele', () => { inchide(true); window.NeuroAtlasPerspective?.comuta(true); }, 'mic-toate')); D.sub.scrollLeft = Math.max(0, (D.sub.querySelector('[aria-pressed=true]')?.offsetLeft || 0) - 40);
+    D.fig = window.NeuroAtlasPerspective?.lame(M.id) || []; D.lame.replaceChildren(el('button', { type: 'button', className: 'mic-inch', 'aria-label': 'Închide', textContent: '×', onclick: () => foaie(null) }), el('h3', { textContent: D.fig.length > 1 ? 'Preparate reale' : 'Preparat real' }), ...D.fig); if (D.fig.length) { D.lama.firstElementChild.src = D.fig[0].querySelector('img').getAttribute('src'); D.lama.lastElementChild.textContent = D.fig.length > 1 ? `${D.fig.length} preparate reale` : 'Preparat real'; }
+  }
+  D.lama.hidden = an || !D.fig.length || ['sinapsa', 'membrana', 'receptor', 'sit'].includes(tip) && !/sinapsa-em|placa|miastenia/.test(M.id);
+  D.cap.style.top = innerWidth < 1180 && innerHeight > 480 ? D.sus.offsetTop + D.sus.offsetHeight + 'px' : '';
   D.rail.replaceChildren(...['Anatomie', ...M.L.slice(0, ultim() + 1).map(l => NUME[l.d[0]])].flatMap((t, i) => { if (!i && !M.anat && window.NeuroAtlas === undefined) return []; const b = bt('', () => mergi(i - 1)); b.append(el('span', { textContent: t }), el('i')); b.setAttribute('aria-label', t); b.setAttribute('aria-current', String(i - 1 === n)); return [b]; }));
   /* comenzile care contează pentru poveste stau la vedere; restul, în Reglaje */
   const c = [], r = [], med = !an && tip !== 'sit' && p.med, bol = an ? T.anat.etape && !T.anat.simultan : p.boala;
@@ -129,7 +134,7 @@ function interfata() {
   if (M.pag?.simulare) c.push(bt('Calculează', () => { foaie(null); window.NeuroAtlasPerspective?.citeste(M.id, true); }, 'mic-com')); c.push(bt('Surse', () => foaie('surse'), 'mic-com'));
   D.gls.replaceChildren(...r); D.cmd.replaceChildren(...c); M.pz = null;
   const sr = an ? (T.anat.surse || []) : s?.surse || [], mol = s?.mol; D.surse.replaceChildren(el('h3', { textContent: 'Ce simplifică' }), el('p', { textContent: an ? (T.anat.nota || 'Structurile sunt cele din modelul anatomic. Punctele luminoase arată direcția semnalului, nu viteza lui reală.') : [s?.nota, p.extra].filter(Boolean).join(' ') || 'Schemă.' }), el('h3', { textContent: 'Surse' }), el('ul', {}, ...[...(mol ? [[`Protein Data Bank ${mol.pdb}`, `https://www.rcsb.org/structure/${mol.pdb}`], ...(mol.inactiv ? [[`Protein Data Bank ${mol.inactiv.pdb}, forma inactivă`, `https://www.rcsb.org/structure/${mol.inactiv.pdb}`]] : []), ['Orientarea în membrană: baza OPM', 'https://opm.phar.umich.edu/']] : []), ...sr].map(([t, u]) => el('li', {}, u ? el('a', { href: u, target: '_blank', rel: 'noopener', textContent: t }) : t))), sr.length || mol ? '' : el('p', { textContent: 'Afirmațiile din pagina subiectului au sursele lor. Această scenă este o schemă, fără măsurători proprii.' }));
-  grafic(s, true); D.timp.style.display = an && !T.anat.simultan ? 'none' : ''; if (D.jos.offsetHeight + 12 !== M.jos || D.lent.offsetTop + D.lent.offsetHeight !== M.cap) dim();
+  grafic(s, true); D.timp.style.display = an && !T.anat.simultan ? 'none' : ''; if (D.jos.offsetHeight + 12 !== M.jos || D.cap.offsetTop + D.cap.offsetHeight !== M.cap) dim();
 }
 /* graficul mic: potențialul de membrană sau fracția de receptori deschiși, cu cursorul pe momentul din scenă */
 function grafic(s, nou) {
@@ -150,7 +155,7 @@ function etichete(L, mat, op, an) {
 /* ---------- cadrul ---------- */
 const m4 = new THREE.Matrix4(), foc = V(), zero = V();
 function cadru(acum) {
-  raf = requestAnimationFrame(cadru); if (!M || document.hidden) return; const dt = Math.min(.1, (acum - (M.ultim || acum)) / 1000); masoara(acum - M.ultim); M.ultim = acum; const S = M.S; M.t += M.joaca ? dt * M.vit * .65 : 0;
+  raf = requestAnimationFrame(cadru); if (!M || M.asteapta || document.hidden) return; const dt = Math.min(.1, (acum - (M.ultim || acum)) / 1000); masoara(acum - M.ultim); M.ultim = acum; const S = M.S; M.t += M.joaca ? dt * M.vit * .65 : 0;
   /* stadiile bolii: fiecare rămâne pe ecran cât este citit sau rostit */
   if (M.crestere && acum - M.crestere > 900 && nivel() < 0) { const E = M.T.anat.etape, k = Math.min(E.length - 1, Math.floor(M.Sv.boala * E.length)), x = M.Sv.boala + dt * M.vit / E.length / citit(E[k].nume); M.Sv.boala = taie(voce.vorbeste() ? Math.min(x, (k + 1) / E.length - 1e-3) : x, .02, 1); const i = D.cmd.querySelector('input'); if (i) { i.value = M.Sv.boala * 100; i.scrie(); } if (M.Sv.boala >= 1) M.crestere = 0; }
   for (const k of ['conc', 'med', 'boala']) S[k] += (M.Sv[k] - S[k]) * Math.min(1, dt * 6);
@@ -175,13 +180,13 @@ function cadru(acum) {
   else if (n < 0) { const et = M.T.anat.etape; if (et && !M.T.anat.simultan) text(et[Math.min(et.length - 1, Math.floor(M.Sv.boala * et.length))].nume); else if (et) pasi(); else text(M.T.anat.text || ''); }
 }
 /* lumina urmează povestea: rolurile pasului curent rămân colorate, restul se stinge. Cât ține introducerea, totul este luminat; la coborâre, doar locul în care se intră */
-const inIntro = k => { const L = M.L[k]; return L?.s?.intro && L.int > 0 && M.faza[k + 1] < 1e-4; };
+const inIntro = k => { const L = M.L[k]; return L?.s && L.int > 0 && M.faza[k + 1] < 1e-4; };
 function lumineaza(L, k, dt) {
   const s = L.s; if (!s.focus) return; const jos = M.zbor && M.zbor.b > k && s.erou !== null, r = jos ? s.erou || 'erou' : inIntro(k) ? null : s.focus(M.faza[k + 1], M.S); L.rl = r ? new Set(r.split(' ')) : null; const e = calm.matches ? 1 : Math.min(1, dt * 3.2);
   const du = (o, r) => { r = o.userData.rol || r; const m = o.material; if (m && !Array.isArray(m)) { const u = m.userData.u?.st, v = !L.rl || r === '*' || r && r.split(' ').some(x => L.rl.has(x)) ? 0 : o.userData.stins ?? .86, q = (m.userData.st ?? 0) + (v - (m.userData.st ?? 0)) * e; m.userData.st = q; if (u) u.value = q; else if (o.isPoints || o.isLine) { m.userData.op ??= m.opacity; m.opacity = m.userData.op * (1 - q); } } for (const c of o.children) du(c, r); }; du(s.grup, null);
 }
 /* bara de pași: segmentele deja trecute sunt pline, cel curent se umple */
-function pasi() { const z = faze(), i = pasActual(z), q = M.faza[nivel() + 1]; if (M.pz !== z.length) { M.pz = z.length; D.poz.replaceChildren(...z.map(() => el('i'))); D.poz.setAttribute('aria-valuemax', z.length); } [...D.poz.children].forEach((x, k) => { const v = k < i ? 1 : k > i ? 0 : taie((q - z[i][0]) / ((z[i + 1]?.[0] ?? 1) - z[i][0])); x.style.setProperty('--p', v.toFixed(3)); }); D.poz.setAttribute('aria-valuenow', i + 1); D.poz.setAttribute('aria-valuetext', z[i][1]); const it = nivel() >= 0 && inIntro(nivel()); D.faza.classList.toggle('intro', !!it); if (it) text(M.L[nivel()].s.intro, true); else text(z[i][1]); }
+function pasi() { const z = faze(), i = pasActual(z), q = M.faza[nivel() + 1]; if (M.pz !== z.length) { M.pz = z.length; D.poz.replaceChildren(...z.map(() => el('i'))); D.poz.setAttribute('aria-valuemax', z.length); } [...D.poz.children].forEach((x, k) => { const v = k < i ? 1 : k > i ? 0 : taie((q - z[i][0]) / ((z[i + 1]?.[0] ?? 1) - z[i][0])); x.style.setProperty('--p', v.toFixed(3)); }); D.poz.setAttribute('aria-valuenow', i + 1); D.poz.setAttribute('aria-valuetext', z[i][1]); const it = nivel() >= 0 && inIntro(nivel()); D.faza.classList.toggle('intro', !!it); if (it) text(M.rez === nivel() ? M.pag.rezumat : M.L[nivel()].s.intro, true); else text(z[i][1]); }
 /* timpul de citire al unui pas, în secunde; cu vocea pornită, cel puțin cât rostirea */
 const citit = t => Math.max(4.5, 2.4 + t.split(/\s+/).length * .5, voce.activa() ? voce.durata(t) + .8 : 0);
 /* povestea înaintează pas cu pas; nu trece mai departe cât vorbește naratorul, iar cu vocea pornită se oprește la sfârșit */

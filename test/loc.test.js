@@ -1,6 +1,6 @@
 /* Din orice structură a modelului se ajunge doar la pagini care au ce arăta în ea. */
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
-import { pagini, traseuLoc } from '../js/microscop/loc.js';
+import { pagini, traseuLoc, intrare } from '../js/microscop/loc.js';
 const citeste = f => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
 const S = citeste('data/atlas.json').structuri, PAG = citeste('date/pagini.json'), TEXTE = citeste('date/voce/texte.json');
 /* țesutul primului nivel și grupurile de structuri în care există */
@@ -17,3 +17,14 @@ test('un întreg virtual oferă și paginile părților lui, iar traseul coboar�
   assert.equal(traseuLoc('fiziologie/motor', m).niveluri[0][1].nume, 'Nucleu roșu');
 });
 test('masa de substanță albă, întreagă sau pe regiuni, coboară în substanța albă', () => { const w = S.filter(s => /massa-alba-[sd]$|^substantia-alba-hemispherii-cerebri-[sd]$/.test(s.id)); assert.equal(w.length, 50); for (const s of w) { const P = pagini(s); for (const k of ['histologie/glia', 'fiziologie/fibre', 'morfopatologie/sm']) assert.ok(P.includes(k), `${s.id}: ${k}`); for (const k of P) assert.equal(traseuLoc(k, s).niveluri[0][1].tip, 'alba', `${s.id}: ${k}`); } });
+test('două discipline ale aceleiași structuri nu arată aceeași poveste', () => {
+  const J = JSON.stringify, rau = new Set(); let n = 0, la = 0;
+  for (const s of S) {
+    const P = {}; for (const k of pagini(s)) P[k.split('/')[0]] ??= k; const D = Object.values(P);
+    for (const a of D) for (const b of D) {
+      if (a === b) continue; const A = traseuLoc(a, s).niveluri, B = traseuLoc(b, s).niveluri; if (J(A) === J(B)) rau.add(`${a} = ${b} (${s.id})`);
+      A.forEach(x => { const y = B[intrare(b, B, A, x[0])]; n++; if (J(x) === J(y)) la++; });
+    }
+  }
+  assert.deepEqual([...rau], []); assert.ok(la / n < .2, `${la} din ${n} schimbări ar lăsa aceeași scenă pe ecran`); console.log(`scenă neschimbată: ${la} din ${n}`);
+});
