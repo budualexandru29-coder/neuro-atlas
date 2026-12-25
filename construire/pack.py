@@ -21,10 +21,10 @@ for p in sorted(glob.glob(W+'out/rep_*.pkl')):
         r.update({k:m[k] for k in('fid','vol','lim','src') if k in m})
     R+=ex # structurile noi raman la sfarsit, ca etichetele din sectiuni sa-si pastreze numerele
 ORD=['cxf','cxp','cxt','cxo','cxi','cxl'];R.sort(key=lambda r:0) # ordinea din fisiere se pastreaza
-FILE={**{g:'cortex' for g in('cxf','cxp','cxt','cxo','cxi','cxl')},**{g:'nuclei' for g in('bg','am','hp','th','di','hy','bn')},**{g:'cai' for g in('wa','wp','wc','wk')},'bs':'trunchi','cn':'trunchi','cbl':'cerebel','cbn':'cerebel','ve':'ventriculi','wm':'alba','me':'meninge','nc':'nervi-cranieni','ms':'maduva','mg':'maduva','mw':'maduva','pr':'nervi-spinali','pb':'nervi-spinali','pi':'nervi-spinali','pl':'nervi-spinali','ps':'nervi-spinali','sy':'nervi-spinali','ar':'vase','vn':'vase','ey':'simt','er':'simt','sk':'schelet','sv':'schelet','so':'schelet','tg':'corp'}
+FILE={**{g:'cortex' for g in('cxf','cxp','cxt','cxo','cxi','cxl')},**{g:'nuclei' for g in('bg','am','hp','th','di','hy','bn')},**{g:'cai' for g in('wa','wp','wc','wk')},'bs':'trunchi','cn':'trunchi','cbl':'cerebel','cbn':'cerebel','ve':'ventriculi','wm':'alba','me':'meninge','nc':'nervi-cranieni','ms':'maduva','mg':'maduva','mw':'maduva','pr':'nervi-spinali','pc':'nervi-spinali','pb':'nervi-spinali','pi':'nervi-spinali','pl':'nervi-spinali','ps':'nervi-spinali','sy':'nervi-spinali','ar':'vase','vn':'vase','ey':'simt','er':'simt','sk':'schelet','sv':'schelet','so':'schelet','tg':'corp'}
 LOBC={'I_IV':'#c9605a','V':'#e0a05a','VI':'#e6cf74','CrusI':'#86b56c','CrusII':'#6fbcb4','VIIb':'#6c8fc9','VIIIa':'#9a78c0','VIIIb':'#d482b4','IX':'#b9cf9c','X':'#e8dccb'} # lobulii cerebelului: vecinii se deosebesc clar
-BASE={'cxf':(12,.52,.70),'cxp':(208,.38,.68),'cxt':(96,.28,.63),'cxo':(276,.30,.70),'cxi':(44,.62,.62),'cxl':(330,.38,.68),'bg':(262,.42,.64),'am':(350,.52,.62),'hp':(150,.34,.58),'th':(190,.5,.58),'di':(28,.62,.6),'hy':(18,.66,.6),'bn':(300,.38,.56),'wa':(48,.55,.66),'wp':(200,.6,.62),'wc':(338,.5,.68),'wk':(110,.42,.6),'wm':(40,.42,.80),'bs':(26,.36,.70),'cn':(4,.72,.6),'cbl':(18,.42,.62),'cbn':(320,.5,.55),'ve':(196,.62,.62),'me':(36,.22,.78),'nc':(50,.86,.62),'ms':(34,.38,.74),'mg':(338,.34,.58),'mw':(200,.55,.6),'pr':(46,.8,.64),'pb':(50,.85,.6),'pi':(54,.7,.62),'pl':(44,.85,.6),'ps':(40,.85,.58),'sy':(24,.8,.62),'ar':(2,.72,.54),'vn':(218,.55,.55),'ey':(200,.25,.78),'er':(30,.35,.7),'sk':(42,.26,.80),'sv':(42,.26,.78),'so':(42,.24,.78),'tg':(22,.38,.72)}
-SPREAD={'th':170,'mw':150,'cn':60,'bg':70,'am':60,'hp':110,'di':60,'hy':130,'bn':90,'wp':130,'wa':60,'wc':50,'wk':90,'cbl':46,'nc':24,'ms':0,'ar':14,'vn':24,'pb':22,'ps':20,'pl':14,'cbn':50,'ey':80,'er':40,'bs':24}
+BASE={'cxf':(12,.52,.70),'cxp':(208,.38,.68),'cxt':(96,.28,.63),'cxo':(276,.30,.70),'cxi':(44,.62,.62),'cxl':(330,.38,.68),'bg':(262,.42,.64),'am':(350,.52,.62),'hp':(150,.34,.58),'th':(190,.5,.58),'di':(28,.62,.6),'hy':(18,.66,.6),'bn':(300,.38,.56),'wa':(48,.55,.66),'wp':(200,.6,.62),'wc':(338,.5,.68),'wk':(110,.42,.6),'wm':(40,.42,.80),'bs':(26,.36,.70),'cn':(4,.72,.6),'cbl':(18,.42,.62),'cbn':(320,.5,.55),'ve':(196,.62,.62),'me':(36,.22,.78),'nc':(50,.86,.62),'ms':(34,.38,.74),'mg':(338,.34,.58),'mw':(200,.55,.6),'pr':(46,.8,.64),'pc':(44,.8,.62),'pb':(50,.85,.6),'pi':(54,.7,.62),'pl':(44,.85,.6),'ps':(40,.85,.58),'sy':(24,.8,.62),'ar':(2,.72,.54),'vn':(218,.55,.55),'ey':(200,.25,.78),'er':(30,.35,.7),'sk':(42,.26,.80),'sv':(42,.26,.78),'so':(42,.24,.78),'tg':(22,.38,.72)}
+SPREAD={'th':170,'mw':150,'cn':60,'bg':70,'am':60,'hp':110,'di':60,'hy':130,'bn':90,'wp':130,'wa':60,'wc':50,'wk':90,'cbl':46,'nc':24,'ms':0,'ar':14,'vn':24,'pc':20,'pb':22,'ps':20,'pl':14,'cbn':50,'ey':80,'er':40,'bs':24}
 RAMP={k:i for i,k in enumerate(['C','T','L','S'])}
 def slug(s):
     s=unicodedata.normalize('NFD',s);s=''.join(c for c in s if unicodedata.category(c)!='Mn').lower()
@@ -66,6 +66,27 @@ for r in R:
     if r['la'].count('(')>r['la'].count(')'): r['la']+=')'
 for r in R: keyidx.setdefault(r['g'],{}).setdefault(r['key'],len(keyidx[r['g']]))
 SIDE={'l':'s','r':'d','m':'','v':'v'}
+def inchide(r): # capetele deschise ale nervilor, chiasmei, hipofizei si nucleilor mici primesc un capac, ca piesa scoasa sa fie plina
+    v,f=np.asarray(r['v'],float),np.asarray(r['f'],np.int64);_,iv=np.unique(np.round(v,3),axis=0,return_inverse=True);iv=iv.ravel();g=iv[f];ok=(g[:,0]!=g[:,1])&(g[:,1]!=g[:,2])&(g[:,0]!=g[:,2]);f0=f[ok];E=np.r_[f0[:,[0,1]],f0[:,[1,2]],f0[:,[2,0]]];W_=np.sort(iv[E],1);k=W_[:,0]*(iv.max()+1)+W_[:,1];_,j,c=np.unique(k,return_inverse=True,return_counts=True);E=E[c[j]==1]
+    if len(E)<3: return
+    urm={};[urm.setdefault(int(iv[a]),[]).append((int(a),int(b))) for a,b in E];V,F,N,A=[v],[f],[r['n']],[r.get('ao')];n=len(v)
+    while urm:
+        s=next(iter(urm));L=[];x=s
+        while x in urm:
+            a,b=urm[x].pop()
+            if not urm[x]: del urm[x]
+            L.append((a,b));x=int(iv[b])
+            if x==s: break
+        if x!=s or len(L)<3: continue
+        L=np.array(L);P=np.r_[v[L[:,0]],v[L[:,0]].mean(0)[None]];m=len(L);T_=np.c_[np.roll(np.arange(m),-1),np.arange(m),np.full(m,m)];c=np.cross(P[T_[:,1]]-P[T_[:,0]],P[T_[:,2]]-P[T_[:,0]]).sum(0);V.append(P);F.append(T_+n);N.append(np.repeat((c/max(np.linalg.norm(c),1e-9))[None],m+1,0));n+=m+1
+        if A[0] is not None: q=np.asarray(r['ao'],float)[L[:,0]];A.append(np.r_[q,q.mean()])
+    if len(V)>1:
+        r['v']=np.concatenate(V);r['f']=np.concatenate(F)
+        if r['n'] is not None: r['n']=np.concatenate(N)
+        if A[0] is not None: r['ao']=np.concatenate(A)
+        print('capace',r['la'],r['side'],len(V)-1)
+for r in R:
+    if 'lines' not in r and (r['g'] in('di','nc','mg','er') or r['la'].startswith('Canalis centralis')): inchide(r)
 tot=0
 for r in R:
     fn=r.get('fis') or FILE[r['g']];B=bufs.setdefault(fn,bytearray());sd=SIDE[r['side']]
@@ -191,6 +212,7 @@ snp|Sistemul nervos periferic||
 nc|Nervii cranieni|snp|1
 ns|Nervii spinali|snp|1
 pr|Rădăcini și ganglioni|ns|
+pc|Plexul cervical|ns|
 pb|Plexul brahial|ns|
 pi|Nervii intercostali|ns|
 pl|Plexul lombar|ns|
@@ -208,8 +230,8 @@ sk|Craniul|schelet|1
 sv|Coloana vertebrală|schelet|1
 so|Restul scheletului|schelet|
 tg|Suprafața corpului||1""".split('\n')]
-MEZ=r'^(mesencephalon|basis-pedunculi|area-pretectalis|substantia-nigra|nucleus-ruber|area-tegmentalis|nucleus-tegmentalis-pedunc|colliculus|nucleus-raphes-dorsalis|substantia-grisea|nucleus-nervi-oculo|nucleus-accessorius-nervi-oculo|nucleus-nervi-troch)'
-PUN=r'^(pons|locus-coeruleus|nucleus-olivaris-superior|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis|nucleus-motorius-nervi-trig|nuclei-sensorii-nervi-trig)'
+MEZ=r'^(mesencephalon|basis-pedunculi|area-pretectalis|substantia-nigra|nucleus-ruber|area-tegmentalis|nucleus-tegmentalis-pedunc|colliculus|nucleus-raphes-dorsalis|substantia-grisea|nucleus-nervi-oculo|nucleus-accessorius-nervi-oculo|nucleus-nervi-troch|formatio-reticularis-mesencephali)'
+PUN=r'^(pons|locus-coeruleus|nucleus-olivaris-superior|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis|nucleus-motorius-nervi-trig|nuclei-sensorii-nervi-trig|nuclei-pontis|formatio-reticularis-pontis|nuclei-parabrachiales|nucleus-tegmentalis-laterodorsalis)'
 def intreg(e):
     i,g=e['id'],e['g']
     if e.get('f')=='alba-regiuni': return 'wm'

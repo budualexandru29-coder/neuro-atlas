@@ -117,7 +117,7 @@ divisio-anterior-nervi-mandibularis|Nervul mandibular trece prin foramenul oval;
 nervus-facialis-vii|Intră în meatul acustic intern și iese prin foramenul stilomastoidian, spre parotidă.
 nervus-vestibulocochlearis-viii|Iese din unghiul pontocerebelos și intră în meatul acustic intern împreună cu nervul facial.
 nervus-glossopharyngeus-ix|Iese din craniu prin foramenul jugular.
-nervus-vagus-x|Iese prin foramenul jugular și coboară în teaca vasculară a gâtului. În model, ramurile abdominale sunt grupate cu nervul drept.
+nervus-vagus-x|Iese prin foramenul jugular și coboară în teaca vasculară a gâtului. Pe esofag, cel stâng devine trunchiul vagal anterior (stomac și ficat), iar cel drept trunchiul posterior (stomac și plexul celiac). Trunchiul anterior a fost adăugat aici, după repere.
 nervus-accessorius-xi|Rădăcina spinală urcă prin foramen magnum și iese prin foramenul jugular; trapez și sternocleidomastoidian.
 nervus-hypoglossus-xii|Iese din șanțul preolivar și trece prin canalul hipoglosului; mușchii limbii.
 nervus-axillaris|C5-C6; trece prin spațiul patrulater, în jurul colului chirurgical al humerusului.

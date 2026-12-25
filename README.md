@@ -1,6 +1,6 @@
 # Atlas 3D al sistemului nervos
 
-Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1106 structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
+Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1144 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
 
 Este fundația anatomică a proiectului. Histologia, fiziologia, farmacologia și patologia se vor lega de structurile de aici prin identificatorii lor.
 
@@ -72,6 +72,10 @@ Corectarea suprafețelor se face după construcția de bază, iar `pack` aplică
 
 **Verificarea generală** (25 decembrie 2026) a adus trei pași. `rep_x` așază nucleii mici ai trunchiului după jaloane citite pe feliile creierului ex vivo, reface fața posterioară a bulbului, nucleii septali și fastigiali, stria terminală, fornixul și claustrul. `m_sect` fixează până la ce segment coboară fiecare tract medular (rubrospinal, tectospinal și reticulospinal lateral până la C8, corticospinal anterior și fasciculul longitudinal medial până la T6), iar `rep_v` ridică tracturile 3D din aceleași contururi, deci secțiunea și modelul coincid. `ex_cx` unește bucățile aceluiași girus, iar `alb_leg` pe cele ale fasciculelor din masa albă. `poz_tal` se rulează ultimul, după `alb_tal` și `cbl_tal`, și aduce toate acestea în etichetele secțiunilor. Șanțurile pot rămâne întrerupte: plicile de trecere există și în realitate.
 
+**Structuri adăugate după verificare.** `rep_y` aduce nucleii parabrahiali, nucleul tegmental laterodorsal și formația reticulară a mezencefalului și a punții orale din Atlasul Harvard al rețelei de trezire (AAN 2.0), așază după repere formația reticulară a punții caudale și a bulbului, segmentează nucleii pontini din creierul ex vivo la 0,2 mm și urmărește venele cerebrale profunde prin lumenul lor de pe scanare. Tot el mută sinusul drept, sinusul occipital și sinusul sagital inferior pe marginile tentoriului și ale falxului, fiindcă în Z-Anatomy treceau prin țesut. `rep_z` adaugă plexul cervical, nervul frenic, trunchiul vagal anterior și arterele spinale. `noi_tal` pictează nucleii noi în secțiuni, după `poz_tal`.
+
+**Fețele de tăietură.** Suprafețele scoarței, cerebelului, trunchiului și măduvei sunt subțiri, deci o piesă scoasă ar părea goală. `taieturi.py` (`s`, `d`, `cbl`, `bs`, `ms`, apoi `scrie`) calculează interiorul din harta de voxeli a aceluiași creier: pereții dintre girusuri, cu panglica de scoarță și substanța albă, peretele median al emisferelor și secțiunile segmentelor medulare, cu coarnele cenușii. Rezultatul este în `data/taieturi-*.bin`, descris de `data/taieturi.json`, și se încarcă numai când o piesă este ascunsă sau izolată (`aplicaTaieturi` din `js/atlas.js`). Fiecare petic știe între ce două structuri se află și apare când numai una dintre ele este vizibilă. Capetele deschise ale nervilor și ale nucleilor mici sunt închise de `inchide` din `pack.py`. După orice schimbare a formei scoarței, cerebelului, trunchiului sau măduvei, `taieturi.py` trebuie rulat din nou.
+
 **Culorile.** Implicit, modelul folosește culorile unui creier irigat (scoarță roz-roșiatică, cerebel brun, trunchi bej-piersică, nervi gălbui), definite în `js/atlas.js`: `TESUT` este culoarea fiecărui grup, `URMA` cât se păstrează din culoarea de atlas a structurii, `SEPARATE` cât se păstrează când părțile unui întreg sunt arătate separat, iar `ANUME` culorile câtorva structuri care se recunosc după culoare (substanța neagră, plexul coroid). Butonul cu paletă arată culorile din `atlas.json`. Secțiunile folosesc aceeași paletă. În secțiuni, opțiunea „Deosebește nucleii și structurile profunde” (pornită implicit) dă fiecărui nucleu, comisură și ventricul culoarea din `DISTINCT` și îi scrie numele pe felie; scoarța și substanța albă rămân în culoarea țesutului. Vederile cu `et0: false` nu o folosesc.
 
 ## Cât de sigură este fiecare formă
@@ -87,7 +91,9 @@ Câmpul `fid` din catalog, afișat și în fișa structurii:
 | `R` | așezată pe imaginile creierului ex vivo, după repere, cu formă simplificată (nucleii nervilor cranieni, locus coeruleus, nucleii gracil, cuneat și olivar superior, nucleii septali și fastigiali) |
 | `P` | poziție schematică (nucleul propriu, nucleul intermediolateral, canalul central, tracturile Lissauer și Flechsig, nucleul nervului accesor) |
 
-Lipsesc din surse: plexul cervical și nervul frenic, ramurile posterioare ale nervilor spinali, aria preoptică laterală și eminența mediană, nucleii pontini, formația reticulară și nucleii parabrahiali, arahnoida, pia mater și cisternele, arterele spinale posterioare, venele cerebrale profunde.
+Tot cu `P` sunt plexul cervical, nervul frenic, trunchiul vagal anterior (parte din nervul vag stâng) și arterele spinale longitudinale: Z-Anatomy nu le conține, iar traseul lor a fost ales după vertebrele, mușchii, vasele, inima și diafragma din același model (`src` = `X`).
+
+Lipsesc din surse: ramurile posterioare ale nervilor spinali, aria preoptică laterală și eminența mediană, arahnoida, pia mater și cisternele.
 
 ## Spațiul de coordonate
 
