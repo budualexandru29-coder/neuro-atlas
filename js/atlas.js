@@ -896,7 +896,7 @@ function coloaneMaduva(col, x0, x1, y0, y1, cx, z) { // numele stau pe margini, 
   const cap = $('mad-cap').children, lat = Math.min((x1 - x0) / 2, mobil.matches ? 999 : 430); x0 = cx - lat; x1 = cx + lat;
   col.forEach((l, d) => {
     l.sort((a, b) => a.y - b.y); const hs = l.reduce((t, e) => t + e.h, 0), G = Math.max(1, Math.min(mobil.matches ? 5 : 7, (y1 + 14 - y0 - cap[d].offsetHeight - 8 - hs) / Math.max(1, l.length))), H = l.reduce((t, e) => t + e.h + G, 0), hc = cap[d].offsetHeight + 8, mij = l.reduce((t, e) => t + e.y, 0) / Math.max(1, l.length); let y = Math.max(y0 + hc, Math.min(y1 + 14 - H, mij - H / 2)); cap[d].style.transform = `translate(${Math.round(d ? x1 - cap[d].offsetWidth : x0)}px,${Math.round(y - hc)}px)`;
-    for (const e of l) { const yy = y + e.h / 2, xe = d ? x1 - e.w : x0 + e.w; e.b.style.transform = `translate(${Math.round(d ? xe : x0)}px,${Math.round(y)}px)`; e.g.setAttribute('points', `${xe + (dr ? -3 : 3)},${yy} ${xe + (d ? -10 : 10)},${yy} ${e.x.toFixed(1)},${e.y.toFixed(1)}`); e.c.setAttribute('cx', e.x.toFixed(1)); e.c.setAttribute('cy', e.y.toFixed(1)); y += e.h + G; }
+    for (const e of l) { const yy = y + e.h / 2, xe = d ? x1 - e.w : x0 + e.w; e.b.style.transform = `translate(${Math.round(d ? xe : x0)}px,${Math.round(y)}px)`; e.g.setAttribute('points', `${xe + (d ? -3 : 3)},${yy} ${xe + (d ? -10 : 10)},${yy} ${e.x.toFixed(1)},${e.y.toFixed(1)}`); e.c.setAttribute('cx', e.x.toFixed(1)); e.c.setAttribute('cy', e.y.toFixed(1)); y += e.h + G; }
   });
 }
 function puneEtichete() {
