@@ -48,7 +48,10 @@ const REGULI = [
   [['cxf', 'cxp', 'cxt', 'cxi', 'cxl'], cortex({}, {})],
   ['hp', { t: T('hipocamp'), c: N('ca1'), f: { [H + 'hipocamp']: 0, [F + 'memorie']: 0, [F + 'ltp']: 0, [A + 'antialzheimer']: 0, [A + 'benzodiazepine']: 0, [A + 'antiepileptice']: 0, [M + 'neurodegenerare']: 0, [B + 'epilepsie']: { n: [T('hipocamp', { boala: 'epilepsie' }), N('ca1', { boala: 'descarcari' }), 'J'] } } }],
   ['am', { t: nuc({ neuron: 'piramidal', neuronNume: 'Neuron principal', cul: '#c08ad0' }), c: N('piramidal'), f: { [H + 'neuron']: 'J', [F + 'memorie']: 'J', [F + 'ltp']: 'J', [A + 'benzodiazepine']: 'J', [B + 'epilepsie']: { n: [nuc({ neuron: 'piramidal', neuronNume: 'Neuron principal', cul: '#c08ad0' }), N('piramidal', { boala: 'descarcari' }), 'J'] } } }],
+  /* mușchii ochiului: miastenia începe adesea aici */
+  [/^musculus-/, { t: T('muschi'), f: { [H + 'placa']: 0, [F + 'toxine']: { n: [T('muschi'), 'J'] }, [A + 'miorelaxante']: { n: [T('muschi'), 'J'] }, [B + 'miastenia']: 0 } }], [/^(anulus-tendineus|discus-intervertebralis)/, { f: {} }],
   /* talamus */
+  [/^nucleus-reticularis-thalami$/, { t: nuc({ neuronNume: 'Neuron GABAergic', cul: '#8f9ad0', spre: 'Axoni spre nucleii talamici' }), c: N('proiectie'), f: { [H + 'neuron']: [], [F + 'somn']: [S('gaba')], [A + 'antiepileptice']: [S('gaba'), ...R('cav3')], [M + 'hemoragie']: { n: [sange({ neuronNume: 'Neuron GABAergic', cul: '#8f9ad0', spre: 'Axoni spre nucleii talamici' })] }, [B + 'epilepsie']: { n: [nuc({ neuronNume: 'Neuron GABAergic', cul: '#8f9ad0', spre: 'Axoni spre nucleii talamici' }), N('proiectie', { boala: 'descarcari' }), S('gaba'), ...R('cav3')] } } }],
   [/^nucleus-ventralis-postero(lateralis|medialis)/, talamus({ [F + 'somatosenzorial']: glu, ...durere }, { [A + 'opioide']: 'J' }, { [B + 'durere']: opi })],
   [/^corpus-geniculatum-laterale/, talamus({ [F + 'cai-vizuale']: glu })], [/^corpus-geniculatum-mediale/, talamus({ [F + 'auz']: glu })],
   [/^nucleus-ventralis-(anterior|lateralis)/, talamus({ [F + 'nuclei-bazali']: glu, [F + 'cerebel']: glu, [F + 'motor']: glu })],
@@ -57,7 +60,7 @@ const REGULI = [
   [/^thalamus$/, talamus({ [F + 'somatosenzorial']: glu, ...durere, [F + 'somn']: glu }, { [A + 'opioide']: 'J' }, { [B + 'durere']: opi })],
   ['th', talamus({ [F + 'memorie']: glu })],
   /* nucleii bazali și prozencefalul bazal */
-  [/^putamen$/, striat({ [M + 'hemoragie']: 0, [B + 'avc-h']: 0 })], [/^nucleus-caudatus$/, striat({ [M + 'hemoragie']: { n: [sange({ cul: '#7fb2e8', neuron: 'spinos', neuronNume: 'Neuron spinos mediu' })] } })], [/^nucleus-accumbens$/, striat({ [A + 'excitante']: 'J' })],
+  [/^pontes-grisei/, striat({})], [/^putamen$/, striat({ [M + 'hemoragie']: 0, [B + 'avc-h']: 0 })], [/^nucleus-caudatus$/, striat({ [M + 'hemoragie']: { n: [sange({ cul: '#7fb2e8', neuron: 'spinos', neuronNume: 'Neuron spinos mediu' })] } })], [/^nucleus-accumbens$/, striat({ [A + 'excitante']: 'J' })],
   [/^globus-pallidus/, baz(palid)], [/^nucleus-subthalamicus/, { ...baz(subt), f: { [H + 'neuron']: [S('glutamat')], [F + 'nuclei-bazali']: glu } }],
   [/^(nuclei-cholinergici|stria-diagonalis|nuclei-septales)/, { t: nuc({ cul: '#a586ff', neuronNume: 'Neuron colinergic', spre: 'Axoni spre cortex' }), c: N('proiectie'), f: { [H + 'neuron']: [S('acetilcolina')], [F + 'memorie']: [S('acetilcolina'), ...R('m1')], [A + 'colinergic']: 0, [A + 'antialzheimer']: 'J' } }],
   ['bg', { t: nuc(), c: N('proiectie'), f: { [H + 'neuron']: 'J', [F + 'integrare']: 'J' } }],
