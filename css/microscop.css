@@ -21,13 +21,13 @@ body.mic-on>header,body.mic-on>#panou,body.mic-on>#file,body.mic-on>#fisa,body.m
 #mic-sus,#mic-cap,#mic-rail,#mic-sc,#mic-jos{z-index:3}
 #mic-sus{position:absolute;left:calc(var(--marg) - 8px);right:var(--marg);top:max(8px,env(safe-area-inset-top));display:flex;gap:4px;align-items:flex-start}
 #mic-sus>div{flex:1;min-width:0;padding-top:3px}
-#mic-tit{margin:0;font:600 19px/1.2 var(--f-text);text-transform:none;letter-spacing:0;text-wrap:balance;text-shadow:0 1px 8px #05070d}
+#mic-tit{margin:0;font:600 19px/1.2 var(--f-text);text-transform:none;letter-spacing:0;text-wrap:balance;text-shadow:0 1px 8px #05070d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 #mic-niv{margin:2px 0 0;font-size:14px;line-height:1.3;color:#c3cbdc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mic-x{background:none;border:0;width:40px;min-height:44px;padding:0;display:grid;place-items:center;flex:none}
 #mic-voce{flex:none;width:36px;height:36px;padding:6px;background:none;border:0;border-radius:50%;color:inherit;opacity:.75}#mic-voce svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#mic-voce .und{display:none}#mic-voce[aria-pressed=true]{opacity:1;background:var(--lin2)}#mic-voce[aria-pressed=true] .und{display:inline}#mic-voce[aria-pressed=true] .nu{display:none}
 #mic-text{flex:none;background:none;border:0;border-bottom:1px solid var(--lin2);border-radius:0;min-height:36px;padding:0 2px}
 /* cele cinci discipline stau mereu pe același rând, în aceeași ordine; sub ele, subiectele celei alese */
-#mic-cap{position:absolute;left:0;right:0;top:calc(max(8px,env(safe-area-inset-top)) + 52px);padding:0 var(--marg);display:grid;gap:4px}
+#mic-cap{position:absolute;left:0;right:0;top:calc(max(8px,env(safe-area-inset-top)) + 52px + var(--tit2,0px));padding:0 var(--marg);display:grid;gap:4px}
 #mic-lent{display:flex;border-bottom:1px solid #ffffff2b}
 #mic #mic-lent button{flex:1 1 auto;min-height:38px;padding:0 2px;border:0;border-radius:0;background:none;color:#aeb8cc;font-size:clamp(10px,2.95vw,14px);box-shadow:inset 0 0 0 var(--cul);transition:color .2s}
 #mic #mic-lent button[aria-pressed=true]{color:#fff;font-weight:600;box-shadow:inset 0 -3px 0 var(--cul)}

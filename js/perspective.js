@@ -320,9 +320,9 @@ function bare(parinte, { date, ylab, titlu, cul = CULORI[0], max }) {
 
 /* ---------- comenzi ---------- */
 function comanda(parinte, { eticheta, min, max, pas, val, unit = '', la }) {
-  const out = el('output', { textContent: val + unit });
+  const out = el('output', { textContent: String(val).replace('.', ',') + unit });
   const inp = el('input', { type: 'range', min, max, step: pas, value: val });
-  inp.oninput = () => { out.textContent = (+inp.value) + unit; la(+inp.value); };
+  inp.oninput = () => { out.textContent = String(+inp.value).replace('.', ',') + unit; la(+inp.value); };
   parinte.append(el('label', {}, el('span', { textContent: eticheta }), out, inp));
   return inp;
 }
@@ -334,6 +334,11 @@ const alege = (parinte, optiuni, val, la) => {
   }));
   parinte.append(s); return s;
 };
+
+/* numele substanțelor din Guide to Pharmacology și cuvintele din Allen Cell Types, în română */
+const SUBST = { '5-hydroxytryptamine': 'serotonină', clozapine: 'clozapină', aripiprazole: 'aripiprazol', buspirone: 'buspironă', quetiapine: 'quetiapină', ketanserin: 'ketanserină', olanzapine: 'olanzapină', chlorpromazine: 'clorpromazină', risperidone: 'risperidonă', galantamine: 'galantamină', rivastigmine: 'rivastigmină', '(-)-noradrenaline': 'noradrenalină', amitriptyline: 'amitriptilină', prazosin: 'prazosină', clonidine: 'clonidină', adenosine: 'adenozină', caffeine: 'cafeină', theophylline: 'teofilină', istradefylline: 'istradefilină', isoprenaline: 'isoprenalină', metoprolol: 'metoprolol', bupropion: 'bupropionă', methylphenidate: 'metilfenidat', dopamine: 'dopamină', ropinirole: 'ropinirol', pramipexole: 'pramipexol', amisulpride: 'amisulpridă', sulpiride: 'sulpiridă', histamine: 'histamină', diphenhydramine: 'difenhidramină', acetylcholine: 'acetilcolină', atropine: 'atropină', pirenzepine: 'pirenzepină', scopolamine: 'scopolamină', trihexyphenidyl: 'trihexifenidil', oxybutynin: 'oxibutinină', methadone: 'metadonă', fentanyl: 'fentanil', morphine: 'morfină', buprenorphine: 'buprenorfină', naloxone: 'naloxonă', duloxetine: 'duloxetină', imipramine: 'imipramină', reboxetine: 'reboxetină', venlafaxine: 'venlafaxină', fluoxetine: 'fluoxetină', paroxetine: 'paroxetină', sertraline: 'sertralină' };
+const ACT = { Agonist: 'agonist', 'Full agonist': 'agonist', 'Partial agonist': 'agonist parțial', Antagonist: 'antagonist', 'Inverse agonist': 'agonist invers', Inhibition: 'inhibitor', Inhibitor: 'inhibitor', Positive: 'modulator alosteric pozitiv' };
+const ARII = { 'middle temporal gyrus': 'girusul temporal mijlociu', 'inferior frontal gyrus': 'girusul frontal inferior' }, OPER = { epilepsy: 'epilepsie', tumor: 'tumoră' };
 
 /* ---------- simulările ---------- */
 function simulare(id, tip, gazda) {
@@ -401,21 +406,21 @@ function simulare(id, tip, gazda) {
   }
 
   if (tip === 'dose') {
-    const tinte = Object.keys(FARMA.date);
-    const prefer = { 'farmacologie/opioide': 'μ receptor', 'farmacologie/colinergic': 'M2 receptor', 'farmacologie/antipsihotice': 'D2 receptor', 'farmacologie/antidepresive': 'SERT', 'farmacologie/antiparkinsoniene': 'D2 receptor', 'farmacologie/adrenergic': 'β1-adrenoceptor', 'farmacologie/dopaminergic': 'D2 receptor', 'farmacologie/serotoninergic': '5-HT2A receptor', 'farmacologie/antialzheimer': 'acetylcholinesterase (Yt blood group)', 'farmacologie/benzodiazepine': 'GABAA receptor α1 subunit', 'farmacologie/excitante': 'A2A receptor', 'farmacologie/miorelaxante': 'M2 receptor' };
+    const tinte = Object.keys(FARMA.date), numeTinta = t => t.replace(' (Yt blood group)', '').replace(/^GABAA receptor (α\d) subunit$/, 'GABA-A, subunitatea $1').replace(/ receptor$/, '').replace('-adrenoceptor', '').replace('butyrylcholinesterase', 'butirilcolinesterază').replace('acetylcholinesterase', 'acetilcolinesterază');
+    const prefer = { 'farmacologie/opioide': 'μ receptor', 'farmacologie/colinergic': 'M2 receptor', 'farmacologie/antipsihotice': 'D2 receptor', 'farmacologie/antidepresive': 'SERT', 'farmacologie/antiparkinsoniene': 'D2 receptor', 'farmacologie/adrenergic': 'β1-adrenoceptor', 'farmacologie/dopaminergic': 'D2 receptor', 'farmacologie/serotoninergic': '5-HT2A receptor', 'farmacologie/antialzheimer': 'acetylcholinesterase (Yt blood group)', 'farmacologie/benzodiazepine': 'GABAA receptor α1 subunit', 'farmacologie/excitante': 'A2A receptor' };
     let tinta = prefer[id] && tinte.includes(prefer[id]) ? prefer[id] : tinte[0], antag = 0;
     const randeaza = () => {
       const d = FARMA.date[tinta];
-      const intrari = Object.entries(d).map(([lig, u]) => { const k = u.pKi || u.pKd || u.pIC50 || u.pEC50; const t = u.pKi ? 'pKi' : u.pKd ? 'pKd' : u.pIC50 ? 'pIC50' : 'pEC50'; return { lig, p: k.val, tip: k.tip, act: k.actiune, unit: t, pmid: k.pmid, lo: k.lo, hi: k.hi }; }).sort((a, b) => b.p - a.p);
+      const intrari = Object.entries(d).map(([lig, u]) => { const k = u.pKi || u.pKd || u.pIC50 || u.pEC50; const t = u.pKi ? 'pKi' : u.pKd ? 'pKd' : u.pIC50 ? 'pIC50' : 'pEC50'; const blocheaza = /Antagonist/.test(k.tip) || lig === 'flumazenil'; return { lig: SUBST[lig] || lig, p: k.val, blocheaza, partial: /Partial/.test(k.actiune), act: lig === 'flumazenil' ? 'antagonist pe situl benzodiazepinelor' : ACT[k.actiune] || ACT[k.tip], unit: t, pmid: k.pmid, lo: k.lo, hi: k.hi }; }).sort((a, b) => b.p - a.p);
       plot.replaceChildren();
       bare(plot, {
-        date: intrari.map(x => ({ nume: x.lig, v: x.p, et: x.unit + ' ' + x.p.toFixed(2).replace('.', ','), nota: x.tip + ', ' + x.act + (x.lo && x.hi ? `\nintervalul raportat: ${x.lo}–${x.hi}` : '') + (x.pmid ? '\nPubMed ' + x.pmid : '') })),
-        ylab: 'Afinitate (p, mai mare = mai puternic)', titlu: 'Afinități măsurate pe receptorul uman ' + tinta.replace(' (Yt blood group)', '') + ', din Guide to Pharmacology 2026.4.',
+        date: intrari.map(x => ({ nume: x.lig, v: x.p, et: x.unit + ' ' + x.p.toFixed(2).replace('.', ','), nota: x.act + (x.lo && x.hi ? `\nintervalul raportat: ${x.lo}–${x.hi}`.replaceAll('.', ',') : '') + (x.pmid ? '\nPubMed ' + x.pmid : '') })),
+        ylab: 'Afinitate (p, mai mare = mai puternic)', titlu: 'Afinități măsurate pe ținta umană ' + numeTinta(tinta) + ', din Guide to Pharmacology 2026.4.',
       });
-      const agon = intrari.find(x => /Agonist|Inhibitor|modulator/.test(x.tip)) || intrari[0];
+      const agon = intrari.find(x => !x.blocheaza && !x.partial) || intrari.find(x => !x.blocheaza) || intrari[0];
       const ec50 = pToM(agon.p), x = [], y = [], y2 = [];
-      for (let lg = -11; lg <= -3; lg += 0.1) { const A = 10 ** lg; x.push(lg); y.push(hill(A, ec50) * 100); y2.push(competitive(A, ec50, antag * 1e-9, pToM((intrari.find(z => /Antagonist/.test(z.tip)) || agon).p)) * 100); }
-      const anta = intrari.find(z => /Antagonist/.test(z.tip));
+      for (let lg = -11; lg <= -3; lg += 0.1) { const A = 10 ** lg; x.push(lg); y.push(hill(A, ec50) * 100); y2.push(competitive(A, ec50, antag * 1e-9, pToM((intrari.find(z => z.blocheaza) || agon).p)) * 100); }
+      const anta = intrari.find(z => z.blocheaza);
       grafic(plot, {
         serii: [{ nume: agon.lig, x, y }, ...(anta && antag ? [{ nume: '+ ' + anta.lig + ' ' + antag + ' nM', x, y: y2 }] : [])],
         xlab: 'log concentrație (M)', ylab: '% din efectul maxim', yfix: 0, titlu: 'Curba Hill cu n = 1, pornind de la afinitatea măsurată. Antagonistul competitiv mută curba la dreapta, fără să scadă maximul.',
@@ -423,7 +428,7 @@ function simulare(id, tip, gazda) {
       if (anta) plot.append(el('p', { className: 'pr-mic', textContent: 'Raportul de doze (Gaddum-Schild) la ' + antag + ' nM ' + anta.lig + ': ' + (1 + (antag * 1e-9) / pToM(anta.p)).toFixed(2).replace('.', ',') }));
     };
     const sel = el('select', { className: 'pr-sel', ariaLabel: 'Ținta moleculară' },
-      ...tinte.sort().map(t => el('option', { value: t, selected: t === tinta, textContent: t.replace(' (Yt blood group)', '').replace('GABAA receptor ', 'receptor GABA-A, ').replace(' receptor', '').replace('acetylcholinesterase', 'acetilcolinesterază').replace('butyrylcholinesterase', 'butirilcolinesterază') })));
+      ...tinte.sort().map(t => el('option', { value: t, selected: t === tinta, textContent: numeTinta(t) })));
     sel.onchange = () => { tinta = sel.value; randeaza(); };
     cmd.append(el('label', {}, el('span', { textContent: 'Ținta moleculară' }), el('output'), sel));
     comanda(cmd, { eticheta: 'Antagonist competitiv', min: 0, max: 100, pas: 5, val: 0, unit: ' nM', la: v => { antag = v; randeaza(); } });
@@ -472,7 +477,7 @@ async function allenPanou(gazda, specimen) {
   const ro = { hiperpolarizant: 'curent hiperpolarizant', sub_prag: 'sub prag', prag_reobaza: 'la reobază', peste_prag: 'peste prag' };
   const serii = d.inregistrari.map((r, i) => ({ nume: ro[r.rol] + ' (' + r.curent_pA + ' pA)', x: r.t_ms, y: r.V_mV, cul: CULORI[i % 3] }));
   box.replaceChildren(el('h4', { textContent: 'Înregistrare reală, neuron uman' }));
-  grafic(box, { serii: [serii[3]], xlab: 'ms', ylab: 'mV', titlu: d.nume ? d.tip + ', ' + d.arie.nume + ', stratul ' + d.arie.strat + '. Treapta de curent de ' + d.inregistrari[3].curent_pA + ' pA, 1 s.' : '', inalt: 170 });
+  grafic(box, { serii: [serii[3]], xlab: 'ms', ylab: 'mV', titlu: d.nume ? d.tip + ', ' + (ARII[d.arie.nume] || d.arie.nume) + ', stratul ' + d.arie.strat + '. Treapta de curent de ' + d.inregistrari[3].curent_pA + ' pA, 1 s.' : '', inalt: 170 });
   grafic(box, { serii: serii.slice(0, 3), xlab: 'ms', ylab: 'mV', titlu: 'Aceeași celulă, la curenți mai mici. La reobază apare primul potențial de acțiune.', inalt: 170 });
   const fi = d.curba_f_I.filter(p => p.curent_pA >= 0);
   grafic(box, { serii: [{ nume: 'Potențiale în 1 s', x: fi.map(p => p.curent_pA), y: fi.map(p => p.nr_potentiale), cul: CULORI[1] }], xlab: 'curent injectat (pA)', ylab: 'potențiale/s', yfix: 0, titlu: 'Curba f-I: cu cât curentul este mai mare, cu atât celula descarcă mai des. Intensitatea stimulului devine frecvență.' });
@@ -483,7 +488,7 @@ async function allenPanou(gazda, specimen) {
     'Rezistență: ', el('b', { textContent: Math.round(c.rezistenta_intrare_MOhm) + ' MΩ' }),
     'τ: ', el('b', { textContent: c.tau_ms.toFixed(1).replace('.', ',') + ' ms' }),
     'Reobază: ', el('b', { textContent: c.reobaza_pA + ' pA' })),
-    el('p', { className: 'pr-mic' }, 'Donator: ' + d.donator.varsta + ', ' + (d.donator.sex === 'Male' ? 'bărbat' : 'femeie') + ', țesut îndepărtat chirurgical (' + d.donator.context_chirurgical + '). Valorile nu sunt corectate pentru potențialul de joncțiune lichidă de −14 mV; corecția este arătată alături. ',
+    el('p', { className: 'pr-mic' }, 'Donator: ' + d.donator.varsta.replace('yrs', 'de ani') + ', ' + (d.donator.sex === 'Male' ? 'bărbat' : 'femeie') + ', țesut îndepărtat chirurgical (' + (OPER[d.donator.context_chirurgical] || d.donator.context_chirurgical) + '). Valorile nu sunt corectate pentru potențialul de joncțiune lichidă de −14 mV; corecția este arătată alături. ',
       el('a', { href: d.sursa, target: '_blank', rel: 'noopener', textContent: 'Allen Cell Types Database' })));
 }
 

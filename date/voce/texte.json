@@ -1139,9 +1139,9 @@
 "0758931be6",
 "Când stereocilii sunt drepți, doar o mică parte dintre canale este deschisă."
 ],
-"Striatul: neuronii descarcă ritmic": [
-"50e6468504",
-"Striatul. Fiecare corp celular pe care îl vezi este un neuron, iar neuronii descarcă în ritmul lor."
+"Striatul: neuronii tac până primesc semnal din cortex": [
+"f62e255910",
+"Striatul. Neuronii spinoși medii stau tăcuți și descarcă doar când primesc semnal din cortex."
 ],
 "Tetrodotoxina intră în buzunar": [
 "eabc2f3130",
@@ -1863,13 +1863,13 @@
 "a16899576b",
 "Distrofina leagă scheletul celulei de matricea din jur. Fără ea, membrana fibrei se rupe la contracție."
 ],
-"Ganglionul spinal: neuronii descarcă ritmic": [
-"126c91db56",
-"Ganglionul spinal. Fiecare corp celular pe care îl vezi este un neuron, iar neuronii descarcă în ritmul lor."
+"Ganglionul spinal: corpii celulari nu fac sinapse aici": [
+"56de71e9e7",
+"Ganglionul spinal. Aici stau corpii celulari ai neuronilor senzitivi, înconjurați de celule satelite. În ganglion nu se face nicio sinapsă."
 ],
-"Ganglionul vegetativ: neuronii descarcă ritmic": [
-"b4932d6539",
-"Ganglionul vegetativ. Fiecare corp celular pe care îl vezi este un neuron, iar neuronii descarcă în ritmul lor."
+"Ganglionul vegetativ: neuronii descarcă la comanda preganglionară": [
+"a7f9cf79c1",
+"Ganglionul vegetativ. Neuronii postganglionari descarcă atunci când primesc acetilcolină de la fibra preganglionară."
 ],
 "Germenii ajung în os, de obicei pe cale sanguină": [
 "d26ed4e7c6",
@@ -1907,13 +1907,13 @@
 "3391af0c77",
 "Lanțul simpatic, de o parte și de alta a coloanei. Coborâm într-un ganglion."
 ],
-"Locul ceruleus, din punte, trimite noradrenalină în tot creierul.": [
-"4efe03915f",
-"Locul ceruleus, din punte, trimite noradrenalină în tot creierul."
+"Locus coeruleus, din punte, trimite noradrenalină în tot creierul.": [
+"977b420ab9",
+"Locus ceruleus, din punte, trimite noradrenalină în tot creierul."
 ],
-"Locul ceruleus: neuronii descarcă ritmic": [
-"609eab1d35",
-"Locul ceruleus. Fiecare corp celular pe care îl vezi este un neuron, iar neuronii descarcă în ritmul lor."
+"Locus coeruleus: neuronii descarcă ritmic": [
+"159dcafaf7",
+"Locus ceruleus. Fiecare corp celular pe care îl vezi este un neuron, iar neuronii descarcă în ritmul lor."
 ],
 "Lumina ajunge în aria pretectală, apoi în nucleul Edinger-Westphal, iar comanda pleacă pe nervul III.": [
 "e96ee8dd4c",
@@ -1987,9 +1987,9 @@
 "0bda4510bb",
 "Nucleii colinergici din prozencefalul bazal trimit acetilcolină în cortex și hipocamp."
 ],
-"Nucleul Edinger-Westphal: neuronii descarcă ritmic": [
-"1b8c5578bd",
-"Nucleul Edinger-Westphal. Fiecare corp celular pe care îl vezi este un neuron, iar neuronii descarcă în ritmul lor."
+"Nucleul Edinger-Westphal: neuronii descarcă la lumină": [
+"f9aced5949",
+"Nucleul Edinger-Westphal. Neuronii lui preganglionari descarcă atunci când retina semnalează lumină."
 ],
 "Nucleul supraoptic: neuronii descarcă ritmic": [
 "c57f8772b8",
@@ -2152,8 +2152,8 @@
 "Stadiul unu. Alfa sinucleina apare în nucleul dorsal al vagului și în bulbul olfactiv. Pot apărea constipația și pierderea mirosului."
 ],
 "Stadiul 2: tegmentul punții": [
-"946a74a6e9",
-"Stadiul doi. Sunt cuprinși locul ceruleus și nucleii rafeului. Pot apărea tulburări de somn și de dispoziție."
+"0e1a3380cc",
+"Stadiul doi. Sunt cuprinși locus ceruleus și nucleii rafeului. Pot apărea tulburări de somn și de dispoziție."
 ],
 "Substanța albă periventriculară și corpul calos": [
 "1e9a238624",

@@ -57,7 +57,7 @@ const REGULI = [
   [/^corpus-geniculatum-laterale/, talamus({ [F + 'cai-vizuale']: glu })], [/^corpus-geniculatum-mediale/, talamus({ [F + 'auz']: glu })],
   [/^nucleus-ventralis-(anterior|lateralis)/, talamus({ [F + 'nuclei-bazali']: glu, [F + 'cerebel']: glu, [F + 'motor']: glu })],
   [/^nucleus-(centralis|centromedianus|parafascicularis)/, talamus({ [F + 'somn']: glu, ...durere }, { [A + 'opioide']: 'J' }, { [B + 'durere']: opi })],
-  [/^pulvinar|^nucleus-(lateralis-posterior|limitans)/, talamus({ [F + 'percepție']: glu })],
+  [/^nucleus-(pulvinaris|lateralis-posterior|limitans)/, talamus({ [F + 'percepție']: glu })],
   [/^thalamus$/, talamus({ [F + 'somatosenzorial']: glu, ...durere, [F + 'somn']: glu }, { [A + 'opioide']: 'J' }, { [B + 'durere']: opi })],
   ['th', talamus({ [F + 'memorie']: glu })],
   /* nucleii bazali și prozencefalul bazal */
@@ -95,7 +95,7 @@ const REGULI = [
   /* substanța albă: diferă ce fel de informație duce tractul */
   ...[[/^capsula-interna-crus-anterius/, {}], [/^capsula-interna-crus-posterius|^corona-radiata-superior/, { [F + 'motor']: fibra, [F + 'somatosenzorial']: fibra }, { [B + 'semne']: conduc }], [/^capsula-interna-pars-retro/, { [F + 'cai-vizuale']: fibra, [F + 'auz']: fibra }], [/^stratum-sagittale/, { [F + 'cai-vizuale']: fibra }],
     [/^(capsula-interna|tractus-cortico)/, { [F + 'motor']: fibra }, { [B + 'semne']: conduc }], [/^radiatio-optica/, { [F + 'cai-vizuale']: fibra }], [/^radiatio-acustica/, { [F + 'auz']: fibra }], [/^(lemniscus-medialis|radiatio-thalami-superior|fasciculus-(gracilis|cuneatus))/, { [F + 'somatosenzorial']: fibra }], [/^(lemniscus-spinalis|tractus-posterolateralis)/, { [F + 'cai-durere']: fibra }],
-    [/^(fibrae-corticostriatae|ansa-|fasciculus-lenticularis|fasciculus-subthalamicus)/, { [F + 'nuclei-bazali']: fibra }], [/^(fornix|columna-fornicis|fibrae-fornicis|cingulum|alveus|tractus-mammillothalamicus|commissura-fornicis)/, { [F + 'memorie']: fibra }], [/^(pedunculus-cerebellaris|tractus-dentato|tractus-spinocerebellaris|tractus-.*pontinus|fibrae-.*cerebell|arbor|corpus-medullare)/, { [F + 'cerebel']: fibra }], [['wm', 'wp', 'wa', 'wc', 'wk', 'mw'], {}]]
+    [/^(fibrae-corticostriatae|ansa-|fasciculus-lenticularis|fasciculus-subthalamicus)/, { [F + 'nuclei-bazali']: fibra }], [/^(fornix|columna-fornicis|fibrae-fornicis|cingulum|alveus|tractus-mammillothalamicus|commissura-fornicis)/, { [F + 'memorie']: fibra }], [/^(pedunculus-cerebellaris|tractus-dentato|tractus-spinocerebellaris|tractus-.*pontinus|fibrae-.*cerebell|corpus-medullare)/, { [F + 'cerebel']: fibra }], [['wm', 'wp', 'wa', 'wc', 'wk', 'mw'], {}]]
     .map(([k, f, b = {}]) => [k, { t: alba(), f: { [H + 'glia']: 0, ...f, [F + 'fibre']: fibra, [M + 'sm']: demiel, ...b }, doar: k.source ? ['wm', 'wp', 'wa', 'wc', 'wk', 'mw'] : null }]),
   /* măduva */
   [/^cornu-anterius/, { t: T('maduva'), c: N('motoneuron'), f: { [H + 'medulara']: 0, [F + 'reflexe']: 0, [F + 'motor']: placa, [A + 'miorelaxante']: 0, [B + 'semne']: { n: [T('maduva', { boala: 'leziune' }), N('motoneuron')] } } }],
@@ -107,8 +107,12 @@ const REGULI = [
   [/^nervus-(vestibulocochlearis|cochlearis)/, { t: T('nerv'), f: { [H + 'nerv']: 0, [F + 'transducție-auz']: 'P', [B + 'analizatori']: 'P' } }], [/^nervus-vestibularis/, { t: T('nerv'), f: { [H + 'nerv']: 0, [F + 'vestibular']: 'P' } }],
   [/^ganglia-spinalia$/, { t: T('nucleu', { nume: 'Ganglionul spinal', neuron: 'pseudounipolar', cul: '#d98fb4', satelite: 1, spre: 'Fibre spre măduvă și periferie', lat: 900 }), c: N('pseudounipolar'), f: { [H + 'ganglion-spinal']: 0, [F + 'nociceptie']: [X('membrana'), ...R('trpv1')], [B + 'durere']: [X('membrana'), ...R('cgrp')] } }],
   ['sy', { t: T('nucleu', { nume: 'Ganglionul vegetativ', neuron: 'vegetativ', cul: '#c08ad0', satelite: 1, spre: 'Fibre postganglionare' }), c: N('vegetativ'), f: { [H + 'ganglion-veg']: 0, [A + 'adrenergic']: 'J', [A + 'colinergic']: [S('acetilcolina'), ...R('nach-nicotina')] } }],
-  /* nervii cutanați ai gâtului sunt senzitivi: nu ajung la mușchi */
-  [/^(nervus-(occipitalis-minor|auricularis-magnus|transversus-colli)|nervi-supraclaviculares)$/, { t: T('nerv'), f: { [H + 'nerv']: 0, [F + 'nociceptie']: 0, [F + 'pa']: 0, [F + 'fibre']: 0, [F + 'repaus']: 0, [A + 'anestezice-locale']: 0, [B + 'snp']: 0 } }],
+  /* nervii senzitivi și ramurile cutanate nu ajung la mușchi */
+  [/^(nervus-(occipitalis-minor|auricularis-magnus|transversus-colli|ophthalmicus|maxillaris|buccalis|lingualis|mentalis|saphenus|suralis|cutaneus-.*)|nervi-supraclaviculares|radi(x-sensoria-nervi-trigemini|ces-posteriores-nervorum-spinalium|x-(anterior|posterior)-nervi-cutanei-.*)|ramus-(meningeus-nervi-maxillaris|superficialis-nervi-radialis|dorsalis-nervi-ulnaris|palmaris-nervi-(ulnaris|mediani)|communicans-nervi-mediani-cum-nervo-ulnari|femoralis-nervi-genitofemoralis|infrapatellaris-.*|communicans-suralis-.*|(anterior|posterior)-nervi-cutanei-.*)|rami-(cutanei-.*|digitales-dorsales-.*|digitales-palmares-communes-nervi-ulnaris|digitales-(palmares|plantares)-proprii-.*))$/, { t: T('nerv'), f: { [H + 'nerv']: 0, [F + 'nociceptie']: 0, [F + 'pa']: 0, [F + 'fibre']: 0, [F + 'repaus']: 0, [A + 'anestezice-locale']: 0, [B + 'snp']: 0 } }],
+  /* coarda timpanului duce gustul și fibre parasimpatice */
+  [/^chorda-tympani$/, { t: T('nerv'), f: { [H + 'nerv']: 0, [F + 'gust-miros']: 'P', [F + 'pa']: 0, [F + 'fibre']: 0, [F + 'repaus']: 0, [A + 'anestezice-locale']: 0, [B + 'snp']: 0 } }],
+  /* rădăcinile motorii și nervii cranieni motori nu sunt căi ale durerii */
+  [/^(radix-motoria-nervi-trigemini|radices-anteriores-nervorum-spinalium|nervus-(oculomotorius-iii|trochlearis-iv|abducens-vi|accessorius-xi|hypoglossus-xii))$/, { t: T('nerv'), f: { [H + 'nerv']: 0, [H + 'placa']: { n: [T('nerv'), ...placa] }, [F + 'pa']: 0, [F + 'fibre']: 0, [F + 'repaus']: 0, [A + 'anestezice-locale']: 0, [B + 'snp']: 0 } }],
   [['nc', 'pc', 'pb', 'pi', 'pl', 'ps', 'pr'], { t: T('nerv'), f: { [H + 'nerv']: 0, [H + 'placa']: { n: [T('nerv'), ...placa] }, [F + 'pa']: 0, [F + 'fibre']: 0, [F + 'repaus']: 0, [F + 'nociceptie']: 0, [A + 'anestezice-locale']: 0, [B + 'snp']: 0 } }],
   /* vase, ventriculi, meninge */
   [/^arteria-meningea-media$/, { f: { [M + 'trauma']: 0 } }], [/^(arcus-aortae|truncus-brachiocephalicus|arteria-subclavia|arteria-carotis-(communis|externa)|arteria-ophthalmica)/, { f: {} }],
@@ -117,6 +121,7 @@ const REGULI = [
   ['ar', { t: X('vas'), f: { [H + 'bhe']: { n: [X('glie'), X('vas')] }, [F + 'bhe']: { n: [X('vas'), 'J'] }, [F + 'fsc']: { n: [X('vas')] }, [M + 'infarct']: { n: [vasT] }, [M + 'hemoragie']: { n: [vasH] }, [B + 'avc']: { n: [vasT, ...excito] }, [B + 'avc-h']: { n: [X('vas', { boala: 'edem' }), ...R('aqp4')] } } }],
   [/^sinus-sagittalis-superior$/, { f: { [M + 'trauma']: 0 } }], [/^(falx|tentorium)/, { f: { [M + 'trauma']: 0, [M + 'infectii']: 0 } }],
   ['ve', { t: T('ventricul'), f: { [H + 'bhe']: 0, [F + 'lcr']: 0, [F + 'pic']: 0, [M + 'edem']: 0, [B + 'hidrocefalie']: 0, [B + 'hic']: 0, [B + 'circulatie']: 0 } }],
+  [/^area-postrema$/, { t: X('vas'), f: { [F + 'bhe']: { n: [X('vas'), 'J'] }, [H + 'bhe']: { n: [X('glie'), X('vas')] } } }],
   /* simțuri */
   [/^retina$/, { t: T('retina'), c: X('senzor', { tip: 'baston' }), f: { [H + 'retina']: 0, [F + 'fototransducție']: 0, [F + 'camp-receptor']: 0 } }], [/^iris$/, { f: { [F + 'pupilar']: 'P', [F + 'ochi']: 'P' } }], [/^(cornea|lens|corpus-vitreum)$/, { f: { [F + 'ochi']: 'P' } }],
   [/^cochlea$/, { t: T('corti'), c: X('senzor', { tip: 'paroasa' }), f: { [H + 'corti']: 0, [F + 'transducție-auz']: 0, [F + 'auz']: 0, [B + 'analizatori']: 0 } }], [/^vestibulum/, { f: { [F + 'vestibular']: 0 } }], [/^(membrana-tympanica|malleus|incus|stapes)$/, { f: { [F + 'auz']: 'P' } }],

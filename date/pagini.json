@@ -751,7 +751,7 @@
    }
   ],
   "simplificari": [
-   "Simularea actuală descrie doar axonul nemielinizat."
+   "În scenă, impulsul este soluția Hodgkin-Huxley, dar întârzierea pe axonul cu mielină și pe cel fără mielină este ilustrativă, nu calculată."
   ],
   "intrebari": [
    {
@@ -1218,7 +1218,7 @@
    }
   ],
   "simplificari": [
-   "Cascada transducină-fosfodiesterază nu este detaliată în curs și va fi adăugată din altă sursă."
+   "Amplificarea cascadei transducină-fosfodiesterază și adaptarea la lumină nu sunt calculate. Scena arată doar ordinea pașilor."
   ],
   "intrebari": [
    {
@@ -1380,7 +1380,7 @@
     ]
    },
    {
-    "text": "Celulele ciliate externe conțin prestină și amplifică sunetele slabe. Fără prestină, șoarecii pierd 40-60 dB din sensibilitate.",
+    "text": "Celulele ciliate (păroase) externe conțin prestină și amplifică sunetele slabe. Fără prestină, șoarecii pierd 40-60 dB din sensibilitate.",
     "surse": [
      "c-nf3",
      "r-ohc"
@@ -1598,7 +1598,7 @@
    }
   ],
   "simplificari": [
-   "Hematoamele epidural și subdural vor fi tratate la leziunile traumatice."
+   "Hematoamele epidural și subdural sunt descrise la leziunile vasculare traumatice."
   ],
   "intrebari": [
    {
@@ -1868,9 +1868,9 @@
     ]
    },
    {
-    "text": "Locus coeruleus are mai puțin de 2000 de celule pe fiecare parte, dar proiectează în tot creierul.",
+    "text": "La om, locus coeruleus are, în total, doar circa 47.000 de neuroni, dar proiectează în tot creierul.",
     "surse": [
-     "n-amine"
+     "sharma10"
     ]
    }
   ],
@@ -2845,7 +2845,7 @@
    }
   ],
   "simplificari": [
-   "Modelul competitiv descrie blocul nedepolarizant. Nu descrie suxametoniul."
+   "Competiția pentru receptor descrie blocul nedepolarizant. Nu descrie suxametoniul."
   ],
   "intrebari": [
    {
@@ -2853,7 +2853,6 @@
     "r": "Crește acetilcolina și inhibă enzima care îndepărtează suxametoniul, deci poate prelungi blocul."
    }
   ],
-  "simulare": "dose",
   "rezumat": "Miorelaxantele acționează la placa motorie, în măduvă sau direct în fibra musculară.",
   "ids": [
    "maduva"
@@ -3476,7 +3475,7 @@
     ]
    },
    {
-    "text": "Celulele ciliate interne trimit 90-95% din informația auditivă.",
+    "text": "Celulele ciliate (păroase) interne trimit 90-95% din informația auditivă.",
     "surse": [
      "d-ochi"
     ]
@@ -3963,7 +3962,7 @@
     ]
    },
    {
-    "text": "Fiecare celulă Purkinje primește o singură fibră cățărătoare, din oliva inferioară, considerată semnal de eroare.",
+    "text": "Fiecare celulă Purkinje primește o singură fibră agățătoare (cățărătoare), din oliva inferioară, considerată semnal de eroare.",
     "surse": [
      "n-cer"
     ]
@@ -3988,7 +3987,7 @@
    }
   ],
   "simplificari": [
-   "Rolul exact al fibrei cățărătoare ca semnal de eroare este un model, nu un fapt complet dovedit."
+   "Rolul exact al fibrei agățătoare ca semnal de eroare este un model, nu un fapt complet dovedit."
   ],
   "intrebari": [
    {
@@ -4156,9 +4155,9 @@
     ]
    },
    {
-    "text": "Limbajul este lateralizat în stânga la circa 96% dintre oameni.",
+    "text": "Limbajul este lateralizat în stânga la majoritatea oamenilor: în testul Wada, la 96% dintre dreptaci și la 70% dintre stângaci.",
     "surse": [
-     "n-limb"
+     "carey14"
     ]
    },
    {

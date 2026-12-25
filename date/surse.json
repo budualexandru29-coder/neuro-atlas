@@ -722,5 +722,15 @@
   "titlu": "Hyperprolactinemia, StatPearls",
   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537331/",
   "citit": true
+ },
+ "sharma10": {
+  "titlu": "Sharma et al., J Comp Neurol 2010;518(7): Comparative anatomy of the locus coeruleus in humans and nonhuman primates",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2820586",
+  "citit": true
+ },
+ "carey14": {
+  "titlu": "Carey și Johnstone, Front Psychol 2014;5:1128: Quantifying cerebral asymmetries for language in dextrals and adextrals",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4219560",
+  "citit": true
  }
 }

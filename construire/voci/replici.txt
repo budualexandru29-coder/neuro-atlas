@@ -275,7 +275,7 @@ Două jumătăți de canal, câte una din fiecare celulă|Canalul joncțional es
 Ionii trec direct dintr-o celulă în alta|Ionii și moleculele mici trec direct dintr-o celulă în alta, fără transmițător.
 Celulele legate astfel se depolarizează împreună|Celulele legate astfel se depolarizează împreună. În cohlee, conexina 26 ajută la reciclarea potasiului, iar mutațiile ei dau surditate.
 Stadiul 1: nucleul dorsal al vagului și bulbul olfactiv|Stadiul unu. Alfa sinucleina apare în nucleul dorsal al vagului și în bulbul olfactiv. Pot apărea constipația și pierderea mirosului.
-Stadiul 2: tegmentul punții|Stadiul doi. Sunt cuprinși locul ceruleus și nucleii rafeului. Pot apărea tulburări de somn și de dispoziție.
+Stadiul 2: tegmentul punții|Stadiul doi. Sunt cuprinși locus ceruleus și nucleii rafeului. Pot apărea tulburări de somn și de dispoziție.
 Stadiile 3-4: substanța neagră; apar tremorul, rigiditatea, bradikinezia|Stadiile trei și patru. Este cuprinsă substanța neagră. Acum apar tremorul, rigiditatea și bradikinezia.
 Stadiile 5-6: neocortexul|Stadiile cinci și șase. Leziunile ajung în neocortex și poate apărea demența.
 Receptorii din periferie pornesc impulsul|Receptorii din piele, mușchi și articulații pornesc impulsul.
@@ -301,3 +301,9 @@ Semnalele ajung la neuronii din acest nucleu|Semnalele din alte regiuni ajung la
 Axonii lor duc rezultatul mai departe|Neuronii adună semnalele primite, iar axonii lor duc rezultatul mai departe.
 Talamusul primește semnalul și îl filtrează|Talamusul primește semnalul și îl filtrează. Nu tot ce ajunge aici trece mai departe.
 Neuronii talamocorticali îl trimit la scoarță|Neuronii talamocorticali trimit semnalul la scoarța cerebrală, prin capsula internă.
+Locus coeruleus, din punte, trimite noradrenalină în tot creierul.|Locus ceruleus, din punte, trimite noradrenalină în tot creierul.
+Locus coeruleus: neuronii descarcă ritmic|Locus ceruleus. Fiecare corp celular pe care îl vezi este un neuron, iar neuronii descarcă în ritmul lor.
+Striatul: neuronii tac până primesc semnal din cortex|Striatul. Neuronii spinoși medii stau tăcuți și descarcă doar când primesc semnal din cortex.
+Ganglionul spinal: corpii celulari nu fac sinapse aici|Ganglionul spinal. Aici stau corpii celulari ai neuronilor senzitivi, înconjurați de celule satelite. În ganglion nu se face nicio sinapsă.
+Ganglionul vegetativ: neuronii descarcă la comanda preganglionară|Ganglionul vegetativ. Neuronii postganglionari descarcă atunci când primesc acetilcolină de la fibra preganglionară.
+Nucleul Edinger-Westphal: neuronii descarcă la lumină|Nucleul Edinger-Westphal. Neuronii lui preganglionari descarcă atunci când retina semnalează lumină.

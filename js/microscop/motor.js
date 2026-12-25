@@ -113,7 +113,7 @@ const glis = (nume, cheie, scrie) => { const o = el('output', {}), i = el('input
 const fractie = (a, b) => v => v < .04 ? a : v > .96 ? b : Math.round(v * 100) + ' %';
 function interfata() {
   if (!M) return; const n = nivel(), an = n < 0, L = M.L[n], s = L?.s, T = M.T, p = s?.par || L?.d[1] || {}, tip = L?.d[0], act = M.len.find(x => x.d === M.id.split('/')[0]);
-  /* titlul este structura atinsă și nu se schimbă de la o disciplină la alta; dedesubt stă ce se vede acum */ const cine = M.loc || M.titlu, ce = an ? (T.anat.titlu || 'Modelul anatomic') : s?.titlu || NUME[tip]; D.tit.textContent = cine.replace(/-/g, '\u2011'); D.niv.textContent = ce.replace(/(ul|le|a)$/, '') === cine.replace(/(ul|le|a)$/, '') ? NUME[tip] : ce; if (M.ux !== n && M.oprit) joaca(true); /* naratorul a încheiat nivelul de dinainte */ M.ux = n; D.r.dataset.niv = an ? 'anat' : 'mic';
+  /* titlul este structura atinsă și nu se schimbă de la o disciplină la alta; dedesubt stă ce se vede acum */ const cine = M.loc || M.titlu, ce = an ? (T.anat.titlu || 'Modelul anatomic') : s?.titlu || NUME[tip]; D.tit.textContent = cine.replace(/-/g, '\u2011'); /* un titlu pe două rânduri coboară rândul disciplinelor */ D.r.style.setProperty('--tit2', Math.max(0, D.tit.offsetHeight - 24) + 'px'); D.niv.textContent = ce.replace(/(ul|le|a)$/, '') === cine.replace(/(ul|le|a)$/, '') ? NUME[tip] : ce; if (M.ux !== n && M.oprit) joaca(true); /* naratorul a încheiat nivelul de dinainte */ M.ux = n; D.r.dataset.niv = an ? 'anat' : 'mic';
   const du = pg => window.NeuroAtlasPerspective.intra(pg.id, { structura: M.opt.structura, fir: M.opt.fir || M.id, din: { tip: nivel() < 0 ? null : M.L[nivel()].d[0], niveluri: nivel() < 0 ? [] : M.L.map(l => l.d), y: M.y, p: M.p, vit: M.vit } });
   if (M.capPt !== M.id) {
     M.capPt = M.id; D.lent.replaceChildren(...M.len.map(x => { const b = bt(x.nume, () => x !== act && du(x.pagini[0])); b.style.setProperty('--cul', x.cul); b.setAttribute('aria-pressed', String(x === act)); if (!x.pagini.length) { b.disabled = true; b.title = 'Fără un subiect pentru acest loc'; } return b; }));
@@ -160,6 +160,8 @@ const m4 = new THREE.Matrix4(), foc = V(), zero = V();
 function cadru(acum) {
   raf = requestAnimationFrame(cadru); if (!M || M.asteapta || document.hidden) return; const dt = Math.min(.1, (acum - (M.ultim || acum)) / 1000); masoara(acum - M.ultim); M.ultim = acum; const S = M.S; M.t += M.joaca ? dt * M.vit * .65 : 0;
   /* stadiile bolii: fiecare rămâne pe ecran cât este citit sau rostit */
+  /* cine coboară înainte de ultimul stadiu vede tot boala, nu țesutul sănătos sub textul bolii */
+  if (M.crestere && nivel() >= 0) { M.crestere = 0; M.Sv.boala = Math.max(M.Sv.boala, .75); const i = D.cmd.querySelector('input'); if (i) { i.value = M.Sv.boala * 100; i.scrie(); } }
   if (M.crestere && acum - M.crestere > 900 && nivel() < 0) { const E = M.T.anat.etape, k = Math.min(E.length - 1, Math.floor(M.Sv.boala * E.length)), x = M.Sv.boala + dt * M.vit / E.length / citit(E[k].nume); M.Sv.boala = taie(voce.vorbeste() ? Math.min(x, (k + 1) / E.length - 1e-3) : x, .02, 1); const i = D.cmd.querySelector('input'); if (i) { i.value = M.Sv.boala * 100; i.scrie(); } if (M.Sv.boala >= 1) M.crestere = 0; }
   for (const k of ['conc', 'med', 'boala']) S[k] += (M.Sv[k] - S[k]) * Math.min(1, dt * 6);
   /* zborul între niveluri; așteaptă să fie gata scena următoare */
