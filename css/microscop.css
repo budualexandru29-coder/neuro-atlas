@@ -97,3 +97,5 @@ body.mic-text #pr-pag{z-index:70!important;inset:auto 0 0!important;width:auto!i
 /* sub microscop fondul este neutru: stelele rămân la modelul întreg */
 .amb-mic #galaxie{opacity:0}
 #mic .mic-inch{position:sticky;top:0;float:right;width:40px;height:40px;margin:-8px -10px 0 0;padding:0;border:0;border-radius:50%;background:#0b1020e6;font-size:24px;line-height:1}
+/* foaia „Mai multe” */
+.mic-alte{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#mic .mic-alte .mic-com{border:0;border-radius:10px;background:#ffffff14;min-height:44px;padding:6px 10px}
