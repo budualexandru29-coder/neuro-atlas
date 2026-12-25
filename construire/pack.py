@@ -67,14 +67,15 @@ for r in R: keyidx.setdefault(r['g'],{}).setdefault(r['key'],len(keyidx[r['g']])
 SIDE={'l':'s','r':'d','m':'','v':'v'}
 tot=0
 for r in R:
-    fn=FILE[r['g']];B=bufs.setdefault(fn,bytearray());sd=SIDE[r['side']]
+    fn=r.get('fis') or FILE[r['g']];B=bufs.setdefault(fn,bytearray());sd=SIDE[r['side']]
     i=slug(r['la'])+('-'+sd if sd else '')
     if i in ids: raise SystemExit('ID dublu '+i+' '+r['key']+' '+ids[i])
     ids[i]=r['key'];off=len(B)
     if 'lines' not in r and r['n'] is None: # suprafetele inchise venite cu fetele spre interior se intorc, altfel se vad plate
         v,f=np.asarray(r['v'],float),np.asarray(r['f'],np.int64);q=v[f]-v.mean(0)
         if (q[:,0]*np.cross(q[:,1],q[:,2])).sum()<0: r['f']=f[:,::-1]
-    e=dict(id=i,ro=r['ro'],la=r['la'],s=sd,g=r['g'],src=r['src'],fid=r['fid'],c=col(r,keyidx[r['g']][r['key']],0),f=fn,o=off)
+    e=dict(id=i,ro=r['ro'],la=r['la'],s=sd,g=r['g'],src=r['src'],fid=r['fid'],c=r.get('c') or col(r,keyidx[r['g']][r['key']],0),f=fn,o=off)
+    if r.get('nota'): e['n']=r['nota']
     if r.get('vol'): e['vol']=round(r['vol'])
     if i=='hypothalamus' or i.startswith('hypothalamus-regio-'): e['asc']=1
     if 'lines' in r:
@@ -210,6 +211,7 @@ MEZ=r'^(mesencephalon|basis-pedunculi|area-pretectalis|substantia-nigra|nucleus-
 PUN=r'^(pons|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis|nucleus-motorius-nervi-trig|nuclei-sensorii-nervi-trig)'
 def intreg(e):
     i,g=e['id'],e['g']
+    if e.get('f')=='alba-regiuni': return 'wm'
     if g in('bs','bn','cn'): return 'ms' if i.startswith('nucleus-nervi-accessorii') and 0 else 'mezencefal' if re.match(MEZ,i) else 'punte' if re.match(PUN,i) else 'bulb'
     if g=='cbl': return 'cerebel-'+e['s']
     if i.startswith('corpus-medullare-cerebelli'): return 'cerebel-alba'
