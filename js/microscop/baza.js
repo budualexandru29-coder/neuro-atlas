@@ -16,20 +16,29 @@ export function sansa(s = 1) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; le
 
 export const CUL = { neuron: '#d9c8ff', dendrita: '#a99be8', axon: '#8fd3ff', soma: '#e8dcff', nucleu: '#6b4fd0', mielina: '#f1e6cf', glie: '#6fcf9a', astro: '#58c9a4', oligo: '#e0c37e', micro: '#e58fa0', vas: '#d9574f', sange: '#c73a3a', calciu: '#ffb454', sodiu: '#ffd75e', potasiu: '#b48cff', clor: '#6fe39a', presin: '#8f7ce0', postsin: '#e08fb4', vez: '#d8f3ff', receptor: '#ff8fb8', canal: '#ffb454', transp: '#5cc8a0', mito: '#d77b52', psd: '#7a2f55', med: '#ff5d73', placa: '#d99a3c', tau: '#ff7a3d', os: '#e8dcc4', lipid: '#4d5a86', lew: '#c2416b', imun: '#ff6b57' };
 
-/* Material cu margine luminoasă: dă volum formelor transparente, ca în microscopia confocală. */
-export function mat(c, { op = 1, rim = .55, em = 0, rough = .55, fata = false, taiat = false, varf = false } = {}) {
-  const m = new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: 0, transparent: op < 1, opacity: op, depthWrite: op > .6, side: fata ? THREE.DoubleSide : THREE.FrontSide, emissive: c, emissiveIntensity: em, vertexColors: varf });
-  m.userData.u = { rim: { value: rim }, tz: { value: taiat ? 0 : -1e6 } };
+/* fer: [x, y, z0, r] = fereastră decupată spre poziția de pornire a camerei (PRIV), dincolo de adâncimea z0, pe raza r, prin care se vede interiorul celulei. */
+/* Material organic comun: relief fin în spațiul obiectului (gran), pete de densitate, margine luminoasă și tăiere în fața privirii (taiat).
+   capac: interiorul văzut prin tăietură primește culoare plină, ca o secțiune, altfel este peretele din spate, luminat. */
+const ZG = `float h3(vec3 p){p=fract(p*.3183099+vec3(.11,.17,.13));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float zg3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
+export function mat(c, { op = 1, rim = .55, em = 0, rough = .55, fata = false, taiat = false, varf = false, gran = 1, fr = 3.2, capac = null, tz = null, fer = null } = {}) {
+  const m = new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: 0, transparent: op < 1, opacity: op, depthWrite: op > .6, side: fata || capac !== null || fer ? THREE.DoubleSide : THREE.FrontSide, emissive: c, emissiveIntensity: em, vertexColors: varf });
+  m.userData.u = { rim: { value: rim }, tz: tz || { value: taiat ? 0 : -1e6 }, gran: { value: gran }, gfr: { value: fr }, cap: { value: capac ?? (fer ? .62 : 0) }, fer: { value: new THREE.Vector4(...(fer || [0, 0, 0, 0])) } };
   m.onBeforeCompile = p => {
     Object.assign(p.uniforms, m.userData.u);
-    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nuniform float rim,tz;')
-      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if(tz>-1e5 && vViewPosition.z<tz) discard;')
+    p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vG; varying float vK;').replace('#include <project_vertex>', '#include <project_vertex>\n vG=transformed; vK=length(modelViewMatrix[0].xyz);\n#ifdef USE_INSTANCING\n vG=(instanceMatrix*vec4(transformed,1.)).xyz;\n#endif');
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vG; varying float vK; uniform float rim,tz,gran,gfr,cap; uniform vec4 fer; float gH;\n' + ZG)
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if(tz>-1e5 && vViewPosition.z<tz) discard;\n if(fer.w>0.){ vec3 dv=vG-vec3(fer.xy,0.); float hv=dot(dv,vec3(.471,.14,.871)); if(hv>fer.z&&length(dv-hv*vec3(.471,.14,.871))<fer.w) discard; }')
+      .replace('#include <color_fragment>', `#include <color_fragment>\n gH=.5; if(gran>0.){ vec3 q=vG*gfr; gH=zg3(q)*.65+zg3(q*2.7+7.)*.35; diffuseColor.rgb*=1.+(gH-.5)*.5*gran; }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+ if(gran>0.){ vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition); float h=gH*.16*gran/gfr*vK; vec3 r1=cross(dy,normal),r2=cross(normal,dx); float dt=dot(dx,r1); vec3 gr=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gr*1.6); }`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>
  float fr=pow(1.-min(1.,abs(dot(normalize(normal),normalize(vViewPosition)))),2.4);
  gl_FragColor.rgb+=mix(diffuseColor.rgb,vec3(1.),.35)*fr*rim;
+ if(cap>0.&&!gl_FrontFacing){ gl_FragColor.rgb=diffuseColor.rgb*cap*(.8+.4*gH); }
  ${op < 1 ? 'gl_FragColor.a=min(1.,opacity+fr*.75*step(.001,opacity));' : ''}`);
   };
-  m.customProgramCacheKey = () => 'rim' + (op < 1);
+  m.customProgramCacheKey = () => 'org' + (op < 1);
   return m;
 }
 export const fir = (c, op = 1) => new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: op });
@@ -86,6 +95,7 @@ export class Multe extends THREE.InstancedMesh {
   culoare(i, c) { this.setColorAt(i, c.isColor ? c : new THREE.Color(c)); this.instanceColor.needsUpdate = true; }
 }
 export const intre = (a, b) => new THREE.Quaternion().setFromUnitVectors(a, b);
+export const PRIV = V(.471, .14, .871);
 export const SUS = V(0, 1, 0);
 
 /* particule luminoase: ioni, transmițător */

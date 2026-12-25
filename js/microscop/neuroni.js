@@ -1,8 +1,10 @@
 /* Neuroni: morfologii reale (Allen Cell Types și colecția din date/morfologii) sau, unde lipsesc, arbori generați după dimensiuni publicate.
    Potențialul de acțiune este soluția ecuațiilor Hodgkin-Huxley (sim/hh.js), întârziată cu distanța față de corpul celular. */
 import { simulatePatch } from '../../sim/hh.js';
-import { THREE, V, CUL, MOBIL, mat, mesa, Multe, Particule, sfera, celula, organic, tub, curba, uneste, muta, pas, clopot, lin, taie, sansa, intre, SUS, zg } from './baza.js';
+import { THREE, V, CUL, MOBIL, mat, mesa, Multe, Particule, sfera, celula, organic, tub, curba, uneste, muta, pas, clopot, lin, taie, sansa, intre, SUS, PRIV } from './baza.js';
 import { VERS } from './molecule.js';
+import { celulaReala, felie, geoArbore } from './celule.js';
+import { SURSA_EM } from './em.js';
 
 /* potențialul de acțiune ca textură 1D: 0 = repaus, 1 = vârf */
 let vt = null; export const TPA = 12;
@@ -13,8 +15,9 @@ export function matImpuls(c, U, o = {}) {
   const m = mat(c, o), v = m.onBeforeCompile;
   m.onBeforeCompile = p => {
     v(p); Object.assign(p.uniforms, U, { pa: { value: PA().tex } });
-    p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nattribute float ds; varying float vD;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vD=ds;');
-    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vD; uniform sampler2D pa; uniform float tm,va,vd,ep,lung,bol;')
+    p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nattribute float ds; attribute float spin; varying float vD,vS; uniform float umf;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vD=ds; vS=spin; transformed+=normal*umf;');
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vD,vS; uniform sampler2D pa; uniform float tm,va,vd,ep,lung,bol;')
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if(vS>0.&&vS<bol) discard;')
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>
  float ms=tm-(vD>0.?vD/va:-vD/vd); float vm=ms<0.||ms>=${TPA.toFixed(1)}?0.:texture2D(pa,vec2(ms/${TPA.toFixed(1)},.5)).r;
  float ap=clamp(vm,0.,1.)*(vD>0.?1.:exp(vD/lung*1.6)); gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(1.,.72,.2)*1.25,ap*.92);
@@ -23,7 +26,7 @@ export function matImpuls(c, U, o = {}) {
   };
   m.customProgramCacheKey = () => 'imp' + (m.opacity < 1); return m;
 }
-export const uImpuls = () => ({ tm: { value: -1 }, va: { value: 400 }, vd: { value: 260 }, ep: { value: 0 }, lung: { value: 400 }, bol: { value: 0 } });
+export const uImpuls = () => ({ tm: { value: -1 }, va: { value: 400 }, vd: { value: 260 }, ep: { value: 0 }, lung: { value: 400 }, bol: { value: 0 }, umf: { value: 0 } });
 
 /* ---------- morfologii ---------- */
 const mem = new Map(); let LISTA = null;
@@ -44,7 +47,7 @@ function genereaza(T, s) {
 const jur = (n, f, s = 3) => { const r = sansa(s); return Array.from({ length: n }, (_, i) => { const y = 1 - 2 * (i + .5) / n, a = i * 2.4 + r(); return f([Math.cos(a) * Math.sqrt(1 - y * y), y, Math.sin(a) * Math.sqrt(1 - y * y)], i); }); };
 const AX = (L = 260, r = 1.1, d = [.05, -1, 0]) => ({ tip: 2, d, L, r, niv: 0, zig: .12, sub: .9 });
 export const TIPURI = {
-  piramidal: { cheie: 'piramidal-l3', nume: 'Neuron piramidal', pir: 1, spini: 1, t: [{ tip: 4, d: [0, 1, 0], L: 160, r: 2.6, niv: 3, sc: .6, unghi: .7 }, ...[0, 1, 2, 3, 4].map(i => ({ d: [Math.cos(i * 1.26), -.35, Math.sin(i * 1.26)], L: 55, r: 1.4, niv: 2, sc: .9 })), AX(300)] },
+  piramidal: { em: 'piramidal', cheie: 'piramidal-l3', nume: 'Neuron piramidal', pir: 1, spini: 1, t: [{ tip: 4, d: [0, 1, 0], L: 160, r: 2.6, niv: 3, sc: .6, unghi: .7 }, ...[0, 1, 2, 3, 4].map(i => ({ d: [Math.cos(i * 1.26), -.35, Math.sin(i * 1.26)], L: 55, r: 1.4, niv: 2, sc: .9 })), AX(300)] },
   'piramidal-l2': { swc: 'date/allen/508421103.swc', nume: 'Neuron piramidal', real: 'Neuron piramidal uman din stratul 2, reconstruit de Allen Institute (celula 508421103)', pir: 1, spini: 1 },
   'piramidal-l5': { cheie: 'piramidal-l5', nume: 'Neuron piramidal din stratul V', pir: 1, spini: 1 },
   ca1: { cheie: 'ca1', nume: 'Neuron piramidal CA1', pir: 1, spini: 1 },
@@ -59,22 +62,33 @@ export const TIPURI = {
   pseudounipolar: { cheie: 'pseudounipolar', nume: 'Neuron pseudounipolar', soma: 24, t: [{ tip: 2, d: [.1, -1, 0], L: 90, r: 3, niv: 1, sc: 3.4, unghi: 2.7, sub: .85, zig: .1, plat: 0 }] },
   vegetativ: { cheie: 'vegetativ', nume: 'Neuron vegetativ multipolar', soma: 15, t: [...jur(8, d => ({ d, L: 34, r: 1.8, niv: 2, sc: .8, unghi: .9 }), 6), AX(280, .8)] },
 };
+/* celulă întreagă din microscopie electronică; axonul lipsește din segmentare și este continuat schematic de la baza corpului */
+async function dinEM(T, tip) {
+  const e = await celulaReala(T.em), N = new Map([[0, { t: 1, p: V(), r: 11, ds: 0, c: [] }]]); let k = 1, y0 = 0, y1 = 0, rx = 0, dmax = 0;
+  for (const l of e.lanturi) for (let i = 1; i < l.P.length; i++) { const p = l.P[i], ds = l.D[i]; N.set(k++, { t: 3, p, r: l.R[i], ds, c: [] }); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); rx = Math.max(rx, Math.abs(p.x)); dmax = Math.max(dmax, ds); }
+  const ax = curba([V(-1, -7, 0), V(-3, -34, 3), V(5, -90, 8), V(-4, -170, 2), V(3, -262, 6)], 44); let d = 0; ax.forEach((p, i) => { d += i ? p.distanceTo(ax[i - 1]) : 7; N.set(k++, { t: 2, p, r: i < 3 ? 1.6 - i * .3 : .75, ds: d, c: [] }); });
+  const P = ax, D = P.map((p, i) => [...N.values()].filter(a => a.t === 2)[i].ds), axon = tub(P, P.map((_, i) => Math.max(.7, 1.9 - i * .3)), 7, { ds: D });
+  return { N, T, tip, em: e, axon, real: 'Neuron piramidal uman din stratul III, reconstruit din microscopie electronică (setul H01, segmentul 2454238950); spinii se văd la forma lor reală', sursa: null, soma: N.get(0), rs: 11, id0: 0, y0, y1, rx, dmax };
+}
 export async function neuron(tip) {
   if (mem.has(tip)) return mem.get(tip); const T = TIPURI[tip] || TIPURI.piramidal;
-  const f = (async () => { let N = null, real = T.real, sursa = null; const cale = T.swc || await lista().then(l => { const x = l.fisiere?.find(x => x.cheie === T.cheie); if (x) { real = x.descriere; sursa = x; } return x && 'date/morfologii/' + x.fisier; }); if (cale) try { const r = await fetch(cale + VERS); if (r.ok) N = aseaza(dinSWC(await r.text()), true); } catch {} if (!N) { N = genereaza(T.t ? T : TIPURI.piramidal, 11); real = null; }
+  const f = T.em ? dinEM(T, tip).catch(() => (T.em = null, mem.delete(tip), neuron(tip))) : (async () => { let N = null, real = T.real, sursa = null; const cale = T.swc || await lista().then(l => { const x = l.fisiere?.find(x => x.cheie === T.cheie); if (x) { real = x.descriere; sursa = x; } return x && 'date/morfologii/' + x.fisier; }); if (cale) try { const r = await fetch(cale + VERS); if (r.ok) N = aseaza(dinSWC(await r.text()), true); } catch {} if (!N) { N = genereaza(T.t ? T : TIPURI.piramidal, 11); real = null; }
     let y0 = 0, y1 = 0, rx = 0, dmax = 0; const soma = [...N.entries()].find(([, a]) => a.t === 1); soma[1].ds = 0; const st = [soma[0]]; while (st.length) { const k = st.pop(), a = N.get(k); for (const c of a.c) { const b = N.get(c); b.ds = a.ds + a.p.distanceTo(b.p); st.push(c); if (b.t !== 2) dmax = Math.max(dmax, b.ds); } }
     for (const a of N.values()) { if (a.ds === undefined) { a.sters = true; continue; } y0 = Math.min(y0, a.p.y); y1 = Math.max(y1, a.p.y); rx = Math.max(rx, Math.abs(a.p.x)); }
     return { N, T, tip, real, sursa, soma: soma[1], rs: T.real ? Math.max(7, Math.min(16, soma[1].r)) : Math.max(4, Math.min(32, soma[1].r)), id0: soma[0], y0, y1, rx, dmax: dmax || 100 }; })();
   mem.set(tip, f); return f;
 }
+/* rotunjește colțurile unui lanț (Chaikin), pe loc */
+function rotunjeste(P, R, D) { const p = [P[0]], r = [R[0]], d = [D[0]], e = P.length - 1; for (let i = 0; i < e; i++) for (const k of [.25, .75]) { if (!i && k < .5 || i === e - 1 && k > .5) continue; p.push(P[i].clone().lerp(P[i + 1], k)); r.push(lin(R[i], R[i + 1], k)); d.push(lin(D[i], D[i + 1], k)); } p.push(P[e]); r.push(R[e]); d.push(D[e]); P.splice(0, P.length, ...p); R.splice(0, R.length, ...r); D.splice(0, D.length, ...d); }
 /* geometria arborelui, pe ramuri; pas = câte puncte se sar */
 export function geoNeuron(n, { lat = 6, sari = 1, axon = true, rmin = .35, gros = 1 } = {}) {
+  if (n.em) return lat > 4 ? n.em.geo.clone() : geoArbore({ lanturi: n.em.lanturi }, { lat, gros, rmin, ds: true });
   const L = [], st = n.soma.c.map(c => [n.id0, c]);
   while (st.length) {
     const [a, b] = st.pop(), P = [], R = [], D = []; let k = b; const A = n.N.get(a), ax = n.N.get(b).t === 2; if (ax && !axon) continue; const pune = x => { P.push(x.p); R.push(Math.max(rmin, x.r * gros)); D.push((ax ? 1 : -1) * Math.max(.01, x.ds)); };
     if (a === n.id0) { P.push(n.N.get(b).p.clone().setLength(Math.min(n.rs * .5, n.N.get(b).p.length() * .5))); R.push(Math.max(n.N.get(b).r * 1.7, 1)); D.push((ax ? 1 : -1) * .01); } else pune(A); let i = 0;
     for (;;) { const x = n.N.get(k); if (i++ % sari === 0 || x.c.length !== 1) pune(x); if (x.c.length !== 1) { x.c.forEach(c => st.push([k, c])); break; } k = x.c[0]; }
-    if (P.length > 1) L.push(tub(P, R, lat, { ds: D }, sari < 3));
+    if (P.length > 1) { if (lat > 4 && sari === 1 && n.N.size < 6000) rotunjeste(P, R, D); L.push(tub(P, R, lat, { ds: D }, sari < 3)); }
   }
   return uneste(L);
 }
@@ -85,23 +99,44 @@ export { SRC };
 /* încadrarea celulei în scena ei; țesuturile o folosesc ca trecerea să fie continuă */
 export const cadru = n => { const h = Math.max(n.y1 - n.y0, n.rx * 2), H = Math.min(h, 760); return { sc: 17 / H, cy: (n.y1 + n.y0) / 2 * (h > 760 ? .5 : 1) }; };
 /* ---------- celula ---------- */
+/* interiorul corpului celular, desenat schematic: nucleu tăiat cu nucleol, reticul (corpi Nissl), Golgi, mitocondrii, lizozomi */
+function organite(R, n, rnd) {
+  const g = new THREE.Group(), rn = R * .5, zt = R * .06, dop = n.tip === 'dopaminergic';
+  g.add(mesa(celula(rn, .03, 1, 5, 4), mat(CUL.nucleu, { rim: .35, fr: 6 / R, fer: [0, 0, zt, rn * 1.2] })), mesa(celula(rn * .93, .02, 1, 6, 3), mat('#9c86f0', { rim: .1, fr: 12 / R, gran: 1.6, fer: [0, 0, zt, rn * 1.2] })), mesa(celula(rn * .3, .08, 2, 2, 3), mat('#ffc6ea', { em: .25, fr: 14 / R }), V(rn * .22, rn * .16, zt * .4)));
+  const loc = (a, b, z = .55) => { const u = rnd() * 6.283, r = R * lin(a, b, rnd()); return V(Math.cos(u) * r, Math.sin(u) * r, -R * z * rnd() * .8 + R * .08); };
+  /* corpi Nissl: cisterne paralele cu ribozomi */
+  const N = []; for (let i = 0; i < 9; i++) { const p = loc(.62, .84, .3), q = intre(V(0, 0, 1), V(rnd() - .5, rnd() - .5, 1).normalize()), u = Math.atan2(p.y, p.x) + 1.57; for (let k = -2; k < 3; k++) { const L = curba([-1, -.4, .4, 1].map((x, j) => V(x * R * .15, k * R * .028 + Math.sin(x * 2 + i) * R * .015, 0).applyAxisAngle(V(0, 0, 1), u).applyQuaternion(q).add(p)), 8); N.push(tub(L, R * .0095, 5)); } } g.add(mesa(uneste(N), mat('#7f9bff', { rim: .3, fr: 30 / R })));
+  const G = []; for (let i = 0; i < 3; i++) { const u = 1.1 + i * 1.9; for (let k = 0; k < 4; k++) { const r = R * (.6 + k * .032), z = R * .02; G.push(tub(curba([-.32, -.16, 0, .16, .32].map(a => V(Math.cos(u + a) * r, Math.sin(u + a) * r, z - Math.abs(a) * R * .12)), 12), [...Array(13)].map((_, j) => R * (j < 1 || j > 11 ? .024 : .011)), 6)); } } g.add(mesa(uneste(G), mat('#ffb454', { rim: .4 })));
+  const mt = sfera(2); mt.scale(1, 2.6, 1); const M = new Multe(mt, mat(CUL.mito, { rim: .4, fr: 3 }), 46); for (let i = 0; i < 46; i++) M.pune(i, loc(.6, .88), R * (.03 + rnd() * .012), new THREE.Quaternion().setFromAxisAngle(V(rnd() - .5, rnd() - .5, rnd()).normalize(), rnd() * 6)); g.add(M);
+  const ly = new Multe(sfera(2), mat(dop ? '#3a241a' : '#b7d36a', { rim: .25 }), dop ? 120 : 16); for (let i = 0; i < ly.count; i++) ly.pune(i, dop ? V((rnd() - .5) * R * 1.1, -R * (.45 + rnd() * .38), R * (.1 - rnd() * .5)) : loc(.6, .86), R * (.022 + rnd() * (dop ? .03 : .018))); g.add(ly); g.quaternion.copy(intre(V(0, 0, 1), PRIV));
+  return g;
+}
+/* ce este în jur: pentru scoarță, neuronii și corpurile celulare reale din aceeași felie, la locul lor; în rest, celule de același fel */
+async function vecinatate(n, tip, rnd, cu) {
+  const g = new THREE.Group(), cn = new THREE.Color(), pc = (L, k) => { const m = new Multe(sfera(MOBIL || L.length > 1500 ? 1 : 2), mat('#fff', { rim: .3, fr: .3 }), L.length); L.forEach((a, i) => { m.pune(i, a.p, a.r); m.culoare(i, cn.set(a.c)); }); return m; };
+  if (n.em) {
+    const F = await felie(), eu = F.neuroni.find(x => x.seg === '2454238950'), o = eu.corp, L = F.neuroni.filter(x => x !== eu && Math.abs(x.corp.x - o.x) < 560 && Math.abs(x.corp.y - o.y) < 620).slice(0, MOBIL ? 9 : 22), CS = ['', '#46508a', '#5a4a92', '#3f6890', '#3a7f80', '#6a55a8', '#50608f'];
+    for (const s of [2, 3, 4, 5, 6]) { const q = L.filter(x => x.strat === s); if (q.length) g.add(mesa(uneste(q.map(x => geoArbore(x, { lat: 3, de: o, rmin: .45 }))), mat(CS[s], { rim: .15, gran: 0 }))); }
+    const T = ['', '#5d549c', '#7d5478', '#5d549c', '#35705f', '#6d6040', '#724a54', '#73403e'], S = F.some.filter(a => Math.abs(a.p.x - o.x) < 430 && a.p.y - o.y > -380 && a.p.y - o.y < 640 && a.p.z < o.z - 14).filter((_, i) => i % (MOBIL ? 4 : 2) === 0); g.add(pc(S.map(a => ({ p: a.p.clone().sub(o), r: a.tip < 4 ? (a.strat === 3 || a.strat === 5 ? 8 : 6.5) : 4, c: T[a.tip] })))); return g;
+  }
+  const H = Math.max(n.y1 - n.y0, 2 * n.rx), k = MOBIL ? 5 : 9, ge = geoNeuron(n, { lat: 3, rmin: H / 1400, gros: 1.2, sari: Math.max(2, Math.round(n.N.size / (MOBIL ? 500 : 1100))) }), so = celula(n.rs * 1.1, .1, 1, 2, 2); so.setAttribute('ds', new THREE.BufferAttribute(new Float32Array(so.attributes.position.count), 1)); const m = new Multe(uneste([ge, so]), mat(new THREE.Color(cu).multiplyScalar(.42), { rim: .15, gran: 0 }), k); for (let i = 0; i < k; i++) { const a = i * 2.4 + 1; m.pune(i, V(Math.cos(a) * H * (.28 + .3 * rnd()), Math.sin(a) * H * (tip === 'purkinje' ? .05 : .4) * (.5 + rnd() * .5), -H * (.12 + .4 * i / k)), 1, new THREE.Quaternion().setFromAxisAngle(SUS, tip === 'purkinje' ? (rnd() - .5) * .3 : rnd() * 6)); } g.add(m);
+  g.add(pc([...Array(MOBIL ? 260 : 620)].map(() => ({ p: V((rnd() - .5) * H * 1.7, (rnd() - .5) * H * 1.3 + (n.y0 + n.y1) / 2, -H * (.05 + rnd() * .55)), r: 4 + rnd() * 1.5, c: ['#3f8f78', '#93804e', '#96606c', '#6a62a0'][Math.floor(rnd() * 4)] })))); return g;
+}
 /* p: {neuron, boala:'tau'|'lewy'|'ischemie'|'descarcari'|null, text} */
 export async function scenaNeuron(p) {
-  const n = await neuron(p.neuron || 'piramidal'), g = new THREE.Group(), U = uImpuls(), rnd = sansa(21);
+  const tip0 = p.neuron || 'piramidal', n = await neuron(tip0), g = new THREE.Group(), U = uImpuls(), rnd = sansa(21);
   const { sc, cy } = cadru(n), corp = new THREE.Group(); corp.scale.setScalar(sc); corp.position.y = -cy * sc; g.add(corp);
   U.lung.value = n.dmax; U.vd.value = n.dmax / 1.2; U.va.value = Math.max(120, (-n.y0 + 200) / 1.4);
   const boala = p.boala, cu = boala === 'lewy' || n.tip === 'dopaminergic' ? '#c9b3a0' : CUL.neuron;
-  corp.add(mesa(geoNeuron(n, { lat: MOBIL ? 5 : 7, rmin: .8 / Math.max(.6, sc * 24), gros: 1.8 }), matImpuls(cu, U, { rim: .5 })));
-  /* corpul, transparent, cu nucleu, corpi Nissl și mitocondrii */
-  const R = n.rs * 1.12, gs = celula(R, .1, 1.1, 3, 4); if (n.T.pir) { const q = gs.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i) / R, k = 1 - .3 * y; q.setXYZ(i, q.getX(i) * k, q.getY(i) * (y > 0 ? 1.45 : 1), q.getZ(i) * k); } gs.computeVertexNormals(); }
-  gs.setAttribute('ds', new THREE.BufferAttribute(new Float32Array(gs.attributes.position.count).fill(.01), 1)); const ms = matImpuls(cu, U, { op: .34, rim: .75 }); corp.add(mesa(gs, ms));
-  corp.add(mesa(celula(R * .46, .04, 1, 5), mat(CUL.nucleu, { op: .8, rim: .5 })), mesa(sfera(2), mat('#ffd0f0', { em: .3 }), V(R * .1, R * .05, R * .1), R * .13));
-  const nis = new Multe(celula(1, .3, 2, 9, 1), mat('#8b74e8', { rim: .2 }), 40); for (let i = 0; i < 40; i++) nis.pune(i, V(rnd() - .5, rnd() - .5, rnd() - .5).normalize().multiplyScalar(R * (.55 + rnd() * .28)), R * (.045 + rnd() * .05)); corp.add(nis);
-  if (n.tip === 'dopaminergic') { const m = new Multe(sfera(1), mat('#4a2f22', { rim: .1 }), 70); for (let i = 0; i < 70; i++) m.pune(i, V(rnd() - .5, -.3 - rnd() * .4, rnd() - .5).normalize().multiplyScalar(R * (.5 + rnd() * .35)), R * (.04 + rnd() * .05)); corp.add(m); }
+  const R = n.rs * 1.12, mn = matImpuls(cu, U, { rim: .5, fr: .8, gran: .8, ...(n.em ? { fer: [0, 1, 1.5, R * 1.02] } : {}) }); corp.add(mesa(geoNeuron(n, { lat: MOBIL ? 5 : 7, rmin: .55 / Math.max(.6, sc * 24), gros: 1.25 }), mn));
+  /* corpul are o fereastră tăiată în față, prin care se văd organitele; la celula din microscopie electronică suprafața este cea reală */
+  let ms = mn; if (!n.em) { const gs = celula(R, .1, 1.1, 3, 4); if (n.T.pir) { const q = gs.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i) / R, k = 1 - .3 * y; q.setXYZ(i, q.getX(i) * k, q.getY(i) * (y > 0 ? 1.45 : 1), q.getZ(i) * k); } gs.computeVertexNormals(); }
+    gs.setAttribute('ds', new THREE.BufferAttribute(new Float32Array(gs.attributes.position.count).fill(.01), 1)); ms = matImpuls(cu, U, { rim: .5, fr: 9 / R, gran: .8, fer: [0, 0, R * .22, R * 1.05] }); corp.add(mesa(gs, ms)); } else corp.add(mesa(n.axon, matImpuls(cu, U, { rim: .5 })));
+  corp.add(organite(R, n, rnd)); const vec = await vecinatate(n, tip0, rnd, cu); corp.add(vec);
   /* spini dendritici */
   const dn = [...n.N.values()].filter(a => a.t !== 1 && a.t !== 2 && !a.sters && a.ds > R * 2.2), et = []; let sp = null;
   const alege = dn.filter(a => a.p.z > -20 && Math.abs(a.ds - n.dmax * .42) < n.dmax * .16).sort((a, b) => b.p.x + b.p.z * .5 - a.p.x - a.p.z * .5)[0] || dn[0] || n.soma; const rs = Math.max(1.1, 13 / (sc * 340));
-  if (n.T.spini) { const k = MOBIL ? 1300 : 2600; sp = new Multe(uneste([tub([V(0, 0, 0), V(0, 1.1, 0)], .16, 5), muta(sfera(1), 0, 0, 0).scale(.38, .3, .38).translate(0, 1.25, 0)]), mat(cu, { rim: .5 }), k); for (let i = 0; i < k; i++) { const a = dn[Math.floor(rnd() * dn.length)], d = V(rnd() - .5, rnd() - .5, rnd() - .5).normalize(); sp.pune(i, a.p.clone().add(V((rnd() - .5) * 6, (rnd() - .5) * 6, (rnd() - .5) * 3)).lerp(a.p, .75), 1.15 * rs * (.7 + rnd() * .7), intre(SUS, d)); } corp.add(sp); }
+  if (n.T.spini && !n.em) { const k = MOBIL ? 1300 : 2600; sp = new Multe(uneste([tub([V(0, 0, 0), V(0, 1.1, 0)], .16, 5), muta(sfera(1), 0, 0, 0).scale(.38, .3, .38).translate(0, 1.25, 0)]), mat(cu, { rim: .5 }), k); for (let i = 0; i < k; i++) { const a = dn[Math.floor(rnd() * dn.length)], d = V(rnd() - .5, rnd() - .5, rnd() - .5).normalize(); sp.pune(i, a.p.clone().add(V((rnd() - .5) * 6, (rnd() - .5) * 6, (rnd() - .5) * 3)).lerp(a.p, .75), 1.15 * rs * (.7 + rnd() * .7), intre(SUS, d)); } corp.add(sp); }
   /* axonul aferent și butonul care duce la sinapsă */
   const s0 = alege.p.clone(), sus = s0.clone().add(V(0, alege.r + 1.4 * rs, 0)), U2 = uImpuls(); U2.va.value = 160; const af = curba([s0.clone().add(V(170, 120, 40)), s0.clone().add(V(90, 60, -10)), s0.clone().add(V(24, 26, 8)), sus.clone().add(V(0, 3.4 * rs, 0))], 60), da = af.map((_, i) => .01 + i / 60 * 200);
   const psu = n.tip === 'pseudounipolar'; if (!psu) corp.add(mesa(tub(af, af.map((_, i) => (i > 56 ? 1.2 : .75) * rs), 7, { ds: da }), matImpuls(CUL.axon, U2, { rim: .6 }))); corp.add(mesa(muta(celula(1, .08), 0, 0, 0), mat(CUL.presin, { rim: .8, em: .25 }), sus.clone().add(V(0, 2.4 * rs, 0)), V(2.1, 1.7, 2.1).multiplyScalar(rs)), mesa(sfera(2), mat(CUL.postsin, { rim: .6, em: .2 }), sus.clone().add(V(0, .1, 0)), rs * 1.05));
@@ -118,8 +153,8 @@ export async function scenaNeuron(p) {
   et.push({ p: () => V(-R * 1.1, 0, 0).multiplyScalar(sc).add(corp.position), text: 'Corp celular, cu nucleu', cls: 'acc', imp: 2 }, { p: () => sus.clone().multiplyScalar(sc).add(corp.position), text: psu ? 'Membrana în care coborâm' : 'Sinapsa în care coborâm', cls: 'cy', imp: 3 });
   const vf = dn.length ? dn.reduce((a, b) => (b.p.y > a.p.y ? b : a)).p : V(0, R * 2, 0); et.push({ p: () => vf.clone().multiplyScalar(sc).add(corp.position), text: psu ? 'Un singur axon, care se desparte în T' : n.T.spini ? 'Dendrite cu spini' : 'Dendrite', cls: 'sec', imp: psu ? 2 : 1 }, { p: () => V(0, -R * 2.6, 0).multiplyScalar(sc).add(corp.position), text: psu ? 'Spre periferie și măduvă' : 'Segmentul inițial al axonului', cls: 'sec', imp: 1 });
   return { grup: g, tinta: sus.clone().multiplyScalar(sc).add(corp.position), raport: .035, durata: 9, scara: 10 / sc, unit: 'µm', titlu: n.T.nume, trasa: true, U,
-    nota: (n.real ? n.real + '. ' : 'Morfologia este generată după dimensiuni publicate, nu este o celulă reconstruită. ') + 'Prelungirile sunt desenate de aproape două ori mai groase, ca să se vadă. Spinii, butonii și continuarea axonului sunt schematici. Impulsul este soluția Hodgkin-Huxley pentru axonul gigant de calmar, încetinită pentru ochi.',
-    surse: [SRC.hh, ...(n.T.real ? [SRC.allen] : n.sursa ? [[`${n.sursa.articol.slice(0, 160)}${n.sursa.articol.length > 160 ? '…' : ''} ${n.sursa.sursa}. ${n.sursa.licenta.split(/[.:(]/)[0].length > 12 ? n.sursa.licenta.split(/[:(]/)[0] : n.sursa.licenta.slice(0, 60)}`, n.sursa.url]] : [])],
+    nota: (n.real ? n.real + '. ' : 'Morfologia este generată după dimensiuni publicate, nu este o celulă reconstruită. ') + (n.em ? 'Neuronii și corpurile celulare din jur sunt vecinii lui reali, din aceeași felie. Axonul, butonii și organitele sunt adăugate schematic. ' : 'Prelungirile sunt puțin îngroșate, ca să se vadă. Spinii, butonii, organitele și continuarea axonului sunt schematici. ') + 'Impulsul este soluția Hodgkin-Huxley pentru axonul gigant de calmar, încetinită pentru ochi.',
+    surse: [SRC.hh, ...(n.em ? [SURSA_EM] : n.T.real ? [SRC.allen] : n.sursa ? [[`${n.sursa.articol.slice(0, 160)}${n.sursa.articol.length > 160 ? '…' : ''} ${n.sursa.sursa}. ${n.sursa.licenta.split(/[.:(]/)[0].length > 12 ? n.sursa.licenta.split(/[:(]/)[0] : n.sursa.licenta.slice(0, 60)}`, n.sursa.url]] : [])],
     faze: boala === 'descarcari' ? [[0, 'Neuronul primește excitație peste măsură'], [.2, 'Descarcă în salve, sincron cu vecinii'], [.8, 'Potasiul crește în afara celulei și ține excitația']] : psu ? [[0, 'Receptorii din periferie pornesc impulsul'], [.32, 'Impulsul vine pe ramura periferică până la bifurcația în T'], [.55, 'Trece mai departe pe ramura centrală, spre măduvă; corpul celular nu primește sinapse']] : [[0, 'Sinapsele depolarizează dendritele'], [.2, 'Potențialele postsinaptice se adună la corpul celular'], [.32, 'La segmentul inițial se atinge pragul: pornește potențialul de acțiune'], [.42, 'Impulsul coboară pe axon și urcă, mai slab, în dendrite'], [.75, 'Urmează hiperpolarizarea și revenirea la repaus']],
     etichete: () => et, ms: f => (f - .34) * TPA * 1.55,
     pas(f, t, S) {
@@ -127,43 +162,74 @@ export async function scenaNeuron(p) {
       if (boala === 'descarcari') { const q = (f * 9 / 1.1) % 1; U.tm.value = lin(0, 7, S.med * (p.med ? 1 : 0) > .5 ? (f > .3 ? f * 1.4 : -1) : q); U.ep.value = 0; } else U.tm.value = boala === 'lewy' && b > .92 ? -1 : (f - .34) * TPA * 1.55;
       if (sp) sp.count = Math.round((MOBIL ? 1300 : 2600) * (boala === 'tau' ? 1 - .75 * b : 1));
       if (lez) { lez.children[0].scale.setScalar(boala === 'lewy' ? R * .27 * pas(0, .7, b) + .001 : 1); if (lez.children[1]) lez.children[1].scale.setScalar(R * .38 * pas(0, .7, b) + .001); if (boala === 'tau') { lez.children[0].visible = b > .15; lez.children[0].material.emissiveIntensity = .2 + .4 * b; lez.children[0].scale.set(.7 + .3 * b, .5 + .5 * b, .7 + .3 * b); lez.userData.pl.visible = b > .04; lez.userData.pl.scale.setScalar(pas(0, .8, b) + .01); } }
-      ms.opacity = .34 + .2 * (boala ? b : 0);
-    } };
+      U.bol.value = boala === 'tau' ? .7 * b : 0; U.umf.value = (n.em ? 1.1 : .7) * (17 / 760 / sc) * clopot(.4, .5, .72, .8, f);
+    } , ceata: 5,
+    /* întâi dendritele cu sinapsele lor, apoi corpul, apoi celula întreagă */
+    vedere: f => boala === 'tau' ? (f < .3 ? [0, V(-.8, .2, 0).add(corp.position), 1.5] : f < .5 ? [0, corp.position, 4.2] : [0, V(), 1]) : f < .2 ? [0, sus.clone().multiplyScalar(sc * .72).add(corp.position), 2.4] : f < .42 ? [0, corp.position, Math.min(11, 2.6 / (R * sc))] : f < .75 ? [0, V(), 1.12] : [0, corp.position, 2.2] };
 }
 /* ---------- glie ---------- */
-function stea(s, n, L, r, niv, cul, corpR) { const N = genereaza({ soma: corpR, t: jur(n, d => ({ d, L, r, niv, sc: .72, unghi: 1, pasul: 3, zig: .45 }), s) }, s), so = N.get(1); so.ds = 0; const g = new THREE.Group(), m = mat(cul, { rim: .6 }); for (const a of N.values()) a.ds ??= 1; g.add(mesa(geoNeuron({ N, soma: so, id0: 1, rs: corpR }, { lat: 5, rmin: .12, axon: true }), m), mesa(celula(corpR, .15, 1.4, s, 2), m)); return g; }
-export const microglie = (s = 1) => stea(s, 6, 13, .8, 2, CUL.micro, 3.4);
-export const astrocit = (s = 1) => stea(s, 13, 15, 1, 3, CUL.astro, 4.6);
+/* celule gliale reale; grupul se umple când sosește fișierul. Unitatea este µm */
+const adusa = (nume, cul) => { const g = new THREE.Group(); g.gata = celulaReala(nume).then(e => { g.add(mesa(e.geo.clone(), mat(cul, { rim: .45, fr: 1.6 }))); return g; }).catch(() => g); return g; };
+const rot = (g, s) => { g.rotation.set(s * 1.7 % 6.28, s * 2.9 % 6.28, 0); return g; };
+export const microglie = (s = 1) => rot(adusa('microglie-mic', CUL.micro), s);
+export const astrocit = (s = 1) => rot(adusa('astrocit-mic', CUL.astro), s);
+/* internod: foițe concentrice de mielină în jurul axonului, cu buclele paranodale sprijinite pe axolemă. felie = unghiul decupat, ca să se vadă foițele */
+export function internod(P, ra, rm, { foite = 7, felie = 0, lat = 22, spre = 0 } = {}) {
+  const n = P.length, L = [], col = [], t = V(), u = V(), b = V(), c1 = new THREE.Color('#fff3da'), c2 = new THREE.Color('#a98f66');
+  for (let k = 0; k < foite; k++) {
+    const r1 = lin(ra * 1.12, rm, k / foite), r2 = lin(ra * 1.12, rm, (k + .72) / foite), a = (foite - 1 - k) / foite * .11, m = felie ? Math.round(lat * (1 - felie / 6.283)) : lat, pos = [], ix = [], cc = [], q = m + 1, coada = x => Math.min(1, Math.max(0, Math.min(x - a, 1 - a - x)) * 11) ** .5;
+    for (let i = 0; i < n; i++) { const x = i / (n - 1), w = coada(x), da = x < a || x > 1 - a; t.subVectors(P[Math.min(n - 1, i + 1)], P[Math.max(0, i - 1)]).normalize(); u.set(0, 1, 0).addScaledVector(t, -t.y).normalize(); b.crossVectors(t, u); for (const [r, c] of [[r1, c2], [r2, c1]]) for (let j = 0; j <= m; j++) { const g = spre + felie / 2 + j / m * (6.283 - felie), rr = da ? ra * 1.02 : lin(ra * 1.06, r, w); pos.push(P[i].x + (u.x * Math.cos(g) + b.x * Math.sin(g)) * rr, P[i].y + (u.y * Math.cos(g) + b.y * Math.sin(g)) * rr, P[i].z + (u.z * Math.cos(g) + b.z * Math.sin(g)) * rr); c.toArray(cc, cc.length); } }
+    for (let i = 0; i < n - 1; i++) for (const s of [0, 1]) { const o = i * 2 * q + s * q, e = o + 2 * q; if (s || k === 0 || felie) for (let j = 0; j < m; j++) s ? ix.push(o + j, o + j + 1, e + j, o + j + 1, e + j + 1, e + j) : ix.push(o + j, e + j, o + j + 1, o + j + 1, e + j, e + j + 1); if (felie && !s) for (const j of [0, m]) { const z = j ? [o + j, e + j, o + j + q, o + j + q, e + j, e + j + q] : [o + j, o + j + q, e + j, o + j + q, e + j + q, e + j]; ix.push(...z); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3)); g.setIndex(ix); L.push(g);
+  }
+  const g = uneste(L); g.computeVertexNormals(); return g;
+}
+export const matMielina = (o = {}) => mat('#ffffff', { varf: true, fata: true, rim: .3, gran: .6, ...o });
+/* fundal comun pentru scenele de sub țesut: neuriți vecini, estompați */
+export function neuropil(n, s, { lat = 13, z0 = -4, z1 = -13, dir = null, r = .16, cul = ['#3b4576', '#4a3f70', '#35596b', '#574a60'] } = {}) {
+  const g = new THREE.Group(), rnd = sansa(s), L = cul.map(() => []); for (let i = 0; i < n; i++) { const z = lin(z0, z1, rnd()), c = V((rnd() - .5) * 2 * lat, (rnd() - .5) * 2 * lat, z), d = dir ? V(dir[0] + (rnd() - .5) * .3, dir[1] + (rnd() - .5) * .3, (rnd() - .5) * .2).normalize() : V(rnd() - .5, rnd() - .5, (rnd() - .5) * .3).normalize(), w = () => V(rnd() - .5, rnd() - .5, rnd() - .5).multiplyScalar(dir ? .8 : 3); const P = curba([-1.5, -.7, 0, .7, 1.5].map(x => c.clone().addScaledVector(d, x * lat).add(w())), 34), q = r * (.5 + rnd() * 1.6); L[i % cul.length].push(tub(P, P.map((_, j) => q * (1 + (dir ? .06 * Math.sin(j * .4) : (rnd() < .12 ? 1.1 : 0) + .15 * Math.sin(j)))), 6)); }
+  L.forEach((x, i) => x.length && g.add(mesa(uneste(x), mat(cul[i], { rim: .3, fr: 2 })))); return g;
+}
 export async function scenaGlie(p) {
-  const g = new THREE.Group(), rnd = sansa(5), U = uImpuls(); U.va.value = 9; const et = [];
-  const vas = tub(curba([V(-11, -6, -3), V(-7, 0, -1), V(-7.5, 5, -2), V(-9, 11, -4)], 40), 1.15, 18); g.add(mesa(vas, mat(CUL.vas, { op: .4, rim: .7 }))); const he = new Multe(sfera(2).scale(1, .35, 1), mat(CUL.sange, {}), 14); g.add(he); const cv = new THREE.CatmullRomCurve3([V(-11, -6, -3), V(-7, 0, -1), V(-7.5, 5, -2), V(-9, 11, -4)]);
-  const as = astrocit(3); as.scale.setScalar(.2); as.position.set(-3.4, 2.2, 0); g.add(as); const pic = []; for (const [a, b] of [[V(-4, 2.4, 0), V(-6.3, 2.6, -.8)], [V(-3.9, 1.6, 0), V(-6.2, -.6, -.6)], [V(-3.7, 3, 0), V(-6.5, 5.4, -1.2)]]) { pic.push(tub(curba([a, a.clone().lerp(b, .5).add(V(0, .3, .2)), b], 12), [...Array(13)].map((_, i) => i > 8 ? .16 + (i - 8) * .13 : .16), 8)); pic.push(muta(celula(1, .1, 1, 2, 2).scale(.35, .95, .8), b.x - .05, b.y, b.z)); } g.add(mesa(uneste(pic), mat(CUL.astro, { op: .85, rim: .6 })));
-  /* oligodendrocitul și axonii lui */
-  const ol = mesa(celula(1, .1, 1.2, 4), mat(CUL.oligo, { rim: .5 }), V(4.2, 1.2, 0), .85); g.add(ol, mesa(sfera(2), mat('#7a5a2a'), V(4.2, 1.2, .4), .42)); const M = [], N2 = []; const teci = [];
-  [[-1.5, 5.6], [1.6, -3.2], [-.6, -6], [.8, 8]].forEach(([z, y], k) => { const P = curba([V(-1, y - .6, z), V(3, y, z), V(7, y + .3, z), V(12, y - .2, z)], 80); N2.push(tub(P, .2, 8, { ds: P.map((_, i) => .01 + i * .165) })); for (const [a, b] of [[4, 28], [31, 55], [58, 79]]) { const q = P.slice(a, b), t = mesa(tub(q, q.map((_, i) => .46 * Math.sin(Math.PI * (i + .7) / (q.length + .4)) ** .25), 12), mat(CUL.mielina, { op: .6, rim: .5 })); teci.push(t); g.add(t); if (a === 31) M.push(tub(curba([V(4.2, 1.2, 0), V(4.4, lin(1.2, y, .5), z * .6 + .3), P[43]], 14), .1, 6)); } });
-  g.add(mesa(uneste(N2), matImpuls(CUL.axon, U)), mesa(uneste(M), mat(CUL.oligo, { rim: .5 })));
-  const mi = microglie(9); mi.scale.setScalar(.17); g.add(mi); const ep = p.ependim ? 1 : 0;
-  et.push({ p: () => as.position, text: 'Astrocit', cls: 'vd', imp: 3 }, { p: () => V(-6.4, -.6, -.4), text: 'Picior perivascular', cls: 'vd', imp: 2 }, { p: () => V(-8.7, 8, -3), text: 'Capilar', cls: 'sec', imp: 1 }, { p: () => V(4.2, 1.2, .8), text: 'Oligodendrocit', cls: 'av', imp: 3 }, { p: () => V(6.6, 5.9, -1.5), text: 'Mielină', cls: 'sec', imp: 2 }, { p: () => mi.position, text: 'Microglie', cls: 'ro', imp: 3 });
-  const dem = p.boala === 'demiel', lim = []; if (dem) for (let i = 0; i < 8; i++) { const l = mesa(celula(.42, .15, 2, i, 2), mat('#7fa8ff', { rim: .5 })); lim.push(l); g.add(l); }
-  return { grup: g, tinta: V(6.4, 5.9, -1.5), raport: .06, durata: 10, scara: 40, unit: 'µm', titlu: 'Celulele gliale', nota: 'Celulele sunt generate schematic, după formele descrise în impregnația argentică și în imunofluorescență. Mărimile și numărul de axoni pe oligodendrocit sunt simplificate.', surse: [SRC.arancibia],
+  const g = new THREE.Group(), rnd = sansa(5), U = uImpuls(), k = .11, et = []; U.va.value = 9; g.add(neuropil(MOBIL ? 60 : 130, 7, { z0: -5, z1: -16, lat: 15 }));
+  /* astrocitul real și capilarul pe care îl îmbracă; axul capilarului este cel al picioarelor perivasculare din reconstrucție */
+  const as = new THREE.Group(), ea = await celulaReala('astrocit-vas'); as.scale.setScalar(k); as.position.set(-4.6, -.4, 0); as.add(mesa(ea.geo.clone(), mat(CUL.astro, { rim: .45, fr: 1.2 }))); g.add(as);
+  const K = [V(-26, -110, 6), V(4, -44, 0), V(30, 9, -7), V(48, 37, -16), V(66, 66, -26), V(110, 128, -38)].map(a => a.multiplyScalar(k).add(as.position)), cv = new THREE.CatmullRomCurve3(K), cp = cv.getPoints(90);
+  g.add(mesa(tub(cp, .42, 22, {}, false), mat('#e2857c', { rim: .3, fr: 2, fata: true, capac: .7, op: .5 }))); const he = new Multe(sfera(2).scale(1, .35, 1), mat(CUL.sange, { rim: .3 }), 34); g.add(he);
+  const eN = new Multe(sfera(2).scale(.5, 1.6, .3), mat('#a8433e', { rim: .3 }), 3); [.2, .52, .8].forEach((u, i) => { const t = cv.getTangent(u), n = V(0, 0, 1).cross(t).normalize(); eN.pune(i, cv.getPoint(u).addScaledVector(n, i % 2 ? .38 : -.38), .34, intre(SUS, t)); }); g.add(eN);
+  /* oligodendrocitul real; prelungirile spre teci și mielina sunt desenate */
+  const ol = adusa('oligodendrocit', CUL.oligo), O = V(6.2, -3, .6); ol.scale.setScalar(k * 1.15); ol.position.copy(O); ol.rotation.z = .5; g.add(ol); const M = [], N2 = [], teci = [], mm = matMielina();
+  [[-1.2, .9], [1.3, -5.6], [-.7, -8.2], [1.1, 4.2], [-2.4, -2.2]].forEach(([z, y], q) => { const P = curba([V(-1.5, y - 1.8, z - 1), V(2.6, y - .5, z), V(7, y + .3, z), V(16, y + 1.4, z - .6)], 80); N2.push(tub(P, .17, 9, { ds: P.map((_, i) => .01 + i * .19) })); for (const [a, b] of [[3, 25], [27, 51], [53, 79]]) { const Q = P.slice(a, b), t = mesa(internod(Q, .17, .37, { foite: MOBIL ? 4 : 6, felie: a === 27 && q < 2 ? 1.7 : 0, spre: 1.1, lat: 16 }), mm.clone()); t.material.onBeforeCompile = mm.onBeforeCompile; t.material.customProgramCacheKey = mm.customProgramCacheKey; teci.push(t); g.add(t); if (a === 27 && q !== 4) { const e = P[38], m = O.clone().lerp(e, .5).add(V((rnd() - .5) * 1.2, 0, .5)); M.push(tub(curba([O, m, e.clone().add(V(0, y > O.y ? -.36 : .36, .1))], 20), [...Array(21)].map((_, i) => .1 - .05 * Math.sin(Math.PI * i / 20) + (i > 17 ? .07 : 0)), 7)); } } });
+  const ax = mesa(uneste(N2), matImpuls(CUL.axon, U)); g.add(ax, mesa(uneste(M), mat(CUL.oligo, { rim: .4, fr: 4 })));
+  const mi = new THREE.Group(), mir = adusa('microglie', CUL.micro); mir.position.set(8, -6, 6).multiplyScalar(1); mi.add(mir); mi.scale.setScalar(k * 1.1); g.add(mi); await Promise.all([ol.gata, mir.gata]);
+  const Pt = V(7, 1.2, -1.2); et.push({ p: () => as.position, text: 'Astrocit', cls: 'vd', imp: 3 }, { p: () => cv.getPoint(.62).add(V(.6, -.3, .5)), text: 'Picior perivascular', cls: 'vd', imp: 2 }, { p: () => cv.getPoint(.86), text: 'Capilar', cls: 'sec', imp: 1 }, { p: () => O, text: 'Oligodendrocit', cls: 'av', imp: 3 }, { p: () => Pt, text: 'Mielină', cls: 'sec', imp: 2 }, { p: () => mi.position, text: 'Microglie', cls: 'ro', imp: 3 });
+  const dem = p.boala === 'demiel', lim = []; if (dem) for (let i = 0; i < 12; i++) { const l = new THREE.Group(); l.add(mesa(celula(.38, .12, 2.4, i, 3), mat('#7fa8ff', { rim: .4, fr: 6, fer: [0, 0, .04, .5] })), mesa(celula(.29, .06, 2, i + 4, 2), mat('#3f55b8', { rim: .2, fr: 8 }))); lim.push(l); g.add(l); }
+  return { grup: g, tinta: Pt, raport: .06, durata: 10, scara: 10 / k, unit: 'µm', ceata: 6, titlu: 'Celulele gliale', nota: 'Astrocitul, microglia și oligodendrocitul sunt celule umane reale, reconstruite din microscopie electronică (setul H01) și aduse una lângă alta la aceeași scară; în set, eticheta microgliei cuprinde și precursorii de oligodendrocit. Capilarul, tecile de mielină și prelungirile spre ele sunt desenate, iar numărul de axoni pe oligodendrocit este redus.', surse: [SURSA_EM, SRC.arancibia],
     faze: dem ? [[0, 'Limfocitele trec din capilar în țesut'], [.25, 'Microgliile și macrofagele atacă mielina'], [.55, 'Teaca se subțiază, iar impulsul încetinește'], [.8, 'Rămân axoni descoperiți și astrocite cicatriciale']] : [[0, 'Astrocitul înconjoară capilarul cu picioarele perivasculare'], [.3, 'Oligodendrocitul învelește mai mulți axoni'], [.6, 'Microglia își mișcă prelungirile și supraveghează țesutul']], etichete: () => et,
-    pas(f, t, S) { const b = dem ? S.boala : 0; mi.position.set(1.4 + Math.sin(t * .3) * .8 + b * 2.5, -.6 + b * 4 * pas(.2, .5, f), 1.6); mi.rotation.z = Math.sin(t * .5) * .3; U.tm.value = (f * 3 % 1) * 5 - .5; U.va.value = 9 * (1 - .7 * b); for (let i = 0; i < 14; i++) { const u = (t * .06 + i / 14) % 1, q = cv.getPoint(u); he.pune(i, q, .62, intre(SUS, cv.getTangent(u))); } teci.forEach((x, i) => { const k = 1 - b * pas(.2 + (i % 5) * .08, .6 + (i % 5) * .08, f); x.material.opacity = .6 * k; x.visible = k > .04; }); lim.forEach((l, i) => { const u = pas(i * .04, .3 + i * .05, f); l.position.copy(V(-7.4, i * 1.1 - 3, -1)).lerp(V(2 + (i % 4) * 2.2, 5.6 - (i % 3) * 3.4, .6), u); l.visible = b > .05; }); } };
+    vedere: f => dem ? null : f < .3 ? [0, V(-2.4, 1.4, 0), 1.45] : f < .6 ? [0, V(6.4, -2.4, 0), 1.6] : [0, V(1.2, -4.4, 2), 1.9],
+    pas(f, t, S) { const b = dem ? S.boala : 0; mi.position.set(1.6 + Math.sin(t * .3) * .4 + b * 3.4, -5 + b * 4.4 * pas(.2, .5, f), 2.4); mi.rotation.z = Math.sin(t * .5) * .15; U.tm.value = (f * 3 % 1) * 5 - .5; U.va.value = 9 * (1 - .7 * b); for (let i = 0; i < 34; i++) { const u = (t * .04 + i / 34) % 1, q = cv.getPoint(u); he.pune(i, q, .34, intre(SUS, cv.getTangent(u)).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), .5 + i % 3 * .3))); } teci.forEach((x, i) => { const d = b * pas(.2 + (i % 5) * .08, .6 + (i % 5) * .08, f); x.material.userData.gol = d; x.visible = d < .96; x.material.color.setHSL(.1, .1 + d * .3, 1 - d * .45); if (d > .02) { x.material.transparent = true; x.material.opacity = 1 - d; } }); lim.forEach((l, i) => { const u = pas(i * .03, .3 + i * .04, f); l.position.copy(cv.getPoint(.3 + i * .045)).lerp(V(2 + (i % 4) * 2.4, 1.6 - (i % 3) * 3.4, .9 + i % 2), u); l.visible = b > .05; }); } };
 }
 
 /* ---------- axonul mielinizat, conducerea saltatorie ---------- */
 export async function scenaAxon(p) {
   const g = new THREE.Group(), n = 7, per = 3.6, x0 = -(n - 1) / 2 * per, et = [], dem = p.boala === 'demiel', prez = p.sistem === 'snp';
-  const lung = 26, ax = new THREE.CylinderGeometry(.42, .42, lung, 20, 160, true).rotateZ(Math.PI / 2), q = ax.attributes.position, ds = new Float32Array(q.count); const V0 = new Float32Array(n + 2);
-  const col = new Float32Array(q.count * 3).fill(1); ax.setAttribute('color', new THREE.BufferAttribute(col, 3)); for (let i = 0; i < q.count; i++) ds[i] = q.getX(i); g.position.y = 1.6; const ma = mat('#ffffff', { rim: .4, varf: true, em: 0 }); g.add(mesa(ax, ma));
-  const teci = [], caz = []; for (let i = -1; i < n; i++) { const a = x0 + i * per + .16, b = a + per - .32, P = curba([V(a, 0, 0), V((a + b) / 2, 0, 0), V(b, 0, 0)], 26), t = new THREE.Group(); [1.02, .86, .7].forEach((r, k) => t.add(mesa(tub(P, P.map((_, j) => .45 + (r - .45) * Math.min(1, Math.sin(Math.PI * (j + .3) / 26.6) * 3.2)), 26, {}, false), mat(CUL.mielina, { op: k ? .24 : .4, rim: .55, fata: true })))); if (prez) t.add(mesa(sfera(2), mat('#7a68c8', { rim: .4 }), V((a + b) / 2, 1.05, .2), V(.5, .2, .3))); g.add(t); teci.push(t); }
+  const lung = 26, ax = new THREE.CylinderGeometry(.42, .42, lung, 28, 160, true).rotateZ(Math.PI / 2), q = ax.attributes.position, ds = new Float32Array(q.count); const V0 = new Float32Array(n + 2);
+  /* axonul se subțiază la nod, ca în microscopie */
+  for (let i = 0; i < q.count; i++) { const u = (q.getX(i) - x0) / per, d = Math.abs(u - Math.round(u)) * per, s = lin(.74, 1, pas(.1, .42, d)); q.setY(i, q.getY(i) * s); q.setZ(i, q.getZ(i) * s); } ax.computeVertexNormals();
+  const col = new Float32Array(q.count * 3).fill(1); ax.setAttribute('color', new THREE.BufferAttribute(col, 3)); for (let i = 0; i < q.count; i++) ds[i] = q.getX(i); g.position.y = 1.6; const ma = mat('#ffffff', { rim: .4, varf: true, em: 0, fr: 2 }); g.add(mesa(ax, ma));
+  const teci = [], mm = matMielina({ fr: 1.4 }); for (let i = -1; i < n; i++) { const a = x0 + i * per + .16, b = a + per - .32, P = [...Array(37)].map((_, j) => V(lin(a, b, j / 36), 0, 0)), t = new THREE.Group(), tai = i === 2 || i === 0 || i === 5; t.add(mesa(internod(P, .42, 1.04, { foite: MOBIL ? 7 : 10, felie: tai ? 2 : 0, spre: 1.15, lat: 40 }), mm));
+    if (prez) { /* citoplasma și nucleul celulei Schwann, în afara mielinei, cu lama bazală */ const e = i % 2 ? .9 : -.7, w = P.slice(8, 29), Y = w.map((v, j) => V(v.x, 1.0 * Math.cos(e) + .02, 1.0 * Math.sin(e))); t.add(mesa(tub(Y, w.map((_, j) => .06 + .2 * Math.sin(Math.PI * j / 20) ** 2), 10), mat('#8f7bd8', { rim: .5, fr: 2.4 })), mesa(sfera(3), mat('#5a43b8', { rim: .3, fr: 5 }), Y[10].clone().multiply(V(1, 1.09, 1.09)), V(.5, .15, .2))); }
+    g.add(t); teci.push(t); }
+  g.add(neuropil(MOBIL ? 26 : 46, 31, { dir: [1, 0], z0: -3.4, z1: -11, lat: 17, r: .4, cul: ['#8a7d63', '#6f6654', '#4d5a78', '#7d6a58'] }));
+  if (prez) { const C = [], R9 = sansa(6); for (let i = 0; i < (MOBIL ? 50 : 110); i++) { const y = (R9() - .5) * 13 - 1, z = -1.9 - R9() * 2.4, a = R9() * 6; C.push(tub([...Array(26)].map((_, j) => V(-15 + j * 1.2, y + .22 * Math.sin(j * .7 + a) + (a - 3) * .02 * j, z + .15 * Math.cos(j * .6 + a))), .028, 4)); } g.add(mesa(uneste(C), mat('#8f86a8', { rim: .2, gran: 0 }))); }
   const nav = new Multe(sfera(1), mat(CUL.canal, { em: .3 }), n * 26); let k = 0; for (let i = 0; i < n; i++) for (let j = 0; j < 26; j++) { const a = j * 2.4; nav.pune(k++, V(x0 + i * per + (j % 5 - 2) * .05, Math.cos(a) * .44, Math.sin(a) * .44), .05); } g.add(nav);
   const io = new Particule(n * 14, CUL.sodiu, .42); g.add(io);
   /* axonul fără mielină, pentru comparație */
-  const ax2 = new THREE.CylinderGeometry(.24, .24, lung, 14, 160, true).rotateZ(Math.PI / 2), c2 = new Float32Array(ax2.attributes.position.count * 3); ax2.setAttribute('color', new THREE.BufferAttribute(c2, 3)); const j2 = mesa(ax2, mat('#ffffff', { rim: .4, varf: true }), V(0, -4.4, 0)); g.add(j2);
+  const ax2 = new THREE.CylinderGeometry(.24, .24, lung, 14, 160, true).rotateZ(Math.PI / 2), c2 = new Float32Array(ax2.attributes.position.count * 3); ax2.setAttribute('color', new THREE.BufferAttribute(c2, 3)); const j2 = mesa(ax2, mat('#ffffff', { rim: .4, varf: true, fr: 3 }), V(0, -4.4, 0)); g.add(j2);
   et.push({ p: () => V(x0 + 3 * per, .55, .4).add(g.position), text: 'Nod Ranvier, canale de Na⁺', cls: 'cy', imp: 3 }, { p: () => V(x0 + 1.5 * per, 1.05, 0).add(g.position), text: prez ? 'Celula Schwann și mielina ei' : 'Mielină de la oligodendrocit', cls: 'sec', imp: 2 }, { p: () => V(-4, -4.1, 0).add(g.position), text: 'Axon fără mielină, mai lent', cls: 'sec', imp: 2 }, { p: S => dem && S.boala > .1 ? V(x0 + 3.5 * per, -.6, .5).add(g.position) : null, text: 'Segment demielinizat', cls: 'av', imp: 3 });
   const rep = new THREE.Color('#4f7fb8'), var_ = new THREE.Color('#ffb733'), hip = new THREE.Color('#2e4fa8'), cc = new THREE.Color(); const cul = v => v > 0 ? cc.copy(rep).lerp(var_, taie(v)) : cc.copy(rep).lerp(hip, taie(-v * 9));
   const les = i => dem && i >= 2 && i <= 4;
-  return { grup: g, tinta: V(x0 + 3 * per, .5, .1).add(g.position), raport: .06, durata: 8, scara: 200, unit: 'µm', titlu: 'Conducerea saltatorie', nota: 'Nodul are în realitate în jur de 1 µm, iar internodul zeci sau sute de µm: aici nodul este mărit ca să se vadă. Forma impulsului vine din ecuațiile Hodgkin-Huxley; întârzierea pe segmentul bolnav este aleasă ilustrativ.', surse: [SRC.arancibia, SRC.hh],
+  return { grup: g, tinta: V(x0 + 3 * per, .5, .1).add(g.position), raport: .06, durata: 8, scara: 200, unit: 'µm', ceata: 3.4, vedere: () => [0, V(0, .3, 0), 1.18], titlu: 'Conducerea saltatorie', nota: 'Nodul are în realitate în jur de 1 µm, iar internodul zeci sau sute de µm: aici nodul este mărit ca să se vadă. Forma impulsului vine din ecuațiile Hodgkin-Huxley; întârzierea pe segmentul bolnav este aleasă ilustrativ.', surse: [SRC.arancibia, SRC.hh],
     faze: dem ? [[0, 'Impulsul sare rapid între noduri'], [.25, 'Ajunge la segmentul fără mielină, unde curentul se pierde prin membrană'], [.5, 'Conducerea încetinește; dacă leziunea e mare, se oprește'], [.8, 'Blocul de conducere explică semnele clinice']] : [[0, 'Sodiul intră la nod și depolarizează membrana'], [.3, 'Curentul trece rapid pe sub mielină până la nodul următor'], [.6, 'Impulsul se reface la fiecare nod: conducere saltatorie']],
     etichete: () => et, pas(f, t, S) {
       const b = dem ? S.boala : 0, med = p.med ? S.med : 0, D = []; let a = 0; const stop = b > .75 ? 3 : med > .5 ? 3 : 99; for (let i = -1; i <= n; i++) { D.push(i > stop ? 99 : a); a += les(i) ? .42 + b * 2.6 : .42; } const tm = f * 9 - .4, v = PA().v;

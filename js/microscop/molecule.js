@@ -40,7 +40,7 @@ function panglica(L, sc, sub) {
 }
 /* Material de panglică cu trecere între forma activă (1) și cea inactivă (0). */
 function matPanglica(c, act, are, op = 1) {
-  const m = mat(c, { rim: .35, rough: .42, fata: true, op }); const vechi = m.onBeforeCompile;
+  const m = mat(c, { rim: .35, rough: .42, fata: true, op, gran: 0 }); const vechi = m.onBeforeCompile;
   m.onBeforeCompile = p => { vechi(p); if (!are) return; p.uniforms.act = act; p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 del; uniform float act;').replace('#include <begin_vertex>', 'vec3 transformed=position+del*(1.-act);'); };
   m.customProgramCacheKey = () => 'pg' + are + (op < 1); return m;
 }
@@ -48,7 +48,7 @@ function matPanglica(c, act, are, op = 1) {
 export function bile(at, leg, sc, { r = .42, b = .17, carbon = '#c9d2e6', d = 2, c0 = V() } = {}) {
   const gr = new THREE.Group(), pe = {}, P = at.map(a => V(a[1], a[2], a[3]).multiplyScalar(.1).sub(c0).multiplyScalar(sc));
   at.forEach((a, i) => { const s = sfera(d), k = (a[0] === 'C' ? r * .92 : r) * sc; s.scale(k, k, k); s.translate(P[i].x, P[i].y, P[i].z); (pe[a[0]] ??= []).push(s); });
-  for (const e in pe) gr.add(mesa(uneste(pe[e]), mat(e === 'C' ? carbon : EL[e] || '#ddd', { rim: .3, rough: .35 })));
+  for (const e in pe) gr.add(mesa(uneste(pe[e]), mat(e === 'C' ? carbon : EL[e] || '#ddd', { rim: .3, rough: .35, gran: 0 })));
   if (leg.length) { const pc = {}; for (const [i, j] of leg) { const mij = P[i].clone().lerp(P[j], .5); (pc[at[i][0]] ??= []).push(tub([P[i], mij], b * sc, 7, {}, false)); (pc[at[j][0]] ??= []).push(tub([mij, P[j]], b * sc, 7, {}, false)); } for (const e in pc) gr.add(mesa(uneste(pc[e]), mat(e === 'C' ? carbon : EL[e] || '#ddd', { rim: .2, rough: .4 }))); }
   return gr;
 }
