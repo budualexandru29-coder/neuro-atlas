@@ -1886,7 +1886,9 @@
   "simulare": "dose",
   "rezumat": "Noradrenalina și adrenalina acționează pe receptori alfa și beta, fiecare cuplat cu altă proteină G.",
   "ids": [
-   "punte"
+   "punte",
+   "locus-coeruleus-d",
+   "locus-coeruleus-s"
   ]
  },
  "farmacologie/dopaminergic": {
@@ -2571,7 +2573,9 @@
   "ids": [
    "nucleus-raphes-dorsalis",
    "nucleus-raphes-medianus",
-   "punte"
+   "punte",
+   "locus-coeruleus-d",
+   "locus-coeruleus-s"
   ]
  },
  "farmacologie/barbiturice": {
@@ -3804,7 +3808,9 @@
    "cochlea-s",
    "er",
    "nervus-vestibulocochlearis-viii-d",
-   "nervus-vestibulocochlearis-viii-s"
+   "nervus-vestibulocochlearis-viii-s",
+   "nucleus-olivaris-superior-d",
+   "nucleus-olivaris-superior-s"
   ]
  },
  "fiziologie/reflexe": {
@@ -4243,7 +4249,11 @@
   "ids": [
    "gyrus-postcentralis-d",
    "gyrus-postcentralis-s",
-   "th"
+   "th",
+   "nucleus-gracilis-d",
+   "nucleus-gracilis-s",
+   "nucleus-cuneatus-d",
+   "nucleus-cuneatus-s"
   ]
  },
  "fiziologie/gust-miros": {
