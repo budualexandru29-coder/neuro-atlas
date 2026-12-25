@@ -149,11 +149,15 @@ ARBORE=[l.split('|') for l in """encefal|Encefal||
 emisfere|Emisferele cerebrale|encefal|1
 cortex|Scoarța cerebrală|emisfere|1
 cxf|Lobul frontal|cortex|
+frontal-inferior|Girus frontal inferior|cxf|
+precentral|Șanț precentral|cxf|
 cxp|Lobul parietal|cortex|
 cxt|Lobul temporal|cortex|
+temporal-superior|Girus temporal superior|cxt|
 cxo|Lobul occipital|cortex|
 cxi|Insula|cortex|
 cxl|Lobul limbic|cortex|
+cingular|Girus cingular|cxl|
 bg|Nucleii bazali și prozencefalul bazal|emisfere|1
 pallidum|Globul palid|bg|
 am|Corpul amigdalian|emisfere|1
@@ -237,6 +241,10 @@ def intreg(e):
     if e.get('f')=='alba-regiuni': return 'wm'
     if g in('bs','bn','cn'): return 'ms' if i.startswith('nucleus-nervi-accessorii') and 0 else 'mezencefal' if re.match(MEZ,i) else 'punte' if re.match(PUN,i) else 'bulb'
     if g=='cbl': return 'cerebel-'+e['s']
+    if g[:2]=='cx': # girusurile impartite de atlasul Destrieux in mai multe arii
+        for k,q in(('frontal-inferior','^gyrus-frontalis-inferior-pars|^sulcus-lateralis-ramus-a'),('precentral','^sulcus-precentralis'),('cingular','^gyrus-cinguli|^isthmus-gyri-cinguli'),('temporal-superior','^gyrus-temporalis-superior|^gyri-temporales-transversi|^planum-|^sulcus-temporalis-transversus')):
+            if re.search(q,i): return k
+        return g
     if i.startswith('corpus-medullare-cerebelli'): return 'cerebel-alba'
     for k,q in(('pallidum','^globus-pallidus'),('corticostriate','^fibrae-corticostriatae'),('radiatii-talamice','^radiatio-thalami'),('corticopontine','^tractus-(fronto|parieto|occipito)pontinus'),('cingulum','^cingulum-'),('fls','^fasciculus-longitudinalis-superior'),('fornixul','^(fornix$|fibrae-fornicis)'),('calos','^(corpus-callosum|forceps|radiatio-corporis-callosi|tapetum)'),('comisura-anterioara','^(commissura-anterior$|fibrae-commissurae-anterioris)'),('dentatorubro','^tractus-dentatorubro')):
         if g!='mw' and re.search(q,i): return k
