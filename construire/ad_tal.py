@@ -3,10 +3,12 @@ from poz_tal import *
 import poz_tal
 Q=[]
 for sd in 'sd':
-    A=pickle.load(open(W+f'out/ad_{sd}.pkl','rb'))
+    A=pickle.load(open(W+f'out/ad_{sd}.pkl','rb'));A.update(pickle.load(open(W+f'out/hip_{sd}.pkl','rb')))
     for i,r in A.items(): Q.append((i,np.asarray(r['v'],np.float32),np.asarray(r['f'],np.int32)))
+for i,r in pickle.load(open(W+'out/hip_hipofiza.pkl','rb')).items():
+    i=i if isinstance(i,str) else '-'.join(x for x in i if x!='m');Q.append((i,np.asarray(r['v'],np.float32),np.asarray(r['f'],np.int32)))
 NI={s['id']:k+1 for k,s in enumerate(S)};G_={s['id']:s['g'] for s in S};INT=re.compile(r'^(thalamus|hippocampus|corpus-amygdaloideum|hypothalamus)-[sd]$');FARA=re.compile(r'^(area-pretectalis|hypothalamus-regio)')
-rang=lambda i:-1 if i.startswith('pontes') else 0 if INT.match(i) else 1 if G_[i] in('hy',) and re.match('area-hypothalamica-lateralis',i) else 2 if G_[i] in('th','hp','am','hy','di') else 3
+rang=lambda i:4 if re.match('columna-fornicis|tractus-mamm|lamina-med',i) else -1 if i.startswith('pontes') else 0 if INT.match(i) else 1 if G_[i] in('hy',) and re.match('area-hypothalamica-lateralis',i) else 2 if G_[i] in('th','hp','am','hy','di') else 3
 Q=[q for q in Q if not FARA.match(q[0])];Q.sort(key=lambda q:(rang(q[0]),-len(q[1])));LST=[(NI[i],P,f,i) for i,P,f in Q];AF=np.array([n for n,_,_,_ in LST]);VEN=g('ve');SC_=g('cxf','cxp','cxt','cxo','cxi','cxl');HPAM=np.array([n for n,_,_,i in LST if G_[i] in('hp','am')]);PQ=np.concatenate([p for _,p,_,_ in LST]);LO,HI=PQ.min(0)-6,PQ.max(0)+6;UM2=np.r_[alb,BS,vez('corpus-callosum'),vez('fornix')]
 def pune(l,ax,v,x0,y0,pas,tes):
     h,w=l.shape;i='xyz'.index(ax);a,b=AX[ax];c=0;s=np.isin(l,AF)

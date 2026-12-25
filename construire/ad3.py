@@ -97,10 +97,11 @@ if __name__=='__main__':
         return P,LX
     from scipy.ndimage import distance_transform_edt
     def scoate(a,nume,LX,tri,sig,extra=None):
-        q,f,og=F[a];G=np.stack([gf((LX==k).astype(np.float32),sig/h) for k in range(len(nume))]);s=np.sort(G,0)[-2:]
+        q,f,og=F[a];G=np.stack([gf((LX==k).astype(np.float32),(min(sig,.45) if n_ and n_.startswith('nucleus-retic') else sig)/h) for k,n_ in enumerate(nume)]);s=np.sort(G,0)[-2:]
         for k,i in enumerate(nume):
             if i is None: continue
             g=np.minimum((G[k]-np.where(G[k]>=s[1],s[0],s[1]))*2,f)
+            if extra is not None: g=np.minimum(g,-extra)
             if (g>0).sum()*h**3<.4: say('PREA MIC',i,(g>0).sum()*h**3);LIPSA.append(i);continue
             b=camp(g>-.02,3) if 0 else camp(g>0,4);OUT[i]=supraf(g[b],og+h*np.array([b[2].start,b[1].start,b[0].start]),tri)
     P,LX=parti('putamen',['putamen-'+sd,'nucleus-accumbens-'+sd],.12,.6);scoate('putamen',[p[0] for p in P],LX,.2,.6)
@@ -108,8 +109,12 @@ if __name__=='__main__':
     for a,(w,g) in GR.items():
         L_=[s['id'] for s in S if s['g']==g and s['s']==sd and s['id']!=w%sd];P,LX=parti(a,L_,.16,.5);nume=[p[0] for p in P]
         if a=='talamus': # nucleul reticular: invelisul de 1,2 mm dinspre capsula interna
-            q,f,og=F[a];M=f>0;x=np.abs(og[0]+h*np.arange(M.shape[2]))[None,None];al=(R[q]==0)&~M&(np.load(X+f'ad1_{sd}.npz')['L'].repeat(2,0).repeat(2,1).repeat(2,2)[q]==1);dl,jj=distance_transform_edt(~al,return_indices=True);dl*=h;ex=E(~M,h);K_=np.arange(M.shape[2])[None,None];lat=(np.abs(og[0]+h*jj[2])-x);mz=og[2]+h*np.arange(M.shape[0])[:,None,None];ret=M&(dl<1.25)&(lat>.35*dl)&(mz>-6)&(x>7);ret=gf(ret.astype(np.float32),2.5)>.42;l,qn=label(ret);c=np.bincount(l.ravel());c[0]=0;ret=l==c.argmax();LX=np.where(ret,len(nume),LX);nume.append('nucleus-reticularis-thalami-'+sd);say('reticular mm3',ret.sum()*h**3)
-        scoate(a,nume,LX,.26,.45);say(a,'parti',len(nume))
+            q,f,og=F[a];M=f>0;x=np.abs(og[0]+h*np.arange(M.shape[2]))[None,None];al=(R[q]==0)&~M&(np.load(X+f'ad1_{sd}.npz')['L'].repeat(2,0).repeat(2,1).repeat(2,2)[q]==1);dl,jj=distance_transform_edt(~al,return_indices=True);dl*=h;ex=E(~M,h);K_=np.arange(M.shape[2])[None,None];lat=(np.abs(og[0]+h*jj[2])-x);mz=og[2]+h*np.arange(M.shape[0])[:,None,None];ret=M&(dl<1.25)&(lat>.35*dl)&(mz>-6)&(x>7);ret=(gf(ret.astype(np.float32),2.5)/np.maximum(gf(M.astype(np.float32),2.5),.02)>.5)&M;l,qn=label(ret);c=np.bincount(l.ravel());c[0]=0;ret=l==c.argmax();l,_=label(M&~ret);c=np.bincount(l.ravel());c[0]=0;ret|=(l>0)&(l!=c.argmax());LX=np.where(ret,len(nume),LX);LX=LX[tuple(distance_transform_edt(~M,return_distances=False,return_indices=True))];nume.append('nucleus-reticularis-thalami-'+sd);say('reticular mm3',ret.sum()*h**3)
+        lam=None
+        if a=='talamus': # lama medulara interna: foaia alba dintre grupul medial, cel anterior si cel lateral; se desparte in jurul nucleilor intralaminari. Asezata pe granita dintre grupuri, nu segmentata
+            gr=lambda rx:gf(np.isin(LX,[k for k,i in enumerate(nume) if re.search(rx,i)]).astype(np.float32),.8/h);gm,ga,gi,gl=gr('mediodors|reuniens|centralis-medialis'),gr('anteroventr'),gr('centromed|parafasc|centralis-lat'),gr('lateralis-dors|lateralis-post|limitans|pulvinar|ventralis')
+            foi=lambda A_,B_,g_:np.minimum(g_-np.abs(A_-B_),(A_+B_-.72)*1.5);lam=np.maximum.reduce([foi(gm,gl,.38),foi(ga,gm+gl,.34),foi(gi,gl,.26),foi(gi,gm,.26)]);lam=np.minimum(gf(lam,1.),F[a][0+1]);l,_=label(lam>0);c=np.bincount(l.ravel());c[0]=0;lam[(l>0)&(c[l]<.03*c.max())]=-.1;b=camp(lam>0,4);OUT['lamina-medullaris-interna-thalami-'+sd]=supraf(lam[b],F[a][2]+h*np.array([b[2].start,b[1].start,b[0].start]),.3);say('lama medulara mm3',round((lam>0).sum()*h**3))
+        scoate(a,nume,LX,.26,.8 if a=='talamus' else .55,lam);say(a,'parti',len(nume))
     OUT['claustrum-'+sd]=claustru(z['cl'],o);OUT['pontes-grisei-caudolenticulares-'+sd]=punti(R,z['pu'],m4,o)
     # nucleii mici fara intreg propriu: varfurile se muta cu aceeasi deformare
     for i in MESE+LIPSA:

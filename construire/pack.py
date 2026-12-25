@@ -115,7 +115,7 @@ for r in R:
         if n is not None:
             nn=np.clip(np.round(n[o]*127),-127,127).astype(np.int64);B+=b''.join((np.diff(nn[:,c],prepend=0)&255).astype(np.uint8).tobytes() for c in range(3));e['nn']=1
         if r.get('ao') is not None: qa=np.round(np.clip(r['ao'][u][o],0,1)*255).astype(np.int64);
-        if r.get('ao') is not None and r['g'][:2] in('cx','cb'):
+        if r.get('ao') is not None and (r['g'][:2] in('cx','cb') or r.get('lim') is not None):
             ed_=np.sort(np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]],1);uu,ct=np.unique(ed_[:,0]*len(v)+ed_[:,1],return_counts=True);b1=uu[ct==1];li=np.zeros(len(v),np.int64);li[b1//len(v)]=1;li[b1%len(v)]=1;li=r['lim'][u][o].astype(np.int64) if r.get('lim') is not None else li;qa=(qa&~1)|li;e['li']=1
         if r.get('ao') is not None: B+=(np.diff(qa,prepend=0)&255).astype(np.uint8).tobytes();e['ao']=1
         w=2 if len(v)<65536 else 4
