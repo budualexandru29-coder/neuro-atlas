@@ -4,7 +4,7 @@ import { pagini, traseuLoc, intrare } from '../js/microscop/loc.js';
 const citeste = f => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
 const S = citeste('data/atlas.json').structuri, PAG = citeste('date/pagini.json'), TEXTE = citeste('date/voce/texte.json');
 /* țesutul primului nivel și grupurile de structuri în care există */
-const ACOLO = { maduva: ['ms', 'mg'], cerebel: ['cbl'], hipocamp: ['hp', 'cxt'], cortex: ['cxf', 'cxp', 'cxt', 'cxo', 'cxi', 'cxl', 'cx'], os: ['sk', 'sv', 'so'], nerv: ['nc', 'pb', 'pi', 'pl', 'ps', 'pr'], ventricul: ['ve'] };
+const ACOLO = { maduva: ['ms', 'mg'], cerebel: ['cbl'], hipocamp: ['hp', 'cxt'], cortex: ['cxf', 'cxp', 'cxt', 'cxo', 'cxi', 'cxl', 'cx'], os: ['sk', 'sv', 'so'], nerv: ['nc', 'pc', 'pb', 'pi', 'pl', 'ps', 'pr'], ventricul: ['ve'] };
 test('fiecare pagină oferită există și are un traseu', () => { for (const s of S) for (const k of pagini(s)) { assert.ok(PAG[k], `${s.id}: ${k}`); assert.ok(traseuLoc(k, s)?.niveluri.length, `${s.id}: ${k}`); } });
 test('primul nivel este țesutul structurii, nu al altei regiuni', () => { for (const s of S) for (const k of pagini(s)) { const [t, p] = traseuLoc(k, s).niveluri[0], g = t === 'tesut' && ACOLO[p.tip]; if (g) assert.ok(g.includes(s.g), `${s.id} (${s.g}), ${k}: ${p.tip}`); } });
 test('din talamus nu se ajunge la măduva spinării', () => { const t = S.filter(s => s.g === 'th'); assert.ok(t.length > 20); for (const s of t) { const d = new Set(pagini(s).map(k => k.split('/')[0])); assert.equal(d.size, 5, s.id); for (const k of pagini(s)) assert.equal(traseuLoc(k, s).niveluri[0][1].nume, s.ro.replace(/ \(.*\)$/, ''), `${s.id}: ${k}`); } });
