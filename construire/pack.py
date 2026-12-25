@@ -9,6 +9,17 @@ for p in('cortex','bs','ex','cbl2','allen','hip','sub','cbl','tracts','cord','z'
     q=[r for r in pickle.load(open(W+f'out/b_{p}.pkl','rb')) if (r['la'],r['side']) not in vaz]
     if p in('cortex','bs','ex','cbl2','hip'): vaz|={(r['la'],r['side']) for r in q}
     R+=q
+# corecturile de geometrie (rep_*.py) inlocuiesc suprafata, nu si identitatea structurii
+import glob
+for p in sorted(glob.glob(W+'out/rep_*.pkl')):
+    q=pickle.load(open(p,'rb'));ex=q.pop('noi',[]);K={(r['la'].replace(')',''),r['side']):r for r in R}
+    for (la,sd),m in q.items():
+        r=K.get((la.replace(')',''),sd))
+        if r is None: print('necunoscut',p,la,sd);continue
+        if m is None: R.remove(r);continue
+        for k in('v','f','n','ao'): r[k]=m.get(k)
+        r.update({k:m[k] for k in('fid','vol') if k in m})
+    R+=ex # structurile noi raman la sfarsit, ca etichetele din sectiuni sa-si pastreze numerele
 ORD=['cxf','cxp','cxt','cxo','cxi','cxl'];R.sort(key=lambda r:0) # ordinea din fisiere se pastreaza
 FILE={**{g:'cortex' for g in('cxf','cxp','cxt','cxo','cxi','cxl')},**{g:'nuclei' for g in('bg','am','hp','th','di','hy','bn')},**{g:'cai' for g in('wa','wp','wc','wk')},'bs':'trunchi','cn':'trunchi','cbl':'cerebel','cbn':'cerebel','ve':'ventriculi','wm':'alba','me':'meninge','nc':'nervi-cranieni','ms':'maduva','mg':'maduva','mw':'maduva','pr':'nervi-spinali','pb':'nervi-spinali','pi':'nervi-spinali','pl':'nervi-spinali','ps':'nervi-spinali','sy':'nervi-spinali','ar':'vase','vn':'vase','ey':'simt','er':'simt','sk':'schelet','sv':'schelet','so':'schelet','tg':'corp'}
 BASE={'cxf':(12,.52,.70),'cxp':(208,.38,.68),'cxt':(96,.28,.63),'cxo':(276,.30,.70),'cxi':(44,.62,.62),'cxl':(330,.38,.68),'bg':(262,.42,.64),'am':(350,.52,.62),'hp':(150,.34,.58),'th':(190,.5,.58),'di':(28,.62,.6),'hy':(18,.66,.6),'bn':(300,.38,.56),'wa':(48,.55,.66),'wp':(200,.6,.62),'wc':(338,.5,.68),'wk':(110,.42,.6),'wm':(40,.42,.80),'bs':(26,.36,.70),'cn':(4,.72,.6),'cbl':(18,.42,.62),'cbn':(320,.5,.55),'ve':(196,.62,.62),'me':(36,.22,.78),'nc':(50,.86,.62),'ms':(34,.38,.74),'mg':(338,.34,.58),'mw':(200,.55,.6),'pr':(46,.8,.64),'pb':(50,.85,.6),'pi':(54,.7,.62),'pl':(44,.85,.6),'ps':(40,.85,.58),'sy':(24,.8,.62),'ar':(2,.72,.54),'vn':(218,.55,.55),'ey':(200,.25,.78),'er':(30,.35,.7),'sk':(42,.26,.80),'sv':(42,.26,.78),'so':(42,.24,.78),'tg':(22,.38,.72)}
@@ -60,6 +71,9 @@ for r in R:
     i=slug(r['la'])+('-'+sd if sd else '')
     if i in ids: raise SystemExit('ID dublu '+i+' '+r['key']+' '+ids[i])
     ids[i]=r['key'];off=len(B)
+    if 'lines' not in r and r['n'] is None: # suprafetele inchise venite cu fetele spre interior se intorc, altfel se vad plate
+        v,f=np.asarray(r['v'],float),np.asarray(r['f'],np.int64);q=v[f]-v.mean(0)
+        if (q[:,0]*np.cross(q[:,1],q[:,2])).sum()<0: r['f']=f[:,::-1]
     e=dict(id=i,ro=r['ro'],la=r['la'],s=sd,g=r['g'],src=r['src'],fid=r['fid'],c=col(r,keyidx[r['g']][r['key']],0),f=fn,o=off)
     if r.get('vol'): e['vol']=round(r['vol'])
     if i=='hypothalamus' or i.startswith('hypothalamus-regio-'): e['asc']=1

@@ -30,7 +30,7 @@ def split(v,f,attr,S,lab):
 out=[]
 if __name__=='__main__':
     o=np.load(X+'br.npy',mmap_mode='r');C=np.load(X+'crop.npy');B=np.load(X+'A400.npy');O=B[:3,3]+.4*C[::-1,0];hh=np.load(X+'h.npy',mmap_mode='r')
-    for h in 'LR':
+    for h in (sys.argv[1] if len(sys.argv)>1 and sys.argv[1] in 'LR' else 'LR'):
         oc=((np.asarray(o)>0)&(np.asarray(hh)==(1 if h=='L' else 2))).astype(np.float32);g0=gaussian_filter(oc,1.6);g1=gaussian_filter(oc,3.5);g2=gaussian_filter(oc,9);del oc # fiecare emisfera separat, altfel fata mediala iese intunecata
         P=np.load(X+f'pial_{h}.npz');v,f,n,d=P['v'].astype(float),P['f'].astype(np.int64),P['n'].astype(float),P['d'].astype(float);q=np.load(X+f'vot_{h}.npz');S=q['P'].astype(np.float32);names=[str(x).replace('&','_and_') for x in q['names']]
         import fast_simplification as fs
@@ -49,7 +49,9 @@ if __name__=='__main__':
         for it in range(14):
             S=.4*S+.6*(A@S)
             if it%4==3: S=S**1.35;S/=S.sum(1,keepdims=True)
-        S=egal(S);lab=S.argmax(1)
+        S=egal(S)
+        for _ in range(26): S=.35*S+.65*(A@S) # hotare line intre arii
+        lab=S.argmax(1)
         for it in range(8): # insule mici -> eticheta vecina
             e=a.tocoo();k=lab[e.row]==lab[e.col];nc,cc=connected_components(sp.csr_matrix((np.ones(k.sum()),(e.row[k],e.col[k])),a.shape),directed=False);sz=np.bincount(cc);big={}
             for c_ in range(nc): pass
@@ -67,4 +69,4 @@ if __name__=='__main__':
             u,i=np.unique(t,return_inverse=True);ro,la,g=NM[('D',x)]
             out.append(dict(src='E',key=x,side=h.lower(),ro=ro,la=la,g=g,v=vv[u],f=i.reshape(-1,3),n=nn[u],ao=np.clip(V2[u,6],.05,1),fid='S',vol=None))
         np.savez(X+f'lab_{h}.npz',lab=lab,names=np.array(names));m=set(k for s,k in NM if s=='D')-{r['key'] for r in out if r['side']==h.lower()};c=np.bincount(lab,minlength=len(names));print(h,'lipsesc',m,'raport marime',np.round(np.sort(c/asteptat)[:6],2),names[(c/asteptat).argmin()])
-    pickle.dump(out,open(W+'out/b_cortex.pkl','wb'));print(len(out),sum(len(r['f']) for r in out))
+    pickle.dump(out,open(W+'out/b_cortex'+('_'+sys.argv[1] if len(sys.argv)>1 and sys.argv[1] in 'LR' else '')+'.pkl','wb'));print(len(out),sum(len(r['f']) for r in out))

@@ -1,6 +1,6 @@
 # Atlas 3D al sistemului nervos
 
-Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1046 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
+Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1050 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
 
 Este fundația anatomică a proiectului. Histologia, fiziologia, farmacologia și patologia se vor lega de structurile de aici prin identificatorii lor.
 
@@ -61,6 +61,10 @@ Culorile, fonturile și dimensiunile comune sunt variabile CSS la începutul fi�
 | `construire/` | scripturile Python care au produs datele din surse |
 
 Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat și cer descărcarea separată a surselor. Sunt păstrate ca să se vadă exact cum a fost obținută fiecare formă. Creierul ex vivo, în ordine: `ex_conv`, `ex_seg`, `ex_ter`, `ex_seg2`, `ex_norm`, `ex_norm2` (corectarea luminozității inegale a scanării), `ex_pial` A, `ex_alba` (scoate insulele false de scoarță din centrul oval), `ex_pial` B (scoarța și șanțurile), `ex_mesh3` L și R (suprafața netedă), `ex_lab` L și R, `ex_cx`, `ex_bs`, `ex_fix`, `ex_suit`, `ex_cbl`, `ex_cbl2` (nucleul dințat), `ex_cbl3` A, C, W2, S, M și `ex_cbl4` (cerebelul cu folii), `ex_sub`, `ex_allen`, apoi `neu0`, `b_hip` (hipotalamusul), `pack`, `vols2`, iar pentru secțiuni `hd_conv`, `hd_baza`, `hd_scrie` și `m_sect`. `rnd`, `vz` și `vc` desenează imagini de verificare.
+
+Corectarea suprafețelor se face după construcția de bază, iar `pack` aplică rezultatele (`rep_*.pkl`) fără să schimbe ID-urile. Ordinea: `tub` (linia mediană și grosimea nervilor și vaselor din Z-Anatomy), `rep_b` (trunchiul), `rep_m` (măduva ca o singură suprafață, lipită de bulb), `rep_t` (toți nervii și vasele ca tuburi continue, cu traseu refăcut lângă trunchi pentru III, IV, V și VI, radicele și coada de cal), `rep_s` (calea olfactivă, chiasma și cei patru nuclei trigeminali), `rep_n` (nucleii profunzi și hipofiza), `ex_mesh3` și `ex_cx` cu argumentul `L` sau `R` (scoarța fiecărei emisfere; cele două rezultate se unesc în `b_cortex.pkl`), apoi `pack`. Structurile noi se adaugă numai la sfârșitul listei, pentru că hărțile secțiunilor folosesc numărul de ordine.
+
+**Culorile.** Implicit, modelul folosește culori de țesut, definite în `js/atlas.js`: `TESUT` este culoarea fiecărui grup, `URMA` cât se păstrează din culoarea de atlas a structurii, `SEPARATE` cât se păstrează când părțile unui întreg sunt arătate separat, iar `ANUME` culorile câtorva structuri care se recunosc după culoare (substanța neagră, plexul coroid). Butonul cu paletă arată culorile din `atlas.json`. Secțiunile folosesc aceeași paletă.
 
 ## Cât de sigură este fiecare formă
 
