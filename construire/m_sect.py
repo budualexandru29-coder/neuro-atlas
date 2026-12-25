@@ -13,7 +13,7 @@ px=.04;XX=np.arange(0,9,px);YY=np.arange(-7,7,px) # grila fina in mm
 lat=np.array([(np.argwhere(cd[:,:,z]>0)[:,1]*cd[:,:,z][cd[:,:,z]>0]).sum()/max(cd[:,:,z].sum(),1e-6) if cd[:,:,z].any() else 30 for z in range(991)])
 lat=gaussian_filter1d(lat,6)
 def camp(V,z,sig=.55): # felie netezita, simetrizata, pe grila fina [y,x]
-    s=V[:,:,max(z-3,0):z+4].mean(2) if V.ndim==3 else V;s=gf(s.astype(np.float32),sig)
+    s=V[:,:,max(z-4,0):z+5].mean(2) if V.ndim==3 else V;s=gf(s.astype(np.float32),sig)
     y,x=np.meshgrid(YY/.5+lat[z],XX/.5,indexing='ij');return .5*(map_coordinates(s,[x0+x,y],order=3,mode='constant')+map_coordinates(s,[x0-x,y],order=3,mode='constant'))
 sd=lambda m:np.where(m,edt(m)-.5,-edt(~m)+.5)*px
 def poli(c,t=.0,tol=.012,amin=.03,sus=None): # contururile campului c>t, ca poligoane inchise in 0,01 mm
@@ -26,6 +26,8 @@ def poli(c,t=.0,tol=.012,amin=.03,sus=None): # contururile campului c>t, ca poli
 nivel=lambda z:int(np.bincount(S[:,:,z][S[:,:,z]>0]).argmax()) if (S[:,:,z]>0).any() else (30 if z<100 else 1)
 ZJ=96
 KEY=[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28]
+# pana la ce segment coboara fiecare tract (sablonul le continua mecanic pana la capat): rubrospinal, tectospinal si reticulospinal lateral C8; corticospinal anterior si fasciculul longitudinal medial T6
+JOS={4:8,12:8,5:8,11:14,14:14}
 def felie(z,n0=None):
     if z<ZJ and n0 is None: # sub S1 sablonul nu mai are tracturi: forma de la ultimul nivel complet, adusa la marimea conturului
         lat_=[(gf(camp(cd,q,.8),1)>.5).sum()**.5 for q in(z,ZJ)];e=lat_[0]/lat_[1]
@@ -47,19 +49,24 @@ def felie(z,n0=None):
     # fisura mediana anterioara
     yf=float(YY[(C[:,0]>0)].max());fis=.05*k+.16*k*np.clip((Y-ya)/max(yf-ya,.1),0,1.3)**1.5;fi=np.where(Y>ya+.28*k,X-fis,np.hypot(X,Y-(ya+.28*k))-.05*k);C2=np.minimum(C,fi);C2=np.where(Y>ya,gf(C2,.8),C2)
     F=np.stack([.5*(camp(at[i],z,.4)+camp(at[i+1],z,.4)) for i in range(0,36,2)]) # simetrizarea este in camp()
+    F[5]*=2.6;F[13]*=1.35 # cele doua fascicule reticulospinale subtiri, altfel acoperite de vecini
+    for i,m in JOS.items():
+        if n>m: F[i]=0
     l=F.argmax(0);alb=(C2>0)&(G<.0)&(F.max(0)>.12)
     lab=np.full(l.shape,-1);wm=F[:15].argmax(0);dG=np.maximum(-G,0)
-    lab=np.where(alb&(dG>.17*k)&((l<15)|(dG>.38*k)),wm,-1)
+    lab=np.where(alb&(dG>np.where((wm==5)|(wm==13),.09,.17)*k)&((l<15)|(dG>.38*k)),wm,-1)
     if n>=15: lab[lab==1]=0 # fasciculul cuneat exista doar deasupra T6
     # Lissauer: de la varful cornului posterior la suprafata
     q=np.argwhere((G>0)&(X>.8*k));t=q[np.argmin(YY[q[:,0]]*1.-.15*XX[q[:,1]])];ax,ay=XX[t[1]],YY[t[0]];b=np.argwhere((C>0)&(C<.08));bx,by=XX[b[:,1]],YY[b[:,0]];o=np.argmin(np.hypot(bx-ax-.05,by-ay+.1));ux,uy=bx[o]-ax,by[o]-ay;L=max(ux*ux+uy*uy,1e-3);tt=np.clip(((X-ax)*ux+(Y-ay)*uy)/L,0,1);dl=np.hypot(X-ax-tt*ux,Y-ay-tt*uy);lis=(dl<.24*k)&alb;lab[lis]=20
-    # spinocerebelos posterior: marginea laterala, intre Lissauer si spinocerebelosul anterior, L2 si mai sus
-    if n<=22: lab[(np.isin(lab,(2,)))&(C<.62*k)&(X>w*.45)]=21
+    # tracturile spinocerebeloase ocupa marginea laterala a cordonului: cel posterior (Flechsig) pana la mijlocul ei, cel anterior (Gowers) mai departe, de la L2 in sus.
+    # Sablonul le muta cu cateva grade de la un nivel la altul, de aceea aici limitele sunt unghiuri fixe fata de centrul maduvei
+    q=lab==3;G3=F[:15].copy();G3[3]=0;lab[q]=G3.argmax(0)[q];ung=np.degrees(np.arctan2((Y-cy)*w/(C[:,0]>0).sum()/px*2,X)) # raportat la turtirea sectiunii
+    if n<=22: m=(C<np.clip((23-n)/3,.35,1)*.62*k)&(X>w*.3);lab[np.isin(lab,(2,3,4,6))&m&(ung<-6)]=21;lab[np.isin(lab,(2,3,4,6,7))&m&(ung>=-6)&(ung<34)]=3
     out={};MM={}
     for i in list(range(15))+[20,21]:
         m=lab==i
         if m.sum()*px*px<.03*k: continue
-        a,nn=label(m);zz=np.bincount(a.ravel());zz[0]=0;m=np.isin(a,np.flatnonzero(zz>=max(.3*zz.max(),8)));f=gf(sd(m),2.4);p=poli(f,.05*k if i!=14 else .02,amin=.02*k*k,sus=2)
+        a,nn=label(m);zz=np.bincount(a.ravel());zz[0]=0;m=np.isin(a,np.flatnonzero(zz>=max(.3*zz.max(),8)));f=gf(sd(m),2.4);p=poli(f,.05*k*min(1.,m.sum()*px*px/(.8*k*k)) if i!=14 else .02,amin=.02*k*k,sus=2)
         if p: out[str({20:'L',21:'P'}.get(i,i*2))]=p;MM[i]=f>.045*k
     # somatotopie: linii de separare si litere
     reg='C' if n<=8 else 'T' if n<=20 else 'L' if n<=25 else 'S';lit=[];lin=[]
@@ -104,4 +111,15 @@ if __name__=='__main__':
     for r in R:
         e=r['w'][-1]
         for k in range(40): e[k]=e[k] or next((e[j] for d in range(1,4) for j in(k-d,k+d) if 0<=j<40 and e[j]),'')
+    ar_=lambda p:abs(np.dot(p[::2],np.roll(p[1::2],-1))-np.dot(p[1::2],np.roll(p[::2],-1)))/2e4
+    for r in R:
+        if 'L' in r['t']:
+            r['t']['L']=[p for p in r['t']['L'] if ar_(p)>.05]
+            if not r['t']['L']: del r['t']['L']
+    # un tract nu dispare intre doua niveluri in care exista: golurile scurte iau conturul celui mai apropiat nivel
+    for k in {k for r in R for k in r['t']}:
+        a=[i for i,r in enumerate(R) if k in r['t']]
+        for p,q in zip(a,a[1:]):
+            for i in range(p+1,q): R[i]['t'][k]=R[p if i-p<=q-i else q]['t'][k]
+        print(k,'niveluri',len(a),'goluri',a[-1]-a[0]+1-len(a),R[a[0]]['n'],R[a[-1]]['n'])
     s=json.dumps(R,separators=(',',':'));open(W+'site/data/maduva-sectiuni.json','w').write(s);print(len(R),len(s)/1e6,R[0]['y'],R[-1]['y'],[(r['n'],len(r['t'])) for r in R][::12])

@@ -34,7 +34,7 @@ const INTREGI = [], ANSAMBLU = {
   cxl: ['Lobul limbic', 'Lobus limbicus', '#cd8fab', 'girusurile', 'Emoție, motivație și memorie: girusul cingular și girusul parahipocampic.', {supr: 1}],
   pallidum: ['Globul palid', 'Globus pallidus', '#a06ac6', 'segmentele', 'Segmentul medial este ieșirea principală a nucleilor bazali spre talamus.'],
   mezencefal: ['Mezencefal', 'Mesencephalon totum', '#c98f7c', 'nucleii', 'Conține substanța neagră, nucleul roșu, coliculii și nucleii nervilor III și IV.', {unul: 1, ad: ['bn', 'cn']}],
-  punte: ['Punte', 'Pons totus', '#cfae85', 'nucleii', 'Leagă scoarța cerebrală de cerebel. Conține nuclei ai nervilor V-VIII.', {unul: 1, ad: ['bn', 'cn']}],
+  punte: ['Punte', 'Pons totus', '#cfae85', 'nucleii', 'Leagă scoarța cerebrală de cerebel. Conține nuclei ai nervilor V-VIII și locus coeruleus.', {unul: 1, ad: ['bn', 'cn']}],
   bulb: ['Bulb rahidian', 'Medulla oblongata tota', '#c7a0a0', 'nucleii și reliefurile', 'Reglează respirația și circulația. Aici se încrucișează cea mai mare parte a căii piramidale.', {unul: 1, ad: ['bn', 'cn']}],
   cerebel: ['Scoarța cerebelului', 'Cortex cerebelli', '#c98a72', 'lobulii', 'Coordonează mișcarea, echilibrul și învățarea motorie.', {unul: 1, supr: 1, g: ['cbl']}],
   cbn: ['Nucleii cerebelului', 'Nuclei cerebelli', '#c058b0', 'nucleii', 'Ieșirea cerebelului: dințat, interpuși și fastigial.'],
@@ -97,6 +97,7 @@ const PRECIZIE = {
   T: ['#8fc7ff', 'Reconstruită prin tractografie. Arată traiectul probabil al fibrelor, nu axoni individuali.'],
   M: ['#f1cf6b', 'Model anatomic al unui singur corp de referință. Traiectul individual poate varia.'],
   A: ['#ffa36b', 'Aproximată: în sursă are sub 20 mm³, deci forma ei nu este sigură.'],
+  R: ['#c9dd8a', 'Așezată pe imaginile creierului scanat, după reperele din jur. Forma este simplificată.'],
   P: ['#ff8a80', 'Poziție schematică: locul este orientativ, iar forma este simplificată.'],
 };
 const LAT = {s: 'stânga', d: 'dreapta', v: 'vermis', '': ''};
@@ -306,7 +307,7 @@ const MAD = {niv: null, p: null, i: -1, fata: null, corp: null, cheie: ''}, MM_L
 const semne = () => { const e = cam.matrixWorld.elements, m = MAD.fata.matrix.elements; return [e[0] >= 0 ? 1 : -1, e[4] * m[4] + e[5] * m[5] + e[6] * m[6] >= 0 ? 1 : -1]; }; // cum stă fața tăiată pe ecran: literele și numele se întorc după privitor
 const inMaduva = () => st.sec.ax === 'c' && !!MAD.niv;
 function incarcaMaduva() {
-  return MAD.p ??= fetch('data/maduva-sectiuni.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+  return MAD.p ??= fetch('data/maduva-sectiuni.json' + VER).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
     MAD.niv = j; const cv2 = document.createElement('canvas'); cv2.width = MM_L * PXMM; cv2.height = MM_H * PXMM; const t = new THREE.CanvasTexture(cv2); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     MAD.fata = new THREE.Mesh(new THREE.PlaneGeometry(MM_L, MM_H), new THREE.MeshBasicMaterial({map: t, transparent: true, alphaTest: .02, side: THREE.DoubleSide})); MAD.fata.matrixAutoUpdate = false; MAD.fata.renderOrder = 4;
     const n = j[0].w.length - 1, K = 2 * n, P = new Float32Array(j.length * K * 3), I = []; MAD.eti = [];
@@ -752,7 +753,7 @@ const VEDERI = [
   ['Ansamblu deschis', 'Emisfera dreaptă, cu nucleii și ventriculii la vedere', {gr: [...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 'hy', 've', 'bs', 'cbl', 'wm', 'nc', 'ms', 'pr'], emi: 'd', dir: V3(.86, .16, .5), pe: ['cxf', 'cxo', 'cxp', 'cbl', 'bs'], fara: s => s.g === 'wm' && s.s !== 'd'}],
   ['Suprafața encefalului', 'Girusuri, șanțuri, cerebel, trunchi', {gr: [...CORTEX, 'cbl', 'bs'], dir: V3(.92, .22, .34), pe: ['cxf', 'cxo', 'cxt', 'bs'], z: .8}],
   ['Substanța albă și cerebelul', 'Fără scoarță: coroana radiată, arborele vieții', {gr: ['wm', 'cbn', 'bs', 'cbl'], emi: 'sd', dir: V3(.9, .25, .4), pe: ['wm', 'bs'], z: .8, fara: s => s.g === 'cbl' && !/arbor-vitae/.test(s.id)}],
-  ['Nucleii bazali', 'Cu talamusul, prin cortexul transparent', {gr: [...CORTEX, 'bg', 'th', 'di', 'hy', 'bn'], op: {cx: .08}, dir: V3(.6, .28, .75), pe: ['bg', 'th', 'bn'], fara: s => s.id.startsWith('nucleus-olivaris')}],
+  ['Nucleii bazali', 'Cu talamusul, prin cortexul transparent', {gr: [...CORTEX, 'bg', 'th', 'di', 'hy', 'bn'], op: {cx: .08}, dir: V3(.6, .28, .75), pe: ['bg', 'th', 'bn'], fara: s => s.g === 'bn' && (s.in === 'punte' || s.in === 'bulb')}],
   ['Sistemul limbic', 'Hipocamp, amigdală, fornix, cingulum', {gr: [...CORTEX, 'hp', 'am', 'th', 'di', 'hy', 'wa', 'bg', 'wc'], op: {cx: .07}, dir: V3(.85, .25, .45), pe: ['hp', 'am', 'th'], iso: s => !inMasa(s) && LIMBIC.test(s.id) || s.g === 'hp' || s.g === 'am', f: 1.7}],
   ['Talamusul', 'Nucleii din stânga, colorați pe grupuri', {gr: ['th'], det: ['th'], sec: ['x', 3], et0: false, cul: {}, dir: V3(.8, .5, .22), pe: ['th'], z: 1.45, et: s => s.g === 'th' && s.vol > 40, fara: s => s.g === 'th' && s.s !== 's'}],
   ['Hipotalamusul', 'Nucleii din stânga, așezați în fața secțiunii mediane reale', {gr: ['hy', 'di'], det: ['hy', 'hipofiza'], sec: ['x', 3], et0: false, ops: {'hypothalamus-s': .2, 'area-hypothalamica-lateralis-s': .3, adenohypophysis: .55, neurohypophysis: .55}, cul: {di: '#d9a48f', hy: '#d8a894'}, dir: V3(.97, .1, .24), pe: ['hy'], z: 1.35, et: s => s.g === 'hy' && !/^hypothalamus/.test(s.id) || /^(neurohypophysis|adenohypophysis)$/.test(s.id), repere: ['chiasma-opticum', 'commissura-anterior'], fara: s => s.g === 'hy' && s.s !== 's' || s.g === 'di' && !/hypophysis/.test(s.id)}],

@@ -1,6 +1,6 @@
 # Atlas 3D al sistemului nervos
 
-Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1098 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
+Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1106 structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, schelet.
 
 Este fundația anatomică a proiectului. Histologia, fiziologia, farmacologia și patologia se vor lega de structurile de aici prin identificatorii lor.
 
@@ -70,6 +70,8 @@ Scripturile din `construire/` au căile scrise pentru mașina pe care au rulat �
 
 Corectarea suprafețelor se face după construcția de bază, iar `pack` aplică rezultatele (`rep_*.pkl`) fără să schimbe ID-urile. Ordinea: `tub` (linia mediană și grosimea nervilor și vaselor din Z-Anatomy), `rep_b` (trunchiul), `rep_m` (măduva ca o singură suprafață, lipită de bulb), `rep_t` (toți nervii și vasele ca tuburi continue, cu traseu refăcut lângă trunchi pentru III, IV, V și VI, radicele și coada de cal), `rep_s` (calea olfactivă, chiasma și cei patru nuclei trigeminali), `rep_n` (nucleii profunzi și hipofiza), `ex_mesh3` și `ex_cx` cu argumentul `L` sau `R` (scoarța fiecărei emisfere; cele două rezultate se unesc în `b_cortex.pkl`), apoi `pack`. Structurile noi se adaugă numai la sfârșitul listei, pentru că hărțile secțiunilor folosesc numărul de ordine.
 
+**Verificarea generală** (25 decembrie 2026) a adus trei pași. `rep_x` așază nucleii mici ai trunchiului după jaloane citite pe feliile creierului ex vivo, reface fața posterioară a bulbului, nucleii septali și fastigiali, stria terminală, fornixul și claustrul. `m_sect` fixează până la ce segment coboară fiecare tract medular (rubrospinal, tectospinal și reticulospinal lateral până la C8, corticospinal anterior și fasciculul longitudinal medial până la T6), iar `rep_v` ridică tracturile 3D din aceleași contururi, deci secțiunea și modelul coincid. `ex_cx` unește bucățile aceluiași girus, iar `alb_leg` pe cele ale fasciculelor din masa albă. `poz_tal` se rulează ultimul, după `alb_tal` și `cbl_tal`, și aduce toate acestea în etichetele secțiunilor. Șanțurile pot rămâne întrerupte: plicile de trecere există și în realitate.
+
 **Culorile.** Implicit, modelul folosește culorile unui creier irigat (scoarță roz-roșiatică, cerebel brun, trunchi bej-piersică, nervi gălbui), definite în `js/atlas.js`: `TESUT` este culoarea fiecărui grup, `URMA` cât se păstrează din culoarea de atlas a structurii, `SEPARATE` cât se păstrează când părțile unui întreg sunt arătate separat, iar `ANUME` culorile câtorva structuri care se recunosc după culoare (substanța neagră, plexul coroid). Butonul cu paletă arată culorile din `atlas.json`. Secțiunile folosesc aceeași paletă. În secțiuni, opțiunea „Deosebește nucleii și structurile profunde” (pornită implicit) dă fiecărui nucleu, comisură și ventricul culoarea din `DISTINCT` și îi scrie numele pe felie; scoarța și substanța albă rămân în culoarea țesutului. Vederile cu `et0: false` nu o folosesc.
 
 ## Cât de sigură este fiecare formă
@@ -82,9 +84,10 @@ Câmpul `fid` din catalog, afișat și în fișa structurii:
 | `T` | reconstruită prin tractografie: traiect probabil, nu axoni individuali |
 | `M` | model al unui singur corp de referință |
 | `A` | aproximată: sub 20 mm³ în sursă |
-| `P` | poziție schematică (nucleii nervilor cranieni) |
+| `R` | așezată pe imaginile creierului ex vivo, după repere, cu formă simplificată (nucleii nervilor cranieni, locus coeruleus, nucleii gracil, cuneat și olivar superior, nucleii septali și fastigiali) |
+| `P` | poziție schematică (nucleul propriu, nucleul intermediolateral, canalul central, tracturile Lissauer și Flechsig, nucleul nervului accesor) |
 
-Lipsesc din surse: plexul cervical și nervul frenic, ramurile posterioare ale nervilor spinali, aria preoptică laterală și eminența mediană, nucleii trigeminali, arahnoida, pia mater și cisternele, arterele spinale posterioare, venele cerebrale profunde.
+Lipsesc din surse: plexul cervical și nervul frenic, ramurile posterioare ale nervilor spinali, aria preoptică laterală și eminența mediană, nucleii pontini, formația reticulară și nucleii parabrahiali, arahnoida, pia mater și cisternele, arterele spinale posterioare, venele cerebrale profunde.
 
 ## Spațiul de coordonate
 

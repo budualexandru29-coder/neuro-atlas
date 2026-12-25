@@ -18,7 +18,7 @@ for p in sorted(glob.glob(W+'out/rep_*.pkl')):
         if r is None: print('necunoscut',p,la,sd);continue
         if m is None: R.remove(r);continue
         for k in('v','f','n','ao'): r[k]=m.get(k)
-        r.update({k:m[k] for k in('fid','vol','lim') if k in m})
+        r.update({k:m[k] for k in('fid','vol','lim','src') if k in m})
     R+=ex # structurile noi raman la sfarsit, ca etichetele din sectiuni sa-si pastreze numerele
 ORD=['cxf','cxp','cxt','cxo','cxi','cxl'];R.sort(key=lambda r:0) # ordinea din fisiere se pastreaza
 FILE={**{g:'cortex' for g in('cxf','cxp','cxt','cxo','cxi','cxl')},**{g:'nuclei' for g in('bg','am','hp','th','di','hy','bn')},**{g:'cai' for g in('wa','wp','wc','wk')},'bs':'trunchi','cn':'trunchi','cbl':'cerebel','cbn':'cerebel','ve':'ventriculi','wm':'alba','me':'meninge','nc':'nervi-cranieni','ms':'maduva','mg':'maduva','mw':'maduva','pr':'nervi-spinali','pb':'nervi-spinali','pi':'nervi-spinali','pl':'nervi-spinali','ps':'nervi-spinali','sy':'nervi-spinali','ar':'vase','vn':'vase','ey':'simt','er':'simt','sk':'schelet','sv':'schelet','so':'schelet','tg':'corp'}
@@ -209,7 +209,7 @@ sv|Coloana vertebrală|schelet|1
 so|Restul scheletului|schelet|
 tg|Suprafața corpului||1""".split('\n')]
 MEZ=r'^(mesencephalon|basis-pedunculi|area-pretectalis|substantia-nigra|nucleus-ruber|area-tegmentalis|nucleus-tegmentalis-pedunc|colliculus|nucleus-raphes-dorsalis|substantia-grisea|nucleus-nervi-oculo|nucleus-accessorius-nervi-oculo|nucleus-nervi-troch)'
-PUN=r'^(pons|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis|nucleus-motorius-nervi-trig|nuclei-sensorii-nervi-trig)'
+PUN=r'^(pons|locus-coeruleus|nucleus-olivaris-superior|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis|nucleus-motorius-nervi-trig|nuclei-sensorii-nervi-trig)'
 def intreg(e):
     i,g=e['id'],e['g']
     if e.get('f')=='alba-regiuni': return 'wm'

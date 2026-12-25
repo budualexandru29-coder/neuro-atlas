@@ -76,7 +76,7 @@ pedunculus-cerebellaris-medius|Cel mai voluminos; fibre pontocerebeloase din nuc
 pedunculus-cerebellaris-inferior|Conține, între altele, tractul spinocerebelos posterior și fibrele olivocerebeloase.
 nucleus-dentatus|Cel mai mare nucleu cerebelos; legat de emisferă (neocerebel).
 nuclei-interpositi|Nucleul globos și nucleul emboliform, legați de zona paravermiană.
-nucleus-fastigii|Legat de vermis și de nucleii vestibulari. Sursa îl reprezintă cu doar câțiva voxeli, deci forma este aproximată.
+nucleus-fastigii|Cel mai medial nucleu al cerebelului, chiar deasupra ventriculului IV. Legat de vermis și de nucleii vestibulari.
 lobulus-x-cerebelli|Lobul floculonodular (arhicerebelul), legat de echilibru și de mișcările oculare.
 lobulus-ix-cerebelli|Tonsilele pot hernia prin foramen magnum când crește presiunea intracraniană.
 mesencephalon|Tect, tegment și baza pedunculilor; străbătut de apeductul cerebral.
@@ -95,7 +95,7 @@ tractus-spinocerebellaris-posterior|Propriocepție inconștientă din coloana to
 tractus-spinocerebellaris-anterior|Propriocepție inconștientă, cu fibre mai ales încrucișate, prin pedunculul cerebelos superior.
 tractus-vestibulospinalis-lateralis|Din nucleul vestibular lateral (Deiters); facilitează extensorii.
 tractus-posterolateralis|Fibre ale rădăcinilor posterioare care urcă sau coboară câteva segmente înainte de sinapsa din cornul posterior.
-nucleus-intermediolateralis|Neuronii simpatici preganglionari, C8/T1-L2. În model este desenat pe o întindere mai mare decât cea reală.
+nucleus-intermediolateralis|Neuronii simpatici preganglionari din cornul lateral, de la T1 (uneori C8) la L2.
 cornu-anterius-medullae-spinalis|Motoneuronii alfa și gama. Este mai voluminos în intumescențele cervicală și lombară.
 cornu-posterius-medullae-spinalis|Primește fibrele rădăcinilor posterioare; conține substanța gelatinoasă și nucleul propriu.
 nucleus-nervi-oculomotorii|În mezencefal, la nivelul coliculului superior.
