@@ -10,7 +10,7 @@ const tine = () => { try { localStorage.setItem(CHEIE, JSON.stringify(pref)); } 
 const muta = (a, b, k) => a + (b - a) * k, taie = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /* ---------- partitura ---------- */
-let P = null; fetch(BAZA + 'partitura.json').then(r => r.json()).then(j => { for (const k in j.straturi) j.straturi[k] = Uint8Array.from(atob(j.straturi[k]), c => c.charCodeAt(0)); P = j; }).catch(e => console.warn('ambient: fără partitură', e));
+let P = null; fetch(BAZA + 'partitura.json').then(r => r.json()).then(j => { for (const k in j.straturi) j.straturi[k] = Uint8Array.from(atob(j.straturi[k]), c => c.charCodeAt(0)); j.jos = Math.min(...j.stele.map(e => e[1])); j.sus = Math.max(...j.stele.map(e => e[1])); P = j; }).catch(e => console.warn('ambient: fără partitură', e));
 /* după reluare, coada piesei se aude peste începutul ei, deci se adună și aici */
 const strat = (k, t) => { const a = P.straturi[k], L = P.durata * P.pe_secunda, f = t * P.pe_secunda, i = Math.floor(f), v = j => (a[j] || 0) + (reluat && a[j + L] || 0); return taie(muta(v(i), v(i + 1), f - i) / 255); };
 
@@ -57,7 +57,7 @@ function stare(dt, acum) {
   const t = a.currentTime; for (const x of ['adanc', 'pad', 'voce', 'vant']) M[x] = muta(M[x], strat(x, t), k);
   const c = t / P.acord, i = Math.floor(c) % P.nuante.length, f = taie((c - Math.floor(c)) * P.acord / 10); M.nuanta = muta(M.nuanta, muta(P.nuante[(i + P.nuante.length - 1) % P.nuante.length], P.nuante[i], f * f * (3 - 2 * f)), 1 - Math.exp(-dt / 1.5));
   if (ultT < 0 || Math.abs(t - ultT) > 1.5) { iS = P.stele.findIndex(e => e[0] >= t); iF = P.fluiere.findIndex(e => e[0] >= t); iV = P.valuri.findIndex(e => e >= t); if (iS < 0) iS = P.stele.length; if (iF < 0) iF = P.fluiere.length; if (iV < 0) iV = P.valuri.length; }
-  while (iS < P.stele.length && P.stele[iS][0] <= t) { const e = P.stele[iS++]; G.clopot(e[3], taie((e[1] - 70) / 28), e[2], M.nuanta); }
+  while (iS < P.stele.length && P.stele[iS][0] <= t) { const e = P.stele[iS++]; G.clopot(e[3], taie((e[1] - P.jos) / (P.sus - P.jos)), e[2], M.nuanta); }
   while (iF < P.fluiere.length && P.fluiere[iF][0] <= t) { const e = P.fluiere[iF++]; G.dara(e[2], e[1]); }
   while (iV < P.valuri.length && P.valuri[iV] <= t) { iV++; tv = 0; }
   tv += dt; M.val = Math.min(1, tv / 1.1) ** 2 * Math.exp(-tv / 3.4) * 1.25; M.valR = .06 + .17 * tv; ultT = t;

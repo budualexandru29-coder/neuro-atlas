@@ -14,7 +14,8 @@ import pyloudnorm
 
 SR, ACORD, COADA = 48000, 30.0, 22.0
 rng = np.random.default_rng(1791)          # același fișier la fiecare rulare
-hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
+TON = -3                                   # toată piesa stă cu trei semitonuri sub notele scrise mai jos
+hz = lambda m: 440.0 * 2 ** ((m + TON - 69) / 12)
 
 # (bas, note susținute, note înalte pentru voce și clopote, nuanța galaxiei 0..1)
 # Drumul: re minor, coborâre pe terțe către tonalități tot mai îndepărtate, apoi întoarcere acasă.
@@ -114,20 +115,20 @@ def pad():
     intuneric = [1 / k ** 2.1 for k in range(1, 20)]; lumina = [(1 / k ** 1.25) * (1 if k % 2 else .7) for k in range(1, 34)]
     for i, (_, note, _, _) in enumerate(ACORDURI):
         for k, m in enumerate(note):
-            d = rng.uniform(0, 3.5); n = int((ACORD + 11) * SR - d * SR); e = anv(n, rng.uniform(8, 11), rng.uniform(11, 14))[:, None]; f = hz(m); g = .30 * (60 / m) ** 1.1 * ARM[i]
+            d = rng.uniform(0, 3.5); n = int((ACORD + 11) * SR - d * SR); e = anv(n, rng.uniform(8, 11), rng.uniform(11, 14))[:, None]; f = hz(m); g = .30 * (58 / m) ** 4 * ARM[i]
             pune(x, i * ACORD + d, bucata(tabel(f, intuneric, 26), n) * e, g, rng.uniform(-.35, .35)); pune(y, i * ACORD + d, bucata(tabel(f, lumina, 34), n) * e, g * .55, rng.uniform(-.5, .5))
-    y = banda(y, 260, 5200); a = lent(41.3, .6, .12, 1) * lent(17.9, .2, .7, 1); return cu_sala(banda(x, 85) * lent(29.1, 0, .8, 1)[:, None] + y * a[:, None], .45, .62)
+    y = banda(y, 200, 1300); a = lent(41.3, .6, .12, 1) * lent(17.9, .2, .7, 1); return cu_sala(banda(x, 75, 1500) * lent(29.1, 0, .8, 1)[:, None] + y * a[:, None], .45, .62)
 
 
 def voce():
     """Un cor îndepărtat: aceeași sinteză, cu formanți de vocală închisă, note lungi care vin și pleacă."""
-    x = gol(); formanti = ((430, 90, 1), (820, 110, .5), (2600, 220, .11), (3300, 260, .05))
+    x = gol(); formanti = ((320, 90, 1), (640, 110, .35), (2200, 200, .015))
     for i, (_, _, sus, _) in enumerate(ACORDURI):
         if i in (0, 5): continue                     # locuri de respiro
-        for t, m, dur in ((6 + rng.uniform(0, 2), sus[(i * 2 + 1) % 4] - 12, 15), (17 + rng.uniform(0, 2), sus[(i + 2) % 4] - (0 if i in (8, 9, 10, 11) else 12), 16)):
+        for t, m, dur in ((6 + rng.uniform(0, 2), sus[(i * 2 + 1) % 4] - 12, 15), (17 + rng.uniform(0, 2), sus[(i + 2) % 4] - 12, 16)):
             f = hz(m); amp = [sum(g * np.exp(-.5 * ((f * k - c) / (b * 1.6)) ** 2) for c, b, g in formanti) + .05 / k ** 1.5 for k in range(1, 26)]
             n = int(dur * SR); pune(x, i * ACORD + t, bucata(tabel(f, amp, 38), n) * anv(n, 6, 8)[:, None], .24, rng.uniform(-.55, .55))
-    return cu_sala(banda(x, 180, 6000), .16, .85)
+    return cu_sala(banda(x, 130, 1800), .16, .85)
 
 
 def clopote():
@@ -135,36 +136,36 @@ def clopote():
     x, ev = gol(), []
     def lovitura(t, m, v, pan):
         f = hz(m); d = 5.5 * (72 / m) ** 2.2; n = int(d * 1.5 * SR); s = np.arange(n) / SR; y = np.zeros(n)
-        for r, a, q in ((1, 1, 1), (1.0021, .55, .9), (2.003, .30, .55), (2.756, .20, .34), (4.07, .07, .2), (5.404, .045, .13)):
+        for r, a, q in ((1, 1, 1), (1.0021, .55, .9), (2.003, .30, .55), (2.756, .10, .3), (4.07, .02, .2)):
             if f * r < 12000: y += a * np.sin(2 * np.pi * f * r * s + rng.uniform(0, 6.28)) * 10 ** (-3 * s / (d * q))
         y *= np.sin(np.minimum(1, s / .045) * np.pi / 2) ** 2; r = int(.05 * SR); y[-r:] *= np.linspace(1, 0, r)
         pune(x, t, np.repeat(y[:, None], 2, 1).astype(np.float32), .1 * v, pan); ev.append([round(t, 3), m, round(float(v), 2), round(float(pan), 2)])
     for i, (_, _, sus, _) in enumerate(ACORDURI):
         t0 = i * ACORD; dens = (3, 4, 4, 5, 5, 4, 5, 6, 7, 7, 7, 6, 5, 5, 4, 3)[i]
         t = t0 + 4.5 + rng.uniform(0, 1.5); p = rng.uniform(-.7, .7)       # un mic motiv după fiecare schimbare de acord
-        for k, q in enumerate(rng.permutation(4)[:3 + i % 2]): lovitura(t, sus[q] + (12 if k == 1 else 0), .85 - .14 * k, p * (1 - .5 * k)); t += rng.uniform(.75, 1.5)
-        for _ in range(dens): lovitura(t0 + rng.uniform(11, 29.5), int(sus[rng.integers(4)]) + (12 if rng.random() < .35 else 0), rng.uniform(.22, .62), rng.uniform(-.95, .95))
+        for k, q in enumerate(rng.permutation(4)[:3 + i % 2]): lovitura(t, sus[q] - (12 if k != 1 else 0), .85 - .14 * k, p * (1 - .5 * k)); t += rng.uniform(.75, 1.5)
+        for _ in range(dens): lovitura(t0 + rng.uniform(11, 29.5), int(sus[rng.integers(4)]) - (12 if rng.random() < .8 else 0), rng.uniform(.22, .62), rng.uniform(-.95, .95))
     e = gol(); d = int(.61 * SR); g = .42                                  # ecou care trece dintr-o parte în alta
     e[d:] += x[:-d, ::-1] * g; e[2 * d:] += x[:-2 * d] * g ** 2; e[3 * d:] += x[:-3 * d, ::-1] * g ** 3
-    ev.sort(); return cu_sala(banda(x + e, 300, 9000), .5, .6), ev
+    ev.sort(); return cu_sala(banda(x + e, 160, 2600), .5, .6), ev
 
 
 def vant():
     """Vântul solar: zgomot filtrat, cu două benzi care se deplasează independent."""
     z = rng.standard_normal((N, 2)).astype(np.float32); x = gol()
-    for (a, b), (p, f) in zip(((190, 420), (420, 900), (900, 1900), (1900, 4200), (4200, 8500)), ((37, 0), (53, .3), (31, .55), (61, .8), (43, .15))):
-        g = (190 / a) ** .62; x += banda(z, a, b) * (lent(p, f, 0, 1) ** 2 * lent(p * 1.37, f * .7, .3, 1) * g)[:, None]
+    for (a, b), (p, f) in zip(((190, 420), (420, 900), (900, 1900)), ((37, 0), (53, .3), (31, .55))):
+        g = (190 / a) ** 1.1; x += banda(z, a, b) * (lent(p, f, 0, 1) ** 2 * lent(p * 1.37, f * .7, .3, 1) * g)[:, None]
     return cu_sala(x, .35, .4) * anv(N, 14, 18)[:, None]
 
 
 def fluiere():
     """Fluierături magnetosferice: undele joase ale unui fulger ajung după cele înalte, cu întârzierea t = D / √f
-    (legea lui Eckersley). D este ales între 60 și 95 s^½, ca la fluierăturile terestre reale; aici sunt coborâte cu o octavă."""
+    (legea lui Eckersley). D este ales între 60 și 95 s^½, ca la fluierăturile terestre reale; aici sunt coborâte cu două octave."""
     x, ev = gol(), []
     for i in (1, 3, 5, 6, 8, 10, 12, 14):
         t0, D, pan = i * ACORD + rng.uniform(19, 25), rng.uniform(60, 95), rng.uniform(-.8, .8); f0, f1 = 4200.0, 520.0
-        a, b = D / np.sqrt(f0), D / np.sqrt(f1); s = np.arange(int((b - a) * SR)) / SR; f = (D / (s + a)) ** 2 / 2
-        y = np.sin(2 * np.pi * np.cumsum(f) / SR + .5 * np.sin(2 * np.pi * 5.1 * s)) * np.sin(np.pi * s / s[-1]) ** 1.6 * (f / f[-1]) ** -.35
+        a, b = D / np.sqrt(f0), D / np.sqrt(f1); s = np.arange(int((b - a) * SR)) / SR; f = (D / (s + a)) ** 2 / 4
+        y = np.sin(2 * np.pi * np.cumsum(f) / SR + .5 * np.sin(2 * np.pi * 5.1 * s)) * np.clip(np.sin(np.pi * s / s[-1]), 0, 1) ** 1.6 * (f / f[-1]) ** -.35
         pune(x, t0, np.repeat(y[:, None], 2, 1).astype(np.float32), .1, pan); ev.append([round(t0, 2), round(float(s[-1]), 2), round(float(pan), 2)])
     return cu_sala(x, .06, .8), ev
 
@@ -182,10 +183,10 @@ def valuri():
 def main(lucru, site):
     st = {'adanc': adanc(), 'pad': pad(), 'voce': voce()}; st['clopote'], stele = clopote(); st['vant'] = vant(); st['fluiere'], semnale = fluiere(); st['valuri'], val = valuri()
     # nivelurile straturilor, în LUFS, măsurate pe strat
-    for k, tinta in dict(adanc=-27.5, pad=-24, voce=-27.5, clopote=-30.5, vant=-37, fluiere=-40, valuri=-31).items():
+    for k, tinta in dict(adanc=-27.5, pad=-24, voce=-27.5, clopote=-30.5, vant=-37, fluiere=-42, valuri=-31).items():
         l = pyloudnorm.Meter(SR).integrated_loudness(st[k]); st[k] *= np.float32(10 ** ((tinta - l) / 20)); print(f'{k:8s} {l:6.1f} -> {tinta} LUFS, vârf {np.abs(st[k]).max():.3f}', flush=True)
     m = sum(st.values()); m = sosfiltfilt(butter(1, 30, 'high', fs=SR, output='sos'), m, axis=0)
-    mij = sosfilt(butter(1, (210, 430), 'band', fs=SR, output='sos'), m, axis=0); m = m - .22 * mij     # mai puțină aglomerare sub voce
+    mij = sosfilt(butter(1, (210, 430), 'band', fs=SR, output='sos'), m, axis=0); m = m - .22 * mij; sus = sosfilt(butter(1, 1100, 'high', fs=SR, output='sos'), m, axis=0); m = m - .45 * sus     # mai puțină aglomerare sub voce
     m *= 10 ** ((-20 - pyloudnorm.Meter(SR).integrated_loudness(m)) / 20); v = np.abs(m).max(); print('vârf înainte de limitare', round(20 * np.log10(v), 1), 'dBFS')
     p = .6; a = np.abs(m); m = np.where(a > p, np.sign(m) * (p + (.8 - p) * np.tanh((a - p) / (.8 - p))), m).astype(np.float32)
     m.tofile(lucru + '/mix.f32'); [np.save(f'{lucru}/{k}.npy', x[::1]) for k, x in st.items()]
