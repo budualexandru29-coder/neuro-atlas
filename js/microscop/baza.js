@@ -21,13 +21,13 @@ export const CUL = { neuron: '#d9c8ff', dendrita: '#a99be8', axon: '#8fd3ff', so
    capac: interiorul văzut prin tăietură primește culoare plină, ca o secțiune, altfel este peretele din spate, luminat. */
 const ZG = `float h3(vec3 p){p=fract(p*.3183099+vec3(.11,.17,.13));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float zg3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
-export function mat(c, { op = 1, rim = .55, em = 0, rough = .55, fata = false, taiat = false, varf = false, gran = 1, fr = 3.2, capac = null, tz = null, fer = null } = {}) {
+export function mat(c, { op = 1, rim = .55, em = 0, rough = .55, fata = false, taiat = false, varf = false, gran = .45, fr = 3.2, capac = null, tz = null, fer = null } = {}) {
   const m = new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: 0, transparent: op < 1, opacity: op, depthWrite: op > .6, side: fata || capac !== null || fer ? THREE.DoubleSide : THREE.FrontSide, emissive: c, emissiveIntensity: em, vertexColors: varf });
-  m.userData.u = { rim: { value: rim }, tz: tz || { value: taiat ? 0 : -1e6 }, gran: { value: gran }, gfr: { value: fr }, cap: { value: capac ?? (fer ? .62 : 0) }, fer: { value: new THREE.Vector4(...(fer || [0, 0, 0, 0])) } };
+  m.userData.u = { rim: { value: rim }, tz: tz || { value: taiat ? 0 : -1e6 }, gran: { value: gran }, gfr: { value: fr }, cap: { value: capac ?? (fer ? .62 : 0) }, fer: { value: new THREE.Vector4(...(fer || [0, 0, 0, 0])) }, st: { value: 0 } };
   m.onBeforeCompile = p => {
     Object.assign(p.uniforms, m.userData.u);
     p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vG; varying float vK;').replace('#include <project_vertex>', '#include <project_vertex>\n vG=transformed; vK=length(modelViewMatrix[0].xyz);\n#ifdef USE_INSTANCING\n vG=(instanceMatrix*vec4(transformed,1.)).xyz;\n#endif');
-    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vG; varying float vK; uniform float rim,tz,gran,gfr,cap; uniform vec4 fer; float gH;\n' + ZG)
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vG; varying float vK; uniform float rim,tz,gran,gfr,cap,st; uniform vec4 fer; float gH;\n' + ZG)
       .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if(tz>-1e5 && vViewPosition.z<tz) discard;\n if(fer.w>0.){ vec3 dv=vG-vec3(fer.xy,0.); float hv=dot(dv,vec3(.471,.14,.871)); if(hv>fer.z&&length(dv-hv*vec3(.471,.14,.871))<fer.w) discard; }')
       .replace('#include <color_fragment>', `#include <color_fragment>\n gH=.5; if(gran>0.){ vec3 q=vG*gfr; gH=zg3(q)*.65+zg3(q*2.7+7.)*.35; diffuseColor.rgb*=1.+(gH-.5)*.5*gran; }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
@@ -36,11 +36,14 @@ export function mat(c, { op = 1, rim = .55, em = 0, rough = .55, fata = false, t
  float fr=pow(1.-min(1.,abs(dot(normalize(normal),normalize(vViewPosition)))),2.4);
  gl_FragColor.rgb+=mix(diffuseColor.rgb,vec3(1.),.35)*fr*rim;
  if(cap>0.&&!gl_FrontFacing){ gl_FragColor.rgb=diffuseColor.rgb*cap*(.8+.4*gH); }
- ${op < 1 ? 'gl_FragColor.a=min(1.,opacity+fr*.75*step(.001,opacity));' : ''}`);
+ /* st: cât de stinsă este forma când povestea se uită în altă parte */ if(st>0.) gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.085,.115,.215)*(.3+1.5*dot(gl_FragColor.rgb,vec3(.3,.55,.15))),st);
+ ${op < 1 ? 'gl_FragColor.a=min(1.,opacity+fr*.75*step(.001,opacity))*(1.-.45*st);' : ''}`);
   };
   m.customProgramCacheKey = () => 'org' + (op < 1);
   return m;
 }
+/* rolul unei forme în poveste; scena spune prin focus(f) ce roluri sunt în lumină la pasul curent */
+export const rol = (o, r) => { o.userData.rol = r; return o; };
 export const fir = (c, op = 1) => new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: op });
 export const mesa = (g, m, p, s) => { const x = new THREE.Mesh(g, m); if (p) x.position.copy(p); if (s) typeof s === 'number' ? x.scale.setScalar(s) : x.scale.copy(s); return x; };
 

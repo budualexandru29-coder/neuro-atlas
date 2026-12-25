@@ -1,6 +1,6 @@
 /* Proteine din Protein Data Bank, desenate ca panglici, în membrana lor.
    Axa y este perpendiculara pe membrană, cu exteriorul celulei în sus. Unitatea fișierelor: 0,1 Å. */
-import { art, jos, THREE, V, CUL, MOBIL, mat, mesa, Multe, Particule, sfera, tub, uneste, muta, pas, clopot, lin, taie, sansa, intre, SUS } from './baza.js';
+import { rol, art, jos, THREE, V, CUL, MOBIL, mat, mesa, Multe, Particule, sfera, tub, uneste, muta, pas, clopot, lin, taie, sansa, intre, SUS } from './baza.js';
 
 const cache = new Map();
 export const VERS = new URL(import.meta.url).search;
@@ -42,7 +42,7 @@ function panglica(L, sc, sub) {
    Culoarea vârfului amestecă nuanța lanțului cu felul aminoacidului: hidrofob ocru, bazic albastru, acid roșu. */
 const cacheS = new Map(), FEL = ['#b9a06a', '#a9b4c9', '#4f7dff', '#ff5b4f'].map(c => new THREE.Color(c));
 const aduceSupr = id => { if (!cacheS.has(id)) cacheS.set(id, Promise.all([fetch('date/molecule/supr/index.json' + VERS).then(r => r.json()), fetch(`date/molecule/supr/${id}.bin${VERS}`).then(r => { if (!r.ok) throw new Error(id); return r.arrayBuffer(); })]).then(([I, b]) => ({ I: I[id], b })).catch(() => { cacheS.delete(id); return null; })); return cacheS.get(id); };
-async function suprafete(M, id, sc, cul, amestec = .2) {
+async function suprafete(M, id, sc, cul, amestec = .1) {
   const f = await aduceSupr(id); if (!f) return null; let q = 0; return f.I.map(([nv, nt], j) => { const l = M.lanturi[j], A = new Int16Array(f.b, q, nv * 5), T = new Uint16Array(f.b, q + nv * 10, nt * 3), P = new Float32Array(nv * 3), C = new Float32Array(nv * 3), D = l.d ? new Float32Array(nv * 3) : null, c0 = new THREE.Color(cul(l, j)), c = new THREE.Color(); q += nv * 10 + nt * 6; q += (4 - q % 4) % 4;
     for (let i = 0; i < nv; i++) { for (let k = 0; k < 3; k++) { P[i * 3 + k] = A[i * 5 + k] * .05 * sc; if (D) D[i * 3 + k] = l.d[A[i * 5 + 3] * 3 + k] * .1 * sc; } c.copy(c0).lerp(FEL[A[i * 5 + 4]], amestec * (A[i * 5 + 4] > 1 ? 1.2 : .6)).toArray(C, i * 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); if (D) g.setAttribute('del', new THREE.BufferAttribute(D, 3)); g.setIndex(new THREE.BufferAttribute(T, 1)); g.computeVertexNormals(); return g; });
@@ -88,27 +88,27 @@ export async function scenaReceptor(p) {
   const corp = new THREE.Group(); corp.position.y = -mij * sc; g.add(corp);
   const total = M.lanturi.reduce((s, l) => s + l.nr.length, 0), sub = total > 2600 ? (MOBIL ? 2 : 3) : MOBIL ? 4 : 5;
   const prot = {}, roluri = [], tzs = { value: -1e6 }, tzp = { value: -1e6 }, gol = { value: new THREE.Vector4(0, 0, 0, 0) }, RC = [], supr = await suprafete(M, p.mol, sc, l => { if (!RC.includes(l.rol)) RC.push(l.rol); return ROLCUL[l.rol] || SUBCUL[RC.indexOf(l.rol) % SUBCUL.length]; }); for (const [jl, l] of M.lanturi.entries()) { const ge = panglica(l, sc, sub); if (!ge) continue; if (!roluri.includes(l.rol)) roluri.push(l.rol); const k = l.rol === 'alfa' ? 'a' : l.rol === 'beta' || l.rol === 'gama' ? 'bg' : l.rol === 'peptid' ? 'pep' : 'r', cu = ROLCUL[l.rol] || SUBCUL[roluri.indexOf(l.rol) % SUBCUL.length], me = mesa(ge, matPanglica(cu, act, !!l.d, 1, supr && k !== 'pep' && k !== 'bg' ? tzp : null)); me.frustumCulled = false; (prot[k] ??= new THREE.Group()).add(me); if (supr && k !== 'pep') { const x = mesa(supr[jl], matSupr(act, !!l.d, k === 'bg' ? { value: -1e6 } : tzs, gol, k === 'bg' ? .38 : 1)); x.frustumCulled = false; prot[k].add(x); } }
-  if (!prot.r) prot.r = new THREE.Group(); Object.values(prot).forEach(x => corp.add(x));
+  if (!prot.r) prot.r = new THREE.Group(); for (const [k, x] of Object.entries(prot)) corp.add(rol(x, { r: 'rec', a: 'a', bg: 'bg', pep: 'lig' }[k]));
   const ocupat = []; for (const l of M.lanturi) if (!eG(l.rol)) for (let i = 0; i < l.ca.length; i += 3) if (Math.abs(l.ca[i + 1]) < (M.membrana + 4) * 10) ocupat.push([l.ca[i] * .1, l.ca[i + 2] * .1]);
-  const raza = Math.min(MOBIL ? 120 : 165, Math.max(66, (MOBIL ? 12 : 17) / sc)), mb = M.id === 'ache-donepezil' ? null : membrana(M.membrana, sc, raza, ocupat); if (mb) corp.add(mb);
+  const raza = Math.min(MOBIL ? 120 : 165, Math.max(66, (MOBIL ? 12 : 17) / sc)), mb = M.id === 'ache-donepezil' ? null : membrana(M.membrana, sc, raza, ocupat); if (mb) { corp.add(rol(mb, 'mb')); mb.children.forEach(x => { x.userData.stins = .6; }); }
   /* liganzii din structură */
-  const lig = M.liganzi.map(l => { const c = centru(l.at), gr = l.cod === 'PEP' ? prot.pep || new THREE.Group() : l.ion ? bile(l.at, [], sc, { r: 1.3 }) : bile(l.at, l.leg, sc, { r: .95, b: .42, carbon: /GABA|Glutamat|Glicină|Dopamină|Serotonină|Noradrenalină|Histamină|Retinal|Propionat|GTP|FAD|Na|L-asp/.test(l.nume) ? '#3fe0c5' : '#ff6f86' }); if (l.cod !== 'PEP') corp.add(gr); const v = V(rnd() - .5, 0, rnd() - .5).normalize(); return { l, c, gr, de: v.multiplyScalar(26).add(V(0, M.membrana + 34 - c.y * .4, 0)) }; });
+  const lig = M.liganzi.map(l => { const c = centru(l.at), gr = l.cod === 'PEP' ? prot.pep || new THREE.Group() : l.ion ? bile(l.at, [], sc, { r: 1.3 }) : bile(l.at, l.leg, sc, { r: .95, b: .42, carbon: /GABA|Glutamat|Glicină|Dopamină|Serotonină|Noradrenalină|Histamină|Retinal|Propionat|GTP|FAD|Na|L-asp/.test(l.nume) ? '#3fe0c5' : '#ff6f86' }); if (l.cod !== 'PEP') corp.add(rol(gr, 'lig erou')); const v = V(rnd() - .5, 0, rnd() - .5).normalize(); return { l, c, gr, de: v.multiplyScalar(26).add(V(0, M.membrana + 34 - c.y * .4, 0)) }; });
   const agon = lig.filter(x => !x.l.ion && !(p.med && x.l.nume === p.med.nume)), med = lig.filter(x => p.med && x.l.nume === p.med.nume), ioniS = lig.filter(x => x.l.ion);
   const tint = (med[0] || agon.find(x => x.l.contacte.length) || lig.find(x => !x.l.ion) || lig[0]);
   if (tint) gol.value.set(tint.c.x * sc, tint.c.y * sc, tint.c.z * sc, 6.4 * sc);
-  const por = p.por || (M.tip === 'canal'), N = MOBIL ? 26 : 44, io = new Particule(N, p.ion?.cul || CUL.sodiu, 1.05); if (p.ion) corp.add(io);
+  const por = p.por || (M.tip === 'canal'), N = MOBIL ? 26 : 44, io = new Particule(N, p.ion?.cul || CUL.sodiu, 1.05); if (p.ion) corp.add(rol(io, 'rec'));
   const IP = Array.from({ length: N }, () => [rnd(), rnd() * 6.28, rnd()]);
   /* efectorul pentru proteina G */
   let ef = null, camp = null, gtp = null, gdp = null;
   if (!lipsaG) {
     const A = M.lanturi.find(l => l.rol === 'alfa'), ce = V(); for (let i = 0; i < A.ca.length; i += 3) ce.add(V(A.ca[i], A.ca[i + 1], A.ca[i + 2])); ce.multiplyScalar(.1 * sc * 3 / A.ca.length); prot.a.userData.c = ce;
-    gdp = mesa(sfera(2), mat('#ff8f5a', { em: .5 }), ce, .34); gtp = mesa(uneste([0, 1, 2].map(i => muta(sfera(2), i * .5 - .5, 0, 0).scale(.6, .6, .6))), mat('#8dff6a', { em: .6 }), ce, .5); corp.add(gdp, gtp);
+    gdp = mesa(sfera(2), mat('#ff8f5a', { em: .5 }), ce, .34); gtp = mesa(uneste([0, 1, 2].map(i => muta(sfera(2), i * .5 - .5, 0, 0).scale(.6, .6, .6))), mat('#8dff6a', { em: .6 }), ce, .5); corp.add(rol(gdp, 'a'), rol(gtp, 'a'));
   }
   if (!lipsaG && p.efector !== 'niciunul') {
     const id = p.efector === 'canal-k' ? 'girk' : p.efector === 'plc' ? null : 'adenilat-ciclaza'; ef = new THREE.Group();
     if (id) try { const E = await aduceMol(id); for (const l of E.lanturi) if (!eG(l.rol)) { const ge = panglica(l, sc, 3); if (ge) ef.add(mesa(ge, mat('#6f9bd8', { rim: .3, fata: true }))); } } catch {}
     else ef.add(mesa(muta(sfera(3), 0, -M.membrana * sc - 1.5, 0, 1), mat('#6f9bd8', { rim: .5 }), null, V(2.1, 1.3, 1.5)));
-    ef.position.x = -8.8; corp.add(ef); camp = new Particule(30, p.efector === 'plc' ? '#ffb454' : '#7dff9a', .7); corp.add(camp);
+    ef.position.x = p.efector === 'plc' ? -13.5 : -8.8; corp.add(rol(ef, 'ef')); camp = new Particule(30, p.efector === 'plc' ? '#ffb454' : '#7dff9a', .7); corp.add(rol(camp, 'ef'));
   }
   const mist = new THREE.Vector3();
   const eticFix = [];
@@ -116,17 +116,18 @@ export async function scenaReceptor(p) {
   const yTop = Math.min(y1, 70) * sc;
   const scena = {
     grup: g, tinta: tint ? tint.c.clone().multiplyScalar(sc).add(corp.position) : V(), raport: sc / SCSIT, mol: M, sc, durata: !lipsaG ? 18 : 11, scara: 10 / sc, unit: 'Å',
-    titlu: M.titlu, ceata: 7, nota: `Structură reală, PDB ${M.pdb}` + (M.inactiv ? `; forma inactivă din PDB ${M.inactiv.pdb} (${M.inactiv.nota}).` : '.'),
+    titlu: M.titlu, ceata: 7, vedere: lipsaG ? null : f => f > .58 && f < .9 ? [0, V(MOBIL ? (p.efector === 'plc' ? -5.6 : -3.4) : -2.4, -.6, 0), MOBIL ? (p.efector === 'plc' ? .72 : .84) : .95] : [0, V(), 1], erou: 'lig', nmax: 5, intro: !lipsaG ? 'Receptorul stă în membrană. Când se activează, cheamă proteina G de dedesubt.' : M.tip === 'canal' ? 'O proteină care străbate membrana, cu un canal prin mijloc.' : M.tip === 'transportor' ? 'O proteină din membrană care cară molecule dintr-o parte în alta.' : null,
+    focus: f => lipsaG ? (f < .34 ? 'rec lig' : 'rec lig ion') : f < .33 ? 'rec lig' : f < .46 ? 'rec a bg' : f < .58 ? 'a' : f < .7 ? 'a bg' : f < .9 ? (p.efector === 'canal-k' ? 'bg ef' : 'a ef') : 'a bg', nota: `Structură reală, PDB ${M.pdb}` + (M.inactiv ? `; forma inactivă din PDB ${M.inactiv.pdb} (${M.inactiv.nota}).` : '.'),
     faze: p.faze || fazele(), fazeFara: p.med ? fazele(null) : null, etichete: () => eticFix, cameraY: 0,
     taie(z) { mb?.taie(z); tzs.value = z + 1.2; tzp.value = z + 1.2 - 6 * sc; }, pas(f, t, S) { pasul(f, t, S); },
   };
-  const E = (pp, text, cls) => eticFix.push({ p: pp, text, cls });
+  const E = (pp, text, cls, r, imp = 2) => eticFix.push({ p: pp, text, cls, rol: r, imp });
   const off = corp.position;
-  if (mb) E(V(raza * sc * .72, M.membrana * sc, -2).add(off), 'Membrana', 'sec');
-  if (!lipsaG) { E(() => mist.copy(prot.a.userData.c).add(prot.a.position).add(off).clone(), 'Subunitatea ' + (p.familie || 'α'), 'av'); if (prot.bg) E(() => V(2.2, (y0 + 12) * sc, 0).add(prot.bg.position).add(off), 'βγ', 'vd'); if (ef) E(() => ef.position.clone().add(V(0, 1.6, 0)).add(off), p.efector === 'plc' ? 'Fosfolipaza C' : p.efector === 'canal-k' ? 'Canalul de potasiu GIRK' : 'Adenilat-ciclaza', 'cy'); }
-  E(V(2.6, lin(M.membrana * sc, yTop, .55), 1).add(off), nume.r, 'acc');
-  for (const x of [agon[0], med[0]]) if (x) E(() => x.gr.visible ? x.gr.position.clone().add(x.c.clone().multiplyScalar(sc)).add(off) : null, x.l.nume, x === med[0] ? 'av' : 'cy');
-  if (p.ion) E(() => scena._flux > .1 ? V(1.1, -M.membrana * sc - 1.6, 0).add(off) : null, p.ion.nume, 'sec');
+  if (mb) E(V(raza * sc * .72, M.membrana * sc, -2).add(off), 'Membrana', 'sec', 'mb', 1);
+  if (!lipsaG) { E(() => mist.copy(prot.a.userData.c).add(prot.a.position).add(off).clone(), 'Subunitatea ' + (p.familie || 'α'), 'av', 'a'); if (prot.bg) E(() => V(2.2, (y0 + 12) * sc, 0).add(prot.bg.position).add(off), 'βγ', 'vd', 'bg'); if (ef) E(() => ef.position.clone().add(V(p.efector === 'plc' ? -1.5 : 0, p.efector === 'plc' ? -M.membrana * sc - 1.5 : 1.6, p.efector === 'plc' ? 3 : 0)).add(off), p.efector === 'plc' ? 'Fosfolipaza C' : p.efector === 'canal-k' ? 'Canalul de potasiu GIRK' : 'Adenilat-ciclaza', 'cy', 'ef'); }
+  E(V(2.6, lin(M.membrana * sc, yTop, .55), 1).add(off), nume.r, 'acc', 'rec');
+  for (const x of [agon[0], med[0]]) if (x) E(() => x.gr.visible ? x.gr.position.clone().add(x.c.clone().multiplyScalar(sc)).add(off) : null, x.l.nume, x === med[0] ? 'av' : 'cy', 'lig', 5);
+  if (p.ion) E(() => scena._flux > .1 ? V(1.1, -M.membrana * sc - 1.6, 0).add(off) : null, p.ion.nume, 'av', 'ion', 6);
   return scena;
 
   function fazele(m = p.med) {
@@ -173,27 +174,27 @@ export async function scenaSit(p) {
   const M = await aduceMol(p.mol), g = new THREE.Group(), sc = SCSIT;
   const L = (p.med && M.liganzi.find(l => l.nume === p.med.nume)) || M.liganzi.find(l => l.contacte.length); if (!L) return null;
   const c = centru(L.at), pep = L.cod === 'PEP';
-  /* panglica din jur, doar ce este la mai puțin de 17 Å */
-  for (const l of M.lanturi) {
+  /* panglica din jur, doar când lipsește peretele buzunarului */
+  const SU = await aduceSupr(p.mol + '-sit'); if (!SU) for (const l of M.lanturi) {
     if (pep && l.rol === 'peptid') continue; const ok = l.nr.map((_, i) => Math.hypot(l.ca[i * 3] * .1 - c.x, l.ca[i * 3 + 1] * .1 - c.y, l.ca[i * 3 + 2] * .1 - c.z) < 17); if (!ok.includes(true)) continue;
     const f = a => l.nr.flatMap((_, i) => ok[i] ? [a(i)] : []), v3 = A => f(i => [A[i * 3], A[i * 3 + 1], A[i * 3 + 2]]).flat();
     const ge = panglica({ nr: f(i => l.nr[i]), ss: f(i => l.ss[i]).join(''), ca: v3(l.ca), o: v3(l.o) }, sc, 6); if (ge) { ge.translate(-c.x * sc, -c.y * sc, -c.z * sc); g.add(mesa(ge, mat(ROLCUL[l.rol] || '#8f7ce0', { op: .2, rim: .5, fata: true }))); }
   }
   /* peretele buzunarului: suprafața proteinei din jurul ligandului, deschisă spre privire */
-  const tzb = { value: -1e6 }, SU = await aduceSupr(p.mol + '-sit'); if (SU) { let q = 0; for (const [nume, nv, nt] of SU.I) { const A = new Int16Array(SU.b, q, nv * 5), T = new Uint16Array(SU.b, q + nv * 10, nt * 3); q += nv * 10 + nt * 6; q += (4 - q % 4) % 4; if (nume !== L.nume) continue; const P = new Float32Array(nv * 3), C = new Float32Array(nv * 3), k = new THREE.Color(), at = L.at.map(a => V(a[1], a[2], a[3]).multiplyScalar(.1)), v = V(); for (let i = 0; i < nv; i++) { v.set(A[i * 5], A[i * 5 + 1], A[i * 5 + 2]).multiplyScalar(.05); const d = Math.min(...at.map(a => a.distanceTo(v))); v.sub(c).multiplyScalar(sc).toArray(P, i * 3); k.set(ROLCUL[M.lanturi[A[i * 5 + 3]].rol] || '#8f7ce0').lerp(FEL[A[i * 5 + 4]], .72).multiplyScalar(lin(1, .16, pas(4.5, 9, d))).toArray(C, i * 3); }
-    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('color', new THREE.BufferAttribute(C, 3)); G.setIndex(new THREE.BufferAttribute(T, 1)); G.computeVertexNormals(); g.add(mesa(G, mat('#ffffff', { varf: true, fata: true, rim: .25, rough: .42, gran: .3, fr: 1, tz: tzb }))); } }
-  const lg = bile(L.at, L.leg, sc, { r: pep ? .3 : .42, b: .19, carbon: '#ff8fa0', d: 3, c0: c }); g.add(lg);
+  const tzb = { value: -1e6 }; if (SU) { let q = 0; for (const [nume, nv, nt] of SU.I) { const A = new Int16Array(SU.b, q, nv * 5), T = new Uint16Array(SU.b, q + nv * 10, nt * 3); q += nv * 10 + nt * 6; q += (4 - q % 4) % 4; if (nume !== L.nume) continue; const P = new Float32Array(nv * 3), C = new Float32Array(nv * 3), k = new THREE.Color(), at = L.at.map(a => V(a[1], a[2], a[3]).multiplyScalar(.1)), v = V(); for (let i = 0; i < nv; i++) { v.set(A[i * 5], A[i * 5 + 1], A[i * 5 + 2]).multiplyScalar(.05); const d = Math.min(...at.map(a => a.distanceTo(v))); v.sub(c).multiplyScalar(sc).toArray(P, i * 3); k.set(ROLCUL[M.lanturi[A[i * 5 + 3]].rol] || '#8f7ce0').lerp(FEL[A[i * 5 + 4]], .72).multiplyScalar(lin(1, .16, pas(4.5, 9, d))).toArray(C, i * 3); }
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('color', new THREE.BufferAttribute(C, 3)); G.setIndex(new THREE.BufferAttribute(T, 1)); G.computeVertexNormals(); g.add(rol(mesa(G, mat('#ffffff', { varf: true, fata: true, rim: .25, rough: .42, gran: .3, fr: 1, tz: tzb })), 'per'));  g.children[g.children.length - 1].userData.stins = .45; } }
+  const lg = bile(L.at, L.leg, sc, { r: pep ? .3 : .42, b: .19, carbon: '#ff8fa0', d: 3, c0: c }); g.add(rol(lg, '*'));
   const et = [], R = [], lin3 = [];
   const cts = pep ? L.contacte.slice(0, 10) : L.contacte;
   cts.forEach((k, i) => {
-    const r = bile(k.at, k.leg, sc, { r: .27, b: .13, carbon: '#a9a2d8', c0: c }); g.add(r); const m = centru(k.at).sub(c).multiplyScalar(sc); r.children.forEach(x => { x.material.transparent = true; });
-    R.push({ r, m }); et.push({ p: () => m, text: k.r.replace(/^([A-Z][a-z]+)(\d+)$/, '$1 $2') + (k.polar.length ? ` · ${String(k.polar[0][2]).replace('.', ',')} Å` : ''), cls: k.polar.length ? 'cy' : 'sec', imp: k.polar.length ? 2 : i < 4 ? 1 : 0 });
-    for (const [a, b] of k.polar) { const A = V(...k.at[a].slice(1)).multiplyScalar(.1).sub(c).multiplyScalar(sc), B = V(...L.at[b].slice(1)).multiplyScalar(.1).sub(c).multiplyScalar(sc), n = 7, G = []; for (let j = 0; j < n; j++) G.push(tub([A.clone().lerp(B, (j + .2) / n), A.clone().lerp(B, (j + .75) / n)], .05, 6)); const l = mesa(uneste(G), mat('#5ff2ff', { em: 1 })); g.add(l); lin3.push(l); }
+    const r = bile(k.at, k.leg, sc, { r: .27, b: .13, carbon: '#a9a2d8', c0: c }); g.add(rol(r, k.polar.length ? 'pol' : 'hid')); const m = centru(k.at).sub(c).multiplyScalar(sc); r.children.forEach(x => { x.material.transparent = true; });
+    R.push({ r, m }); et.push({ p: () => m, text: k.r.replace(/^([A-Z][a-z]+)(\d+)$/, '$1 $2') + (k.polar.length ? ` · ${String(k.polar[0][2]).replace('.', ',')} Å` : ''), cls: k.polar.length ? 'cy' : 'sec', imp: k.polar.length ? 2 : i < 4 ? 1 : 0, rol: k.polar.length ? 'pol' : 'hid' });
+    for (const [a, b] of k.polar) { const A = V(...k.at[a].slice(1)).multiplyScalar(.1).sub(c).multiplyScalar(sc), B = V(...L.at[b].slice(1)).multiplyScalar(.1).sub(c).multiplyScalar(sc), n = 7, G = []; for (let j = 0; j < n; j++) G.push(tub([A.clone().lerp(B, (j + .2) / n), A.clone().lerp(B, (j + .75) / n)], .05, 6)); const l = mesa(uneste(G), mat('#5ff2ff', { em: 1 })); g.add(rol(l, 'pol')); lin3.push(l); }
   });
-  et.unshift({ p: () => lg.position, text: L.nume, cls: 'av', imp: 3 });
+  et.unshift({ p: () => lg.position, text: L.nume, cls: 'av', imp: 3, rol: '*' });
   const din = V(0, 9, 5);
   const pol = cts.filter(k => k.polar.length).map(k => k.r);
-  return { grup: g, tinta: null, raport: 1, ceata: 9, taie(z) { tzb.value = z + 1.2 + .6 * sc; }, durata: 10, scara: 10 / sc, unit: 'Å', titlu: `Situl de legare: ${L.nume}`, mol: M,
+  return { grup: g, tinta: null, raport: 1, ceata: 9, nmax: 5, focus: f => '* ' + (f < .3 ? 'per' : f < .62 ? (pol.length ? 'pol' : 'hid') : 'hid'), taie(z) { tzb.value = z + 1.2 + .6 * sc; }, durata: 10, scara: 10 / sc, unit: 'Å', titlu: `Situl de legare: ${L.nume}`, mol: M,
     nota: `Pozițiile atomilor și distanțele sunt măsurate în PDB ${M.pdb}. Liniile punctate unesc atomi polari aflați la cel mult 3,6 Å; hidrogenii nu sunt vizibili în structură. Peretele buzunarului este colorat după aminoacizi: ocru hidrofob, albastru bazic, roșu acid.`,
     faze: [[0, `${art(L.nume)} intră în buzunar`], [.3, pol.length ? `Se formează legături polare cu ${pol.slice(0, 4).join(', ')}` : 'Contactele sunt mai ales hidrofobe'], [.62, `${L.contacte.length === 16 ? 'Cel puțin 16' : L.contacte.length} aminoacizi îl ating și îl țin pe loc`]],
     etichete: () => et, pas(f, t) { const l = pas(.02, .28, f) * (1 - pas(.95, 1, f)); lg.position.copy(din).multiplyScalar(1 - l); lg.rotation.set((1 - l) * 2, (1 - l) * 3, 0); lin3.forEach((x, i) => { x.visible = f > .3 + i * .03 && f < .95; }); R.forEach(({ r }, i) => { const o = pas(.2 + i * .02, .3 + i * .02, f); r.children.forEach(m => { m.material.emissiveIntensity = .25 * clopot(.3 + i * .02, .36 + i * .02, .5 + i * .02, .6 + i * .02, f); }); }); },
