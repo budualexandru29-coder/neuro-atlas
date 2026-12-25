@@ -20,6 +20,8 @@ for p in sorted(glob.glob(W+'out/rep_*.pkl')):
         for k in('v','f','n','ao'): r[k]=m.get(k)
         r.update({k:m[k] for k in('fid','vol','lim','src') if k in m})
     R+=ex # structurile noi raman la sfarsit, ca etichetele din sectiuni sa-si pastreze numerele
+for r in R: # reliefurile trunchiului: culori care se deosebesc intre ele cand sunt cerute separat
+    if r['g']=='bs' and r['la'] in ('Oliva','Pyramis medullae oblongatae','Basis pedunculi'): r['c']={'O':'#d9a441','P':'#c4574e','B':'#9a7fb8'}[r['la'][0]]
 ORD=['cxf','cxp','cxt','cxo','cxi','cxl'];R.sort(key=lambda r:0) # ordinea din fisiere se pastreaza
 FILE={**{g:'cortex' for g in('cxf','cxp','cxt','cxo','cxi','cxl')},**{g:'nuclei' for g in('bg','am','hp','th','di','hy','bn')},**{g:'cai' for g in('wa','wp','wc','wk')},'bs':'trunchi','cn':'trunchi','cbl':'cerebel','cbn':'cerebel','ve':'ventriculi','wm':'alba','me':'meninge','nc':'nervi-cranieni','ms':'maduva','mg':'maduva','mw':'maduva','pr':'nervi-spinali','pc':'nervi-spinali','pb':'nervi-spinali','pi':'nervi-spinali','pl':'nervi-spinali','ps':'nervi-spinali','sy':'nervi-spinali','ar':'vase','vn':'vase','ey':'simt','er':'simt','sk':'schelet','sv':'schelet','so':'schelet','tg':'corp'}
 LOBC={'I_IV':'#c9605a','V':'#e0a05a','VI':'#e6cf74','CrusI':'#86b56c','CrusII':'#6fbcb4','VIIb':'#6c8fc9','VIIIa':'#9a78c0','VIIIb':'#d482b4','IX':'#b9cf9c','X':'#e8dccb'} # lobulii cerebelului: vecinii se deosebesc clar
@@ -234,8 +236,8 @@ sk|Craniul|schelet|1
 sv|Coloana vertebrală|schelet|1
 so|Restul scheletului|schelet|
 tg|Suprafața corpului||1""".split('\n')]
-MEZ=r'^(mesencephalon|basis-pedunculi|area-pretectalis|substantia-nigra|nucleus-ruber|area-tegmentalis|nucleus-tegmentalis-pedunc|colliculus|nucleus-raphes-dorsalis|substantia-grisea|nucleus-nervi-oculo|nucleus-accessorius-nervi-oculo|nucleus-nervi-troch|formatio-reticularis-mesencephali)'
-PUN=r'^(pons|locus-coeruleus|nucleus-olivaris-superior|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis|nucleus-motorius-nervi-trig|nuclei-sensorii-nervi-trig|nuclei-pontis|formatio-reticularis-pontis|nuclei-parabrachiales|nucleus-tegmentalis-laterodorsalis)'
+MEZ=r'^(mesencephalon|basis-pedunculi|area-pretectalis|substantia-nigra|nucleus-ruber|area-tegmentalis|nucleus-tegmentalis-pedunc|colliculus-(sup|inf)|lamina-tecti|fossa-interped|nucleus-raphes-dorsalis|substantia-grisea|nucleus-nervi-oculo|nucleus-accessorius-nervi-oculo|nucleus-nervi-troch|formatio-reticularis-mesencephali)'
+PUN=r'^(pons|sulcus-basilaris|eminentia-medialis|colliculus-facialis|area-vestibularis|striae-medullares|locus-coeruleus|nucleus-olivaris-superior|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis|nucleus-motorius-nervi-trig|nuclei-sensorii-nervi-trig|nuclei-pontis|formatio-reticularis-pontis|nuclei-parabrachiales|nucleus-tegmentalis-laterodorsalis)'
 def intreg(e):
     i,g=e['id'],e['g']
     if e.get('f')=='alba-regiuni': return 'wm'
