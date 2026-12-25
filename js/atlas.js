@@ -96,7 +96,7 @@ const LAT = {s: 'stânga', d: 'dreapta', v: 'vermis', '': ''};
 /* ---------- scena ---------- */
 const cv = $('scena');
 let R;
-try { R = new THREE.WebGLRenderer({canvas: cv, antialias: true, stencil: true, powerPreference: 'high-performance'}); }
+try { R = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: true, stencil: true, powerPreference: 'high-performance'}); }
 catch (e) { $('incarca-t').textContent = 'Browserul nu a putut porni WebGL 2. Încearcă un browser actualizat, cu accelerarea grafică pornită.'; throw e; }
 const mobil = matchMedia('(max-width:820px),(max-height:480px)');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
@@ -104,7 +104,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)');
 let CLAR = matchMedia('(pointer:coarse)').matches ? 2 : Math.min(devicePixelRatio || 1, 2), clar = CLAR, clarM = CLAR; R.setPixelRatio(CLAR);
 function claritate(q) { if (q !== clar) { clar = q; R.setPixelRatio(q); } }
 R.localClippingEnabled = true;
-const scena = new THREE.Scene(); scena.background = new THREE.Color('#05070d');
+const scena = new THREE.Scene(); // fără fond: în spate se vede galaxia (js/galaxie.js) sau culoarea paginii
 const cam = new THREE.PerspectiveCamera(32, 1, 1, 12000);
 scena.add(new THREE.HemisphereLight('#fff1ea', '#2b2333', .82));
 const contra = new THREE.DirectionalLight('#8fb4ff', .55); contra.position.set(.9, -.25, .35); cam.add(contra, contra.target); contra.target.position.set(0, 0, -1);
@@ -729,6 +729,7 @@ function surse() {
 <li>Numele lobulilor cerebelului: ${a('SUIT', 'https://doi.org/10.1016/j.neuroimage.2006.05.056')}, Diedrichsen și colab. (CC BY-NC 3.0).</li>
 <li>Căi: ${a('atlasul HCP1065', 'https://doi.org/10.1038/s41467-022-32595-4')}, Yeh 2022 (CC BY-SA 4.0), din datele Human Connectome Project.</li>
 <li>Măduvă: ${a('PAM50', 'https://pubmed.ncbi.nlm.nih.gov/29061527/')}, De Leener și colab. 2018. Secțiunea transversală folosește contururile lui la 158 de niveluri.</li>
+<li>Stelele din fundal: poziții și culori reale din jurul centrului galactic, catalogul XHIP / Hipparcos, prin ${a('d3-celestial', 'https://github.com/ofrohn/d3-celestial')}. Galaxia este un desen stilizat, iar muzica este compusă pentru acest atlas.</li>
 <li>Șablonul comun în care sunt aduse toate: ICBM 152 2009c, © 1993-2004 Louis Collins, McConnell Brain Imaging Centre, McGill University.</li></ul>
 <h3>Cât de sigur este fiecare lucru</h3><ul>${Object.values(PRECIZIE).map(p => `<li>${p[1]}</li>`).join('')}</ul>
 <h3>Ce lipsește sau este simplificat</h3><ul>

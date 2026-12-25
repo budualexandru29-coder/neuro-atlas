@@ -50,6 +50,12 @@ Fiecare structură aparține unui întreg. `meta.arbore` din `atlas.json` conți
 
 Culorile, fonturile și dimensiunile comune sunt variabile CSS la începutul fișierului `css/atlas.css` (`--fond`, `--pan`, `--lin`, `--acc` violet, `--cy` cyan, `--avert`, `--f-date` JetBrains Mono, `--f-text` IBM Plex Sans). Piesele refolosibile sunt clasele `.seg` (butoane grupate), `.com` (comutator), `.cap` (rând de strat), `.bara`, `.butoane`, `.drum`, plus fișa `#fisa` și panourile din `#panou`.
 
+## Ambientul
+
+`js/ambient.js` pornește muzica și mișcă galaxia, iar `js/galaxie.js` o desenează pe o pânză separată, în spatele modelului (pânza `#scena` este transparentă). `date/ambient/partitura.json` conține intensitatea fiecărui strat al muzicii, de 10 ori pe secundă, și momentul fiecărui clopot; imaginea le citește la timpul redat, deci rămâne sincronă. Basul luminează miezul, armonia aprinde și rotește brațele, corul umple ceața din jur, vântul mișcă gazul, fiecare clopot aprinde o stea, iar fiecare schimbare de acord trimite un val din centru.
+
+Muzica pornește la prima atingere, scade cât vorbește naratorul și se oprește când pagina nu este vizibilă. Din alte module: `NeuroAmbient.porneste()`, `NeuroAmbient.opreste()`, `NeuroAmbient.stare()`. Refacerea sunetului: `python3 construire/ambient/compune.py /tmp/lucru date/ambient` (numpy, scipy, pyloudnorm, ffmpeg).
+
 ## Ce este în fiecare folder
 
 | Folder | Conținut |
