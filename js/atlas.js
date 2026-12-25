@@ -196,13 +196,13 @@ function matSolid(c, ao, li) {
   m.customProgramCacheKey = () => ao ? li ? 'aol' + li : 'ao' : 'plin';
   return m;
 }
-/* Culorile naturale sunt cele ale țesutului: scoarța bej-rozalie, substanța albă crem, nucleii ceva mai închiși, nervii fildeșiu, arterele și venele stinse.
+/* Culorile naturale sunt cele ale unui creier irigat, ca în modelele AnatomyZone: scoarța roz-roșiatică, cerebelul brun, trunchiul și diencefalul bej-piersică, nervii gălbui.
    Fiecare structură păstrează doar o urmă (`URMA`) din culoarea ei de atlas, cât să se vadă unde se termină. Unde părțile unui întreg sunt cerute separat, urma este mai mare. */
-const TESUT = {bg: '#c6a08c', am: '#c99f8d', hp: '#cda792', th: '#c5a38e', di: '#cba58f', hy: '#cba18c', bn: '#b18b7a', cn: '#ab7b6b', cbn: '#b08b79', cbl: '#cda48e', wm: '#ece2d0', bs: '#e2cfb7', wa: '#e8dcc6', wp: '#e6d9c3', wc: '#ebe0cc', wk: '#e4d6bd',
-  ve: '#94a1a3', ms: '#e2d0b8', mg: '#b9948a', me: '#d0c6b8', nc: '#e3d7b6', pr: '#dfd2b2', pb: '#e3d7b6', pi: '#e3d7b6', pl: '#e3d7b6', ps: '#e3d7b6', sy: '#d8c79f', ar: '#9a4941', vn: '#5f6f8f', er: '#cfb4a2'};
-CORTEX.forEach(g => TESUT[g] = '#dab6a1');
+const TESUT = {bg: '#c07a6b', am: '#c27d6c', hp: '#c88f77', th: '#cfa681', di: '#cfa280', hy: '#d09a7e', bn: '#a8634f', cn: '#a0543f', cbn: '#ab6b53', cbl: '#8a4b3f', wm: '#ecdcc2', bs: '#d7a98b', wa: '#e6d3b2', wp: '#e4d0af', wc: '#ead9bb', wk: '#dfc8a4',
+  ve: '#8a9a9f', ms: '#d6b680', mg: '#b5705d', me: '#d3c4ae', nc: '#cdb75c', pr: '#ccb45a', pb: '#cdb75c', pi: '#cdb75c', pl: '#cdb75c', ps: '#cdb75c', sy: '#c4a550', ar: '#a92a22', vn: '#4c639c', er: '#d2aa90'};
+CORTEX.forEach(g => TESUT[g] = '#ca6668');
 const URMA = {bg: .06, th: .03, hy: .06, am: .04, hp: .04, di: .08, bn: .12, cn: .12, cbn: .06, wa: .1, wp: .1, wc: .08, wk: .1, mw: .7, ey: 1, cbl: 0, wm: 0, bs: .04, ms: .04, me: .1, ar: .04, vn: .04, nc: .03, pr: .03, pb: .03, pi: 0, pl: .03, ps: .03, sy: .03, ve: .04, er: .2}, SEPARATE = {bn: .24, cn: .24, bs: .12, ms: .2, wa: .3, wp: .3, wc: .3, wk: .3, mg: .3, er: .5, cbn: .25};
-const ANUME = [[/^plexus-choroideus/, '#99655c'], [/^substantia-nigra/, '#6b544a'], [/^nucleus-ruber/, '#b57e6e'], [/^glandula-pinealis/, '#b28c76'], [/^adenohypophysis|^hypophysis/, '#c08e7a'], [/^neurohypophysis/, '#d2b49c'], [/^(nervus-opticus|tractus-opticus|chiasma|bulbus-olf|tractus-olf|stria-olf)/, '#e6dcc6']];
+const ANUME = [[/^plexus-choroideus/, '#9a4540'], [/^substantia-nigra/, '#5b4038'], [/^nucleus-ruber/, '#b3604f'], [/^glandula-pinealis/, '#b5806a'], [/^adenohypophysis|^hypophysis/, '#c58770'], [/^neurohypophysis/, '#d6b08e'], [/^(nervus-opticus|tractus-opticus|chiasma)/, '#d6c274'], [/^nervus-bulbus/, '#d2bd66']];
 const amestec = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
 function natural(s) {
   const des = !CORTEX.includes(s.g) && s.g !== 'cbl' && (s.ans && !unit(s) || s.tot && separat(s.g)), k = des ? 'cd' : 'ct'; if (s[k]) return s[k];
@@ -369,7 +369,7 @@ function coloreazaFelie() {
 }
 function vopsesteFelie() {
   if (!felie) return; const d = st.sec; felie.visible = !!(d.ax && d.ax !== 'c' && d.taiat === d.ax && (IRM || finA)); if (!felie.visible) return;
-  coloreazaFelie(); FU.et.value = d.et ? 1 : 0; FU.gri.value = d.irm ? 1 : 0; st.cul ? FU.ton.value.set(.74, .585, .53) : st.nat ? FU.ton.value.set(.94, .82, .75) : FU.ton.value.set(1, .97, .95); FU.sel.value = st.sel ? st.sel.nr : 0;
+  coloreazaFelie(); FU.et.value = d.et ? 1 : 0; FU.gri.value = d.irm ? 1 : 0; st.cul ? FU.ton.value.set(.80, .56, .52) : st.nat ? FU.ton.value.set(.94, .82, .75) : FU.ton.value.set(1, .97, .95); FU.sel.value = st.sel ? st.sel.nr : 0;
   let alt = !remT.gata; LISTA.forEach((s, i) => { const n = inIntreg(s).nr; if (REM[i + 1] !== n) { REM[i + 1] = n; alt = true; } }); if (alt) { remT.gata = (remT.gata || 0) + 1; remT.needsUpdate = true; }
   if (!simplu) probeaza(); if (simplu) picteaza();
 }

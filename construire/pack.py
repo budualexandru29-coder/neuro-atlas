@@ -207,7 +207,7 @@ sv|Coloana vertebrală|schelet|1
 so|Restul scheletului|schelet|
 tg|Suprafața corpului||1""".split('\n')]
 MEZ=r'^(mesencephalon|basis-pedunculi|area-pretectalis|substantia-nigra|nucleus-ruber|area-tegmentalis|nucleus-tegmentalis-pedunc|colliculus|nucleus-raphes-dorsalis|substantia-grisea|nucleus-nervi-oculo|nucleus-accessorius-nervi-oculo|nucleus-nervi-troch)'
-PUN=r'^(pons|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis)'
+PUN=r'^(pons|nucleus-raphes-medianus|nucleus-nervi-abd|nucleus-nervi-facialis|nucleus-salivatorius-superior|nuclei-vestibulares|nucleus-cochlearis|nucleus-motorius-nervi-trig|nuclei-sensorii-nervi-trig)'
 def intreg(e):
     i,g=e['id'],e['g']
     if g in('bs','bn','cn'): return 'ms' if i.startswith('nucleus-nervi-accessorii') and 0 else 'mezencefal' if re.match(MEZ,i) else 'punte' if re.match(PUN,i) else 'bulb'
