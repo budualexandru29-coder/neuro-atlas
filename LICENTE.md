@@ -21,6 +21,8 @@ Fiecare set de date își păstrează licența. Sursa fiecărei structuri este �
 | `date/morfologii/` | neuroni CA1, spinos mediu, dopaminergic, motoneuron, granular (dințat și cerebelos) | [NeuroMorpho.Org](https://neuromorpho.org) (RRID:SCR_002145), Tecuatl și colab. 2024; articolul original al fiecărei celule este în `manifest.json` | CC BY 4.0 |
 | | celula Purkinje umană | Masoli și colab. 2024, prin ModelDB | CC BY-NC-SA 4.0; versiunea simplificată rămâne sub aceeași licență |
 | | neuroni piramidali și interneuron uman | Allen Cell Types Database | uz necomercial, cu citare |
+| `date/ambient/stele.bin` | stelele din fundal | catalogul XHIP / Hipparcos, prin [d3-celestial](https://github.com/ofrohn/d3-celestial) | BSD 3-Clause, © 2015 Olaf Frohn |
+| `date/ambient/muzica.*` | muzica ambientală | compusă și sintetizată pentru acest proiect, fără mostre străine (`construire/ambient/compune.py`) | a proiectului |
 
 Cerebelul și urechea internă au licențe care nu permit folosirea comercială, deci atlasul întreg este pentru uz necomercial. Datele derivate din surse CC BY-SA se distribuie mai departe sub aceeași licență.
 

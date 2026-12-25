@@ -1,0 +1,191 @@
+"""Compune muzica ambientală a atlasului: sinteză proprie, fără mostre și fără înregistrări străine.
+
+Folosire: python3 compune.py <folder-de-lucru> <folder-site: date/ambient>
+Scrie muzica.ogg (Opus), muzica.mp3 și partitura.json. Partitura conține intensitatea fiecărui strat, măsurată
+din sunetul rezultat, și momentul fiecărui clopot; js/ambient.js mișcă galaxia după ea.
+
+Piesa are 16 acorduri a câte 30 s. Fișierul este mai lung decât piesa: coada ultimului acord se suprapune
+peste începutul reluării, deci bucla nu se aude.
+"""
+import base64, json, subprocess, sys
+import numpy as np
+from scipy.signal import oaconvolve, butter, sosfilt, sosfiltfilt
+import pyloudnorm
+
+SR, ACORD, COADA = 48000, 30.0, 22.0
+rng = np.random.default_rng(1791)          # același fișier la fiecare rulare
+TON = -3                                   # toată piesa stă cu trei semitonuri sub notele scrise mai jos
+hz = lambda m: 440.0 * 2 ** ((m + TON - 69) / 12)
+
+# (bas, note susținute, note înalte pentru voce și clopote, nuanța galaxiei 0..1)
+# Drumul: re major deschis, cu none și cvarte în loc de septime tensionate; la mijloc o ridicare spre fa major,
+# apoi întoarcerea acasă. Notele alăturate la un semiton sunt evitate, ca misterul să nu devină neliniște.
+ACORDURI = [
+    ((38, 45), (50, 57, 62, 64, 66), (74, 76, 78, 81), .10),   # Dadd9
+    ((31, 43), (50, 55, 59, 62, 69), (74, 76, 79, 81), .20),   # G6/9
+    ((42, 50), (57, 62, 64, 69), (74, 76, 78, 81), .14),       # Dadd9/F#
+    ((43, 50), (55, 59, 62, 69), (74, 79, 81, 83), .28),       # Gadd9
+    ((35, 42), (50, 57, 62, 66), (74, 76, 78, 81), .36),       # Bm7
+    ((43, 50), (55, 59, 62, 69), (74, 76, 79, 81), .24),       # Gadd9, cu basul retras
+    ((33, 45), (52, 57, 62, 64, 71), (74, 76, 78, 81), .40),   # Asus
+    ((33, 45), (52, 57, 62, 67), (74, 76, 79, 81), .52),       # A7sus
+    ((41, 48), (53, 57, 60, 67), (72, 74, 79, 81), .72),       # Fadd9: ridicarea
+    ((36, 43), (52, 55, 60, 62, 67), (72, 74, 76, 79), .84),   # Cadd9
+    ((34, 46), (53, 58, 60, 62, 67), (72, 74, 77, 79), .95),   # Bbadd9
+    ((36, 43), (55, 60, 62, 67), (72, 74, 79, 81), .78),       # Csus2
+    ((43, 50), (55, 59, 62, 69), (74, 76, 79, 81), .58),       # Gadd9
+    ((40, 47), (55, 59, 62, 64), (74, 76, 79, 81), .44),       # Em7, cu basul retras
+    ((33, 45), (55, 59, 62, 64), (74, 76, 79, 81), .30),       # G/A
+    ((33, 45), (52, 57, 62, 64), (74, 76, 78, 81), .18),       # Asus: se așază firesc pe început
+]
+# arcul piesei: cât de prezente sunt basul și armonia la fiecare acord; la al șaselea și al paisprezecelea basul se retrage și lasă aer
+BAS = (.8, .9, .9, .95, .9, .5, .85, .9, 1.05, .95, 1.05, .95, .9, .5, .8, .8)
+ARM = (.75, .85, .9, 1, .9, .75, .9, 1, 1.2, 1.1, 1.2, 1.05, .95, .75, .85, .8)
+L = len(ACORDURI) * ACORD
+N = int((L + COADA) * SR)
+gol = lambda: np.zeros((N, 2), np.float32)
+
+
+def tabel(f0, amp, banda, lung=20, scara=1.0, mono=False):
+    """PADsynth (Paul Nasca): fiecare armonică este un nor îngust de frecvențe cu faze la întâmplare."""
+    n = 1 << lung; A = np.zeros(n // 2 + 1)
+    for k, a in enumerate(amp, 1):
+        f = f0 * k
+        if a <= 0 or f > 15000: continue
+        s = max((2 ** (banda / 1200) - 1) * f0 * k ** scara / 2, SR / n) * n / SR; c = f * n / SR
+        i = np.arange(max(1, int(c - 4 * s)), min(n // 2, int(c + 4 * s) + 2)); A[i] += a / np.sqrt(s) * np.exp(-.5 * ((i - c) / s) ** 2)
+    def canal():
+        x = np.fft.irfft(A * np.exp(2j * np.pi * rng.random(A.size)), n); return x / np.sqrt(np.mean(x ** 2))
+    l = canal(); return np.stack([l, l if mono else canal()], 1).astype(np.float32)
+
+
+def bucata(t, n):
+    return np.take(t, np.arange(n) + rng.integers(len(t)), axis=0, mode='wrap')
+
+
+def anv(n, urca, coboara):
+    """Anvelopă fără colțuri: urcă și coboară pe sinus pătrat."""
+    e = np.ones(n, np.float32); a, r = int(urca * SR), int(coboara * SR)
+    e[:a] = np.sin(np.linspace(0, np.pi / 2, a)) ** 2; e[-r:] *= np.cos(np.linspace(0, np.pi / 2, r)) ** 2; return e
+
+
+def pune(d, t, x, g=1.0, pan=0.0):
+    i = int(t * SR); m = min(len(x), N - i)
+    if m <= 0: return
+    u = (pan + 1) * np.pi / 4; d[i:i + m] += x[:m] * np.array([np.cos(u), np.sin(u)], np.float32) * np.float32(g * 1.414)
+
+
+def lent(per, faza, a, b):
+    """Modulație lentă; perioadele nu se împart una la alta, deci combinația nu se repetă vizibil."""
+    t = np.arange(N) / SR; return (a + (b - a) * (.5 + .5 * np.sin(2 * np.pi * (t / per + faza)))).astype(np.float32)
+
+
+def sala(t60=7.5, pre=.045):
+    """Răspunsul unei săli uriașe: zgomot care se stinge, mai repede la înalte decât la joase."""
+    n = int(t60 * 1.15 * SR); t = np.arange(n) / SR; ir = np.zeros((n, 2))
+    for a, b, d in ((90, 350, 1.0), (350, 1400, .86), (1400, 4200, .58), (4200, 11000, .3)):
+        z = sosfilt(butter(2, (a, b), 'band', fs=SR, output='sos'), rng.standard_normal((n, 2)), axis=0); ir += z * (10 ** (-3 * t / (t60 * d)))[:, None] * (.75 if a > 1000 else 1)
+    ir *= (1 - np.exp(-t / .06))[:, None]; ir = np.vstack([np.zeros((int(pre * SR), 2)), ir]); return (ir / np.sqrt((ir ** 2).sum(0))).astype(np.float32)
+
+
+IR = sala()
+def cu_sala(x, uscat, ud):
+    return x * np.float32(uscat) + (oaconvolve(x, IR, axes=0)[:N] * ud).astype(np.float32)
+def banda(x, jos=None, sus=None, o=2):
+    if jos: x = sosfilt(butter(o, jos, 'high', fs=SR, output='sos'), x, axis=0)
+    if sus: x = sosfilt(butter(o, sus, 'low', fs=SR, output='sos'), x, axis=0)
+    return x.astype(np.float32)
+
+
+def adanc():
+    """Basul: fundamentala abia bate, iar armonicele o fac auzită și în difuzorul telefonului."""
+    x = gol()
+    for i, (bas, *_) in enumerate(ACORDURI):
+        n = int((ACORD + 13) * SR); e = anv(n, 11, 14)[:, None]
+        for k, m in enumerate(bas):
+            f = hz(m); jos = f < 42
+            t = tabel(f * (2 if jos else 1), [1, .5, .3, .16, .1, .06, .035, .02], 9, mono=True)
+            pune(x, i * ACORD, bucata(t, n) * e, (.62 if k == 0 else .34) * BAS[i])
+            if jos: pune(x, i * ACORD, bucata(tabel(f, [1, .25], 6, mono=True), n) * e, .16 * BAS[i])
+    return cu_sala(x * lent(23.7, .1, .72, 1)[:, None], .8, .16)
+
+
+def pad():
+    """Corpul armoniei: o variantă întunecată și una luminoasă, care se amestecă lent."""
+    x, y = gol(), gol()
+    intuneric = [1 / k ** 2.1 for k in range(1, 20)]; lumina = [(1 / k ** 1.25) * (1 if k % 2 else .7) for k in range(1, 34)]
+    for i, (_, note, _, _) in enumerate(ACORDURI):
+        for k, m in enumerate(note):
+            d = rng.uniform(0, 3.5); n = int((ACORD + 11) * SR - d * SR); e = anv(n, rng.uniform(8, 11), rng.uniform(11, 14))[:, None]; f = hz(m); g = .30 * (58 / m) ** 3 * ARM[i]
+            pune(x, i * ACORD + d, bucata(tabel(f, intuneric, 16), n) * e, g, rng.uniform(-.35, .35)); pune(y, i * ACORD + d, bucata(tabel(f, lumina, 22), n) * e, g * .95, rng.uniform(-.5, .5))
+    y = banda(y, 200, 1700); a = lent(41.3, .6, .3, 1) * lent(17.9, .2, .7, 1); return cu_sala(banda(x, 75, 1800) * lent(29.1, 0, .88, 1)[:, None] + y * a[:, None], .45, .62)
+
+
+def voce():
+    """Voci calde, abia auzite, topite în armonie."""
+    x = gol(); formanti = ((320, 90, 1), (640, 110, .35), (2200, 200, .015))
+    for i, (_, _, sus, _) in enumerate(ACORDURI):
+        if i in (0, 5): continue                     # locuri de respiro
+        for t, m, dur in ((6 + rng.uniform(0, 2), sus[(i * 2 + 1) % 4] - 12, 15), (17 + rng.uniform(0, 2), sus[(i + 2) % 4] - 12, 16)):
+            f = hz(m); amp = [sum(g * np.exp(-.5 * ((f * k - c) / (b * 1.6)) ** 2) for c, b, g in formanti) + .05 / k ** 1.5 for k in range(1, 26)]
+            n = int(dur * SR); pune(x, i * ACORD + t, bucata(tabel(f, amp, 20), n) * anv(n, 6, 8)[:, None], .24, rng.uniform(-.55, .55))
+    return cu_sala(banda(x, 130, 1800), .16, .85)
+
+
+def clopote():
+    """Stele: clopote moi și rare, cu armonice întregi, ca o celestă. Fiecare lovitură ajunge în partitură, ca să aprindă o stea."""
+    x, ev, dare = gol(), [], []
+    def lovitura(t, m, v, pan):
+        f = hz(m); d = 5.5 * (72 / m) ** 2.2; n = int(d * 1.5 * SR); s = np.arange(n) / SR; y = np.zeros(n)
+        for r, a, q in ((1, 1, 1), (1.0021, .55, .9), (2.0, .32, .6), (3.0, .09, .35), (4.0, .03, .2)):
+            if f * r < 12000: y += a * np.sin(2 * np.pi * f * r * s + rng.uniform(0, 6.28)) * 10 ** (-3 * s / (d * q))
+        y *= np.sin(np.minimum(1, s / .045) * np.pi / 2) ** 2; r = int(.05 * SR); y[-r:] *= np.linspace(1, 0, r)
+        pune(x, t, np.repeat(y[:, None], 2, 1).astype(np.float32), .1 * v, pan); ev.append([round(t, 3), m, round(float(v), 2), round(float(pan), 2)])
+    for i, (_, _, sus, _) in enumerate(ACORDURI):
+        t0 = i * ACORD; dens = (3, 4, 4, 5, 5, 4, 5, 6, 7, 7, 7, 6, 5, 5, 4, 3)[i]
+        t = t0 + 4.5 + rng.uniform(0, 1.5); p = rng.uniform(-.7, .7); i % 2 and dare.append([round(t, 2), 3.2, round(p, 2)])       # un mic motiv după fiecare schimbare de acord
+        for k, q in enumerate(sorted(rng.permutation(4)[:3 + i % 2])): lovitura(t, sus[q] - 12, .85 - .14 * k, p * (1 - .5 * k)); t += rng.uniform(.75, 1.5)
+        for _ in range(dens): lovitura(t0 + rng.uniform(11, 29.5), int(sus[rng.integers(4)]) - (12 if rng.random() < .8 else 0), rng.uniform(.22, .62), rng.uniform(-.95, .95))
+    e = gol(); d = int(.61 * SR); g = .42                                  # ecou care trece dintr-o parte în alta
+    e[d:] += x[:-d, ::-1] * g; e[2 * d:] += x[:-2 * d] * g ** 2; e[3 * d:] += x[:-3 * d, ::-1] * g ** 3
+    ev.sort(); return cu_sala(banda(x + e, 160, 2600), .5, .55), ev, dare
+
+
+def vant():
+    """Vântul solar: zgomot filtrat, cu două benzi care se deplasează independent."""
+    z = rng.standard_normal((N, 2)).astype(np.float32); x = gol()
+    for (a, b), (p, f) in zip(((190, 420), (420, 900), (900, 1900)), ((37, 0), (53, .3), (31, .55))):
+        g = (190 / a) ** 1.1; x += banda(z, a, b) * (lent(p, f, 0, 1) ** 2 * lent(p * 1.37, f * .7, .3, 1) * g)[:, None]
+    return cu_sala(x, .35, .4) * anv(N, 14, 18)[:, None]
+
+
+def valuri():
+    """Un val foarte jos la fiecare schimbare de acord."""
+    x, ev = gol(), []
+    for i, (bas, *_) in enumerate(ACORDURI):
+        t0 = i * ACORD + 1.2; n = int(11 * SR); s = np.arange(n) / SR; ph = 2 * np.pi * hz(bas[1]) * s
+        y = (np.sin(ph) + .35 * np.sin(2 * ph) + .12 * np.sin(3 * ph)) * (1 - np.exp(-s / 1.3)) ** 2 * np.exp(-s / 2.6) * np.cos(np.linspace(0, np.pi / 2, n)) ** 2
+        pune(x, t0, np.repeat(y[:, None], 2, 1).astype(np.float32), .5 * BAS[i] ** .5 if i else .3); ev.append(round(t0, 2))
+    return cu_sala(banda(x, None, 900), .8, .3), ev
+
+
+def main(lucru, site):
+    st = {'adanc': adanc(), 'pad': pad(), 'voce': voce()}; st['clopote'], stele, dare = clopote(); st['vant'] = vant(); st['valuri'], val = valuri()
+    # nivelurile straturilor, în LUFS, măsurate pe strat
+    for k, tinta in dict(adanc=-27.5, pad=-24, voce=-32, clopote=-29.5, vant=-43, valuri=-36).items():
+        l = pyloudnorm.Meter(SR).integrated_loudness(st[k]); st[k] *= np.float32(10 ** ((tinta - l) / 20)); print(f'{k:8s} {l:6.1f} -> {tinta} LUFS, vârf {np.abs(st[k]).max():.3f}', flush=True)
+    m = sum(st.values()); m = sosfiltfilt(butter(1, 30, 'high', fs=SR, output='sos'), m, axis=0)
+    mij = sosfilt(butter(1, (210, 430), 'band', fs=SR, output='sos'), m, axis=0); m = m - .22 * mij; sus = sosfilt(butter(1, 1100, 'high', fs=SR, output='sos'), m, axis=0); m = m - .15 * sus     # mai puțină aglomerare sub voce
+    m *= 10 ** ((-20 - pyloudnorm.Meter(SR).integrated_loudness(m)) / 20); v = np.abs(m).max(); print('vârf înainte de limitare', round(20 * np.log10(v), 1), 'dBFS')
+    p = .6; a = np.abs(m); m = np.where(a > p, np.sign(m) * (p + (.8 - p) * np.tanh((a - p) / (.8 - p))), m).astype(np.float32)
+    m.tofile(lucru + '/mix.f32'); [np.save(f'{lucru}/{k}.npy', x[::1]) for k, x in st.items()]
+    intra = ['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', lucru + '/mix.f32', '-map_metadata', '-1', '-metadata', 'title=Neuro Atlas: ambient']
+    subprocess.run(intra + ['-c:a', 'libopus', '-b:a', '96k', '-vbr', 'on', site + '/muzica.ogg'], check=True); subprocess.run(intra + ['-c:a', 'libmp3lame', '-q:a', '5', site + '/muzica.mp3'], check=True)
+    # partitura: 10 valori pe secundă pentru fiecare strat, din sunetul cu reverberație
+    pas = SR // 10; cad = N // pas; straturi = {}
+    for k in ('adanc', 'pad', 'voce', 'vant', 'clopote', 'valuri'):
+        r = np.sqrt((st[k][:cad * pas] ** 2).mean(1).reshape(cad, pas).mean(1)); a, b = np.percentile(r, 4), np.percentile(r, 99.5); straturi[k] = base64.b64encode((np.clip((r - a) / (b - a), 0, 1) * 255).astype(np.uint8).tobytes()).decode()
+    json.dump(dict(durata=L, total=round(N / SR, 3), pe_secunda=10, acord=ACORD, nuante=[a[3] for a in ACORDURI], straturi=straturi, stele=stele, valuri=val, dare=dare), open(site + '/partitura.json', 'w'), separators=(',', ':'))
+
+
+if __name__ == '__main__': main(sys.argv[1], sys.argv[2])

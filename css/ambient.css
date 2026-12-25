@@ -1,0 +1,21 @@
+/* Fundalul galactic și panoul „Ambient”. Variabilele sunt în css/atlas.css. */
+#galaxie{position:fixed;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+.amb-g #galaxie{display:block}
+#galaxie.simplu{background:radial-gradient(ellipse 60% 45% at 50% 48%,#3a2a6e 0,#16204a 45%,#05070d 100%)}
+#amb{position:fixed;z-index:70;width:232px;padding:10px 14px 12px;background:var(--pan-plin);border:1px solid var(--lin2);border-radius:var(--raza-p)}
+#amb .rand{margin:0}#amb label{font:13px/1 var(--f-date);color:var(--sec);text-transform:uppercase;letter-spacing:.06em}
+#amb input{margin-bottom:4px}
+.amb-suna .amb-b svg{color:var(--acc)}
+#mic button.amb-b{flex:none;width:36px;height:36px;min-height:36px;padding:6px;background:none;border:0;border-radius:50%;color:inherit;opacity:.75}#mic .amb-b span{position:absolute;clip-path:inset(50%)}#mic .amb-b svg{width:24px;height:24px}.amb-suna #mic .amb-b{opacity:1}
+/* panourile sunt aproape opace, deci estomparea din spatele lor nu se vede, dar ar costa la fiecare cadru al galaxiei */
+.amb-g #p-straturi,.amb-g #p-sectiune,.amb-g #p-vederi,.amb-g #fisa,.amb-g #panou,.amb-g .bara,.amb-g #rapid .seg{backdrop-filter:none}
+.amb-g #fisa,.amb-g #panou,.amb-g .bara,.amb-g #rapid .seg{background:#090c17ee}
+@media (min-width:821px) and (min-height:481px){.amb-g #p-straturi,.amb-g #p-sectiune,.amb-g #p-vederi{background:#090c17ee}}
+.amb-g header{background:linear-gradient(#05070dcc 20%,transparent)}
+/* în simulatoare fondul propriu devine un văl peste galaxie, doar cât scena acoperă atlasul */
+.amb-g #mic-fund{background:none}
+.amb-g #mic-fund::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 70% at 50% 42%,#131a30 0,#090d1a 55%,#05070d 100%)}
+.amb-g.amb-mic #mic-fund::before{opacity:.58;transition:opacity 1.6s}
+.amb-g.amb-mic #scena{visibility:hidden}
+/* pe ecrane mai înguste rămâne doar pictograma, ca să încapă numărul de structuri vizibile */
+@media (max-width:1500px){#b-ambient{width:42px;padding:0;justify-content:center}#b-ambient span{position:absolute;clip-path:inset(50%)}}
