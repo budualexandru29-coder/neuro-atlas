@@ -205,6 +205,40 @@ function matTaietura(k) {
   };
   m.customProgramCacheKey = () => 'taietura'; return m;
 }
+/* Emisferele: culoarea fiecărui punct al tăieturii se citește din creierul scanat. `tes` este o textură 3D (R: intensitatea normalizată, 0 alb și 1 cenușiu; G: distanța până la suprafața scoarței),
+   iar ce iese din țesut nu se desenează, deci marginea tăieturii urmează exact suprafața. Fața mediană (`fel` 1) are propria imagine, la 0,1 mm. */
+function matTesut(e, tes) {
+  const m = new THREE.MeshStandardMaterial({color: '#fff', roughness: .58, metalness: 0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}), u = m.userData.u = {tes: {value: tes}, sp: {value: Ti}, o: {value: new THREE.Vector3(...e.tesut.o)}, dim: {value: new THREE.Vector3(...e.tesut.n).multiplyScalar(e.tesut.pas)}, pas: {value: e.tesut.pas}};
+  m.onBeforeCompile = p => {
+    Object.assign(p.uniforms, u); p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 sp; varying vec3 vM;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vM=(sp*vec4(position,1.)).xyz;');
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nuniform mediump sampler3D tes; uniform vec3 o,dim; uniform float pas; varying vec3 vM;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+ vec2 ts=texture(tes,(vM-o+pas*.5)/dim).rg; float ni=ts.r*2.1-.6, ds=(ts.g-.5)*3.2; if(ds<0.) discard;
+ float lt=max(fwidth(ni)*.6,.16), ce=smoothstep(.5-lt,.5+lt,ni); vec3 al=mix(vec3(.965,.915,.83),vec3(.87,.755,.64),clamp((ni+.15)*1.1,0.,1.)), cn=mix(vec3(.80,.56,.48),vec3(.70,.43,.385),clamp((ni-.6)*1.1,0.,1.));
+ vec3 cl=mix(al,cn,ce); cl=mix(vec3(.60,.27,.26),cl,smoothstep(.05,.42,ds)); diffuseColor.rgb*=pow(cl,vec3(2.2));`);
+  };
+  m.customProgramCacheKey = () => 'tesut'; return m;
+}
+function matMedian(e, tx) {
+  const m = new THREE.MeshStandardMaterial({color: '#fff', roughness: .55, metalness: 0, side: THREE.DoubleSide}), [y0, z0, ly, lz] = e.median, u = {im: {value: tx}, sp: {value: Ti}, cadru: {value: new THREE.Vector4(y0, z0, ly, lz)}};
+  m.onBeforeCompile = p => {
+    Object.assign(p.uniforms, u); p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 sp; uniform vec4 cadru; varying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vU=((sp*vec4(position,1.)).yz-cadru.xy)/cadru.zw;');
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D im; varying vec2 vU;').replace('#include <color_fragment>', '#include <color_fragment>\n vec4 tm=texture2D(im,vU); if(tm.a<.5) discard; diffuseColor.rgb*=tm.rgb;');
+  };
+  m.customProgramCacheKey = () => 'median'; return m;
+}
+async function aduceTesut(k, e) {
+  const {n: [X, Y, Z], col, fis} = e.tesut, V = new Uint8Array(X * Y * Z * 2), cx = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
+  await Promise.all(fis.map(async ([c, de, la, m], f) => { // plăcile sunt feliile axiale, aranjate pe rânduri
+    const im = await createImageBitmap(new Blob([await octeti(`data/tesut-${k}-${f}.webp?${m}`)], {type: 'image/webp'}), {colorSpaceConversion: 'none'}); cx.canvas.width = im.width; cx.canvas.height = im.height; cx.drawImage(im, 0, 0); im.close();
+    for (let z = de; z < la; z++) { const i = z - de, d = cx.getImageData(i % col * X, (i / col | 0) * Y, X, Y).data; let q = z * X * Y * 2 + c; for (let p = 0; p < d.length; p += 4, q += 2) V[q] = d[p]; }
+  })); cx.canvas.width = cx.canvas.height = 1;
+  const t = new THREE.Data3DTexture(V, X, Y, Z); t.format = THREE.RGFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; t.onUpdate = () => { t.source.data.data = null; t.onUpdate = null; };
+  return t;
+}
+async function imagineMediana(k, e) {
+  const im = await createImageBitmap(new Blob([await octeti(`data/median-${k}.webp?${e.median[4]}`)], {type: 'image/webp'}), {imageOrientation: 'flipY', premultiplyAlpha: 'none'}), t = new THREE.Texture(im); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; return t;
+}
 function aduceTaietura(k) {
   if (TAI[k]) return; TAI[k] = {};
   (TAI.lista ||= octeti('data/taieturi.json' + VER).then(b => JSON.parse(new TextDecoder().decode(b)))).then(async j => {
@@ -212,12 +246,14 @@ function aduceTaietura(k) {
     const pos = new Float32Array(n * 3), g = new THREE.BufferGeometry();
     for (let c = 0; c < 3; c++, o += 2 * n) { let x = 0; for (let i = 0; i < n; i++) { x = (x + zz(B[o + i] | B[o + n + i] << 8)) & 65535; pos[i * 3 + c] = e.b[c] + x / 65535 * e.b[c + 3]; } }
     const ad = new Uint8Array(n); let x = 0; for (let i = 0; i < n; i++) ad[i] = x = (x + B[o++]) & 255; const cv = new Uint8Array(n); x = 0; for (let i = 0; i < n; i++) cv[i] = x = (x + B[o++]) & 255;
+    if (e.nn) { const no = new Int8Array(n * 3); for (let c = 0; c < 3; c++) { x = 0; for (let i = 0; i < n; i++) { x = (x + B[o++]) & 255; no[i * 3 + c] = x > 127 ? x - 256 : x; } } g.setAttribute('normal', new THREE.BufferAttribute(no, 3, true)); }
     const rd = () => { const a = new Int32Array(t); for (let i = 0; i < t; i++) a[i] = zz((B[o + i] | B[o + t + i] << 8 | B[o + 2 * t + i] << 16 | B[o + 3 * t + i] << 24) >>> 0); o += 4 * t; return a; };
     const a = rd(), b = rd(), c = rd(), ix = new Uint32Array(t * 3); x = 0; for (let i = 0; i < t; i++) { x += a[i]; ix[i * 3] = x; ix[i * 3 + 1] = x + b[i]; ix[i * 3 + 2] = x + c[i]; }
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('ad', new THREE.BufferAttribute(ad, 1, true)); g.setAttribute('gol', new THREE.BufferAttribute(cv, 1, true)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeVertexNormals();
-    let i0 = 0; const T = TAI[k]; T.ix = ix; T.p = e.p.map(([a, b, m, med]) => { const r = {a: S.get(a), b: S.get(b), i: i0 * 3, n: m * 3, med}; i0 += m; return r; }).filter(p => p.a);
-    T.m = [0, 1].map(al => { const h = new THREE.BufferGeometry(); for (const q of ['position', 'normal', 'ad', 'gol']) h.setAttribute(q, g.getAttribute(q)); h.boundingBox = new THREE.Box3(new THREE.Vector3(...e.b.slice(0, 3)), new THREE.Vector3(e.b[0] + e.b[3], e.b[1] + e.b[4], e.b[2] + e.b[5])); h.boundingSphere = h.boundingBox.getBoundingSphere(new THREE.Sphere());
-      const m = new THREE.Mesh(h, matTaietura(k)); if (al) { m.material.emissive.set('#1f9c86'); m.material.emissiveIntensity = .75; } m.matrixAutoUpdate = false; m.visible = false; m.userData.tai = []; radacina.add(m); return m; });
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('ad', new THREE.BufferAttribute(ad, 1, true)); g.setAttribute('gol', new THREE.BufferAttribute(cv, 1, true)); g.setIndex(new THREE.BufferAttribute(ix, 1)); if (!e.nn) g.computeVertexNormals();
+    let i0 = 0; const T = TAI[k]; T.ix = ix; T.p = e.p.map(([a, b, m, med = -1, fel = 0]) => { const r = {a: S.get(a), b: S.get(b), i: i0 * 3, n: m * 3, med, fel}; i0 += m; return r; }).filter(p => p.a);
+    const [tx, te] = e.tesut ? await Promise.all([imagineMediana(k, e), aduceTesut(k, e)]) : [];
+    T.m = (tx ? [0, 1, 2, 3] : [0, 1]).map(q => { const al = q & 1; const h = new THREE.BufferGeometry(); for (const q of ['position', 'normal', 'ad', 'gol']) h.setAttribute(q, g.getAttribute(q)); h.boundingBox = new THREE.Box3(new THREE.Vector3(...e.b.slice(0, 3)), new THREE.Vector3(e.b[0] + e.b[3], e.b[1] + e.b[4], e.b[2] + e.b[5])); h.boundingSphere = h.boundingBox.getBoundingSphere(new THREE.Sphere());
+      const m = new THREE.Mesh(h, q > 1 ? matMedian(e, tx) : e.tesut ? matTesut(e, te) : matTaietura(k)); if (al) { m.material.emissive.set('#1f9c86'); m.material.emissiveIntensity = .75; } m.matrixAutoUpdate = false; m.visible = false; m.userData.tai = []; radacina.add(m); return m; });
     aplica();
   }).catch(e => { delete TAI[k]; delete TAI.lista; console.warn('Fețele de tăietură nu s-au încărcat:', e.message); });
 }
@@ -231,9 +267,9 @@ function aplicaTaieturi(taie, ales) {
     /* miezul este plin cât timp are scoarță în jur și nu a fost scos; atunci suprafața ondulată a substanței albe este înlocuită de fața tăieturii */
     const miez = !!((lipsa || deschis) && c && !separat('wm') && (st.iso ? st.iso.has(c.id) : !st.scoase.has(c.id)) && opac(c) > .7), are = s => !!s && (s === c ? miez : plin(s));
     if (miez && c.m) c.m.visible = false;
-    const f = [[], []]; if (lipsa || deschis) for (const p of T.p) if (p.med !== undefined) { if (miez && (p.med || !profund)) f[ales(p.b) ? 1 : 0].push([p, p.b]); } else { const a = are(p.a), b = are(p.b); if (a !== b) f[ales(a ? p.a : p.b) ? 1 : 0].push([p, a ? p.a : p.b]); }
+    const f = T.m.map(() => []); if (lipsa || deschis) for (const p of T.p) if (p.med >= 0) { if (miez && (p.med || !profund)) f[(ales(p.b) ? 1 : 0) + 2 * p.fel].push([p, p.b]); } else { const a = are(p.a), b = are(p.b); if (a !== b) f[ales(a ? p.a : p.b) ? 1 : 0].push([p, a ? p.a : p.b]); }
     f.forEach((l, i) => {
-      const m = T.m[i], ch = l.map(q => q[0].i).join(); m.visible = !!l.length; if (m.material.clippingPlanes !== taie) { m.material.clippingPlanes = taie; m.material.needsUpdate = true; }
+      const m = T.m[i], ch = l.map(q => q[0].i).join(); m.visible = !!l.length; const pr = !!st.iso; if (m.material.transparent !== pr) { m.material.transparent = pr; m.material.forceSinglePass = true; m.material.needsUpdate = true; } m.renderOrder = pr ? 7 : 0; if (m.material.clippingPlanes !== taie) { m.material.clippingPlanes = taie; m.material.needsUpdate = true; }
       let n = 0; m.userData.tai = l.map(([p, s]) => ({s, pana: (n += p.n) / 3})); if (!l.length || m.userData.ch === ch) return; m.userData.ch = ch;
       const x = new Uint32Array(n); n = 0; for (const [p] of l) { x.set(T.ix.subarray(p.i, p.i + p.n), n); n += p.n; } m.geometry.setIndex(new THREE.BufferAttribute(x, 1));
     });
@@ -333,7 +369,8 @@ function aplica() {
     let o = opac(s); const fant = st.iso && !st.iso.has(s.id); if (fant) o = Math.min(o, m.isLine ? .025 : .06); else if (st.iso) o = 1;
     if (st.sel && st.sel !== s && INTREG[s.g] && st.sel.g === s.g && st.sel.tot && o > .5) o = inMasa(s) && LOBARA.test(s.id) ? .09 : .42;
     const sel = st.sel === s || s.g === 'cbl' && st.sel?.g === 'cbl' && st.sel.la === s.la || !!s.ans && st.sel === s.ans && unit(s), inNod = !sel && st.nod && st.nod.set.has(s.id), M = m.material, tr = o < .995;
-    if (M.transparent !== tr) { M.transparent = tr; M.side = tr ? THREE.FrontSide : THREE.DoubleSide; M.needsUpdate = true; } M.depthWrite = !tr || o > .6; m.renderOrder = tr ? 5 : 0;
+    const pr = !!st.iso && !fant && !tr; // piesa izolată se desenează după umbrele din jur, ca acestea să nu treacă peste ea
+    if (M.userData.tr !== tr || M.transparent !== (tr || pr)) { M.userData.tr = tr; M.transparent = tr || pr; M.forceSinglePass = pr; M.side = tr ? THREE.FrontSide : THREE.DoubleSide; M.needsUpdate = true; } M.depthWrite = !tr || o > .6; m.renderOrder = pr ? 7 : tr ? 5 : 0;
     if (M.uniforms) { M.uniforms.cul.value.set(culoare(s)); M.uniforms.op.value = o; M.uniforms.em.value = sel ? .85 : inNod ? .3 : 0; } else { M.color.set(sel ? '#74e6d3' : culoare(s)); M.opacity = o; M.emissive.set(sel || inNod ? '#1f9c86' : '#000000'); M.emissiveIntensity = sel ? .75 : inNod ? .22 : 0; }
     const cl = taie; if (M.clippingPlanes !== cl) { const sch = !M.clippingPlanes !== !cl; M.clippingPlanes = cl; if (sch) M.needsUpdate = true; }
     s._o = o;

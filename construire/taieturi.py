@@ -1,5 +1,5 @@
 # Fetele de taietura: ce se vede cand o arie a scoartei, un lobul al cerebelului sau o parte a trunchiului este scoasa ori izolata.
-# Volumul inchis de suprafata este impartit in bucati (aria = scoarta + un strat de substanta alba de sub ea; restul = miezul), iar granita dintre doua bucati devine o suprafata.
+# Volumul inchis de suprafata este impartit in bucati (lobulul = scoarta + un strat de substanta alba de sub ea; restul = miezul), iar granita dintre doua bucati devine o suprafata.
 # Fiecare varf poarta distanta pana la limita dintre substanta cenusie si cea alba, masurata pe creierul scanat, ca taietura sa arate panglica de scoarta. -> out/tai_<x>.npz ; ultimul pas, `scrie`, face data/taieturi-*.bin si taieturi.json
 import sys;sys.path.insert(0,'/home/user/w/scripts');sys.path.insert(0,'/tmp')
 _a=sys.argv[:];sys.argv=['x','nimic']
@@ -125,30 +125,6 @@ def lucru(nume,ids,miez,inch,H,ad,o3=None,gm=None,adanc=None,tinta=200000,sig=1.
 def camp(m,H,o): # distanta cu semn, netezita, dintr-o masca; + inauntru
     s=gf((E(m,H)-E(~m,H)).astype(np.float32),.6/H);return lambda p:mc(s,((p-o)/H)[:,::-1].T,order=1,mode='nearest')
 G=np.array(['']+[s['g'] for s in S]);NM=np.array(['']+[s['id'] for s in S])
-def median(x): # fata mediana a emisferei (corpul calos, diencefalul, hipocampul taiate pe linia mediana), din aceeasi suprafata ca scoarta, impartita pe structuri
-    h={'s':'L','d':'R'}[x];z=np.load(X+f'lab_{h}.npz',allow_pickle=True);nm=list(z['names']);P=np.load(X+f'pial_{h}.npz');v,f,n=P['v'].astype(float),P['f'].astype(np.int64),P['n'].astype(float);m=np.isin(z['lab'],[nm.index(a) for a in('Medial_wall','Unknown') if a in nm]);t=f[m[f].any(1)]
-    for _ in range(6): # triunghiurile mari ale taieturii plane se impart, ca limita dintre structuri sa iasa neteda
-        i3=np.arange(3);le=np.linalg.norm(v[t]-v[t[:,[1,2,0]]],axis=2);k=le.argmax(1);r=np.flatnonzero(le.max(1)>.95)
-        if not len(r): break
-        a=t[r,k[r]];b=t[r,(k[r]+1)%3];c=t[r,(k[r]+2)%3];key=np.minimum(a,b)*(1<<32)+np.maximum(a,b);u,ix,iv=np.unique(key,return_index=True,return_inverse=True)
-        # o muchie se taie in ambele triunghiuri doar daca este cea mai lunga in amandoua; altfel ramane un punct pe muchie, fara gol vizibil
-        mid=len(v)+iv;v=np.r_[v,(v[a[ix]]+v[b[ix]])/2];n=np.r_[n,(n[a[ix]]+n[b[ix]])/2];t2=t[np.setdiff1d(np.arange(len(t)),r)];t=np.r_[t2,np.c_[a,mid,c],np.c_[mid,b,c]]
-    uu,t=np.unique(t,return_inverse=True);t=t.reshape(-1,3);v=v[uu];n=n[uu];n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-9)
-    alt={'s':'-d','d':'-s'}[x];bun=np.array([i>0 and not i_.endswith(alt) and s_[:2]!='cx' and s_ not in('me','vn','ar','nc','cbl','ve','ms') and not i_.startswith(('septum','plexus')) for i,(s_,i_) in enumerate(zip(G,NM))]);et5(v[:1]);Lv,oL=_L
-    lo=np.maximum(np.floor((v.min(0)-6-oL)/.5).astype(int),0);hi=np.ceil((v.max(0)+6-oL)/.5).astype(int);C=Lv[lo[2]:hi[2],lo[1]:hi[1],lo[0]:hi[0]];from scipy.ndimage import distance_transform_edt as dt
-    ix=dt(~bun[C],return_distances=False,return_indices=True);Cn=C[tuple(ix)];p=v-n*.9;i=np.clip(np.round((p-oL)/.5).astype(int)-lo,0,np.array(C.shape[::-1])-1);e=Cn[i[:,2],i[:,1],i[:,0]].astype(int)
-    vl=[k for k,b in enumerate(NM) if b.startswith('ventriculus-lateralis')];sep=np.isin(et5(v-n*1.),vl)|np.isin(et5(v-n*2.2),vl);sep&=(np.abs(v[:,0])<5)&(v[:,2]>0)&(v[:,1]>-22);SP=int(np.flatnonzero(NM=='septum-pellucidum')[0]);e[sep]=SP
-    cor=ID['substantia-alba-hemispherii-cerebri-'+x]+1
-    W_=np.array(['T' if a=='th' else 'H' if a=='hy' else 'P' if a=='hp' else 'A' if a=='am' else 'B' if a=='bs' or a=='bn' else 'S' if b.startswith('septum') else 'C' if b.startswith('corpus-callosum') else 'F' if b.startswith(('fornix','fibrae-fornicis')) else 'W' if a in('wm','wc','wa','wp','','so') else 'X'+b for a,b in zip(G,NM)]);u,w=np.unique(W_[e],return_inverse=True)
-    ed_=np.unique(np.sort(np.r_[t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]],1),axis=0);N=len(v);A=sp.csr_matrix((np.ones(len(ed_)*2),(np.r_[ed_[:,0],ed_[:,1]],np.r_[ed_[:,1],ed_[:,0]])),(N,N));A=sp.diags(1/np.maximum(np.asarray(A.sum(1)).ravel(),1))@A
-    O=np.eye(len(u))[w]
-    for _ in range(8): O=.4*O+.6*(A@O)
-    w=O.argmax(1);al=np.isin(u,['W','C','F']);se=u=='S';y=O[:,al].sum(1)+.5*O[:,se].sum(1);ad=np.clip((y-.5)*4,-1.5,1.5);tw=O[t].sum(1).argmax(1);V=[];Fo=[];Q=[];K=[];Pa=[];k0=0
-    for a in range(len(u)):
-        g=t[tw==a]
-        if len(g)<30: continue
-        q=e[W_[e]==u[a]];i=cor if u[a]=='W' else np.bincount(q).argmax();uu,q=np.unique(g,return_inverse=True);V.append(v[uu]);Fo.append(q.reshape(-1,3)+k0);k0+=len(uu);K.append(np.zeros(len(uu),int));Pa.append((cor-1,i-1,len(g),int(al[a] or se[a])));Q.append(ad[uu]);print(x,u[a],NM[i],len(g))
-    return mni(np.concatenate(V)),np.concatenate(Fo),np.concatenate(Q),np.concatenate(K),Pa
 def segmente(): # capetele segmentelor medulare: discuri cu substanta cenusie in H, din coarnele modelului
     from scipy.spatial import Delaunay
     from skimage.measure import points_in_poly
@@ -182,22 +158,14 @@ if __name__=='__main__':
             return np.argsort(k,kind='stable')
         for n in('s','d','cbl','bs','ms'):
             z=dict(np.load(W+f'out/tai_{n}.npz'));v,f,p,qv=z['v'],z['f'],[tuple(a) for a in z['p']],z['q'];cv=np.zeros(len(v),int)
-            if n in 'sd': a=median(n);f=np.r_[f,a[1]+len(v)];v=np.r_[v,a[0]];qv=np.r_[qv,a[2]];cv=np.r_[cv,a[3]];p+=a[4]
-            CV=[];lo=v.min(0);ex=v.max(0)-lo;q=np.round((v-lo)/ex*65535).astype(np.int64);B=bytearray();i=0;P=[];kq=0;Q=[];A=[];T3=[]
+            CV=[];NO=[];lo=v.min(0);ex=v.max(0)-lo;q=np.round((v-lo)/ex*65535).astype(np.int64);B=bytearray();i=0;P=[];kq=0;Q=[];A=[];T3=[]
             for a,b,m,*al in p: # fiecare pereche are varfurile si triunghiurile ei
-                g=f[i:i+m];i+=m;u=np.arange(g.min(),g.max()+1);o=morton(q[u]);rk=np.empty(len(o),int);rk[o]=np.arange(len(o));g=rk[g-u[0]];Q.append(q[u][o]);A.append(qv[u][o]);CV.append(cv[u][o]);k=g.argmin(1);g=np.take_along_axis(g,(k[:,None]+np.arange(3))%3,1);T3.append(g[np.lexsort((g[:,1],g[:,0]))]+kq);kq+=len(u);P.append([S[a]['id'],S[b]['id'] if b>=0 else '',int(m)]+[int(q) for q in al])
+                g=f[i:i+m];i+=m;u=np.arange(g.min(),g.max()+1);o=morton(q[u]);rk=np.empty(len(o),int);rk[o]=np.arange(len(o));g=rk[g-u[0]];Q.append(q[u][o]);A.append(qv[u][o]);NO.append(z['n'][u][o]) if 'n' in z else 0;CV.append(cv[u][o]);k=g.argmin(1);g=np.take_along_axis(g,(k[:,None]+np.arange(3))%3,1);T3.append(g[np.lexsort((g[:,1],g[:,0]))]+kq);kq+=len(u);P.append([S[a]['id'],S[b]['id'] if b>=0 else '',int(m)]+[int(q) for q in al])
             q=np.concatenate(Q);a=np.round((np.concatenate(A)+3)/6*255).astype(np.int64);g=np.concatenate(T3);d=np.diff(q,axis=0,prepend=0);d=((d+32768)%65536)-32768
             for c in range(3): B+=sp_(zz(d[:,c])&np.uint64(65535),2)
-            B+=(np.diff(a,prepend=0)&255).astype(np.uint8).tobytes();B+=(np.diff(np.concatenate(CV),prepend=0)&255).astype(np.uint8).tobytes();B+=sp_(zz(np.diff(g[:,0],prepend=0)),4)+sp_(zz(g[:,1]-g[:,0]),4)+sp_(zz(g[:,2]-g[:,0]),4)
-            y=gzip.compress(bytes(B),9,mtime=0);open(W+f'site/data/taieturi-{n}.bin','wb').write(y);J[n]=dict(nv=len(q),nt=len(g),b=[round(float(x),2) for x in np.r_[lo,ex]],m=len(y),p=P);print(n,len(q),len(g),len(y))
+            B+=(np.diff(a,prepend=0)&255).astype(np.uint8).tobytes();B+=(np.diff(np.concatenate(CV),prepend=0)&255).astype(np.uint8).tobytes();no=np.round(np.concatenate(NO)*127).astype(np.int64) if NO else None;B+=b''.join((np.diff(no[:,c],prepend=0)&255).astype(np.uint8).tobytes() for c in range(3)) if NO else b'';B+=sp_(zz(np.diff(g[:,0],prepend=0)),4)+sp_(zz(g[:,1]-g[:,0]),4)+sp_(zz(g[:,2]-g[:,0]),4)
+            y=gzip.compress(bytes(B),9,mtime=0);open(W+f'site/data/taieturi-{n}.bin','wb').write(y);J[n]=dict(nv=len(q),nt=len(g),b=[round(float(x),2) for x in np.r_[lo,ex]],m=len(y),p=P,**(dict(nn=1,tesut=json.load(open(W+f'out/tesut_{n}.json')),median=[-76.05,-36.05,122,86,os.path.getsize(W+f'site/data/median-{n}.webp')]) if n in 'sd' else {}));print(n,len(q),len(g),len(y))
         json.dump(J,open(W+'site/data/taieturi.json','w'),separators=(',',':'))
-    elif x in 'sd':
-        h={'s':'L','d':'R'}[x];z=np.load(X+f'pial_{h}.npz');C=np.load(X+'crop.npy');B4=np.load(X+'A400.npy');o4=B4[:3,3]+.4*C[::-1,0];ids=[i for i,s in enumerate(S) if s['g'][:2]=='cx' and s['s']==x]
-        P=z['v'].astype(float);i0=np.maximum(((P[:,0].min()-3-o4[0])/.4).astype(int),0);i1=int((P[:,0].max()+3-o4[0])/.4)+1;wm=np.array(np.load(X+'wm.npy',mmap_mode='r')[:,:,i0:i1]).copy()
-        # substanta cenusie profunda ramane cenusie si pe taietura
-        k,j,i=np.nonzero(wm);p=np.stack([i+i0,j,k],1)*.4+o4;e=et5(p);wm[k,j,i]=~np.isin(G[e],['bg','th','hp','am','di','hy','bn']);g=camp(wm,.4,o4+[i0*.4,0,0]);del p,e,i,j,k;say('alba')
-        bun=np.array([a[:2]=='cx' or b.startswith('substantia-alba') or b.startswith(('capsula-extrema','stratum','fasciculus','centrum','forceps','corona','cingulum')) or a=='' for a,b in zip(G,NM)])
-        lucru(x,ids,lambda p:ID['substantia-alba-hemispherii-cerebri-'+x],(P,z['f'].astype(np.int64)),.6,5.5,gm=g,adanc=lambda p,l,d:~bun[et5(p)]&(d>1.6))
     elif x=='cbl':
         z=np.load(X+'cbl3.npz');ids=[i for i,s in enumerate(S) if s['g']=='cbl'];P=z['v'].astype(float);H=.4;o=P.min(0)-2;n=np.ceil((P.max(0)+2-o)/H).astype(int)+1
         pw,fw=ia(S[ID['corpus-medullare-cerebelli-arbor-vitae']]);w=umple(ap(Ti,pw),fw,o,n,H)
