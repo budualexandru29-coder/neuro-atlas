@@ -48,8 +48,8 @@ def parti(nume,Mk,phi,sb,it,o,pi_=2,extra=None):
         for j in range(k+1,K):
             D=G[k]-G[j];z=(np.minimum(G[k],G[j])>top-.12)&(phi>-.8)
             if not (z&(D>0)).any() or not (z&(D<0)).any(): continue
-            x=[slice(max(0,a.min()-6),a.max()+6) for a in np.nonzero(z)];y=tuple(x)
-            try: vi,fi,_,_=marching_cubes(D[y][::pi_,::pi_,::pi_],0.,mask=(E(~z[y])<1.2)[::pi_,::pi_,::pi_])
+            x=[slice(max(0,a.min()-10),a.max()+10) for a in np.nonzero(z)];y=tuple(x)
+            try: vi,fi,_,_=marching_cubes(D[y][::pi_,::pi_,::pi_],0.,mask=(E(~z[y])<max(1.2,5*h))[::pi_,::pi_,::pi_])
             except (ValueError,RuntimeError): continue
             vi=vi*pi_+[a.start for a in x];R_=[q for q in range(K) if q not in(k,j)];s=np.stack([mc(phi,vi.T,order=1,mode='nearest')]+[mc(G[k],vi.T,order=1,mode='nearest')*.5+mc(G[j],vi.T,order=1,mode='nearest')*.5-mc(G[q],vi.T,order=1,mode='nearest') for q in R_],1)
             for q in range(s.shape[1]):
