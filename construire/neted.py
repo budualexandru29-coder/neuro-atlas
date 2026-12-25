@@ -23,6 +23,29 @@ def taie(v,s,f,k): # pastreaza partea cu s[:,k]>0; s = campurile din varfuri, se
         e=np.r_[np.sort(g[:,[0,1]],1),np.sort(g[:,[0,2]],1)];u,iv=np.unique(e,axis=0,return_inverse=True);iv=iv.ravel();a,b=u.T;t=(x[a]/(x[a]-x[b]))[:,None];nv.append(v[a]*(1-t)+v[b]*t);w=s[a]*(1-t)+s[b]*t;w[:,k]=0;ns.append(w);q=len(g);i1,i2=n+iv[:q],n+iv[q:];o=cg==1
         out+=[np.c_[g[o,0],i1[o],i2[o]],np.c_[i1[~o],g[~o,1],g[~o,2]],np.c_[i1[~o],g[~o,2],i2[~o]]]
     f=np.concatenate(out);u,iv=np.unique(f,return_inverse=True);return np.concatenate(nv)[u],np.concatenate(ns)[u],iv.reshape(-1,3)
+def vecine(nume,Mk,M,g,sd,vox,vA): # nuclei de cativa mm3 pe care segmentarea i-a pus gresit pe o parte: forma buna de pe partea cealalta, oglindita si potrivita dupa cutia intregului; bucatile mari ale aceleiasi benzi se leaga
+    from skimage.graph import route_through_array
+    for i,(dela,vol,feres) in dict(VECINE.get(g,{})).items():
+        k=nume.index(i+'-'+sd);feres=[nume.index(f+'-'+sd) for f in feres]
+        if dela==sd: m=Mk[k].copy()
+        else: m=vA(i)&M
+        l,_=label(m);c=np.bincount(l.ravel());c[0]=0;m=l==c.argmax();nv=max(int(vol/h**3),0);d_=np.where(M,E(~m),99.)
+        for f in feres: d_[Mk[f]]=99.
+        if vol and m.sum()<nv: m=d_<=np.partition(d_.ravel(),nv)[nv]
+        say('asezat',i,sd,'mm3',round(Mk[k].sum()*h**3,1),'->',round(m.sum()*h**3,1));Mk[k]=m
+        for j in range(len(Mk)):
+            if j!=k: Mk[j]=Mk[j]&~m
+    if g=='hp':
+        for k,i in enumerate(nume):
+            if not re.match('gyrus-dentatus|cornu-ammonis-regio-iv',i): continue
+            l,_=label(Mk[k],np.ones((3,3,3)));c=np.bincount(l.ravel());c[0]=0;o_=[a for a in np.argsort(-c) if c[a]>.08*c.max()]
+            for a in o_[1:]:
+                A_1,B_1=l==o_[0],l==a;i0=np.array(np.unravel_index(np.where(B_1,E(~A_1),1e9).argmin(),M.shape));i1=np.array(np.unravel_index(np.where(A_1,((np.indices(M.shape)-i0[:,None,None,None])**2).sum(0),1e12).argmin(),M.shape));cst=np.where(M,1+3/(.3+E(M)),50.);T,_c=route_through_array(cst,i0,i1,geometric=True);t=np.ones(M.shape,bool);t[tuple(np.array(T).T)]=False;m=(E(t)<=.85)&M;say('legat',i,round(len(T)*h,1),'mm')
+                Mk[k]=Mk[k]|m
+                for j in range(len(Mk)):
+                    if j!=k: Mk[j]=Mk[j]&~m
+    return Mk
+VECINE=dict(th={'nucleus-ventralis-anterior-pars-magnocellularis':('d',9,['nucleus-mediodorsalis-thalami-pars-medialis']),'nucleus-limitans-et-suprageniculatus':('d',13,[]),'nucleus-lateralis-dorsalis-thalami':('d',14,['nucleus-anteroventralis-thalami'])},am={'nucleus-amygdalae-medialis':('d',11,[])})
 def izo(F,o,pas=2): # suprafata F=0 pe grila rara; x,y,z in mm
     v,f,_,_=marching_cubes(F[::pas,::pas,::pas],0.);return v*pas,f
 def gata(v,f,gr,o,semn): # indici -> mm, normale din gradient, fete orientate in afara
@@ -41,6 +64,11 @@ def parti(nume,Mk,phi,sb,it,o,pi_=2,extra=None):
         G+=b[:,None,None,None].astype(np.float32);l=G.argmax(0);
     for k in range(K): G[k]=gf(G[k],.35/h)
     if extra: i,f_=extra(G);nume=nume+[i];K+=1;tv=np.r_[tv,0];G=np.concatenate([G,(G.max(0)+f_*.25)[None]])
+    l=np.where(M,G.argmax(0),-1)
+    for k in range(K): # insulele mici trec la vecin
+        if extra and k==K-1: continue
+        q,nq=label(l==k,np.ones((3,3,3)))
+        if nq>1: c=np.bincount(q.ravel());c[0]=0;m=(q>0)&(c[q]<.12*c.max());G[k]=np.where(E(~m)<=.5,G[k]-1.5,G[k])
     c=np.bincount(G[:,M].argmax(0),minlength=K);cv=c;say('volume',{n[:22]:(round(tv[k]*h**3),round(c[k]*h**3)) for k,n in enumerate(nume)})
     v,f=izo(phi,o);GR=np.gradient(phi);S0=np.stack([mc(g_,v.T,order=1) for g_ in G],1);OUT={};PT=[];IN=[[] for _ in nume];top=np.sort(G,0)[-1]
     dg=[np.gradient(g_) for g_ in G]
@@ -106,6 +134,11 @@ if __name__=='__main__':
             GL=Q.argmax(0);dg_=np.full(phi.shape,99.,np.float32)
             for a in range(4): m=GL==a;dg_[m]=E(m)[m]
             f=gf(np.clip(.56+h/2-dg_,-1.6,1),.6/h);l,_=label((f>0)&(phi>-1));c=np.bincount(l.ravel());c[0]=0;f[(l>0)&(c[l]<.05*c.max())]=-.1;return 'lamina-medullaris-interna-thalami-'+sd,f
+        AL='d' if sd=='s' else 's'
+        if g in VECINE:
+            A2=pickle.load(open(W+f'out/ad_{AL}.pkl','rb'));wa=np.asarray(A2[w[:-1]+AL]['v'],float);wb=np.asarray(X_[w]['v'],float);ca,cb=(wa.min(0)+wa.max(0))/2,(wb.min(0)+wb.max(0))/2;k_=np.ptp(wb,axis=0)/np.ptp(wa,axis=0)*[-1,1,1];vA=lambda i:umple((np.asarray(A2[i+'-'+AL]['v'],float)-ca)*k_+cb,np.asarray(A2[i+'-'+AL]['f']),o,n,h)
+        else: vA=None
+        Mk=vecine(nume,Mk,phi>0,g,sd,vox,vA)
         O_,G,_,_=parti(nume,Mk,phi,s2,i2,o,3 if g=='am' else 2,lama if g=='th' else None)
         if g=='th':
             d=-phi;m=gf(ret.astype(np.float32),2./h)/np.maximum(gf((ret|(E(ret|(phi>0))>0)&(np.abs(phi)<1.4)).astype(np.float32),2./h),.02);rt=np.minimum(np.minimum(d-.02,1.25-d),(m-.5)*5).astype(np.float32);rt=gf(rt,.35/h)+.05;l,_=label(rt>0);c=np.bincount(l.ravel());c[0]=0;rt[(l>0)&(l!=c.argmax())]=-.1;r=intreg(rt,o,1);O_['nucleus-reticularis-thalami-'+sd]=r;say('reticular',round(r['vol']))

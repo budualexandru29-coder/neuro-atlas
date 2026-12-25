@@ -65,15 +65,16 @@ def pune(l,ax,v,x0,y0,pas,tes):
             if not len(q): continue
             dd,j=T.query(p[q]);nou=lb[j];z=(nou>0)&(np.abs(d[np.isfinite(d)]-dd)<.35);l[y[q[z]],x[q[z]]]=nou[z];c+=int(z.sum())
     return c
+IM=lambda a:a>45
 def una(t):
     ax,v=t;a,b=AX[ax];n=f'{D}sectiuni/{ax}{v}.bin';B=np.frombuffer(gzip.decompress(open(n,'rb').read()),np.uint8);w,h,k=(int(q) for q in B[:6].view('<u2'));pal=B[6:6+2*k].view('<u2');x=np.bitwise_xor.accumulate(B[6+2*k:].reshape(h,w),0);l=pal[x].astype(np.uint16)[::-1].copy()
-    tes=np.asarray(Image.open(n[:-3]+'webp').convert('L').resize((w,h),Image.BOX))[::-1]>45
+    tes=np.asarray(Image.open(n[:-3]+'webp').convert('L').resize((w,h),Image.BOX))[::-1];tes=IM(tes)
     c=pune(l,ax,v,CUT[a][0],CUT[b][1]-.2*(h-1),.2,tes);l=l[::-1];u,x=np.unique(l,return_inverse=True);assert len(u)<257;x=x.reshape(l.shape).astype(np.uint8);x[1:]^=x[:-1].copy()
     open(n,'wb').write(gzip.compress(np.array([w,h,len(u)],'<u2').tobytes()+u.astype('<u2').tobytes()+x.tobytes(),9,mtime=0));return c
 def vol():
     g5=np.load(W+'ex/g5.npy',mmap_mode='r')
     q=json.load(open(D+'irm.json'));X,Y,Z=q['dim'];b=np.frombuffer(gzip.decompress(open(D+'etichete.bin','rb').read()),np.uint8);N=X*Y*Z;L=(b[:N].astype(np.uint16)|b[N:].astype(np.uint16)<<8).reshape(Z,Y,X)
-    c=sum(pune(L[k],'z',q['org'][2]+.5*k,q['org'][0],q['org'][1],.5,np.asarray(g5[k])>45) for k in range(Z));u=L.ravel();open(D+'etichete.bin','wb').write(gzip.compress((u&255).astype(np.uint8).tobytes()+(u>>8).astype(np.uint8).tobytes(),9,mtime=0));print('voxeli',c,flush=True)
+    c=sum(pune(L[k],'z',q['org'][2]+.5*k,q['org'][0],q['org'][1],.5,IM(np.asarray(g5[k]))) for k in range(Z));u=L.ravel();open(D+'etichete.bin','wb').write(gzip.compress((u&255).astype(np.uint8).tobytes()+(u>>8).astype(np.uint8).tobytes(),9,mtime=0));print('voxeli',c,flush=True)
 if __name__=='__main__':
     import time;from multiprocessing import Process;t0=time.time();J=[(ax,v) for ax,(lo,hi) in dict(x=(-71,71),y=(-107,76),z=(-70,82)).items() for v in range(lo,hi+1)]
     if 'proba' in sys.argv: J=[('z',-57),('z',-38),('z',0),('x',2)]

@@ -134,6 +134,7 @@ def pages(e):
     h=[(sum(len(re.findall(r'(?<![a-z])'+re.escape(q),p)) for q in qs),-i) for i,p in enumerate(PG) if i>=9];h=sorted([x for x in h if x[0]>0],reverse=True)[:4];return sorted(-i+1 for _,i in h)
 memo={}
 for e in S:
+    if e['id'].startswith('lobulus-viib-cerebelli'): e['ro']='Lobulul VIIB (tuber / lobul gracil)' # in vermis tuber, in emisfera lobulul gracil
     k=e['ro']
     if k not in memo: memo[k]=pages(e)
     if memo[k]: e['cp']=memo[k]
@@ -242,7 +243,7 @@ PUN=r'^(pons|sulcus-basilaris|eminentia-medialis|colliculus-facialis|area-vestib
 def intreg(e):
     i,g=e['id'],e['g']
     if e.get('f')=='alba-regiuni': return 'wm'
-    if g in('bs','bn','cn'): return 'ms' if i.startswith('nucleus-nervi-accessorii') and 0 else 'mezencefal' if re.match(MEZ,i) else 'punte' if re.match(PUN,i) else 'bulb'
+    if g in('bs','bn','cn'): return 'mg' if i.startswith('nucleus-nervi-accessorii') else 'mezencefal' if re.match(MEZ,i) else 'punte' if re.match(PUN,i) else 'bulb'
     if g=='cbl': return 'cerebel-'+e['s']
     if g[:2]=='cx': # girusurile impartite de atlasul Destrieux in mai multe arii
         for k,q in(('frontal-inferior','^gyrus-frontalis-inferior-pars|^sulcus-lateralis-ramus-a'),('precentral','^sulcus-precentralis'),('cingular','^gyrus-cinguli|^isthmus-gyri-cinguli'),('temporal-superior','^gyrus-temporalis-superior|^gyri-temporales-transversi|^planum-|^sulcus-temporalis-transversus')):

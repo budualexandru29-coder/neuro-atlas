@@ -44,7 +44,7 @@ nucleus-mediodorsalis-thalami-pars-medialis|Legat reciproc de cortexul prefronta
 nucleus-ventralis-anterior-thalami|Talamus motor: primește fibre din nucleii bazali.
 nucleus-ventralis-lateralis-pars-anterior|Talamus motor: primește mai ales fibre palidale.
 nucleus-ventralis-lateralis-pars-posterior|Talamus motor: primește mai ales fibre din nucleii cerebelului.
-nucleus-ventralis-posterolateralis-thalami|Stația sensibilității corpului: lemnisc medial și lemnisc spinal. Nucleul posteromedial (fața) nu este separat în această sursă.
+nucleus-ventralis-posterolateralis-thalami|Stația sensibilității corpului: lemnisc medial și lemnisc spinal. Este așezat după partea corpului: piciorul lateral, mâna medial. Fața are nucleul ei, cel posteromedial (VPM).
 corpus-geniculatum-laterale|Stația căii vizuale: primește tractul optic și trimite radiația optică.
 corpus-geniculatum-mediale|Stația căii auditive: primește brațul coliculului inferior și trimite radiația acustică.
 nucleus-centromedianus-thalami|Cel mai mare nucleu intralaminar; legat de striat și de formația reticulară.
@@ -145,7 +145,7 @@ arteria-pericallosa|Urmează corpul calos; ramurile irigă fața medială a emis
 arteria-basilaris|Se formează prin unirea arterelor vertebrale, la marginea inferioară a punții.
 arteria-vertebralis|Urcă prin foramenele transverse C6-C1 și intră prin foramen magnum.
 arteria-inferior-posterior-cerebelli|Ramură a vertebralei; irigă partea laterală a bulbului.
-arteria-meningea-media|Intră prin foramenul spinos. Ruptura ei produce hematomul epidural.
+arteria-meningea-media|Intră în craniu prin foramenul spinos, ca ramură a arterei maxilare (care nu este inclusă în model). Ruptura ei produce hematomul epidural.
 falx-cerebri|Pliu al durei în fisura longitudinală; conține sinusurile sagitale superior și inferior.
 tentorium-cerebelli|Separă lobii occipitali de cerebel; prin incizura lui trece mezencefalul.
 sinus-cavernosus|De o parte și de alta a șeii turcești; conține carotida internă și nervul VI, iar în peretele lateral nervii III, IV, V1 și V2.
@@ -170,3 +170,6 @@ stria-diagonalis|Conține neuroni colinergici care proiectează mai ales spre hi
 thalamus|Stația de releu a căilor senzoriale și motorii către scoarța cerebrală. Nucleii lui se văd separat în vederea „Talamusul” sau cu butonul „Arată nucleii”.
 hippocampus|Formează amintirile noi, despre fapte și evenimente, și harta spațiului. Segmentele lui se văd separat în vederile „Hipocampul” și „Hipocampul în secțiune” sau cu butonul „Arată segmentele”.
 corpus-amygdaloideum|Leagă ce simți și ce vezi de emoție, mai ales de frică, și întărește amintirile cu încărcătură emoțională. Nucleii ei se văd separat în vederea „Amigdala” sau cu butonul „Arată nucleii”.
+nucleus-ventralis-posteromedialis-thalami|Stația sensibilității feței, venită prin lemniscul trigeminal. Partea lui cea mai medială primește și gustul.
+nucleus-nervi-accessorii|Coloană de motoneuroni din cornul anterior al măduvei, de la decusația piramidelor până la segmentul C5. Inervează mușchii trapez și sternocleidomastoidian.
+vertebra-thoracica-t12|La nivelul ei umflătura lombosacrată a măduvei, care începe pe la T10, este cea mai groasă.

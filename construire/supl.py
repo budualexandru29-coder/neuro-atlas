@@ -31,7 +31,7 @@ def piesa(L,tinta,sub=0):
     if tinta and len(f)>tinta: v,f=simp(v,f,tinta);f=np.asarray(f,np.int64)
     v,f,n=norm_(v,f);return dict(v=v,f=f,n=n)
 NOI=[];F={}
-NV={'C7':'Vertebra proeminentă: apofiza ei spinoasă se simte ușor sub piele și ajută la numărat vertebrele.','C4':'Bifurcația carotidei comune este, de obicei, în dreptul ei.','T4':'Dermatomul T4 trece prin dreptul mameloanelor.','T10':'Dermatomul T10 trece prin dreptul ombilicului.','T12':'La nivelul T12-L1 se află umflătura lombosacrată a măduvei.','L1':'La nivelul L1-L2 se termină măduva, prin conul medular.','L4':'Linia care unește crestele iliace trece prin L4: reper pentru puncția lombară (L3-L4 sau L4-L5).'}
+NV={'C7':'Vertebra proeminentă: apofiza ei spinoasă se simte ușor sub piele și ajută la numărat vertebrele.','C4':'Bifurcația carotidei comune este, de obicei, în dreptul ei.','T4':'Dermatomul T4 trece prin dreptul mameloanelor.','T10':'Dermatomul T10 trece prin dreptul ombilicului.','T12':'La nivelul ei umflătura lombosacrată a măduvei, care începe pe la T10, este cea mai groasă.','L1':'La nivelul L1-L2 se termină măduva, prin conul medular.','L4':'Linia care unește crestele iliace trece prin L4: reper pentru puncția lombară (L3-L4 sau L4-L5).'}
 for r in('C','T','L'):
     for i in range({'C':3,'T':1,'L':1}[r],{'C':7,'T':12,'L':5}[r]+1):
         v,f,_=K[f'Vertebra {r}{i}'];NOI.append(dict(src='K',key=f'{r}{i}',side='m',ro=f'Vertebra {r}{i}',la=f'Vertebra {cl[r]} {r}{i}',g='sv',fid='M',vol=None,**piesa([(v,f)],7000,1),**({'nota':NV[f'{r}{i}']} if f'{r}{i}' in NV else {})))
