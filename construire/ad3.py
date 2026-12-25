@@ -49,7 +49,9 @@ def punti(R,pu,coada,o): # puntile: cele mai bune drumuri luminoase dintre cauda
         t=np.array(m.traceback(tuple(tn[k])));fr=float((b[tuple(t.T)]>.3).mean())
         if len(t)<5: liber[tuple(tn[k])]=0;liber=np.minimum(liber,E(np.arange(liber.size).reshape(liber.shape)!=np.ravel_multi_index(tuple(tn[k]),liber.shape),H));continue
         if fr<.55: liber=np.minimum(liber,E(np.arange(liber.size).reshape(liber.shape)!=np.ravel_multi_index(tuple(tn[k]),liber.shape),H));continue
-        D.append(t);w=np.ones(c_.shape,bool);w[tuple(t.T)]=False;w=E(w,H);liber=np.minimum(liber,w);cost=np.where((w<1.9)&~c_&~p_,60,cost)
+        L_=np.linalg.norm(np.diff(t,axis=0),axis=1).sum()/max(np.linalg.norm(t[-1]-t[0]),1)
+        if L_<1.45: D.append(t) # drumurile ocolite nu sunt punti
+        w=np.ones(c_.shape,bool);w[tuple(t.T)]=False;w=E(w,H);liber=np.minimum(liber,w);cost=np.where((w<1.9)&~c_&~p_,60,cost)
     ad_=[E(c_),E(p_)];V_=np.array(np.meshgrid([-1,0,1],[-1,0,1],[-1,0,1],indexing='ij')).reshape(3,-1).T
     def inauntru(a_,A,n_=5): # capatul intra in nucleu, spre partea lui groasa
         l=[]
@@ -60,7 +62,7 @@ def punti(R,pu,coada,o): # puntile: cele mai bune drumuri luminoase dintre cauda
     sh=pu[q].shape;f=np.full(sh,-3.,np.float32);z0=np.array([s_.start for s_ in q]);gros=E(gf(pu[q].astype(np.float32),.8)>.4)*h
     for t in D:
         p=t*2.+1;L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];n=max(6,int(L[-1]/1.2));p=np.stack([np.interp(np.linspace(0,L[-1],n),L,p[:,k]) for k in range(3)],1);u0=p[0]-p[min(4,n-1)];u1=p[-1]-p[max(-5,-n)];u0/=np.linalg.norm(u0)+1e-6;u1/=np.linalg.norm(u1)+1e-6
-        p=np.stack([gaussian_filter1d(p[:,k],4,mode='nearest') for k in range(3)],1);s_=np.linspace(0,1,len(p));g=gaussian_filter1d(np.clip(mc(gros,p.T,order=1,mode='nearest'),.22,.5),3)
+        p=np.stack([gaussian_filter1d(p[:,k],7,mode='nearest') for k in range(3)],1);s_=np.linspace(0,1,len(p));g=gaussian_filter1d(np.clip(mc(gros,p.T,order=1,mode='nearest'),.22,.5),3)
         r=(.24+g*.65+.16*np.abs(2*s_-1)**3)/h
         for a_,rr in zip(p,r):
             lo=np.maximum(np.floor(a_-rr-4),0).astype(int);hi=np.minimum(np.ceil(a_+rr+4),sh).astype(int)

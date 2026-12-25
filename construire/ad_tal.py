@@ -4,6 +4,7 @@ import poz_tal
 Q=[]
 for sd in 'sd':
     A=pickle.load(open(W+f'out/ad_{sd}.pkl','rb'));A.update(pickle.load(open(W+f'out/hip_{sd}.pkl','rb')))
+    for i,r in pickle.load(open(W+f'out/net_{sd}.pkl','rb')).items(): A[i]=dict(v=r['inch'][0],f=r['inch'][1]) if 'inch' in r else r # neted.py; partile au si o forma inchisa
     for i,r in A.items(): Q.append((i,np.asarray(r['v'],np.float32),np.asarray(r['f'],np.int32)))
 for i,r in pickle.load(open(W+'out/hip_hipofiza.pkl','rb')).items():
     i=i if isinstance(i,str) else '-'.join(x for x in i if x!='m');Q.append((i,np.asarray(r['v'],np.float32),np.asarray(r['f'],np.int32)))

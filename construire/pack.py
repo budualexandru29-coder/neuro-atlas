@@ -18,7 +18,7 @@ for p in sorted(glob.glob(W+'out/rep_*.pkl')):
         if r is None: print('necunoscut',p,la,sd);continue
         if m is None: R.remove(r);continue
         for k in('v','f','n','ao'): r[k]=m.get(k)
-        r.update({k:m[k] for k in('fid','vol','lim','src','fis','nota') if k in m})
+        r.update({k:m[k] for k in('fid','vol','lim','dist','src','fis','nota') if k in m})
     R+=ex # structurile noi raman la sfarsit, ca etichetele din sectiuni sa-si pastreze numerele
 for r in R: # reliefurile trunchiului: culori care se deosebesc intre ele cand sunt cerute separat
     if r['g']=='bs' and r['la'] in ('Oliva','Pyramis medullae oblongatae','Basis pedunculi'): r['c']={'O':'#d9a441','P':'#c4574e','B':'#9a7fb8'}[r['la'][0]]
@@ -115,7 +115,8 @@ for r in R:
         if n is not None:
             nn=np.clip(np.round(n[o]*127),-127,127).astype(np.int64);B+=b''.join((np.diff(nn[:,c],prepend=0)&255).astype(np.uint8).tobytes() for c in range(3));e['nn']=1
         if r.get('ao') is not None: qa=np.round(np.clip(r['ao'][u][o],0,1)*255).astype(np.int64);
-        if r.get('ao') is not None and (r['g'][:2] in('cx','cb') or r.get('lim') is not None):
+        if r.get('dist') is not None: qa=np.round(np.clip(r['dist'][u][o]/2.5,0,1)*255).astype(np.int64);e['li']=2 # distanta pana la granita, 0-2,5 mm
+        elif r.get('ao') is not None and (r['g'][:2] in('cx','cb') or r.get('lim') is not None):
             ed_=np.sort(np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]],1);uu,ct=np.unique(ed_[:,0]*len(v)+ed_[:,1],return_counts=True);b1=uu[ct==1];li=np.zeros(len(v),np.int64);li[b1//len(v)]=1;li[b1%len(v)]=1;li=r['lim'][u][o].astype(np.int64) if r.get('lim') is not None else li;qa=(qa&~1)|li;e['li']=1
         if r.get('ao') is not None: B+=(np.diff(qa,prepend=0)&255).astype(np.uint8).tobytes();e['ao']=1
         w=2 if len(v)<65536 else 4

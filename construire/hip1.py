@@ -32,9 +32,9 @@ def tub(rep,rm):
         c=np.clip(fin([p[0]*sg,p[1],p[2]]),8,np.array(V.shape)-9);w=V1[tuple(slice(k-7,k+8) for k in c)]/gri+sum((g_/7.)**2 for g_ in np.mgrid[-7:8,-7:8,-7:8])*.06;w=np.where(mg[tuple(slice(k-7,k+8) for k in c)]<.9,9,w);N.append(tuple(np.array(np.unravel_index(w.argmin(),w.shape))+c-7))
     P=[N[0]]
     for a_,b_ in zip(N,N[1:]): P+=route_through_array(cost,a_,b_,fully_connected=True,geometric=True)[0][1:]
-    P=g1(np.array(P,float),5,axis=0,mode='nearest');I=np.round(P).astype(int);w=np.ones(V.shape,bool);w[tuple(I.T)]=False;d,j=distance_transform_edt(w,return_indices=True);d*=h
+    P=g1(np.array(P,float),13,axis=0,mode='nearest');I=np.round(P).astype(int);w=np.ones(V.shape,bool);w[tuple(I.T)]=False;d,j=distance_transform_edt(w,return_indices=True);d*=h
     # raza: volumul intunecat din jurul fiecarei bucati de drum
-    il=np.full(V.shape,-1);il[tuple(I.T)]=np.arange(len(I));pr=il[tuple(j)];b=(d<2.)&(V1<.9*gri)&Tis;ar=np.bincount(pr[b],minlength=len(I))*h**3/(np.linalg.norm(np.gradient(P,axis=0),axis=1)*h+1e-3);rz=g1(np.clip(np.sqrt(g1(ar,6)/np.pi),*rm),6)
+    il=np.full(V.shape,-1);il[tuple(I.T)]=np.arange(len(I));pr=il[tuple(j)];b=(d<2.)&(V1<.9*gri)&Tis;ar=np.bincount(pr[b],minlength=len(I))*h**3/(np.linalg.norm(np.gradient(P,axis=0),axis=1)*h+1e-3);rz=g1(np.clip(np.sqrt(g1(ar,6)/np.pi),*rm),18)
     say('tub raza',rz.min().round(2),rz.mean().round(2),rz.max().round(2),'intunecare',np.round(np.median(V1[tuple(I.T)])/gri,2),'repere',[tuple((o+h*np.array(q)[::-1]).round(1)) for q in N]);return (rz[pr]-d).astype(np.float32)
 FXf=tub([(1.6,3.6,2.4),(1.9,2.4,0),(2.7,1.1,-2.5),(3.4,.8,-5.8),(4.6,-.2,-8.6),(5.2,-2.1,-10.8),(5,-4.6,-12.5),(4,-7.7,-14.)],(.8,1.2));MTf=tub([(2.7,-8.5,-12),(3.1,-9.6,-10.4),(3.3,-10.6,-8.2),(3.6,-10.,-4.5),(3.4,-9,-1.5),(3,-8.5,2.)],(.55,.85))
 FX=FXf>0;MT=MTf>0
