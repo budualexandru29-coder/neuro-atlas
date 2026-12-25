@@ -18,7 +18,7 @@ for p in sorted(glob.glob(W+'out/rep_*.pkl')):
         if r is None: print('necunoscut',p,la,sd);continue
         if m is None: R.remove(r);continue
         for k in('v','f','n','ao'): r[k]=m.get(k)
-        r.update({k:m[k] for k in('fid','vol','lim','src') if k in m})
+        r.update({k:m[k] for k in('fid','vol','lim','src','fis','nota') if k in m})
     R+=ex # structurile noi raman la sfarsit, ca etichetele din sectiuni sa-si pastreze numerele
 for r in R: # reliefurile trunchiului: culori care se deosebesc intre ele cand sunt cerute separat
     if r['g']=='bs' and r['la'] in ('Oliva','Pyramis medullae oblongatae','Basis pedunculi'): r['c']={'O':'#d9a441','P':'#c4574e','B':'#9a7fb8'}[r['la'][0]]

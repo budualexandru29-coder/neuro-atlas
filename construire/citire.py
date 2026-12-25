@@ -1,5 +1,6 @@
 import json,gzip,numpy as np,sys
-D='/home/user/w/site/data/'
+import os
+D=os.environ.get('ATLAS','/home/user/w/site/data/') # ATLAS = alt set de date, de pilda cel dinaintea unei corecturi
 S=json.load(open(D+'atlas.json'))['structuri'];_B={}
 def u16(B,o,k): a=np.frombuffer(B,np.uint8,2*k,o).astype(np.uint32);return a[:k]|a[k:]<<8
 def u32(B,o,k): a=np.frombuffer(B,np.uint8,4*k,o).astype(np.int64);v=a[:k]|a[k:2*k]<<8|a[2*k:3*k]<<16|a[3*k:]<<24;return np.where(v>=2**31,v-2**32,v)
