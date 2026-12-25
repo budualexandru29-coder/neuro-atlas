@@ -1,5 +1,6 @@
 # Pasul 3: suprafete netede din campurile fine; nucleii mici urmeaza, printr-o deformare neteda, mutarea intregului lor; palidul se imparte dupa lama medulara mediala -> out/ad_{s,d}.pkl
 import re,sys;sys.path.insert(0,'/home/user/w/scripts');A3=sys.argv[1:];sys.argv=['x','nimic']
+from scipy.ndimage import gaussian_filter1d
 from ad1 import *
 from rep_n import plasa,vol_,taubin,simp,marching_cubes,unit
 from scipy.ndimage import map_coordinates as mc,binary_fill_holes
@@ -28,9 +29,44 @@ def partitie(M,F0,q,o,parti,D,oD,hD,sig=.45): # M = intregul nou in cadrul q; pa
         if (f>0).sum()*h**3<.3: out.append((nm,None));continue
         out.append((nm,f))
     return out,LX,M
-CUR=dict(caudat=(.55,.7,1.1),putamen=(.5,.9,1.),palid=(.6,1.,1.3),talamus=(1.5,1.2,2.),hipocamp=(.45,.6,1.3),amigdala=(1.8,2.2,3.2),subtalamic=(.4,.6,1.6),neagra=(.6,1.,1.6),rosu=(.8,.6,1.6),hipotalamus=(1.3,1.4,2.2)) # deschidere, inchidere (mm), netezire (voxeli de 0,2)
+CUR=dict(caudat=(.6,2.6,2.4),putamen=(.9,1.6,2.4),palid=(.6,1.,1.3),talamus=(1.5,1.2,2.),hipocamp=(.45,.6,1.3),amigdala=(1.8,2.2,3.2),subtalamic=(.4,.6,1.6),neagra=(.6,1.,1.6),rosu=(.8,.6,1.6),hipotalamus=(1.3,1.4,2.2)) # deschidere, inchidere (mm), netezire (voxeli de 0,2)
 def curat(R,k,op,cl): # scoate foitele si tepii mai subtiri decat 2*op, umple crapaturile sub 2*cl
     M=R==k;q=camp(M,16);M=M[q];lib=M|(R[q]==0);l,_=label(E(M,h)>op);c=np.bincount(l.ravel());c[0]=0;K_=(c>.03*c.max())[l] if k==2 else l==c.argmax();M=M&(E(~K_,h)<=op+.12);M=(E(E(~M,h)<=cl,h)>cl)&lib|M;M=binary_fill_holes(M)&lib;N=R[q].copy();N[N==k]=0;N[M]=k;R[q]=N
+def claustru(M,o): # lama intreaga, cu marginea rotunjita: conturul ei se netezeste in planul foii
+    q=camp(M,24);M=M[q];pr=M.any(2);pr=E(E(~pr,h)<=3.,h)>3.;l,_=label(pr);c=np.bincount(l.ravel());c[0]=0;pr=l==c.argmax();pr=binary_fill_holes(pr);pr=E(E(pr,h)>2.4,h)
+    pr=E(~(E(binary_fill_holes(gf(M.any(2).astype(np.float32),6.)>.45),h)>1.8),h)<=1.8;l,_=label(pr);c=np.bincount(l.ravel());c[0]=0;pr=l==c.argmax()
+    X_=np.arange(M.shape[2])[None,None];w=M.sum(2).astype(np.float32);mij=(M*X_).sum(2)/np.maximum(w,1);g0=(w>0).astype(np.float32);nz=lambda a,s_:gf(a*g0,s_)/np.maximum(gf(g0,s_),1e-4)
+    ii=distance_transform_edt(g0==0,return_distances=False,return_indices=True);mj=gf(np.where(g0>0,nz(mij,4.),mij[tuple(ii)]),4.);sg=np.clip(nz(w,4.)/2,1.6,5.);mg=np.where(pr,E(pr),-E(~pr)).astype(np.float32);sg=sg*np.sqrt(np.clip(mg/8,0,1)*(2-np.clip(mg/8,0,1))) # grosimea scade lin spre margine
+    f=np.minimum((sg[...,None]-np.abs(X_-mj[...,None])),mg[...,None]+.5);f=gf(np.clip(f,-4,4),1.2)
+    return supraf(f,o+h*np.array([q[2].start,q[1].start,q[0].start]),.3,tau=3)
+def punti(R,pu,coada,o): # puntile: cele mai bune drumuri luminoase dintre caudat si putamen, fiecare un cordon neted, mai gros la capete
+    from skimage.graph import MCP_Geometric
+    C=(R==1)&~coada;P=R==2;q=camp(pu,12);c_,p_,b=C[q][1::2,1::2,1::2],P[q][1::2,1::2,1::2],gf(pu[q].astype(np.float32),.8)[1::2,1::2,1::2];H=2*h;alt=(R[q]>2)[1::2,1::2,1::2]
+    cost=1/(.05+np.clip(b,0,1));cost[alt]=200;cost[E(~alt,H)<.8]*=3;dc=E(~c_,H);dp=E(~p_,H);cost[(dc>13)|(dp>13)]=200;cost[c_|p_]=40;st=np.argwhere(c_&(E(c_)<=1.));tn=np.argwhere(p_&(E(p_)<=1.));D=[];liber=np.full(c_.shape,99.)
+    for it in range(40):
+        m=MCP_Geometric(cost);cu,_=m.find_costs(st);v=cu[tuple(tn.T)]/np.maximum(dc[tuple(tn.T)]/H,4)**.9;v[liber[tuple(tn.T)]<2.1]=1e9;v[dc[tuple(tn.T)]<1.2]=1e9;k=v.argmin()
+        if v[k]>1e8: break
+        t=np.array(m.traceback(tuple(tn[k])));fr=float((b[tuple(t.T)]>.3).mean())
+        if len(t)<5: liber[tuple(tn[k])]=0;liber=np.minimum(liber,E(np.arange(liber.size).reshape(liber.shape)!=np.ravel_multi_index(tuple(tn[k]),liber.shape),H));continue
+        if fr<.55: liber=np.minimum(liber,E(np.arange(liber.size).reshape(liber.shape)!=np.ravel_multi_index(tuple(tn[k]),liber.shape),H));continue
+        D.append(t);w=np.ones(c_.shape,bool);w[tuple(t.T)]=False;w=E(w,H);liber=np.minimum(liber,w);cost=np.where((w<1.9)&~c_&~p_,60,cost)
+    ad_=[E(c_),E(p_)];V_=np.array(np.meshgrid([-1,0,1],[-1,0,1],[-1,0,1],indexing='ij')).reshape(3,-1).T
+    def inauntru(a_,A,n_=5): # capatul intra in nucleu, spre partea lui groasa
+        l=[]
+        for _ in range(n_):
+            k_=np.clip(a_+V_,0,np.array(A.shape)-1);a_=k_[A[tuple(k_.T)].argmax()];l.append(a_)
+        return np.array(l)
+    D=[np.r_[inauntru(t[0],ad_[0])[::-1],t,inauntru(t[-1],ad_[1])] for t in D]
+    sh=pu[q].shape;f=np.full(sh,-3.,np.float32);z0=np.array([s_.start for s_ in q]);gros=E(gf(pu[q].astype(np.float32),.8)>.4)*h
+    for t in D:
+        p=t*2.+1;L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];n=max(6,int(L[-1]/1.2));p=np.stack([np.interp(np.linspace(0,L[-1],n),L,p[:,k]) for k in range(3)],1);u0=p[0]-p[min(4,n-1)];u1=p[-1]-p[max(-5,-n)];u0/=np.linalg.norm(u0)+1e-6;u1/=np.linalg.norm(u1)+1e-6
+        p=np.stack([gaussian_filter1d(p[:,k],4,mode='nearest') for k in range(3)],1);s_=np.linspace(0,1,len(p));g=gaussian_filter1d(np.clip(mc(gros,p.T,order=1,mode='nearest'),.22,.5),3)
+        r=(.24+g*.65+.16*np.abs(2*s_-1)**3)/h
+        for a_,rr in zip(p,r):
+            lo=np.maximum(np.floor(a_-rr-4),0).astype(int);hi=np.minimum(np.ceil(a_+rr+4),sh).astype(int)
+            if (hi<=lo).any(): continue
+            G=np.ogrid[lo[0]:hi[0],lo[1]:hi[1],lo[2]:hi[2]];d=rr-np.sqrt(sum((G[k]-a_[k])**2 for k in range(3)));w=tuple(slice(x,y) for x,y in zip(lo,hi));f[w]=np.maximum(f[w],d)
+    say('punti',len(D),'lungime medie',round(float(np.mean([len(t)*H for t in D])),1));return supraf(gf(np.maximum(f,-3),.7),o+h*z0[::-1],.16,tau=3)
 GR=dict(talamus=('thalamus-%s','th'),hipocamp=('hippocampus-%s','hp'),amigdala=('corpus-amygdaloideum-%s','am'))
 MESE=[r['id'] for r in S if r['g'] in('hy','di','bg','bn') and re.match('nucleus-interst|stria-diag|nuclei-cholin|zona-inc|habenula|stria-medullaris-thal|area-tegmentalis-v|hypothalamus-regio|nucleus-(preopt|suprach|supraopt|paravent|perivent|arcuat|ventromed|dorsomed|tuberom|posterior-hyp)|area-hypothal|corpus-mamm|area-pretect',r['id'])]
 if __name__=='__main__':
@@ -48,7 +84,9 @@ if __name__=='__main__':
     TRI=dict(caudat=.2,putamen=.2,palid=.24,talamus=.24,hipocamp=.19,amigdala=.24,subtalamic=.14,neagra=.17,rosu=.13,hipotalamus=.16);SG={a:c[2] for a,c in CUR.items()}
     F={};LIPSA=[]
     for k,a in enumerate(AD):
-        M=R==k+1;q=camp(M);f=gf(M[q].astype(np.float32),SG.get(a,1.6))-.5;og=o+h*np.array([q[2].start,q[1].start,q[0].start]);F[a]=(q,f,og)
+        M=R==k+1;q=camp(M);f=gf(M[q].astype(np.float32),SG.get(a,1.6))-.5;
+        if a=='caudat': cz=gf(E(~m4[q],h)<=.35,0) if 0 else E(~m4[q],h)<=.3;f=np.maximum(f,gf(cz.astype(np.float32),1.3)-.5) # coada subtire nu suporta aceeasi netezire
+        og=o+h*np.array([q[2].start,q[1].start,q[0].start]);F[a]=(q,f,og)
         if a in('putamen','palid'): continue
         nm={'caudat':'nucleus-caudatus','talamus':'thalamus','hipocamp':'hippocampus','amigdala':'corpus-amygdaloideum','subtalamic':'nucleus-subthalamicus','neagra':'substantia-nigra','rosu':'nucleus-ruber','hipotalamus':'hypothalamus'}[a];OUT[nm+'-'+sd]=supraf(f,og,TRI[a])
     def parti(a,L_,tri,sig,M=None):
@@ -72,14 +110,7 @@ if __name__=='__main__':
         if a=='talamus': # nucleul reticular: invelisul de 1,2 mm dinspre capsula interna
             q,f,og=F[a];M=f>0;x=np.abs(og[0]+h*np.arange(M.shape[2]))[None,None];al=(R[q]==0)&~M&(np.load(X+f'ad1_{sd}.npz')['L'].repeat(2,0).repeat(2,1).repeat(2,2)[q]==1);dl,jj=distance_transform_edt(~al,return_indices=True);dl*=h;ex=E(~M,h);K_=np.arange(M.shape[2])[None,None];lat=(np.abs(og[0]+h*jj[2])-x);mz=og[2]+h*np.arange(M.shape[0])[:,None,None];ret=M&(dl<1.25)&(lat>.35*dl)&(mz>-6)&(x>7);ret=gf(ret.astype(np.float32),2.5)>.42;l,qn=label(ret);c=np.bincount(l.ravel());c[0]=0;ret=l==c.argmax();LX=np.where(ret,len(nume),LX);nume.append('nucleus-reticularis-thalami-'+sd);say('reticular mm3',ret.sum()*h**3)
         scoate(a,nume,LX,.26,.45);say(a,'parti',len(nume))
-    for nm,k,sg_,tr in(('claustrum-','cl',1.5,.3),('pontes-grisei-caudolenticulares-','pu',.8,.17)):
-        M=z[k];q=camp(M);M=M[q]
-        if k=='cl': M=E(E(~M,h)<=.9,h)>.9;l,_=label(M);c=np.bincount(l.ravel());c[0]=0;M=(c>.05*c.max())[l]
-        else: # o punte sta intre cei doi nuclei: spre caudat si spre putamen se merge in directii opuse; petele de pe fata unui nucleu cad
-            v_=[];Lq=z['L'][q]
-            for n_ in(1,2): jx=distance_transform_edt(Lq!=n_,return_distances=False,return_indices=True).astype(np.float32);jx-=np.indices(M.shape,dtype=np.float32);nn=np.sqrt((jx**2).sum(0));v_.append((jx/np.maximum(nn,1e-3),nn))
-            M=M&(((v_[0][0]*v_[1][0]).sum(0)<-.1)|(np.minimum(v_[0][1],v_[1][1])<1.5)&(gf(((v_[0][0]*v_[1][0]).sum(0)<-.1).astype(np.float32),2.)>.5));l,_=label(M);c=np.bincount(l.ravel());c[0]=0;M=(c>250)[l]
-        f=gf(M.astype(np.float32),sg_)-.42;OUT[nm+sd]=supraf(f,o+h*np.array([q[2].start,q[1].start,q[0].start]),tr,tau=2)
+    OUT['claustrum-'+sd]=claustru(z['cl'],o);OUT['pontes-grisei-caudolenticulares-'+sd]=punti(R,z['pu'],m4,o)
     # nucleii mici fara intreg propriu: varfurile se muta cu aceeasi deformare
     for i in MESE+LIPSA:
         s=next(s for s in S if s['id']==i)
