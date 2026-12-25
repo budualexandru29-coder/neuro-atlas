@@ -176,7 +176,7 @@ function construieste(s, B) {
     const t = s.nt, a = rd(t), b = rd(t), c = rd(t), ix = new (s.w ? Uint32Array : Uint16Array)(t * 3); let x = 0;
     for (let i = 0; i < t; i++) { x += a[i]; ix[i * 3] = x; ix[i * 3 + 1] = x + b[i]; ix[i * 3 + 2] = x + c[i]; }
     g.setIndex(new THREE.BufferAttribute(ix, 1)); if (!s.nn) g.computeVertexNormals();
-    m = new THREE.Mesh(g, matSolid(s.c, s.ao, s.li));
+    m = new THREE.Mesh(g, matSolid(s.c, s.ao, s.li && (s.g === 'cbl' ? '.22' : '.60')));
   }
   g.boundingBox = new THREE.Box3(new THREE.Vector3(...lo), new THREE.Vector3(bx + ex, by + ey, bz + ez)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
   m.matrixAutoUpdate = false; m.userData.s = s; m.visible = false; s.m = m; radacina.add(m);
@@ -191,15 +191,25 @@ function matSolid(c, ao, li) {
     p.fragmentShader = p.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n if(!gl_FrontFacing) gl_FragColor.rgb = diffuse*.8 + totalEmissiveRadiance;\n if(opacity<.99){ float fr=1.-abs(dot(normal,normalize(vViewPosition))); gl_FragColor.a=min(1.,opacity*(.55+1.9*fr*fr)); }');
     if (!ao) return;
     p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying float vAo;' + (li ? 'attribute float lim; varying float vLim;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n vAo=ao;' + (li ? 'vLim=lim;' : ''));
-    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;' + (li ? 'varying float vLim; uniform float limite;' : '')).replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=mix(vec3(.17,.06,.06),vec3(1.),smoothstep(.10,.98,vAo));' + (li ? 'float dl=(1.-vLim)/max(fwidth(vLim),1e-4); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.05,.42,.50),.8*limite*(1.-smoothstep(.6,1.6,dl))*(1.-smoothstep(.3,.75,fwidth(vLim))));' : '')).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor=mix(.95,roughnessFactor,vAo);');
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;' + (li ? 'varying float vLim; uniform float limite;' : '')).replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=mix(vec3(.17,.06,.06),vec3(1.),smoothstep(.10,.98,vAo));' + (li ? `float dl=(1.-vLim)/max(fwidth(vLim),1e-4); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.20,.06,.045),${li}*limite*(1.-smoothstep(.6,1.6,dl))*(1.-smoothstep(.3,.75,fwidth(vLim))));` : '')).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor=mix(.95,roughnessFactor,vAo);');
   };
-  m.customProgramCacheKey = () => ao ? li ? 'aol' : 'ao' : 'plin';
+  m.customProgramCacheKey = () => ao ? li ? 'aol' + li : 'ao' : 'plin';
   return m;
 }
-const NATURAL = {cxf: '#dcb3a2', cxp: '#dcb3a2', cxt: '#dcb3a2', cxo: '#dcb3a2', cxi: '#dcb3a2', cxl: '#dcb3a2', cbl: '#cfa08f', wm: '#efe3d0', bs: '#ead9c4'};
+/* Culorile naturale sunt cele ale unui creier irigat, ca în modelele AnatomyZone: scoarța roz-roșiatică, cerebelul brun, trunchiul și diencefalul bej-piersică, nervii gălbui.
+   Fiecare structură păstrează doar o urmă (`URMA`) din culoarea ei de atlas, cât să se vadă unde se termină. Unde părțile unui întreg sunt cerute separat, urma este mai mare. */
+const TESUT = {bg: '#c07a6b', am: '#c27d6c', hp: '#c88f77', th: '#cfa681', di: '#cfa280', hy: '#d09a7e', bn: '#a8634f', cn: '#a0543f', cbn: '#ab6b53', cbl: '#8a4b3f', wm: '#ecdcc2', bs: '#d7a98b', wa: '#e6d3b2', wp: '#e4d0af', wc: '#ead9bb', wk: '#dfc8a4',
+  ve: '#8a9a9f', ms: '#d6b680', mg: '#b5705d', me: '#d3c4ae', nc: '#cdb75c', pr: '#ccb45a', pb: '#cdb75c', pi: '#cdb75c', pl: '#cdb75c', ps: '#cdb75c', sy: '#c4a550', ar: '#a92a22', vn: '#4c639c', er: '#d2aa90'};
+CORTEX.forEach(g => TESUT[g] = '#ca6668');
+const URMA = {bg: .06, th: .03, hy: .06, am: .04, hp: .04, di: .08, bn: .12, cn: .12, cbn: .06, wa: .1, wp: .1, wc: .08, wk: .1, mw: .7, ey: 1, cbl: 0, wm: 0, bs: .04, ms: .04, me: .1, ar: .04, vn: .04, nc: .03, pr: .03, pb: .03, pi: 0, pl: .03, ps: .03, sy: .03, ve: .04, er: .2}, SEPARATE = {bn: .24, cn: .24, bs: .12, ms: .2, wa: .3, wp: .3, wc: .3, wk: .3, mg: .3, er: .5, cbn: .25};
+const ANUME = [[/^plexus-choroideus/, '#9a4540'], [/^substantia-nigra/, '#5b4038'], [/^nucleus-ruber/, '#b3604f'], [/^glandula-pinealis/, '#b5806a'], [/^adenohypophysis|^hypophysis/, '#c58770'], [/^neurohypophysis/, '#d6b08e'], [/^(nervus-opticus|tractus-opticus|chiasma)/, '#d6c274'], [/^nervus-bulbus/, '#d2bd66']];
 const amestec = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
-/* În vederile unde contează țesutul (st.cul), grupurile primesc culoarea lui, iar nucleii hipotalamusului păstrează doar o nuanță din culoarea regiunii. */
-const culoare = s => st.nat && (s.ao && NATURAL[s.g] || st.cul && (s.g === 'hy' && !/^hypoth/.test(s.id) ? s.cn ??= amestec(s.c, '#d3a092', .28) : st.cul[s.g])) || (unit(s) ? s.ans.c : s.c);
+function natural(s) {
+  const des = !CORTEX.includes(s.g) && s.g !== 'cbl' && (s.ans && !unit(s) || s.tot && separat(s.g)), k = des ? 'cd' : 'ct'; if (s[k]) return s[k];
+  const b = ANUME.find(a => a[0].test(s.id))?.[1], t = CORTEX.includes(s.g) || b ? 0 : des ? SEPARATE[s.g] ?? .36 : URMA[s.g] ?? .12;
+  return s[k] = b && !des ? b : TESUT[s.g] ? amestec(TESUT[s.g], s.ans && !des ? s.ans.c : s.c, t) : s.g === 'mw' ? amestec('#e8d8bd', s.c, URMA.mw) : s.c;
+}
+const culoare = s => st.nat ? natural(s) : unit(s) ? s.ans.c : s.c;
 function matFibre(c) {
   const m = new THREE.ShaderMaterial({clipping: true, uniforms: {cul: {value: new THREE.Color(c)}, op: {value: 1}, em: {value: 0}},
     vertexShader: `attribute vec4 tan; varying vec3 vT; varying float vW;\n#include <clipping_planes_pars_vertex>\nvoid main(){ vT=normalMatrix*tan.xyz; vW=tan.w; vec4 mvPosition=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}`,
@@ -320,7 +330,7 @@ const tex2 = (d, w, h) => { const t = new THREE.DataTexture(d, w, h, THREE.RedIn
 const NLUT = 2048, REM = new Uint16Array(NLUT); let remT = null; // REM: ce structură se arată pentru fiecare etichetă (nucleul sau întregul lui)
 function faFelie() {
   remT = tex2(REM, NLUT, 1);
-  const lut = new Uint8Array(NLUT * 4), c = new THREE.Color(); [...LISTA, ...INTREGI].forEach((s, i) => { if (i < NLUT - 1) { c.set(s.c).convertLinearToSRGB(); lut.set([c.r * 255, c.g * 255, c.b * 255, 255], (i + 1) * 4); } });
+  const lut = new Uint8Array(NLUT * 4);
   const l = new THREE.DataTexture(lut, NLUT, 1); l.needsUpdate = true; const v3 = () => ({value: new THREE.Vector3()});
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
   felie = new THREE.Mesh(g, new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: {irm: {value: tex3(new Uint8Array(1), [1, 1, 1])}, eti: {value: tex3(new Uint16Array(1), [1, 1, 1], 1)}, lut: {value: l}, rem: {value: remT}, org: v3(), dim: {value: new THREE.Vector3(1, 1, 1)}, pas: {value: 1}, vol: {value: 0}, fin: {value: 0}, fi: {value: null}, fe: {value: tex2(new Uint16Array(1), 1, 1)}, fa: v3(), fb: v3(), f0: {value: new THREE.Vector2()}, et: {value: 1}, gri: {value: 1}, ton: {value: new THREE.Vector3(1, .97, .95)}, sel: {value: 0}},
@@ -351,9 +361,15 @@ function planLa(ax, v) {
   const i = 'xyz'.indexOf(ax), e = Ti.elements, n = new THREE.Vector3(e[i], e[4 + i], e[8 + i]), L = n.length(), s = st.sec.inv[ax] ? 1 : -1; n.divideScalar(L);
   return {pl: new THREE.Plane(n.multiplyScalar(s), s * (e[12 + i] - v) / L), s};
 }
+/* Culorile feliei sunt cele ale modelului, deci se rescriu când se schimbă paleta sau când un întreg se desface. */
+function coloreazaFelie() {
+  const lut = FU.lut.value.image.data, c = new THREE.Color(); let alt = false;
+  [...LISTA, ...INTREGI].forEach((s, i) => { if (i >= NLUT - 1) return; c.set(culoare(s)).convertLinearToSRGB(); [c.r * 255, c.g * 255, c.b * 255, 255].forEach((v, k) => { v = Math.floor(v); if (lut[(i + 1) * 4 + k] !== v) { lut[(i + 1) * 4 + k] = v; alt = true; } }); });
+  if (alt) { FU.lut.value.needsUpdate = true; lut.gata = (lut.gata || 0) + 1; }
+}
 function vopsesteFelie() {
   if (!felie) return; const d = st.sec; felie.visible = !!(d.ax && d.ax !== 'c' && d.taiat === d.ax && (IRM || finA)); if (!felie.visible) return;
-  FU.et.value = d.et ? 1 : 0; FU.gri.value = d.irm ? 1 : 0; st.cul ? FU.ton.value.set(.74, .585, .53) : FU.ton.value.set(1, .97, .95); FU.sel.value = st.sel ? st.sel.nr : 0;
+  coloreazaFelie(); FU.et.value = d.et ? 1 : 0; FU.gri.value = d.irm ? 1 : 0; st.cul ? FU.ton.value.set(.80, .56, .52) : st.nat ? FU.ton.value.set(.94, .82, .75) : FU.ton.value.set(1, .97, .95); FU.sel.value = st.sel ? st.sel.nr : 0;
   let alt = !remT.gata; LISTA.forEach((s, i) => { const n = inIntreg(s).nr; if (REM[i + 1] !== n) { REM[i + 1] = n; alt = true; } }); if (alt) { remT.gata = (remT.gata || 0) + 1; remT.needsUpdate = true; }
   if (!simplu) probeaza(); if (simplu) picteaza();
 }
@@ -406,7 +422,7 @@ function compune(F) {
 }
 function picteaza() {
   if (!felie.simpla) { felie.simpla = felie.material = new THREE.MeshBasicMaterial({side: THREE.DoubleSide, alphaTest: .5}); console.warn('Secțiunea este compusă de procesor:', simplu); if (IRM) { FU.irm.value.dispose(); FU.eti.value.dispose(); } }
-  const F = finA || felieVolum(st.sec.taiat, st.sec.vt); if (finA) griFin(F); const M = felie.simpla, ch = [st.sec.taiat, st.sec.vt, F.W, FU.et.value, FU.gri.value, FU.sel.value, FU.ton.value.x, remT.gata].join(); if (M.ch === ch) return; M.ch = ch;
+  const F = finA || felieVolum(st.sec.taiat, st.sec.vt); if (finA) griFin(F); const M = felie.simpla, ch = [st.sec.taiat, st.sec.vt, F.W, FU.et.value, FU.gri.value, FU.sel.value, FU.ton.value.x, remT.gata, FU.lut.value.image.data.gata].join(); if (M.ch === ch) return; M.ch = ch;
   const t = new THREE.DataTexture(compune(F), F.W, F.H); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; if (M.map) M.map.dispose(); else M.needsUpdate = true; M.map = t;
   const [a, b] = AXE[F.ax], A = CUTIE[a], B = CUTIE[b], U = felie.geometry.attributes.uv; [[A[0], B[0]], [A[1], B[0]], [A[1], B[1]], [A[0], B[1]]].forEach((q, k) => U.setXY(k, ...F.uv(...q))); U.needsUpdate = true;
 }
@@ -698,7 +714,7 @@ const VEDERI = [
   ['Căile substanței albe', 'Proiecție, asociație, comisuri', {gr: ['wp', 'wa', 'wc', 'wk', 'bs'], op: {bs: .25}, dir: V3(.8, .25, .55), pe: ['wp', 'wa', 'wc']}],
   ['Ventriculii', 'Cavitățile și plexul coroid', {gr: [...CORTEX, 've', 'bs', 'cbl'], op: {cx: .07, bs: .16, cbl: .08}, dir: V3(.75, .3, .6), pe: ['ve'], sari: 'canalis-centralis', f: 1.1}],
   ['Trunchi și nervi cranieni', 'Nucleii III-XII și emergențele', {gr: ['bs', 'bn', 'cn', 'nc', 'th'], det: ['mezencefal', 'punte', 'bulb'], op: {bs: .4, th: .35}, dir: V3(.35, -.1, .93), pe: ['bs', 'th'], f: 1.35}],
-  ['Arterele creierului', 'Cercul Willis, văzut de jos', {gr: ['ar', ...CORTEX, 'bs', 'cbl', 'nc'], op: {cx: .22, cbl: .3, bs: .75}, dir: V3(.12, -.86, .5), pe: ['bs', 'cxt', 'cxo'], fara: s => s.g === 'nc' && !/^(nervus-opticus|tractus-opticus|nervus-oculomotorius|nervus-abducens|nervus-trochlearis)/.test(s.id)}],
+  ['Arterele creierului', 'Cercul Willis, văzut de jos', {gr: ['ar', ...CORTEX, 'bs', 'cbl', 'nc', 'di'], op: {cx: .22, cbl: .3, bs: .75}, dir: V3(.12, -.86, .5), pe: ['bs', 'cxt', 'cxo'], fara: s => /^(nc|di)$/.test(s.g) && !/^(chiasma-opticum|nervus-opticus|tractus-opticus|nervus-oculomotorius|nervus-abducens|nervus-trochlearis)/.test(s.id)}],
   ['Dura mater și sinusurile', 'Coasa, cortul, drenajul venos', {gr: ['me', 'vn', 'bs', 'sk'], op: {sk: .1, me: .85}, dir: V3(.8, .4, -.45), pe: ['sk']}],
   ['Măduva în secțiune', 'Căi senzoriale și motorii la C7', {gr: ['mg', 'mw'], sec: ['c', .19]}],
   ['Secțiune coronală cu IRM', 'Structuri numite pe imagine', {gr: [...CORTEX, 'bg', 'am', 'hp', 'th', 'di', 'hy', 've', 'bs', 'bn', 'cbl', 'cbn'], sec: ['y', -18]}],
@@ -735,7 +751,9 @@ function surse() {
 <h3>Ce lipsește sau este simplificat</h3><ul>
 <li>Plexul cervical și nervul frenic nu există în sursă. Nici ramurile posterioare ale nervilor spinali.</li>
 <li>Nucleii hipotalamusului vin din media a 990 de persoane și sunt potriviți la peretele ventriculului III. Forma lor este netezită, iar între ei este lăsat puțin spațiu ca să se distingă; țesutul transparent din jur este cel din creierul scanat. La RMN limitele dintre ei nu se văd toate direct, deci unele sunt deduse din repere. Aria preoptică laterală și eminența mediană nu sunt separate.</li>
-<li>Nucleii nervilor cranieni au poziție orientativă și formă simplificată. Nucleii trigeminali lipsesc.</li>
+<li>Nucleii nervilor cranieni au poziție orientativă și formă simplificată. Nucleii senzitivi ai trigemenului apar ca o singură coloană.</li>
+<li>Nervii și vasele sunt redesenate ca tuburi continue, după linia mediană și grosimea din Z-Anatomy. Radicelele spinale, coada de cal, comunicanta anterioară și porțiunile de lângă trunchi ale nervilor III, IV, V și VI au fost refăcute după descrierea clasică, deci traseul lor exact este orientativ.</li>
+<li>Culorile naturale imită țesutul proaspăt și sunt alese, nu măsurate. Butonul cu paletă arată fiecare structură în culoarea ei.</li>
 <li>Arahnoida, pia mater, cisternele, arterele spinale posterioare și venele profunde ale creierului nu sunt modelate.</li>
 <li>Foliile cerebelului sunt reconstruite din lamele de substanță albă văzute la IRM și netezite de-a lungul lor. Șanțurile foarte fine dintre folii nu se văd toate.</li>
 <li>Scoarța și cerebelul aparțin unei singure persoane, deci forma șanțurilor diferă de la om la om. Limitele dintre arii sunt trasate automat și pot greși cu câțiva milimetri, mai ales la șanțurile mici.</li>

@@ -75,8 +75,9 @@ const REGULI = [
   [/^(pyramis-medullae-oblongatae|basis-pedunculi)$/, { t: alba(), f: { [H + 'glia']: 0, [F + 'motor']: fibra, [M + 'sm']: demiel, [B + 'semne']: demiel } }],
   [/^pons$/, { t: nuc(punte), c: N('proiectie'), f: { [H + 'neuron']: 'J', [F + 'somn']: [S('noradrenalina')], [A + 'adrenergic']: 0, [A + 'barbiturice']: 'J', [M + 'hemoragie']: { n: [sange(punte), vasH] }, [B + 'avc-h']: { n: [sange(punte), vasH] } } }],
   [/^(mesencephalon|medulla-oblongata)$/, { t: nuc(punte), c: N('proiectie'), f: { [H + 'neuron']: 'J', [F + 'somn']: [S('glutamat')], [A + 'barbiturice']: 'J' } }],
-  [/^nucleus-nervi-(oculomotorii|trochlearis|abducentis)$/, motor(1)], [/^(nucleus-nervi-|nucleus-ambiguus)/, motor(0)],
+  [/^nucleus-nervi-(oculomotorii|trochlearis|abducentis)$/, motor(1)], [/^(nucleus-nervi-|nucleus-ambiguus|nucleus-motorius-nervi-trigemini)/, motor(0)],
   [/^nucleus-accessorius-nervi-oculomotorii$/, veget({ [F + 'pupilar']: 0 })], [/^nucleus-(salivatorius|dorsalis-nervi-vagi)/, veget({})],
+  [/^nuclei-sensorii-nervi-trigemini$/, { t: nuc({ spre: 'Axoni spre talamus (VPM)' }), c: N('proiectie'), f: { [H + 'neuron']: 'J', [F + 'somatosenzorial']: glu, [F + 'cai-durere']: glu } }],
   [/^nuclei-vestibulares$/, { t: nuc(), c: N('proiectie'), f: { [H + 'neuron']: 'J', [F + 'vestibular']: glu } }], [/^nucleus-cochlearis/, { t: nuc(), c: N('proiectie'), f: { [H + 'neuron']: 'J', [F + 'auz']: glu } }], [/^nucleus-tractus-solitarii$/, { t: nuc(), c: N('proiectie'), f: { [H + 'neuron']: 'J', [F + 'gust-miros']: glu } }],
   /* cerebel */
   ['cbl', { t: T('cerebel'), c: N('purkinje'), f: { [H + 'cerebel']: 0, [F + 'cerebel']: 0, [A + 'gabaergic']: 'J' } }],

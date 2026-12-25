@@ -30,6 +30,13 @@ if __name__=='__main__':
     for i,o_ in enumerate(find_objects(l_),1): bad[i]=max(q_.stop-q_.start for q_ in o_)*.4<9 and z_[i]>0
     dn=gf(sh.astype(np.float32),4.);dn/=np.maximum(gf(((dp>0)&(dp<3.5)).astype(np.float32),4.),.05);f_=bad[l_]|(sh&(dn<.17)&(dp>.2));g_=ed(~f_)<=.5;b|=f_|(g_&(dp<3.5)&(dp>0)&s);s&=~(ed(~f_)<=.9);say('gropi umplute',int(bad.sum()),int(f_.sum()))
     w=gf(b.astype(np.float32),.85);w=np.minimum(w,1-.75*np.clip(gf(s.astype(np.float32),.8)*1.5,0,1)) # santul ramane deschis si unde bariera are un singur voxel
+    # gropite si siruri de gauri aparute dupa netezire: cavitati sub 2,4 mm latime si sub 6 mm lungime care ajung la suprafata
+    dps=dp
+    from scipy.ndimage import find_objects
+    for tur in range(2):
+        V=w>.5;inch=(ed(ed(~V)<=1.2)>1.2)&~V&(dps<4.);l_,k_=label(inch,np.ones((3,3,3)));z_=np.bincount(l_.ravel());bad=np.zeros(k_+1,bool)
+        for i,o_ in enumerate(find_objects(l_),1): bad[i]=max(q_.stop-q_.start for q_ in o_)*.4<6 and z_[i]>1 and dps[o_][l_[o_]==i].min()<1.6
+        P=bad[l_]|(inch&(dps<=.8)&bad[l_]);w=np.maximum(w,np.clip(gf((ed(~P)<=.45).astype(np.float32),.7)*1.5,0,1));say('gauri inchise',int(bad.sum()),int(P.sum()))
     v,t,_,_=marching_cubes(w,.5);nc,cc=connected_components(sp.csr_matrix((np.ones(len(t)*2),(np.r_[t[:,0],t[:,1]],np.r_[t[:,1],t[:,2]])),(len(v),)*2),directed=False);z=np.bincount(cc);k=cc==z.argmax();ix=np.cumsum(k)-1;t=ix[t[k[t[:,0]]]];v=v[k]
     e=len(v)-len(t)/2;say(H,'mc',len(v),'componente',nc,'manere',int(1-e/2))
     v=taubin(v,t,n1);say('netezit')
