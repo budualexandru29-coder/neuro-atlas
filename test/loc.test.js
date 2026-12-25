@@ -16,3 +16,4 @@ test('un întreg virtual oferă și paginile părților lui, iar traseul coboar�
   for (const k of P) { assert.ok(PAG[k], k); assert.ok(traseuLoc(k, m)?.niveluri.length, k); }
   assert.equal(traseuLoc('fiziologie/motor', m).niveluri[0][1].nume, 'Nucleu roșu');
 });
+test('masa de substanță albă, întreagă sau pe regiuni, coboară în substanța albă', () => { const w = S.filter(s => /massa-alba-[sd]$|^substantia-alba-hemispherii-cerebri-[sd]$/.test(s.id)); assert.equal(w.length, 50); for (const s of w) { const P = pagini(s); for (const k of ['histologie/glia', 'fiziologie/fibre', 'morfopatologie/sm']) assert.ok(P.includes(k), `${s.id}: ${k}`); for (const k of P) assert.equal(traseuLoc(k, s).niveluri[0][1].tip, 'alba', `${s.id}: ${k}`); } });

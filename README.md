@@ -139,12 +139,13 @@ Fiecare pagină are un rezumat, afirmații cu sursa citată lângă fiecare, ce 
 | `date/lame/` | 71 de lame de histologie și patologie: din articole CC BY de pe PubMed Central și de pe Wikimedia Commons (domeniu public, CC0, CC BY, CC BY-SA); unele apar pe mai multe pagini, în total 100 de apariții. Limitele rămase sunt în `date/lame/lipsuri.md` |
 | `date/modeldb/` | fișe ale modelelor ModelDB citite ca referință; codul original nu este republicat |
 | `sim/` | simulările, scrise din ecuații: Hodgkin-Huxley, Nernst și Goldman, cinetică sinaptică, Hill cu antagonism competitiv, nucleii bazali, ionizarea anestezicelor |
-| `date/molecule/` | 62 de receptori, canale, transportori și enzime din Protein Data Bank, orientate în membrană de baza OPM; refăcute cu `construire/microscop/molecule.py` |
+| `date/molecule/` | 62 de receptori, canale, transportori și enzime din Protein Data Bank, orientate în membrană de baza OPM; refăcute cu `construire/microscop/molecule.py`. `supr/` are suprafața fiecărui lanț și peretele buzunarelor de legare, calculate din toți atomii cu `construire/microscop/suprafete.py` |
+| `date/em/` | forme reale din microscopie electronică (H01, scoarță temporală umană): sinapse, neuropil, neuron piramidal, astrocite, microglie, oligodendrocit și o felie cu pozițiile a 30.858 de celule; refăcute cu `construire/microscop/neuropil.py` și `celule.py` |
 | `date/morfologii/` | 10 neuroni reconstruiți (NeuroMorpho.Org, ModelDB, Allen), simplificați cu `construire/microscop/morfologii.py`; sursa și licența fiecăruia sunt în `manifest.json` |
 | `js/microscop/` | zoomul din modelul anatomic în țesut, celulă, sinapsă, receptor și situl de legare |
 | `verificare/` | cele patru verificări cerute și raportul lor |
 
-Simulările rulează în pagină, din ecuații, nu din valori memorate. Teste: `node --test` (12 teste). Verificările dinainte de livrare: `python3 verificare/verifica.py`, iar rezultatul este în [verificare/raport.md](verificare/raport.md).
+Simulările rulează în pagină, din ecuații, nu din valori memorate. Teste: `node --test`. Verificările dinainte de livrare: `python3 verificare/verifica.py`, iar rezultatul este în [verificare/raport.md](verificare/raport.md).
 
 ### Privește de aproape
 

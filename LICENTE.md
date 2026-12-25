@@ -18,6 +18,7 @@ Fiecare set de date își păstrează licența. Sursa fiecărei structuri este �
 | `irm-*.webp` | imaginea din secțiuni | OpenNeuro ds002179, adusă în spațiul MNI | CC0 |
 | | șablonul comun și segmentările făcute pe el | ICBM 152 Nonlinear 2009c | nota MNI de mai jos |
 | `date/molecule/` | receptori, canale, transportori, enzime | [Protein Data Bank](https://www.rcsb.org), Berman și colab. 2000; orientarea în membrană din [OPM](https://opm.phar.umich.edu), Lomize și colab. 2012. Codul PDB este scris în fiecare fișier | CC0 (PDB) |
+| `date/em/` | sinapse, neuropil, neuron piramidal, celule gliale și felia de scoarță, din microscopie electronică | setul [H01](https://h01-release.storage.googleapis.com/landing.html), cortex temporal uman, Google și Lichtman Lab (Harvard): Shapson-Coe și colab. 2024, [Science](https://doi.org/10.1126/science.adk4858); simplificate și decupate | CC BY 4.0 |
 | `date/morfologii/` | neuroni CA1, spinos mediu, dopaminergic, motoneuron, granular (dințat și cerebelos) | [NeuroMorpho.Org](https://neuromorpho.org) (RRID:SCR_002145), Tecuatl și colab. 2024; articolul original al fiecărei celule este în `manifest.json` | CC BY 4.0 |
 | | celula Purkinje umană | Masoli și colab. 2024, prin ModelDB | CC BY-NC-SA 4.0; versiunea simplificată rămâne sub aceeași licență |
 | | neuroni piramidali și interneuron uman | Allen Cell Types Database | uz necomercial, cu citare |
