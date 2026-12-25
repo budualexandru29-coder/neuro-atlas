@@ -56,9 +56,9 @@ function stare(dt, acum) {
   if (!suna) { const s = acum / 1000, o = (p, f) => .5 + .5 * Math.sin(s / p + f), q = 1 - Math.exp(-dt / 2.5); M.adanc = muta(M.adanc, .2 + .15 * o(7, 0), q); M.pad = muta(M.pad, .2 + .12 * o(11, 1), q); M.voce = muta(M.voce, .12 + .1 * o(17, 2), q); M.vant = muta(M.vant, .15, q); M.val *= Math.exp(-dt); ultT = -1; return; }
   const t = a.currentTime; for (const x of ['adanc', 'pad', 'voce', 'vant']) M[x] = muta(M[x], strat(x, t), k);
   const c = t / P.acord, i = Math.floor(c) % P.nuante.length, f = taie((c - Math.floor(c)) * P.acord / 10); M.nuanta = muta(M.nuanta, muta(P.nuante[(i + P.nuante.length - 1) % P.nuante.length], P.nuante[i], f * f * (3 - 2 * f)), 1 - Math.exp(-dt / 1.5));
-  if (ultT < 0 || Math.abs(t - ultT) > 1.5) { iS = P.stele.findIndex(e => e[0] >= t); iF = P.fluiere.findIndex(e => e[0] >= t); iV = P.valuri.findIndex(e => e >= t); if (iS < 0) iS = P.stele.length; if (iF < 0) iF = P.fluiere.length; if (iV < 0) iV = P.valuri.length; }
+  if (ultT < 0 || Math.abs(t - ultT) > 1.5) { iS = P.stele.findIndex(e => e[0] >= t); iF = P.dare.findIndex(e => e[0] >= t); iV = P.valuri.findIndex(e => e >= t); if (iS < 0) iS = P.stele.length; if (iF < 0) iF = P.dare.length; if (iV < 0) iV = P.valuri.length; }
   while (iS < P.stele.length && P.stele[iS][0] <= t) { const e = P.stele[iS++]; G.clopot(e[3], taie((e[1] - P.jos) / (P.sus - P.jos)), e[2], M.nuanta); }
-  while (iF < P.fluiere.length && P.fluiere[iF][0] <= t) { const e = P.fluiere[iF++]; G.dara(e[2], e[1]); }
+  while (iF < P.dare.length && P.dare[iF][0] <= t) { const e = P.dare[iF++]; G.dara(e[2], e[1]); }
   while (iV < P.valuri.length && P.valuri[iV] <= t) { iV++; tv = 0; }
   tv += dt; M.val = Math.min(1, tv / 1.1) ** 2 * Math.exp(-tv / 3.4) * 1.25; M.valR = .06 + .17 * tv; ultT = t;
 }
