@@ -12,8 +12,9 @@ on:
   push:
     branches: [main]
     paths: [date/voce/texte.json, construire/voci/genereaza.py]
-  schedule:
-    - cron: '20 8 * * *' # după ce se resetează limita zilnică Google; dacă nu lipsește nimic, se termină imediat
+  # oprit până se alege vocea finală, ca să nu se plătească replici care vor fi înlocuite
+  # schedule:
+  #   - cron: '20 8 * * *' # după ce se resetează limita zilnică Google; dacă nu lipsește nimic, se termină imediat
 permissions:
   contents: write
   pages: write
