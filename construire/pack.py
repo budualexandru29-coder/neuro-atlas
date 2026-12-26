@@ -67,7 +67,10 @@ def morton(q):
         for c in range(3): k|=((q[:,c]>>np.uint64(b))&np.uint64(1))<<np.uint64(3*b+c)
     return np.argsort(k,kind='stable')
 def quant(v):
-    lo=v.min(0);e=np.maximum(v.max(0)-lo,1e-3);return np.round((v-lo)/e*65535).astype(np.int64),lo,e
+    # toate piesele stau pe aceeasi retea de 0,003 mm (sau un multiplu, la cele lungi): varfurile de pe marginea comuna a doua piese vecine raman identice, altfel intre ele se vad fire de lumina
+    lo=v.min(0);e=np.maximum(v.max(0)-lo,1e-3);h=.003
+    while np.ptp(np.round(v/h),axis=0).max()>65535: h*=2
+    g=np.round(v/h).astype(np.int64);L=g.min(0);return g-L,lo,e,[int(a) for a in L],h
 bufs={};S=[];ids={}
 keyidx={}
 for r in R:
@@ -138,12 +141,12 @@ for r in R:
     if r.get('vol') and r.get('va'): e['va']=1
     if i=='hypothalamus' or i.startswith('hypothalamus-regio-'): e['asc']=1
     if 'lines' in r:
-        P=np.concatenate(r['lines']);n=np.array([len(p) for p in r['lines']]);q,lo,ex=quant(P)
+        P=np.concatenate(r['lines']);n=np.array([len(p) for p in r['lines']]);q,lo,ex,L_,h_=quant(P)
         d=np.diff(q,axis=0,prepend=0);d=((d+32768)%65536)-32768
         B+=split(n,2)+b''.join(split(zz_(d[:,c])&np.uint64(65535),2) for c in range(3));e['ln']=len(n);e['nv']=len(P);cen=P.mean(0);e['cnt']=r['cnt'];tot+=0
     else:
         v,f=np.asarray(r['v'],float),np.asarray(r['f'],np.int64);u,inv=np.unique(f,return_inverse=True);v=v[u];f=inv.reshape(-1,3);n=None if r['n'] is None else r['n'][u]
-        q,lo,ex=quant(v);o=morton(q);rk=np.empty(len(o),int);rk[o]=np.arange(len(o));q=q[o];f=rk[f]
+        q,lo,ex,L_,h_=quant(v);o=morton(q);rk=np.empty(len(o),int);rk[o]=np.arange(len(o));q=q[o];f=rk[f]
         k=f.argmin(1);f=np.take_along_axis(f,(k[:,None]+np.arange(3))%3,1);f=f[np.lexsort((f[:,1],f[:,0]))]
         d=np.diff(q,axis=0,prepend=0);d=((d+32768)%65536)-32768
         B+=b''.join(split(zz_(d[:,c])&np.uint64(65535),2) for c in range(3))
@@ -158,6 +161,8 @@ for r in R:
         if w==4: e['w']=4
         B+=split(np.diff(f[:,0],prepend=0),w)+split(f[:,1]-f[:,0],w)+split(f[:,2]-f[:,0],w)
         e['nv']=len(v);e['nt']=len(f);cen=v.mean(0);tot+=len(f)
+    e['q']=L_
+    if h_!=.003: e['h']=round(h_,3)
     e['b']=[round(float(x),2) for x in np.r_[lo,ex]];e['p']=[round(float(x)) for x in ap(Ti,cen[None])[0]];S.append(e)
 # pagini din curs
 pg=open(W+'n.txt',encoding='utf8').read().split('\f');norm=lambda s:re.sub(r'\s+',' ',''.join(c for c in unicodedata.normalize('NFD',s) if unicodedata.category(c)!='Mn').lower())

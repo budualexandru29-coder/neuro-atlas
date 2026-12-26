@@ -26,6 +26,8 @@ for s_,sd,sg in(('s','l',-1),('d','r',1)):
     zf=(z>9)&(y<-4)&(y>-37)&(np.abs(x)<17);ts=np.zeros(N.shape[1:],bool);sus=ts.copy();gr=np.zeros(N.shape[1:],np.int16)
     for i in range(len(N)-1,-1,-1):
         t=te[i]&~N[i];gr=np.where(t&sus,gr+1,gr);ts|=gr>=3;f=N[i]&ts&np.broadcast_to(zf,N.shape)[i]&~px[i];N[i]&=~f;sus|=N[i]
+    # peretele dinspre septul pelucid: septul are sub 1 mm, iar forma veche trecea pe alocuri prin el; aici ventriculul este chiar lichidul legat de restul cavitatii din partea lui
+    zs=(np.abs(x)<2.4)&(y>2.5)&(y<25)&(z>-1)&(z<19);l,_=label(L_&(np.abs(x)<6)&(y>2.5)&(y<25)&(z>-1)&(z<19));u=np.unique(l[N&(sg*x>2.4)&(l>0)]);v0=N&zs;N=np.where(zs&((sg*x>-1.2)),np.isin(l,u)|(N&px&(sg*x>.3)),N&~zs);print(s_,'langa sept: scos',round((v0&~N).sum()*h**3,1),'adaugat',round((N&zs&~v0).sum()*h**3,1))
     N=mare(gf(N.astype(np.float32),1.2)>.45)
     print(s_,'mm3 inainte',round(V.sum()*h**3),'scos',round((V&~N).sum()*h**3),'adaugat',round((N&~V).sum()*h**3),'acum',round(N.sum()*h**3))
     q=plasa(N,o,h,.7,46000);q['fid']='S';R[('Ventriculus lateralis',sd)]=q;print('  plasa',len(q['v']),round(q['vol']));MA[s_]=np.packbits(N);MA['o'+s_]=o;MA['n'+s_]=np.array(N.shape);np.save(f'/tmp/f/vl_{s_}.npy',N)

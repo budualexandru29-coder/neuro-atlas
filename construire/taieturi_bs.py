@@ -30,6 +30,7 @@ def plan(a,b): # hotarul dintre doua parti mari, cu reliefurile lor: planul potr
     q_,ii=np.unique(np.round(x/.35),axis=0,return_index=True);rb=RBFInterpolator(x[ii],(z-M_@t)[ii],kernel='linear',smoothing=.05,neighbors=40);hh=lambda y:f(y)@t+np.clip(rb(np.asarray(y)),-2.5,2.5)
     return c,w,lambda q:(q-c)@w[2]-hh((q-c)@w[:2].T),cKDTree(P),hh
 from skimage.measure import find_contours
+BD=np.load(X+'bulb_dep.npz');KB=cKDTree(BD['q']) # suprafata bulbului mutata pe scanare (bulb_fata.py)
 _q=np.load(X+'rel2.npz');DD=_q['D'].astype(np.float32);oD=_q['o']
 PL=[plan(0,1),plan(1,2)]
 def mz(p): r=np.full(len(p),mari[1]);r[PL[0][2](p)>0]=mari[0];r[PL[1][2](p)<0]=mari[2];return r
@@ -58,7 +59,7 @@ for i in mici:
     for a in np.unique(r): pune(x,g[r==a],i,a)
     say(S[i]['id'],'adancime',round(float(dl.max()),1),{S[a]['id'][:5]:int((r==a).sum()) for a in np.unique(r)})
 for (a,b),(c,w,fi,Tb,h_) in zip(((0,1),(1,2)),PL):
-    gx=np.arange(-26,26.01,.2);XX,YY=np.meshgrid(gx,gx);y_=np.stack([XX.ravel(),YY.ravel()],1);p=c+y_@w[:2]+h_(y_)[:,None]*w[2];cd=mc(DD,((p-oD)/.2)[:,::-1].T,order=1,cval=-6.).reshape(XX.shape);k_=max(find_contours(cd,0.),key=len);x=np.stack([k_[:,1],k_[:,0]],1)*.2-26;x=x[:-1];R_=c+x@w[:2]+h_(x)[:,None]*w[2]
+    gx=np.arange(-26,26.01,.2);XX,YY=np.meshgrid(gx,gx);y_=np.stack([XX.ravel(),YY.ravel()],1);p=c+y_@w[:2]+h_(y_)[:,None]*w[2];d_,j_=KB.query(p,k=4);pw=1/(d_+.05)**2;dp=((BD['d'][j_]*pw[...,None]).sum(1)/pw.sum(1,keepdims=True))*np.clip((6-d_[:,:1])/3,0,1);cd=mc(DD,((p-dp-oD)/.2)[:,::-1].T,order=1,cval=-6.).reshape(XX.shape);k_=max(find_contours(cd,0.),key=len);x=np.stack([k_[:,1],k_[:,0]],1)*.2-26;x=x[:-1];R_=c+x@w[:2]+h_(x)[:,None]*w[2]
     d_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.r_[R_,R_[:1]],axis=0),axis=1))];n_=int(d_[-1]/.22);R_=np.stack([np.interp(np.arange(n_)*d_[-1]/n_,d_,np.r_[R_,R_[:1]][:,z]) for z in range(3)],1)
     dd,jj=Tb.query(R_);z=dd<.6;R2=np.where(z[:,None],Tb.data[jj],R_);x=(R_-c)@w[:2].T;rez=((R2-c)@w[2]-h_(x))*0;gx=np.stack(np.meshgrid(np.arange(x[:,0].min(),x[:,0].max(),.45),np.arange(x[:,1].min(),x[:,1].max(),.45)),-1).reshape(-1,2);gx=gx[points_in_poly(gx,x)];gx=gx[cKDTree(x).query(gx)[0]>.3];y=np.r_[x,gx];t=Delaunay(y).simplices;t=t[points_in_poly(y[t].mean(1),x)];p=np.r_[R_,c+gx@w[:2]+h_(gx)[:,None]*w[2]]
     pune(p,t,mari[a],mari[b]);say('membrana',S[mari[a]]['id'],S[mari[b]]['id'],'contur',len(R_),'mm',round(d_[-1],1),'abatere de la hotarul pieselor, mediana',round(float(np.median(dd)),2),'fete',len(t))

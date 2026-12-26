@@ -180,12 +180,12 @@ function anunta(t) { $('incarca').hidden = false; $('incarca-t').textContent = t
 
 /* Formatul fișierelor .bin este descris în README. */
 function construieste(s, B) {
-  let o = s.o; const n = s.nv, [bx, by, bz, ex, ey, ez] = s.b, lo = [bx, by, bz], e = [ex, ey, ez];
+  let o = s.o; const n = s.nv, [bx, by, bz, ex, ey, ez] = s.b, L = s.q, h = s.h || .003;
   const u16 = k => { const a = new Uint16Array(k); for (let i = 0; i < k; i++) a[i] = B[o + i] | B[o + k + i] << 8; o += 2 * k; return a; };
   const zz = v => (v >>> 1) ^ -(v & 1);
   const pos = new Float32Array(n * 3), g = new THREE.BufferGeometry();
   const lin = s.ln ? u16(s.ln) : null;
-  for (let c = 0; c < 3; c++) { const a = u16(n); let x = 0; for (let i = 0; i < n; i++) { x = (x + zz(a[i])) & 65535; pos[i * 3 + c] = lo[c] + x / 65535 * e[c]; } }
+  for (let c = 0; c < 3; c++) { const a = u16(n); let x = 0; for (let i = 0; i < n; i++) { x = (x + zz(a[i])) & 65535; pos[i * 3 + c] = (L[c] + x) * h; } }
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   let m;
   if (lin) {
@@ -210,7 +210,7 @@ function construieste(s, B) {
     g.setIndex(new THREE.BufferAttribute(ix, 1)); if (!s.nn) g.computeVertexNormals();
     m = new THREE.Mesh(g, matSolid(s.c, s.ao, s.li && (s.li === 2 ? 'd' : s.g === 'cbl' ? '.22' : '.60'), !FARA_GRAUNTE.has(s.g), /^(sclera|cornea|retina)-/.test(s.id)));
   }
-  g.boundingBox = new THREE.Box3(new THREE.Vector3(...lo), new THREE.Vector3(bx + ex, by + ey, bz + ez)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
+  g.boundingBox = new THREE.Box3(new THREE.Vector3(bx, by, bz), new THREE.Vector3(bx + ex, by + ey, bz + ez)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
   m.matrixAutoUpdate = false; m.userData.s = s; m.visible = false; s.m = m; radacina.add(m);
 }
 /* Fețele de tăietură. Suprafețele scoarței, ale cerebelului și ale trunchiului sunt învelișuri; când o parte este scoasă sau izolată, granița ei cu vecinii se închide cu o față pe care se vede
@@ -266,7 +266,7 @@ function aduceTaietura(k) {
   (TAI.lista ||= octeti('data/taieturi.json' + VER).then(b => JSON.parse(new TextDecoder().decode(b)))).then(async j => {
     const e = j[k], B = await octeti(`data/taieturi-${k}.bin?${e.m}`), n = e.nv, t = e.nt; let o = 0; const zz = v => (v >>> 1) ^ -(v & 1);
     const pos = new Float32Array(n * 3), g = new THREE.BufferGeometry();
-    for (let c = 0; c < 3; c++, o += 2 * n) { let x = 0; for (let i = 0; i < n; i++) { x = (x + zz(B[o + i] | B[o + n + i] << 8)) & 65535; pos[i * 3 + c] = e.b[c] + x / 65535 * e.b[c + 3]; } }
+    for (let c = 0; c < 3; c++, o += 2 * n) { let x = 0; for (let i = 0; i < n; i++) { x = (x + zz(B[o + i] | B[o + n + i] << 8)) & 65535; pos[i * 3 + c] = (e.q[c] + x) * e.h; } }
     const ad = new Uint8Array(n); let x = 0; for (let i = 0; i < n; i++) ad[i] = x = (x + B[o++]) & 255; const cv = new Uint8Array(n); x = 0; for (let i = 0; i < n; i++) cv[i] = x = (x + B[o++]) & 255;
     if (e.nn) { const no = new Int8Array(n * 3); for (let c = 0; c < 3; c++) { x = 0; for (let i = 0; i < n; i++) { x = (x + B[o++]) & 255; no[i * 3 + c] = x > 127 ? x - 256 : x; } } g.setAttribute('normal', new THREE.BufferAttribute(no, 3, true)); }
     const rd = () => { const a = new Int32Array(t); for (let i = 0; i < t; i++) a[i] = zz((B[o + i] | B[o + t + i] << 8 | B[o + 2 * t + i] << 16 | B[o + 3 * t + i] << 24) >>> 0); o += 4 * t; return a; };

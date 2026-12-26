@@ -11,7 +11,7 @@ def ia(s,extra=False):
     if s.get('ln'): return None
     P=np.empty((n,3))
     for c in range(3):
-        a=u16(B,o,n).astype(np.int64);o+=2*n;P[:,c]=s['b'][c]+(np.cumsum((a>>1)^-(a&1))&65535)/65535*s['b'][3+c]
+        a=u16(B,o,n).astype(np.int64);o+=2*n;x=np.cumsum((a>>1)^-(a&1))&65535;P[:,c]=(x+s['q'][c])*s.get('h',.003) if 'q' in s else s['b'][c]+x/65535*s['b'][3+c]
     if s.get('nn'): o+=3*n
     li=None
     if s.get('ao'): li=np.cumsum(np.frombuffer(B,np.uint8,n,o))&1;o+=n

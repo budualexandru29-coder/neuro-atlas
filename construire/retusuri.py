@@ -192,6 +192,49 @@ fara_nume(cut(8.5,12,-14,-8,-23,-16),SCO,'marginea mediala a uncusului drept',14
 # 17b. hotarul dintre bulb si lobulul IX: scoarta cerebeloasa este luminoasa (peste 160), fata bulbului intunecata (sub 145); numele bulbului intra 1-1,5 mm in scoarta
 c0=np.s_[24:62,108:134,114:176];B=A[c0];u=gf(U5[c0].astype(np.float32),.35);CB_=np.isin(B,et('^lobul.*cerebelli'));BL=B==NR['medulla-oblongata'];z17=cut(-14,14,-52,-43.5,-56,-39.5)[c0]&~cut(-2.6,2.6,-49,-42,-60,-49.5)[c0]
 q=z17&BL&(u>156);q=lipite(q,CB_,8);q=z17&BL&(gf((q|CB_).astype(np.float32),.8)>.5)&(u>140);ix=edt(~CB_,return_indices=True,return_distances=False);n_=np.zeros(L.shape,np.uint16);n_[c0]=np.where(q,B[tuple(ix)],0);pune(n_>0,n_,'scoarta lobulului IX numita bulb')
+# 19. locuri gasite la a zecea verificare
+# 19a. santul dintre pedunculul cerebelos superior si foliile mediale ale lobulilor I-IV (sant_ponto.py): scoarta luminoasa de dincolo de sant este cerebel, nu punte
+def pe_grila(M,o,H,s=0.): # parte din masca fina, citita in mijlocul voxelilor de 0,5 mm
+    I_=np.meshgrid((zz.ravel()-o[2])/H,(yy.ravel()-o[1])/H,(xx.ravel()-o[0])/H,indexing='ij');return map_coordinates(gf(M.astype(np.float32),.25/H) if s==0 else gf(M.astype(np.float32),s),I_,order=1,cval=0.)
+_s=np.load(W+'ex/sant_ponto.npz');CS=pe_grila(_s['C'],_s['o'],float(_s['H']));BS_=pe_grila(_s['B'],_s['o'],float(_s['H']));u=gf(U5.astype(np.float32),.6);PO=np.isin(A,et('^(pons|nucle(us|i)-(tegmentalis-ped|parabrach|sensorii-nervi-trig)|locus-coer|mesenceph)'))
+_z=cut(-14,14,-48.5,-32.5,-32.5,-14.5);LI={s_:NR['lobuli-i-iv-cerebelli-'+s_] for s_ in 'sd'};q=_z&(CS>.5)&(CS>BS_)&PO&(u>132);q|=_z&(CS>.5)&PO&(edt(~q,sampling=.5)<=1.)&(u>118);q=lipite(q,np.isin(A,et('^(lobuli-i-iv|lobulus-v-)')),8)
+q|=_z&(CS>.5)&PO&(gf(q.astype(np.float32),1.2)>.5);n_=np.where(xx<0,LI['s'],LI['d'])*np.ones(L.shape,np.uint16);pune(q,n_,'foliile lobulilor I-IV numite punte')
+q=_z&PO&(CS>.5);l,n=label(np.isin(A,et('^(pons|nucle|locus|format|mesenc|medulla-ob|colliculus|substantia-gr|lamina)')));c=np.bincount(l.ravel());c[0]=0;q&=(l!=c.argmax());pune(q,aproape(q,et('^(lobuli-i-iv|corpus-medullare)'),3.),'resturi de punte intre folii')
+q=_z&np.isin(A,[LI['s'],LI['d']])&(BS_>.6)&(np.abs(xx)>3.2)&(np.abs(xx)<10)&(u<150)&(zz<-20);q=lipite(q,A==NR['pons'],4);pune(q,NR['pons'],'pedunculul cerebelos superior numit lobul')
+q=_z&(np.abs(xx)>4.5)&(np.abs(xx)<12)&(CS+BS_>.05)&(yy<-34)&PO&(U5<74);pune(q,0,'lichidul din sant')
+q=_z&(BS_>.5)&(yy<-39)&(np.abs(xx)>2.6)&np.isin(A,[NR['pons'],NR['corpus-medullare-cerebelli-arbor-vitae']]);_f=[gf(((A==k)&q).astype(np.float32),1.8) for k in(NR['pons'],NR['corpus-medullare-cerebelli-arbor-vitae'])];pune(q,np.where(_f[0]>=_f[1],NR['pons'],NR['corpus-medullare-cerebelli-arbor-vitae']),'hotarul dintre punte si substanta alba a cerebelului, in peduncul')
+fara_nume(cut(-14,14,-48,-33,-32,-14)&(CS>.5),[LI['s'],LI['d']],'marginea foliilor I-IV',130,250,2.)
+# 19b. pedunculul cerebelos inferior: fibrele lui sunt intunecate si fusesera scoase odata cu vasele din jurul bulbului
+BU=np.r_[NR['medulla-oblongata'],et('^nucle(us|i)-(sensorii-nervi-trig|cochlear|vestib|gracilis|cuneatus)')];_z=(cut(7,13.8,-44.5,-36.5,-51,-42.5)|cut(-13.8,-7,-44.5,-36.5,-51,-42.5));t=((A==0)&(U5>74)&(U5<175)&_z);k=t|np.isin(A,np.r_[BU,et('^(pons|corpus-medullare)')]);k=k[_:=np.s_[20:75,110:160,100:190]];r=edt(np.pad(k,6,mode='edge'))[6:-6,6:-6,6:-6]>2.6;r=edt(~np.pad(r,6))[6:-6,6:-6,6:-6]<=2.7;m=np.zeros(L.shape,bool);m[_]=r&t[_];pune(lipite(m,np.isin(A,BU),8),NR['medulla-oblongata'],'pedunculul cerebelos inferior')
+# 19c. septul si marginile fornixului numite substanta alba bazala
+SB=et('^substantia-alba-basalis');_z=cut(-7.5,9.5,-2.5,10.5,-1.,14);q=_z&np.isin(A,SB);ve=np.isin(A,et('^ventriculus-lat'));lic=q&(U5<88);pune(lic,aproape(lic,et('^ventriculus-lat'),2.5),'lichid numit substanta alba bazala');q&=~lic
+VL=np.load(W+'out/ventri_lumen.npz');_V=np.zeros(L.shape,bool)
+for s_ in 'sd': _V|=pe_grila(np.unpackbits(VL[s_])[:np.prod(VL['n'+s_])].reshape(VL['n'+s_]),VL['o'+s_],.25,.8)>.5
+pune(q&_V,np.where(xx<0,NR['ventriculus-lateralis-s'],NR['ventriculus-lateralis-d']),'ventriculul de langa fornix numit substanta alba bazala');q&=~_V
+pune((A==NR['nucleus-anteroventralis-thalami-s'])&cut(-4,-1,-.5,2.6,6,13),NR['fornix'],'fornix numit nucleu anteroventral')
+q&=~((yy<3)&(np.abs(xx)>2)&(zz<1.5)&(edt(~np.isin(A,et('^(columna-forn|fornix)')),sampling=.5)>1.6));pune(q,aproape(q,et('^(nuclei-septales|septum-pell|columna-forn|fornix|nucleus-interst|stria-term|nucleus-caud|commissura-ant)'),4.),'septul si marginile fornixului')
+# 19d. fasia dintre lichid si tapet: peretele ventriculului este tapet, nu substanta alba de lob
+for s_ in 'sd':
+    ve=A==NR['ventriculus-lateralis-'+s_];lb=np.isin(A,et('^substantia-alba-lobi-.*-'+s_+'$'));tp=np.isin(A,et('^(tapetum|corpus-callosum|forceps).*'+s_+'$|^corpus-callosum'));dv=edt(~ve,sampling=.5);dt=edt(~tp,sampling=.5);q=lb&(dv<=2.1)&(dt<=2.1);q&=(dv+dt)<=2.9;q=lipite(q,ve,3);pune(q,aproape(q,et('^(tapetum|corpus-callosum|forceps)'),2.6),'peretele ventriculului: tapet, '+s_,2)
+# 19e. marginile unor forme trase pe scanare
+_p=pickle.load(open(W+'out/rep_zzzzzz_z_pineala.pkl','rb'));GP=NR['glandula-pinealis'];m=in_forma(_p[next(k for k in _p if k[0]=='Glandula pinealis')]);q=(A==GP)&(edt(~m,sampling=.5)>.6);n_=aproape(q,et('^(nucleus|lamina-med|habenula|mesenc|area-pret|commissura-post|colliculus|thalamus)'),3.);pune(q&(U5>95),n_,'glanda pineala in talamus');pune((A==GP)&(edt(~m,sampling=.5)>.6),0,'lichid langa glanda pineala')
+_t=pickle.load(open(W+'out/rep_zzzzzz_z_tectfata.pkl','rb'))
+for s_,sd in(('s','l'),('d','r')):
+    k=NR['colliculus-superior-'+s_];r=_t.get(('Colliculus superior',sd)) or pickle.load(open(W+'out/rep_zw_nuclei.pkl','rb'))[('Colliculus superior',sd)];m=in_forma(r);pune(m&np.isin(A,et('^(nucleus-pulv|lamina-med|area-pret)')),k,'coliculul superior, '+s_)
+fara_nume(cut(-12,-8,-38,-34,0,4),[NR['nucleus-pulvinaris-medialis-s']],'marginea pulvinarului stang',105);fara_nume(cut(-2.6,2.1,-37.5,-34.5,-20.5,-16.5),[NR['pons'],NR['mesencephalon']],'valul medular superior',62,256,3.)
+q=np.isin(A,et('^corpus-callosum'))&cut(-2,3.5,-4,2,17.5,21.5)&(U5<90);pune(q,aproape(q,et('^ventriculus-lat'),3.),'lichid sub corpul calos')
+q=np.isin(A,et('^ventriculus-lat'))&cut(-2.5,2.5,2,18,2,16)&(U5>100);pune(q,aproape(q,[NR['septum-pellucidum']],1.6),'sept numit ventricul')
+# 19f. sub fisura coroidiana, la capatul din fata al fimbriei: se inunda pe scanarea fina de la hipocamp si de la capsula pana la linia intunecata a fisurii
+OU=np.array([-98.05,-134.05,-72.05]);U2=np.load(W+'ex/u200.npy',mmap_mode='r')
+for s_,x0 in(('s',-37.),('d',15.)):
+    i0=np.round((np.array([x0,-24.,-18.])-OU)/.2).astype(int);n=np.array([110,40,65]);o_=OU+i0*.2;J=gf(np.asarray(U2[tuple(slice(a,a+b) for a,b in zip(i0[::-1],n[::-1]))]).astype(np.float32),.7);g_=[np.clip(np.round((o_[a]+.2*np.arange(n[a])-O[a])/.5).astype(int),0,L.shape[2-a]-1) for a in range(3)];B=A[np.ix_(g_[2],g_[1],g_[0])];KP=np.isin(B,et('^capsula-interna-pars-retro.*-'+s_+'$'));HP=np.isin(B,np.r_[HI_,et('^fimbria')]);M=np.zeros(J.shape,np.int32);M[HP&(edt(HP)>2)&(J>95)]=1;zf=(o_[2]+.2*np.arange(n[2]))[:,None,None];M[KP&(zf>(-9.2 if s_=='s' else -8.6))&(J>95)]=2;M[np.isin(B,et('^(basis-ped|tractus-opt|zona-inc|nucleus-|corpus-gen)'))&(J>95)]=2;M[J<72]=3;w=watershed(np.maximum(150-J,0),M);r=pe_grila(w==1,o_,.2);q=np.isin(A,et('^capsula-interna-pars-retro.*-'+s_+'$'))&(r>.5)&(U5>85)&cut(-29.5,-17,-21.5,-18,-16,-8) if s_=='s' else np.isin(A,et('^capsula-interna-pars-retro.*-d$'))&(r>.5)&(U5>85)&cut(17,37,-22.5,-18,-16,-8);pune(lipite(q,np.isin(A,HI_)|(A==NR['fimbria-hippocampi-'+s_]),4),NR['fimbria-hippocampi-'+s_],'fimbria sub fisura coroidiana, '+s_)
+# 19g. goluri mici, inchise din toate partile de tesut cu nume
+t=(A==0)&(U5>85);l,n=label(t);c=np.bincount(l.ravel());VE=np.r_[0,et('^(ventric|aqued|plexus)')];SC_=et(r'^(gyr(?!us-dent)|sulc|lobul|cuneus|precun|polus|planum|area-subc|isthmus)');m=np.zeros(L.shape,bool)
+for i,w in enumerate(find_objects(l)):
+    if not 4<=c[i+1]<=120: continue
+    w=tuple(slice(max(a.start-1,0),a.stop+1) for a in w);z=l[w]==i+1;v=A[w][dil(z)&~z]
+    if np.isin(v,VE).mean()<=.06 and np.isin(v,SC_).mean()<.5: m[w]|=z
+pune(m,aproape(m,np.setdiff1d(np.arange(1,len(ID)),VE),3.),'goluri inchise in tesut')
 # 18. puncte de cel mult 4 voxeli, inconjurate de un singur nume: iau numele acela (structurile foarte mici raman)
 SP_=np.bincount(A.ravel(),minlength=len(ID));mic=np.zeros(L.shape,bool);n_=np.zeros(L.shape,np.uint16)
 for i,o_ in enumerate(find_objects(A.astype(np.int32))):

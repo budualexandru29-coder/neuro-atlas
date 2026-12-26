@@ -158,19 +158,21 @@ if __name__=='__main__':
             return np.argsort(k,kind='stable')
         for n in('s','d','cbl','bs','ms'):
             z=dict(np.load(W+f'out/tai_{n}.npz'));v,f,p,qv=z['v'],z['f'],[tuple(a) for a in z['p']],z['q'];cv=np.zeros(len(v),int)
-            CV=[];NO=[];lo=v.min(0);ex=v.max(0)-lo;q=np.round((v-lo)/ex*65535).astype(np.int64);B=bytearray();i=0;P=[];kq=0;Q=[];A=[];T3=[]
+            CV=[];NO=[];lo=v.min(0);ex=v.max(0)-lo;h=.003 # aceeasi retea ca in pack.py
+            while np.ptp(np.round(v/h),axis=0).max()>65535: h*=2
+            q=np.round(v/h).astype(np.int64);L0=q.min(0);q-=L0;B=bytearray();i=0;P=[];kq=0;Q=[];A=[];T3=[]
             for a,b,m,*al in p: # fiecare pereche are varfurile si triunghiurile ei
                 g=f[i:i+m];i+=m;u=np.arange(g.min(),g.max()+1);o=morton(q[u]);rk=np.empty(len(o),int);rk[o]=np.arange(len(o));g=rk[g-u[0]];Q.append(q[u][o]);A.append(qv[u][o]);NO.append(z['n'][u][o]) if 'n' in z else 0;CV.append(cv[u][o]);k=g.argmin(1);g=np.take_along_axis(g,(k[:,None]+np.arange(3))%3,1);T3.append(g[np.lexsort((g[:,1],g[:,0]))]+kq);kq+=len(u);P.append([S[a]['id'],S[b]['id'] if b>=0 else '',int(m)]+[int(q) for q in al])
             q=np.concatenate(Q);a=np.round((np.concatenate(A)+3)/6*255).astype(np.int64);g=np.concatenate(T3);d=np.diff(q,axis=0,prepend=0);d=((d+32768)%65536)-32768
             for c in range(3): B+=sp_(zz(d[:,c])&np.uint64(65535),2)
             B+=(np.diff(a,prepend=0)&255).astype(np.uint8).tobytes();B+=(np.diff(np.concatenate(CV),prepend=0)&255).astype(np.uint8).tobytes();no=np.round(np.concatenate(NO)*127).astype(np.int64) if NO else None;B+=b''.join((np.diff(no[:,c],prepend=0)&255).astype(np.uint8).tobytes() for c in range(3)) if NO else b'';B+=sp_(zz(np.diff(g[:,0],prepend=0)),4)+sp_(zz(g[:,1]-g[:,0]),4)+sp_(zz(g[:,2]-g[:,0]),4)
-            y=gzip.compress(bytes(B),9,mtime=0);open(W+f'site/data/taieturi-{n}.bin','wb').write(y);J[n]=dict(nv=len(q),nt=len(g),b=[round(float(x),2) for x in np.r_[lo,ex]],m=len(y),p=P,**(dict(nn=1,tesut=json.load(open(W+f'out/tesut_{n}.json')),median=[-76.05,-36.05,122,86,os.path.getsize(W+f'site/data/median-{n}.webp')]) if n in 'sd' else {}));print(n,len(q),len(g),len(y))
+            y=gzip.compress(bytes(B),9,mtime=0);open(W+f'site/data/taieturi-{n}.bin','wb').write(y);J[n]=dict(nv=len(q),nt=len(g),q=[int(a) for a in L0],h=round(h,3),b=[round(float(x),2) for x in np.r_[lo,ex]],m=len(y),p=P,**(dict(nn=1,tesut=json.load(open(W+f'out/tesut_{n}.json')),median=[-76.05,-36.05,122,86,os.path.getsize(W+f'site/data/median-{n}.webp')]) if n in 'sd' else {}));print(n,len(q),len(g),len(y))
         json.dump(J,open(W+'site/data/taieturi.json','w'),separators=(',',':'))
     elif x=='cbl':
-        z=np.load(X+'cbl3.npz');ids=[i for i,s in enumerate(S) if s['g']=='cbl'];P=z['v'].astype(float);H=.4;o=P.min(0)-2;n=np.ceil((P.max(0)+2-o)/H).astype(int)+1
+        z=np.load(X+'cbl3_punte.npz');ids=[i for i,s in enumerate(S) if s['g']=='cbl'];P=z['v'].astype(float);H=.4;o=P.min(0)-2;n=np.ceil((P.max(0)+2-o)/H).astype(int)+1
         cb=ID['corpus-medullare-cerebelli-arbor-vitae'];q=pickle.load(open(W+'out/rep_x.pkl','rb'))[('Corpus medullare cerebelli, arbor vitae','m')];w=umple(ap(Ti,np.asarray(q['v'],float)),np.asarray(q['f'],np.int64),o,n,H)
         # fetele pedunculilor (cerebel2.py) tin de miezul alb: intra in suprafata cu eticheta lui, cu pozitiile din pachet
-        al=pickle.load(open(W+'out/cbl_alb.pkl','rb'));pq=ap(Ti,ia(S[cb])[0]);bu0=bucati
+        al=pickle.load(open(W+'out/cbl_alb2.pkl','rb'));pq=ap(Ti,ia(S[cb])[0]);bu0=bucati
         def bucati(ids_,bu0=bu0):
             V,F,L,B=bu0(ids_);v=ap(Ti,np.asarray(al['v'],float));d,j=cKDTree(pq).query(v);v=np.where((d<.05)[:,None],pq[j],v);f=al['f'];e=np.sort(np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]],1);u,c=np.unique(e,axis=0,return_counts=True);b=np.zeros(len(v),bool);b[u[c==1].ravel()]=True;MU.append(u[c==1]+len(V))
             # marginea se lipeste de varfurile lobulilor vecini (acelasi hotar)
