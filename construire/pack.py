@@ -21,6 +21,7 @@ for p in sorted(glob.glob(W+'out/rep_*.pkl')):
         else:
             for k in('v','f','n','ao'): r[k]=m.get(k)
         r.update({k:m[k] for k in('fid','vol','lim','dist','src','fis','nota') if k in m})
+        if m.get('vol'): r['va']=1 # volumul formei din atlas, nu cel din sursa
     R+=ex # structurile noi raman la sfarsit, ca etichetele din sectiuni sa-si pastreze numerele
 for r in R: # nume corectate dupa Terminologia Anatomica
     for (la,sd),(ro,l2) in {('Radix anterior nervi cutanei femoris',None):('Rădăcina anterioară a nervului cutanat posterior al coapsei','Radix anterior nervi cutanei posterioris femoris'),('Nuclei sensorii nervi trigemini',None):('Nucleii senzitivi ai trigemenului: mezencefalic, principal și spinal (V)','Nuclei sensorii nervi trigemini'),('Tractus dentatorubrothalamicus decussatus sinister',None):('Tract dentorubrotalamic încrucișat, dreapta spre stânga','Tractus dentatorubrothalamicus decussatus sinister'),('Tractus dentatorubrothalamicus decussatus dexter',None):('Tract dentorubrotalamic încrucișat, stânga spre dreapta','Tractus dentatorubrothalamicus decussatus dexter')}.items():
@@ -134,6 +135,7 @@ for r in R:
     e=dict(id=i,ro=r['ro'],la=r['la'],s=sd,g=r['g'],src=r['src'],fid=r['fid'],c=r.get('c') or (r['g']=='cbl' and LOBC.get(r['key'])) or col(r,keyidx[r['g']][r['key']],0),f=fn,o=off)
     if r.get('nota'): e['n']=r['nota']
     if r.get('vol'): e['vol']=round(r['vol'])
+    if r.get('vol') and r.get('va'): e['va']=1
     if i=='hypothalamus' or i.startswith('hypothalamus-regio-'): e['asc']=1
     if 'lines' in r:
         P=np.concatenate(r['lines']);n=np.array([len(p) for p in r['lines']]);q,lo,ex=quant(P)

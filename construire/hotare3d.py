@@ -13,7 +13,7 @@ else: N=X_*Y_*Z_;b=np.frombuffer(gzip.decompress(open(W+'site/data/etichete.bin'
 AF=np.load(W+'out/amigdala_fata.npz');D=pickle.load(open(W+'out/rep_zw_nuclei.pkl','rb'));P=pickle.load(open(W+'out/rep_zzzzz_perforata.pkl','rb'));OUT={}
 def gata(k,m,q,v0=None): # normalele si volumul noi, restul (culoarea de umbra, distanta pana la hotar) ramane
     v=mni(q);M=trimesh.Trimesh(v,np.asarray(m['f']),process=False);n=np.asarray(M.vertex_normals,np.float32);r={a:b for a,b in m.items() if a not in('v','n')};r.update(v=v.astype(np.float32),n=n)
-    if r.get('vol') is not None: r['vol']=float(r['vol']*abs(M.volume)/abs(trimesh.Trimesh(np.asarray(m['v']),np.asarray(m['f']),process=False).volume)) if k[0].startswith('Corpus') else float((L==NR[re.sub(' ','-',k[0].lower())+'-'+{'l':'s','r':'d'}[k[1]]]).sum()/8)
+    if r.get('vol') is not None or k[0]=='Nucleus accumbens': r['vol']=float(r['vol']*abs(M.volume)/abs(trimesh.Trimesh(np.asarray(m['v']),np.asarray(m['f']),process=False).volume)) if k[0].startswith('Corpus') else float((L==NR[re.sub(' ','-',k[0].lower())+'-'+{'l':'s','r':'d'}[k[1]]]).sum()/8)
     else: r.pop('vol',None)
     OUT[k]=r
 def strange(p,s_): # muta varfurile p (mm MNI) in spatele liniei

@@ -809,7 +809,7 @@ function fisa() {
   if (s.parti) but.append(...butoaneParti(s.k || s.g)); else if (s.g === 'bs' && s.ans) but.append(butonRelief(s.ans.k)); else if (un || s.tot) but.append(butonNuclei(un ? un.k : s.g)); if (per) but.append(bt('Partea ' + (per.s === 's' ? 'stângă' : 'dreaptă'), () => selecteaza(per)));
   const tot = el('div', {className: 'butoane'}, ...[...new Set([par, org])].map(n => bt('Ascunde tot: ' + n.nume, () => ascunde(n.toate), 'lat')));
   const dl = el('dl'); const r = (a, b) => dl.append(el('dt', {textContent: a}), el('dd', {textContent: b}));
-  if (s.vol) r('Volum în sursă', s.vol.toLocaleString('ro') + ' mm³'); if (s.cnt) r('Linii de flux', String(s.cnt)); if (ENCEFAL.has(s.g)) r('Centru MNI', s.p.join(', ') + ' mm'); if (s.cp) r('Curs, pagina', s.cp.join(', ')); r('Sursă', SURSA[s.src]); r('Identificator', s.id);
+  if (s.vol) r(s.va ? 'Volum în atlas' : 'Volum în sursă', s.vol.toLocaleString('ro') + ' mm³'); if (s.cnt) r('Linii de flux', String(s.cnt)); if (ENCEFAL.has(s.g)) r('Centru MNI', s.p.join(', ') + ' mm'); if (s.cp) r('Curs, pagina', s.cp.join(', ')); r('Sursă', SURSA[s.src]); r('Identificator', s.id);
   const p = el('p', {className: 'prec'}, el('b'), el('span', {textContent: pr[1]})); p.style.setProperty('--cul', pr[0]);
   f.replaceChildren(inchide(), drum(s.in), el('h2', {textContent: s.ro}), el('p', {className: 'la', textContent: s.la + (LAT[s.s] ? ', ' + LAT[s.s] : '')}), ...(s.n ? [el('p', {textContent: s.n})] : []), ...notaLobul(s), but, tot, p, dl); f.scrollTop = 0;
 }
