@@ -53,3 +53,8 @@ trage|ˈtradʒe
 vasogen|vazoˈdʒen
 vegetativ|vedʒetaˈtiv
 împinge|ɨmˈpindʒe
+# c înainte de e sau i se citește tʃ, iar litera C singură se citește „ce”
+c|tʃe
+scizura|stʃiˈzura
+fascicul|fasˈtʃikul
+escitalopramul|estʃitaloˈpramul
