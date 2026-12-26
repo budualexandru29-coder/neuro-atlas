@@ -7,19 +7,21 @@ from multiprocessing import Pool
 from scipy.ndimage import distance_transform_edt as edt,label,gaussian_filter as gf
 D='/home/user/w/site/data/';q_=json.load(open(D+'irm.json'));X,Y,Z=q_['dim'];O=np.array(q_['org'],float);AX={'x':(1,2),'y':(0,2),'z':(0,1)};CUT=[[-72.,72.],[-108.,77.],[-70.,83.]]
 ID=['']+[s['id'] for s in json.load(open(D+'atlas.json'))['structuri']];FIN=np.array([bool(re.match(r'corpus-medullare|plexus|stria-|fornix|fimbria|lamina|pontes|ventric|aqued|tractus|nervus|arteri|vena|dura|canalis|septum|habenula|commissura|sulcus-medianus|substantia-grisea',i)) or not i for i in ID])
+LOB=np.array([i.startswith(('substantia-alba-lobi','substantia-alba-insulae')) for i in ID]);ADC=np.array(['massa-alba' in i or i.startswith(('substantia-alba','pons','mesenc','medulla-ob','pedunc','corpus-med','basis-ped','nucleus-ruber','substantia-nigra')) for i in ID])
 off=sorted(((a,b,c) for a in range(-3,4) for b in range(-3,4) for c in range(-3,4) if a*a+b*b+c*c<=9.5),key=lambda t:sum(q*q for q in t))
 def una(t):
     ax,v=t;a,b=AX[ax];i='xyz'.index(ax);n=f'{D}sectiuni/{ax}{v}.bin';B=np.frombuffer(gzip.decompress(open(n,'rb').read()),np.uint8);w,h,k=(int(q) for q in B[:6].view('<u2'));pal=B[6:6+2*k].view('<u2');l=pal[np.bitwise_xor.accumulate(B[6+2*k:].reshape(h,w),0)].astype(np.uint16)[::-1].copy()
     s=int(round((v-O[i])/.5));N=[Z,Y,X][2-i]
     if not 3<=s<N-3: return ax,v,0,0,[]
-    L=np.load('/tmp/acord_vol.npy',mmap_mode='r');P=np.pad(np.moveaxis(np.asarray(L[s-3:s+4] if i==2 else L[:,s-3:s+4] if i==1 else L[:,:,s-3:s+4]),2-i,0),((0,0),(3,3),(3,3)));im=np.asarray(Image.open(n[:-3]+'webp').convert('L').resize((w,h),Image.BOX))[::-1].astype(np.float32);ims=gf(im,1.2)
+    L=np.load('/tmp/acord_vol.npy',mmap_mode='r');LM=np.load('/tmp/acord_lama.npy',mmap_mode='r');P=np.pad(np.moveaxis(np.asarray(L[s-3:s+4] if i==2 else L[:,s-3:s+4] if i==1 else L[:,:,s-3:s+4]),2-i,0),((0,0),(3,3),(3,3)));im=np.asarray(Image.open(n[:-3]+'webp').convert('L').resize((w,h),Image.BOX))[::-1].astype(np.float32);ims=gf(im,1.2)
     X0,Y0=CUT[a][0],CUT[b][1]-.2*(h-1);px=np.clip(np.round((X0+.2*np.arange(w)-O[a])/.5).astype(int),-1,P.shape[2]-6)+3;qy=np.clip(np.round((Y0+.2*np.arange(h)-O[b])/.5).astype(int),-1,P.shape[1]-6)+3
     V=P[3][np.ix_(qy,px)];y,x=np.nonzero((l>0)&(l!=V)&~FIN[l]);t_=l[y,x]
     for da,db,dc in off:
         r=P[3+da,qy[y]+db,px[x]+dc]!=t_;y,x,t_=y[r],x[r],t_[r]
         if not len(y): break
     rau=np.zeros(l.shape,bool);rau[y,x]=True;l0=l.copy()
-    gol=(l==0)&(ims>=62)&(V>0);y,x=np.nonzero(gol);ok=np.ones(len(y),bool)
+    La=np.pad(np.moveaxis(np.asarray(LM[s] if i==2 else LM[:,s] if i==1 else LM[:,:,s]),0,0),3)[np.ix_(qy,px)];rau|=La&LOB[l]&~LOB[V]&((V==0)|(ims>=88)) # lamele dintre malurile santurilor (etichete_fin.py)
+    gol=(l==0)&((ims>=62)|(ims>=36)&ADC[V])&(V>0);y,x=np.nonzero(gol);ok=np.ones(len(y),bool)
     for da,db,dc in off[:27]: ok&=P[3+da,qy[y]+db,px[x]+dc]>0
     gol[:]=False;gol[y[ok],x[ok]]=True;c,_=label(gol);ar=np.bincount(c.ravel());gol&=ar[c]>12
     if rau.any():
@@ -37,7 +39,7 @@ def una(t):
     u,c=np.unique(np.c_[l0[rau],(l if 'proba' in sys.argv else l[::-1])[rau]],axis=0,return_counts=True) if rau.any() else ([],[]);return ax,v,int(rau.sum()),int(gol.sum()),[(int(p[0]),int(p[1]),int(k_)) for p,k_ in zip(u,c)]
 if __name__=='__main__':
     import collections
-    b=np.frombuffer(gzip.decompress(open(D+'etichete.bin','rb').read()),np.uint8);N=X*Y*Z;np.save('/tmp/acord_vol.npy',(b[:N].astype(np.uint16)|b[N:].astype(np.uint16)<<8).reshape(Z,Y,X));del b
+    b=np.frombuffer(gzip.decompress(open(D+'etichete.bin','rb').read()),np.uint8);N=X*Y*Z;np.save('/tmp/acord_vol.npy',(b[:N].astype(np.uint16)|b[N:].astype(np.uint16)<<8).reshape(Z,Y,X));del b;from scipy.ndimage import binary_dilation as dil;np.save('/tmp/acord_lama.npy',dil(np.load('/home/user/w/out/lama.npz')['m'],np.ones((3,3,3)))) # lama.npz: etichete_fin.py
     J=[(k,v) for k in 'xyz' for v in range(-108,84) if os.path.exists(f'{D}sectiuni/{k}{v}.bin')]
     with Pool(3) as p: r=p.map(una,J,chunksize=8)
     print('sectiuni',len(r),'nume straine mm2',round(sum(q[2] for q in r)*.04),'tesut fara nume mm2',round(sum(q[3] for q in r)*.04));c=collections.Counter()

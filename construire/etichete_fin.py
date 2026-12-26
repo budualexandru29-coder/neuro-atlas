@@ -16,6 +16,16 @@ import re
 def cel_mai_aproape(m,C_,A,dmax=99): # eticheta vecinului celui mai apropiat dintre clasele C_
     s=np.isin(A,C_)&~m;d,ix=edt(~s,return_indices=True,sampling=.5);r=A[tuple(ix)];r=np.where(d<=dmax,r,65535);return r
 CB=etich(r'^(lobulus-|lobuli-i-iv).*cerebelli|^corpus-medullare');BS=etich(r'^(pons|medulla-oblongata|mesencephalon|pedunculus-cerebell)');EX={c:NR['capsula-extrema-massa-alba-'+c] for c in 'sd'};xx=(O[0]+.5*np.arange(X))[None,None];yy=(O[1]+.5*np.arange(Y))[None,:,None];zz=(O[2]+.5*np.arange(Z))[:,None,None]
+# lama subtire din santurile inchise, unde se ating fetele piale a doua circumvolutiuni vecine, nu este substanta alba: masca substantei albe citita pe scanare (ex/wm.npy) nu o contine.
+# Tesutul primeste numele scoartei celei mai apropiate, lichidul dintre maluri ramane fara nume. Peretele ventriculului si bucatile inconjurate de substanta alba raman.
+from scipy.ndimage import map_coordinates as mc
+_C=np.load(W+'ex/crop.npy');_O4=np.load(W+'ex/A400.npy')[:3,3]+.4*_C[::-1,0];_wm=np.load(W+'ex/wm.npy').astype(np.float32);SCO=etich(r'^(gyr|sulc|lobulus-par|cuneus|precun|polus|planum|area-(?!teg|hypoth|preop)|incis|operc|isthmus|limen|subicul|presub|parasub)');LOB=etich('^substantia-alba-(lobi|insulae)');GM=gf(g5,.6);LAMA=np.zeros(L.shape,bool)
+def lame(nume):
+    global LAMA
+    A=acum();a=np.isin(A,LOB);p=np.argwhere(a);w=np.zeros(L.shape,np.float32);w[a]=mc(_wm,((p*.5+O[::-1]-_O4[::-1])/.4).T,order=1);alb=(ALB[A]&~a)|(a&(w>.4));sc=np.isin(A,SCO);f=gf(alb.astype(np.float32),1.4);fr=f/(f+gf(sc.astype(np.float32),1.4)+1e-3)
+    m=a&(w<.25)&(GM>=88)&(fr<.6);r=cel_mai_aproape(m,SCO,np.where(a&(w<.25),0,A),4.);m&=r!=65535;schimba(m,r,nume+': scoarta');LAMA|=m
+    m=a&(w<.25)&(GM<88)&(fr<.5);schimba(m,65535,nume+': lichid');LAMA|=m
+lame('lama din santuri')
 # substanta alba din girusul lung al insulei nu este capsula extrema: aceasta sta lipita de claustru
 A=acum();cl=np.isin(A,etich('^claustrum'));dc=edt(~cl,sampling=.5)
 for c in 'sd': m=(A==EX[c])&(dc>4.5);r=cel_mai_aproape(m,np.r_[etich('^(gyr|sulc|planum).*-'+c+'$')],A);schimba(m,np.where(g5<60,65535,np.where(g5>150,r,NR['substantia-alba-insulae-massa-alba-'+c])),'capsula extrema '+c)
@@ -31,7 +41,7 @@ A=acum();BZ=etich('^substantia-alba-basalis');m=np.isin(A,BZ)&(zz>11)&(yy<3);r=c
 # fata laterala a mezencefalului si corpul geniculat medial nu sunt capsula interna; lichidul si vasele din fisura coroidiana raman fara eticheta
 for c in 'sd':
     A=acum();RL=NR['capsula-interna-pars-retrolentiformis-massa-alba-'+c];m=(A==RL)&(abs(xx)<21.6)&(zz<-7.5);r=cel_mai_aproape(m,etich('^(corpus-geniculatum-mediale|basis-pedunculi|mesencephalon|colliculus|brachium).*'),A,6.);schimba(m,r,'retrolentiforma pe mezencefal '+c);A=acum();m=(A==RL)&(gm<66)&(zz<-6);schimba(m,65535,'retrolentiforma in fisura coroidiana '+c)
-np.savez_compressed(W+'out/corectii.npz',nou=nou,vechi=vechi);[print(f'{a:46s} {b_:8.1f} mm3') for a,b_ in gata];np.save('/tmp/f/L1.npy',acum())
+np.savez_compressed(W+'out/corectii.npz',nou=nou,vechi=vechi);[print(f'{a:46s} {b_:8.1f} mm3') for a,b_ in gata];np.save('/tmp/f/L1.npy',acum());np.savez_compressed(W+'out/lama.npz',m=LAMA)
 # a doua cautare de bucati ratacite, peste volumul corectat
 import subprocess;np.save('/tmp/vol_corectat.npy',acum());subprocess.run([sys.executable,'/home/user/w/scripts/insule_etichete.py','70'],env=dict(os.environ,VOLUM='/tmp/vol_corectat.npy',IESIRE='/tmp/corectii2.npz'),check=True);C2=np.load('/tmp/corectii2.npz');A=acum();m=(C2['nou']>0)&(C2['vechi']==A);n2=C2['nou'].copy();z_=m&(abs(xx)<4)&(zz>22)&(yy>5)&np.isin(A,etich('^corpus-callosum'));n2[z_]=np.where(gm[z_]<100,65535,A[z_]);schimba(m,n2,'a doua trecere')
 
@@ -98,7 +108,29 @@ A=acum();m=(etich('^corpus-callosum-massa')[:,None,None,None]==A).any(0)&(abs(xx
 A=acum();f=gf((A>0).astype(np.float32),2.2);m=(A==0)&(((f>.9)&(gm>=58))|((f>.62)&(gm>=112)));r=cel_mai_aproape(m,np.setdiff1d(np.arange(1,len(ID)),etich('^(ventric|aqued|plexus|arteri|vena|sinus|dura|nervus|cistern)')),A,1.6);m&=r!=65535;schimba(m,r,'tesut fara nume')
 # substanta alba adanca este aproape la fel de inchisa ca lichidul: gaurile din mijlocul ei isi iau numele de la margini; la fel marginea piciorului peduncular
 A=acum();f=gf((A>0).astype(np.float32),4.);BSP=np.r_[np.where(ALB)[0],etich('^(mesenceph|basis-ped|pons$|medulla-obl|pedunc|corpus-medull)')];r=cel_mai_aproape(A==0,np.arange(1,len(ID)),A,3.);m=(A==0)&(gm>=46)&(f>.72)&np.isin(r,BSP)&(edt(A==0,sampling=.5)<=3);schimba(m,r,'gauri in substanta alba')
-for c in 'sd': A=acum();ax=xx*(-1 if c=='s' else 1);m=(A==0)&(gm>=72)&(ax>14)&(ax<24)&(yy>-28)&(yy<-19)&(zz>-13)&(zz<-9)&(edt(A!=NR['basis-pedunculi-'+c],sampling=.5)<1.8);schimba(m,NR['basis-pedunculi-'+c],'marginea piciorului peduncular '+c)
+for c in 'sd': A=acum();ax=xx*(-1 if c=='s' else 1);m=(A==0)&(GM>=34)&(ax>9)&(ax<20)&(yy>-28)&(yy<-14)&(zz>-20)&(zz<-9)&(gf((A>0).astype(np.float32),2.2)>.72);r=cel_mai_aproape(m,np.r_[NR['basis-pedunculi-'+c],etich('^(mesenceph|substantia-nigra)')],A,1.6);schimba(m&(r!=65535),r,'piciorul peduncular, gol '+c);A=acum();m=(A==0)&(gm>=72)&(ax>14)&(ax<24)&(yy>-28)&(yy<-19)&(zz>-13)&(zz<-9)&(edt(A!=NR['basis-pedunculi-'+c],sampling=.5)<1.8);schimba(m,NR['basis-pedunculi-'+c],'marginea piciorului peduncular '+c)
+lame('lama din santuri, dupa umpleri')
+# umplerile nu pun substanta alba acolo unde vecinii sunt mai ales scoarta: tesutul luminos este scoarta, restul ramane fara nume
+A=acum();pus=(L==0)&(A>0)&ALB[A];f=gf(ALB[A].astype(np.float32),1.6)/np.maximum(gf((A>0).astype(np.float32),1.6),1e-3);q_=pus&(f<.72);m=q_&(GM>=105);r=cel_mai_aproape(q_,SCO,A,3.);m&=r!=65535;schimba(m,r,'umplere langa scoarta');schimba(q_&~m&(f<.55),65535,'umplere in lichid')
+# numele de scoarta ale celeilalte emisfere, dincolo de linia mediana
+A=acum()
+for c,s_ in(('s',1),('d',-1)): nec=etich(r'^(gyr|sulc|lobulus-par|cuneus|precun|polus|planum|area-subc|isthmus).*-'+c+'$');m=np.isin(A,nec)&(xx*s_>3);bun=np.setdiff1d(np.r_[SCO,etich('^nucle|^substantia-perf')],etich('-'+c+'$'));r=cel_mai_aproape(m,bun,A,4.);schimba(m,r,'scoarta de partea cealalta '+c)
+# stratul de jos al insulei stangi, spre limen
+A=acum();m=(A==0)&(GM>=95)&(xx>-42)&(xx<-20)&(yy>0)&(yy<18)&(zz>-28)&(zz<-13);r=cel_mai_aproape(m,etich('^(gyri-breves-insulae|sulcus-circularis-insulae|gyri-orbitales|planum-polare|limen).*-s$'),A,3.5);schimba(m&(r!=65535),r,'insula stanga, jos')
+# corpul nucleului caudat: tesutul la fel de luminos, lipit de el
+for c in 'sd': A=acum();K=NR['nucleus-caudatus-'+c];m=ALB[A]&(GM>=168)&(edt(A!=K,sampling=.5)<=2.2)&(yy<8)&(zz>8);schimba(m,K,'corpul caudatului '+c)
+# varful de jos si din fata al striatului: tesutul la fel de luminos, lipit de caudat, accumbens sau putamen, nu este substanta alba
+for c in 'sd':
+    A=acum();ST=etich('^(nucleus-caudatus|nucleus-accumbens|putamen)-'+c);CR=np.r_[LOB,NR['capsula-interna-crus-anterius-massa-alba-'+c]*np.ones(1,int)];ax=xx*(-1 if c=='s' else 1);m=np.isin(A,CR)&(GM>=122)&(yy>8)&(yy<27)&(zz>-15)&(zz<-4)&(ax>3)&(ax<27);r=cel_mai_aproape(m,ST,A,4.5);schimba(m&(r!=65535)&(edt(~np.isin(A,SCO),sampling=.5)>1.),r,'striatul din fata '+c)
+# tesutul cenusiu ramas cu nume de substanta alba, departe de peretele ventriculului: structura cenusie cea mai apropiata
+A=acum();NEG=np.r_[SCO,etich('^(putamen|claustrum|nucleus-amyg|area-trans|cornu-amm|gyrus-dent|subicul)')];m=np.isin(A,LOB)&(GM>=138)&(edt(~np.isin(A,etich('^ventric')),sampling=.5)>4);r=cel_mai_aproape(m,NEG,A,3.);schimba(m&(r!=65535),r,'cenusiu cu nume de alba')
+# goluri mici inchise complet in trunchi si diencefal (fara scoarta, ventricul sau vase in jur): numele vecinului
+def goluri():
+    global A
+    A=acum();h_=lambda c_:gf(np.isin(A,c_).astype(np.float32),1.6);tot=np.maximum(gf((A>0).astype(np.float32),1.6),1e-3);m=(A==0)&(tot>.8)&(GM>=36)&(abs(xx)<22)&(yy>-45)&(yy<6)&(zz>-40)&(zz<12)&((h_(SCO)+h_(CB)+h_(etich('^(ventric|aqued|plexus|arteri|vena|sinus|fimbria|hippoc|gyrus-dent)')))/tot<.12);r=cel_mai_aproape(m,np.setdiff1d(np.arange(1,len(ID)),etich('^(ventric|aqued|plexus|arteri|vena|sinus|dura|nervus|cistern|tractus-opt|chiasma)')),A,2.);schimba(m&(r!=65535),r,'goluri inchise in trunchi')
+goluri()
+# pe planul median nu exista substanta alba a lobilor: tesutul de acolo este scoarta circumvolutiunilor care se ating sau marginea corpului calos
+A=acum();m=np.isin(A,LOB)&(abs(xx)<=1.5);r=cel_mai_aproape(m,SCO,A,3.);r2=cel_mai_aproape(m,etich('^corpus-callosum'),A,3.);schimba(m,np.where((GM>=105)&(r!=65535),r,np.where(GM>=50,r2,65535)),'alba de lob pe linia mediana')
 # faramiturile lasate de corectari (sub 5 mm3, desprinse) iau numele din jurul lor
 for _ in range(2):
     A=acum();sch=(nou>0)&(vechi==L);n2=np.zeros(L.shape,np.uint16);m=np.zeros(L.shape,bool);ob=find_objects(A.astype(np.int32));PLX=etich('^(ventric|aqued|plexus)')
@@ -112,5 +144,11 @@ for _ in range(2):
             if gm[sl][s2][q_].mean()>62: h=h[h>0]
             if len(h): u,z_=np.unique(h,return_counts=True);n2[sl][s2][q_]=u[z_.argmax()] or 65535;m[sl][s2][q_]=True
     schimba(m,n2,'faramituri')
-[print(f'{a:46s} {b_:8.1f} mm3') for a,b_ in gata[-17:]]
-np.savez_compressed(W+'out/corectii.npz',nou=nou,vechi=vechi);print(gata[-1]);np.save('/tmp/f/L1.npy',acum())
+goluri()
+# bucati luminoase de scoarta ramase fara nume (polul temporal, planul median): numele scoartei pe care stau
+A=acum();m=(A==0)&(GM>=112);l,nn=label(m);ob=find_objects(l);c_=np.bincount(l.ravel());c_[0]=0;sc=np.isin(A,SCO);al=(A>0)&~sc;ia=np.zeros(nn+1,bool)
+for j in np.where(c_>=8)[0]:
+    sl=tuple(slice(max(a.start-1,0),a.stop+1) for a in ob[j-1]);q_=l[sl]==j;h=dil(q_)&~q_;n_=h.sum();ia[j]=sc[sl][h].sum()>=.25*n_ and al[sl][h].sum()<.1*n_
+m=ia[l];r=cel_mai_aproape(m,SCO,A,5.);schimba(m&(r!=65535),r,'scoarta fara nume')
+[print(f'{a:46s} {b_:8.1f} mm3') for a,b_ in gata]
+np.savez_compressed(W+'out/corectii.npz',nou=nou,vechi=vechi);print(gata[-1]);np.save('/tmp/f/L1.npy',acum());np.savez_compressed(W+'out/lama.npz',m=LAMA)

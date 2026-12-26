@@ -35,6 +35,16 @@ for c,sd in('sl','dr'):
     R[(la,sd)]['v']=v;R[(la,sd)]['n']=norm(v,np.asarray(R[(la,sd)]['f']));print('facial fata de cohlee',c,'pasi',tot,'ramas',nec.max().round(2))
     # osul deasupra
     r=finala('Os temporale',sd,'rep_zzzzz_urechea');v=np.asarray(r['v'],float).copy();f=np.asarray(r['f'],np.int64);sg=1 if c=='s' else -1;m=trimesh.Trimesh(v,f,process=False);nn=m.vertex_normals
+    # meatul acustic intern coboara odata cu urechea, ca nervii VII si VIII sa ramana in canal: peretii lui sunt varfurile din jurul nervilor (pozitia veche) care privesc spre ei; fata din spate a stancii ramane pe loc
+    ax_=np.concatenate([np.asarray(finala(D[i+'-'+c]['la'].replace(')',''),sd,'rep_zzzzz_urechea')['v'],float) for i in('nervus-vestibularis','nervus-cochlearis','nervus-facialis-vii')]);h=[]
+    for q in np.arange(23.,35.6,.5):
+        w=(abs(ax_[:,0]*sg-q)<.6)&(abs(ax_[:,1]-1583)<4)&(abs(ax_[:,2]+10.5)<4);h.append([q*sg,*ax_[w][:,1:].mean(0)]) if w.sum()>5 else 0
+    h=np.array(h);dx=np.abs(v[:,None,0]-h[None,:,0]);j=dx.argmin(1);u=np.c_[np.zeros(len(v)),h[j,1:]-v[:,1:]];rz=np.linalg.norm(u,axis=1);prv=(nn*u).sum(1)/np.maximum(rz,1e-6);ab=v[:,0]*sg
+    can=(rz<4.2)&(prv>.25)&(ab>22)&(ab<37);e=m.edges_unique;Ae=np.zeros(len(v));gr=np.bincount(e.ravel(),minlength=len(v));wc=can*1.
+    _,iv=np.unique(v.round(3),axis=0,return_inverse=True);iv=iv.ravel();nu=iv.max()+1 # varfurile dublate se misca impreuna
+    wu=np.bincount(iv,wc)/np.bincount(iv);eu=iv[e];gu=np.maximum(np.bincount(eu.ravel(),minlength=nu),1);fix=np.bincount(iv,(ab<22)|(rz>6.5))>0
+    for _ in range(3): wu=np.where(np.bincount(iv,wc)>0,1.,.35*wu+.65*(np.bincount(eu[:,0],wu[eu[:,1]],nu)+np.bincount(eu[:,1],wu[eu[:,0]],nu))/gu);wu[fix]=0
+    d=camp(v,c)*wu[iv][:,None];v=v+d;print(c,'canal: varfuri',can.sum(),'mutate',(np.linalg.norm(d,axis=1)>.05).sum(),'max',np.linalg.norm(d,axis=1).max().round(2));m=trimesh.Trimesh(v,f,process=False);nn=m.vertex_normals
     cr=[]
     for s in S:
         if s['g'][:2] in('cx','cb','bs') and s['s'] in(c,''):
