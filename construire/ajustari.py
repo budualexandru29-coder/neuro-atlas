@@ -44,10 +44,20 @@ if __name__=='__main__':
         r['f']=h[r['f'][tine]]
     pickle.dump(pf,open(PF,'wb'))
     SF=finala('Os sphenoidale','m',REP) or ia_('Os sphenoidale','m')
+    # podeaua meatului acustic intern drept era aproape strapunsa spre fata de jos a stancii (0,14 mm la x -32): canalul si nervii din el urca lin cu cel mult 1,4 mm in acel loc
+    NV=[(k,'r') for k in ('Nervus facialis (VII','Nervus vestibularis','Nervus cochlearis') if ia_(k,'r')];bp=lambda p:1.4*np.exp(-np.maximum(abs(p[:,0]+32.2)-.8,0)**2/(2*1.5**2))
+    ax_=np.concatenate([np.asarray(ia_(*k)['v'],float) for k in NV]);ax_=ax_[(abs(ax_[:,1]-1580)<4.5)&(abs(ax_[:,2]+11)<4.5)];h=np.array([[q,*ax_[abs(ax_[:,0]-q)<.6][:,1:].mean(0)] for q in np.arange(-36.,-25.,.5) if (abs(ax_[:,0]-q)<.6).sum()>5])
+    r=dict(ia_('Os temporale','r'));v=np.asarray(r['v'],float).copy();f=np.asarray(r['f']);mm=trimesh.Trimesh(v,f,process=False);nn=mm.vertex_normals*(1 if mm.volume>0 else -1);j=abs(v[:,None,0]-h[None,:,0]).argmin(1);u=np.c_[np.zeros(len(v)),h[j,1:]-v[:,1:]];rz=np.linalg.norm(u,axis=1);prv=(nn*u).sum(1)/np.maximum(rz,1e-6)
+    can=(rz<4.2)&(prv>.25)&(v[:,0]<-25)&(v[:,0]>-37);iv=np.unique(v.round(3),axis=0,return_inverse=True)[1].ravel();nu=iv.max()+1;eu=iv[mm.edges_unique];gu=np.maximum(np.bincount(eu.ravel(),minlength=nu),1);wc=np.bincount(iv,can)>0;wu=wc*1.
+    fix=np.bincount(iv,(rz>6.5)|((prv<-.2)&(v[:,1]<h[j,1])))>0
+    for _ in range(3): wu=np.where(wc,1.,.35*wu+.65*(np.bincount(eu[:,0],wu[eu[:,1]],nu)+np.bincount(eu[:,1],wu[eu[:,0]],nu))/gu);wu[fix]=0
+    dy=bp(v)*wu[iv];v[:,1]+=dy;D[('Os temporale','r')]=dict(v=v,f=f,n=trimesh.Trimesh(v,f,process=False).vertex_normals);print('canal drept: varfuri',int(can.sum()),'ridicate',int((dy>.05).sum()),'max',dy.max().round(2))
+    for k in NV:
+        r=ia_(*k);v=np.asarray(r['v'],float).copy();z_=(abs(v[:,1]-1580)<4.5)&(abs(v[:,2]+11)<4.5);d=np.linalg.norm(v[:,1:]-h[abs(v[:,None,0]-h[None,:,0]).argmin(1),1:],axis=1);w=bp(v)*np.clip((5-d)/2,0,1);v[:,1]+=w;D[k]=dict(v=v,f=r['f'],n=trimesh.Trimesh(v,r['f'],process=False).vertex_normals);print(k,'ridicat max',w.max().round(2))
     for sd in 'lr':
         A=noua('Substantia perforata anterior',sd)
         ocoleste('Vena basalis',sd,A,.12,4.,(0,-1.,0))
         for _ in range(3): ocoleste('Nervus facialis (VII',sd,finala('Tuba auditiva',sd,REP),.05,2.5);ocoleste('Nervus facialis (VII',sd,SF,.05,2.5)
         # din hiat pana la gaura rupta, nervul pietros mare merge pe fata din fata a stancii, sub dura, nu prin os
-        for _ in range(2): ocoleste('Nervus facialis (VII',sd,finala('Os temporale',sd,REP),.05,1.6,None,lambda v:(abs(v[:,0])<34.6)&(abs(v[:,0])>22)&(v[:,2]>-4)&(v[:,1]>1568));ocoleste('Nervus facialis (VII',sd,finala('Tuba auditiva',sd,REP),.05,2.);ocoleste('Nervus facialis (VII',sd,finala('Cochlea',sd,REP),.1,2.);ocoleste('Nervus facialis (VII',sd,SF,.08,2.)
+        for _ in range(2): ocoleste('Nervus facialis (VII',sd,ia_('Os temporale',sd),.05,1.6,None,lambda v:(abs(v[:,0])<34.6)&(abs(v[:,0])>22)&(v[:,2]>-4)&(v[:,1]>1568));ocoleste('Nervus facialis (VII',sd,finala('Tuba auditiva',sd,REP),.05,2.);ocoleste('Nervus facialis (VII',sd,finala('Cochlea',sd,REP),.1,2.);ocoleste('Nervus facialis (VII',sd,SF,.08,2.)
     pickle.dump(D,open(W+'out/'+REP+'.pkl','wb'))

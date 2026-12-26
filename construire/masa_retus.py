@@ -4,6 +4,7 @@
 #  - banda de sub putamen si accumbens nu este bratul anterior al capsulei interne: aceasta sta intre caudat si lentiform; banda trece la lobul frontal
 #  - limba de deasupra ventriculului lateral drept, inaintea santului central, tine de coroana radiata, ca in stanga
 #  - lamele dintre malurile santurilor inchise (acolo unde se ating doua fete piale) ies din harta: nu sunt substanta alba, dupa masca citita pe scanare
+#  - la fel scoarta din pliurile stranse, gasita cu prag local (pliuri.py)
 #  - substanta innominata (perforata.py) intra in substanta alba bazala, iar substanta perforata anterioara iese din harta
 import sys,os,json,shutil;sys.path.insert(0,'/home/user/w/scripts');sys.argv=['x','proba']
 from common import *
@@ -26,5 +27,7 @@ for c in 'sd':
 m=(L==NR['substantia-alba-lobi-parietalis-massa-alba-d'])&(yy>-20)&(xx>10)&(xx<32)&(zz>18)&(zz<42);pune(m,NR['corona-radiata-superior-massa-alba-d'],'deasupra ventriculului drept -> coroana radiata')
 from scipy.ndimage import map_coordinates as mc
 _C=np.load(W+'ex/crop.npy');_O4=np.load(W+'ex/A400.npy')[:3,3]+.4*_C[::-1,0];_wm=np.load(W+'ex/wm.npy').astype(np.float32);LOB=[NR[k] for k in NR if k.startswith(('substantia-alba-lobi','substantia-alba-insulae'))];SCO=[NR[k] for k in NR if re.match('gyr|sulc|lobulus-par|cuneus|precun|polus|planum|area-subc|incis|operc',k)]
-a=np.isin(L,LOB);p=np.argwhere(a);w=np.zeros(L.shape,np.float32);w[a]=mc(_wm,((p*.5+O[::-1]-_O4[::-1])/.4).T,order=1);f=gf((((L>0)&~a)|(a&(w>.4))).astype(np.float32),1.4);fr=f/(f+gf((np.isin(V,SCO)&~(L>0)).astype(np.float32),1.4)+1e-3);pune(a&(w<.25)&(fr<.6),0,'lama din santuri')
+a=np.isin(L,LOB);p=np.argwhere(a);w=np.zeros(L.shape,np.float32);w[a]=mc(_wm,((p*.5+O[::-1]-_O4[::-1])/.4).T,order=1);f=gf((((L>0)&~a)|(a&(w>.4))).astype(np.float32),1.4);fr=f/(f+gf((np.isin(V,SCO)&~(L>0)).astype(np.float32),1.4)+1e-3);from santuri import lama;pune(lama(a&(w<.25)&(fr<.6)),0,'lama din santuri')
+pune(np.load(W+'out/pliuri.npz')['m']&np.isin(L,LOB),0,'scoarta din pliurile stranse (pliuri.py)')
+pune(np.load(W+'out/margini.npz')['m']&np.isin(L,LOB),0,'marginea prea groasa (margini.py)')
 np.savez_compressed(W+'out/masa.npz',**z)
