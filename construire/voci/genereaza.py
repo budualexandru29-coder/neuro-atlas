@@ -44,9 +44,9 @@ def voce_inworld():
 
 
 # tonul naratorului: instrucțiunea se scrie în engleză, fără virgule, și nu se rostește (https://docs.inworld.ai/tts/capabilities/steering)
-FERM = 'narrate like a confident science documentary presenter with a firm energetic voice and crisp articulation and dynamic intonation at a brisk pace'
-TONURI = {'documentar-alert': ('CREATIVE', FERM, 1.08), 'documentar-rapid': ('CREATIVE', FERM, 1.18)}  # al treilea număr este viteza
-TON = os.environ.get('TON') or 'documentar-alert'
+TONURI = {'documentar-calm': ('BALANCED', 'narrate like a calm and confident science documentary presenter with a steady clear voice and natural intonation at a moderate pace', 1.0),
+          'documentar-sobru': ('BALANCED', 'speak in a composed matter of fact tone with a firm voice and subtle natural intonation at a moderate pace', 1.0)}  # al treilea număr este viteza
+TON = os.environ.get('TON') or 'documentar-calm'
 PRONUNTIE = dict(l.strip().split('|') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pronuntie.txt')) if l.strip() and l[0] != '#')
 def cu_pronuntie(text):
     """Pune pronunția scrisă fonetic la cuvintele din pronuntie.txt (https://docs.inworld.ai/tts/capabilities/custom-pronunciation)."""
