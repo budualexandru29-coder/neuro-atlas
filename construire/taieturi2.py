@@ -84,6 +84,7 @@ if __name__=='__main__' and sys.argv[1] in 'LR':
     l0[e_]=np.where(q[e_]>.5,MW[0],ph);g_=np.flatnonzero(l0==MW[0]);nc_,cl_=cc_(a_[g_][:,g_],directed=False);sz=np.bincount(cl_);r_=(sz[cl_]<200)&e_[g_];say(h,'gauri umplute',int(r_.sum()));l0[g_[r_]]=ph
     g_=np.flatnonzero(l0==ph);nc_,cl_=cc_(a_[g_][:,g_],directed=False);l0[g_[cl_!=np.bincount(cl_).argmax()]]=MW[0]
     say(h,'foaie peste lichid',int(q.sum()),'bucati mici',int(r_.sum()))
+    if os.path.exists(X+f'foi_{h}.npy'): l0[np.load(X+f'foi_{h}.npy')]=MW[0] # foi ale suprafetei de sablon din interiorul altor structuri (foi_sterse.py)
     o=v.min(0)-4*H;N=np.ceil((v.max(0)+4*H-o)/H).astype(int)+1;U=umple(v,f,o,N,H);Tv=cKDTree(v);k,j,i=np.nonzero(U);p=np.stack([i,j,k],1)*H+o;d,q=Tv.query(p,workers=2)
     D=np.zeros(U.shape,np.float32);D[U]=d;IX=np.full(U.shape,-1,np.int32);IX[U]=q;say(h,'grila',U.shape,len(p))
     # legaturi rupte: doi voxeli vecini aflati pe maluri diferite ale unui sant inchis

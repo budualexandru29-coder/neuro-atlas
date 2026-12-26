@@ -16,3 +16,5 @@ Ordinea (din `scripts/fata_mediala/`):
 9. `cg11.py` netezirea zonelor în care girurile se ating, normalele și numele ariilor → `ex/pial_*.npz`, `ex/lab_*.npz`
 
 După ele: `median2_margine.py`, `taieturi2.py L|R|uneste`, `fata_mediala_leg.py`, `pack.py`, `taieturi3.py`, `sub_scoarta.py`, `taieturi.py scrie`.
+
+Ordinea întreagă: întâi numele pe voxeli (`amigdala_fata.py`, apoi `retusuri.py` la sfârșitul etichetării), după care `hotare3d.py`, `foi_sterse.py` și seria de mai sus. `taieturi3.py` citește volumul de nume final din fișierul dat în variabila `HARTA2`.

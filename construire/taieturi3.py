@@ -85,6 +85,7 @@ if __name__=='__main__' and sys.argv[1] in 'LR':
     l0[e_]=np.where(q[e_]>.5,MW[0],ph);g_=np.flatnonzero(l0==MW[0]);nc_,cl_=cc_(a_[g_][:,g_],directed=False);sz=np.bincount(cl_);r_=(sz[cl_]<200)&e_[g_];say(h,'gauri umplute',int(r_.sum()));l0[g_[r_]]=ph
     g_=np.flatnonzero(l0==ph);nc_,cl_=cc_(a_[g_][:,g_],directed=False);l0[g_[cl_!=np.bincount(cl_).argmax()]]=MW[0]
     say(h,'foaie peste lichid',int(q.sum()),'bucati mici',int(r_.sum()))
+    if os.path.exists(X+f'foi_{h}.npy'): l0[np.load(X+f'foi_{h}.npy')]=MW[0] # foi ale suprafetei de sablon din interiorul altor structuri (foi_sterse.py)
     # ariile schimbate de perforata.py: fiecare varf trece la piesa din pachet pe care se afla acum
     sys.path.insert(0,'/tmp/tr');from os2 import citeste;import trimesh;NO=citeste(W+'site/data/');names.append('APS');K=len(names);NM[('D','APS')]=('Substanță perforată anterioară','Substantia perforata anterior','bg');x_={'L':'s','R':'d'}[h]
     def pct(la): s_=[s for s in NO.S if s['la'].replace(')','')==la.replace(')','') and s['s']==x_][0];a__,b__=NO.ia(s_)[:2];T_=trimesh.Trimesh(np.asarray(a__,float),np.asarray(b__),process=False);return cKDTree(ap(Ti,np.vstack([T_.vertices,trimesh.sample.sample_surface(T_,int(T_.area*15),seed=1)[0]])))
@@ -102,6 +103,16 @@ if __name__=='__main__' and sys.argv[1] in 'LR':
     say('maluri lipite',[int(b.sum()) for b in B])
     miez=E(~(D>=ADANC),H)<=RAZA;miez=gaussian_filter((miez&U).astype(np.float32),2.6/H)>.5;miez&=U&(D>2.8);c,m=label(miez);s=np.bincount(c.ravel());s[0]=0;miez=c==s.argmax();miez|=U&np.isin(np.where(IX>=0,l0[IX],-1),MW)
     R=np.where(U,np.where(miez,MW[0],l0[IX]),-1).astype(np.int16);say('miez cm3',round(miez.sum()*H**3/1000,1),'din',round(U.sum()*H**3/1000,1))
+    # in jurul amigdalei si al nucleului accumbens fetele urmeaza hotarele din sectiuni: ce este scoarta in fata lor tine de aria ei, iar nucleii de miez
+    hf=np.load(os.environ.get('HARTA2','/tmp/acord_vol.npy'),mmap_mode='r');kc=np.zeros(len(S0)+1,int)-1
+    for a_,s_ in enumerate(S0):
+        if s_['g'].startswith('cx') and s_['s']==x_:
+            for b_,y_ in enumerate(names):
+                if ('D',y_) in NM and NM[('D',y_)][1].replace(')','')==s_['la'].replace(')',''): kc[a_+1]=b_
+    co=np.array(np.nonzero(U)).T;eh=np.asarray(hf[tuple(np.clip(np.round((co[:,::-1]*H+o-og)*2).astype(int)[:,::-1],0,np.array(hf.shape)-1).T)]);am_=np.char.find(gi,'amygdal')>=0;am_|=gr=='am';ac_=np.char.startswith(gi,'nucleus-accumbens');L_=np.zeros(U.shape,np.int16);L_[tuple(co.T)]=eh
+    for q_,raza in ((am_,7.),(ac_,5.)):
+        m=q_[L_];z_=E(~m,H)<=raza;a1=z_&miez&(kc[L_]>=0);a2=m&(D>2.2)&(R!=MW[0]);n_=[(names[b],round(float((a1&(kc[L_]==b)).sum()*H**3))) for b in np.unique(kc[L_][a1])];p_=[(names[b],round(float((a2&(R==b)).sum()*H**3))) for b in np.unique(R[a2])]
+        R[a1]=kc[L_][a1];R[a2]=MW[0];say(h,'langa nuclei: miez -> arie mm3',n_,'arie -> miez',p_)
     # insule: bucati mici rupte de restul ariei trec la vecini
     from scipy.ndimage import distance_transform_edt as dt
     for _ in range(2):
