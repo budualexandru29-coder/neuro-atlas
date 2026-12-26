@@ -1,22 +1,64 @@
-"""Înregistrează vocea naratorului cu Gemini, pornind de la date/voce/texte.json.
+"""Înregistrează vocea naratorului cu Gemini sau cu Inworld, pornind de la date/voce/texte.json.
 
     GEMINI_API_KEY=... python3 construire/voci/genereaza.py [--limita N]
+    MOTOR=inworld INWORLD_API_KEY=... python3 construire/voci/genereaza.py [--proba | --toate] [--limita N]
+
+--proba înregistrează trei replici în dosarul BRUT și nu atinge atlasul. --toate înlocuiește pe rând și replicile făcute cu alt motor;
+cele făcute cu Inworld sunt ținute minte în date/voce/inworld.json, deci o rulare întreruptă se reia de unde a rămas.
 
 Cheia se citește doar din variabila de mediu și nu se scrie nicăieri. Rezultatul: date/voce/<id>.mp3 și date/voce/index.json, {id: secunde}.
 Se poate opri și relua oricând: o replică deja înregistrată nu se mai cere. Când un model își atinge limita zilnică, se trece la următorul; după ultimul, scriptul se oprește cu ce a făcut.
-Documentația: https://ai.google.dev/gemini-api/docs/speech-generation. Are nevoie de ffmpeg.
+Documentația: https://ai.google.dev/gemini-api/docs/speech-generation și https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech. Are nevoie de ffmpeg.
 """
-import base64, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
+import base64, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 VOCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../date/voce')
 API = os.environ.get('GEMINI_API_URL', 'https://generativelanguage.googleapis.com/v1beta/interactions')
-CHEIE = os.environ.get('GEMINI_API_KEY', '').strip()
+MOTOR = os.environ.get('MOTOR') or 'gemini'
+CHEIE = os.environ.get('INWORLD_API_KEY' if MOTOR == 'inworld' else 'GEMINI_API_KEY', '').strip().removeprefix('Basic ').strip()
+INWORLD = os.environ.get('INWORLD_API_URL', 'https://api.inworld.ai')
+MODEL_INWORLD, VOCE_INWORLD = 'inworld-tts-2', os.environ.get('VOCE_INWORLD') or 'Alex'
 # fiecare model are limita lui zilnică; se trece la următorul când limita e atinsă, modelul nu mai există sau refuză cererile. Vocea (Charon) rămâne aceeași
 MODELE = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts']
 NARATOR = os.environ.get('VOCE_GEMINI') or 'Charon'
 STIL = 'Romanian narrator of a calm science documentary. Unhurried pace, clear diction of anatomical and pharmacological terms, warm and natural, no theatrics.'
 MINUTE, FIRE = float(os.environ.get('MINUTE', 45)), 3
-oprit, lacat, start = threading.Event(), threading.Lock(), time.time(); model = [0]; refuzate = {}; facute = {}
+oprit, lacat, start = threading.Event(), threading.Lock(), time.time(); NARATOR_ID = [None]; model = [0]; refuzate = {}; facute = {}
+
+
+def inworld(cale, corp=None):
+    return json.load(urllib.request.urlopen(urllib.request.Request(INWORLD + cale, json.dumps(corp).encode() if corp else None, {'Authorization': 'Basic ' + CHEIE, 'Content-Type': 'application/json'}), timeout=120))
+
+
+def voce_inworld():
+    """voiceId al vocii proprii cu numele cerut. Catalogul Inworld are și el o voce Alex, deci vocile de sistem nu se iau în seamă."""
+    voci, pagina = {}, ''
+    while True:
+        r = inworld('/voices/v1/voices?' + urllib.parse.urlencode({'pageSize': 200, 'filter': 'source != "SYSTEM"', **({'pageToken': pagina} if pagina else {})}))
+        voci.update({v['voiceId']: v for v in r.get('voices', []) if v.get('source') != 'SYSTEM'}); pagina = r.get('nextPageToken')
+        if not pagina: break
+    ale = [k for k, v in voci.items() if v.get('displayName', '').strip().casefold() == VOCE_INWORLD.casefold()]
+    if len(ale) == 1: return ale[0]
+    # jurnalul rulării este public, deci numele celorlalte voci nu se scriu
+    print(f'::error::{len(ale)} voci proprii cu numele {VOCE_INWORLD} în spațiul de lucru al cheii, din {len(voci)} voci proprii. Trebuie să fie exact una.'); return None
+
+
+def cere_inworld(text):
+    asteapta = 3
+    for _ in range(7):
+        if oprit.is_set(): return None
+        try:
+            r = inworld('/tts/v1/voice', {'text': text, 'voiceId': NARATOR_ID[0], 'modelId': MODEL_INWORLD, 'language': 'ro-RO', 'deliveryMode': 'STABLE', 'audioConfig': {'audioEncoding': 'WAV', 'sampleRateHertz': 24000}})
+            if a := r.get('audioContent'): facute[MODEL_INWORLD] = facute.get(MODEL_INWORLD, 0) + 1; return base64.b64decode(a)
+            motiv = 'răspuns fără sunet'
+        except urllib.error.HTTPError as e:
+            t = e.read().decode(errors='replace'); motiv = f'HTTP {e.code}'
+            if e.code in (401, 403): opreste('Cheia nu este acceptată de Inworld sau nu are drept de sinteză vocală.', 1); return None
+            if e.code == 402 or re.search(r'credit|quota|billing|balance', t, re.I): opreste('Contul Inworld nu mai are credit. Restul se face la următoarea rulare.', 1); return None
+            if e.code in (400, 404): opreste(f'Inworld refuză cererea ({e.code}): {t[:300]}', 1); return None
+        except (OSError, ValueError) as e: motiv = type(e).__name__
+        oprit.wait(asteapta); asteapta = min(60, asteapta * 2)
+    print('Renunț la o replică:', motiv); return None
 
 
 def alt_model(m, motiv, c=0):
@@ -79,22 +121,38 @@ def mp3(wav, cale):
 
 
 def main():
-    if not CHEIE: print('::notice::Lipsește cheia GEMINI_API_KEY. Simulatoarele folosesc vocea dispozitivului.'); return 0
+    proba, toate = '--proba' in sys.argv, '--toate' in sys.argv
+    if (proba or toate) and MOTOR != 'inworld': print('::error::--proba și --toate merg doar cu MOTOR=inworld.'); return 1
+    if not CHEIE: print(f'::notice::Lipsește cheia pentru {MOTOR}. Simulatoarele folosesc vocea dispozitivului.'); return 0
     replici = dict(json.load(open(f'{VOCE}/texte.json')).values()); fi = f'{VOCE}/index.json'; gata = json.load(open(fi)) if os.path.exists(fi) else {}
     gata = {k: v for k, v in gata.items() if k in replici and os.path.exists(f'{VOCE}/{k}.mp3')}
-    for f in os.listdir(VOCE):
-        if f.endswith(('.mp3', '.tmp')) and f[:-4] not in gata: os.remove(f'{VOCE}/{f}')
-    lipsa = [k for k in replici if k not in gata]
+    if MOTOR == 'inworld':
+        try: NARATOR_ID[0] = voce_inworld()
+        except urllib.error.HTTPError as e: print(f'::error::Lista de voci Inworld nu poate fi citită: HTTP {e.code}. Cheia are nevoie de drept de citire pentru voci și de sinteză.'); return 1
+        if not NARATOR_ID[0]: return 1
+    fw = f'{VOCE}/inworld.json'; cu_inworld = {k for k in (json.load(open(fw)) if os.path.exists(fw) else []) if k in gata}
+    if proba:
+        dosar = os.environ.get('BRUT', '/tmp/voci-brut') + '/proba'; os.makedirs(dosar, exist_ok=True); lipsa = sorted(replici, key=lambda k: abs(len(replici[k]) - 130))[:3]
+    else:
+        dosar = VOCE
+        for f in os.listdir(VOCE):
+            if f.endswith(('.mp3', '.tmp')) and f[:-4] not in gata: os.remove(f'{VOCE}/{f}')
+        lipsa = [k for k in replici if k not in (cu_inworld if toate else gata)]
     if '--limita' in sys.argv: lipsa = lipsa[:int(sys.argv[sys.argv.index('--limita') + 1])]
-    print(f'{len(gata)} replici gata, {len(lipsa)} de înregistrat, vocea {NARATOR}.')
+    print(f'{len(gata)} replici gata, {len(lipsa)} de înregistrat, vocea {VOCE_INWORLD if MOTOR == "inworld" else NARATOR} ({MOTOR}).')
 
-    def scrie(): json.dump(dict(sorted(gata.items())), open(fi, 'w'), indent=0)
+    def scrie():
+        if proba: return
+        json.dump(dict(sorted(gata.items())), open(fi, 'w'), indent=0)
+        if cu_inworld: json.dump(sorted(cu_inworld), open(fw, 'w'), indent=0)
+
+    noi = [0]
 
     def una(k):
         if time.time() - start > MINUTE * 60: opreste('Timpul rulării s-a terminat. Restul se face la următoarea rulare.')
-        asteptat, cale = len(replici[k]) / 13.5, f'{VOCE}/{k}.mp3'
+        asteptat, cale = len(replici[k]) / 13.5, f'{dosar}/{k}.mp3'
         for incercare in range(2):
-            if not (w := cere(replici[k])): return
+            if not (w := (cere_inworld if MOTOR == 'inworld' else cere)(replici[k])): return
             try: d = mp3(w, cale)
             except (subprocess.CalledProcessError, ValueError): pastreaza(k, w); opreste('Sunetul primit nu poate fi convertit; mă opresc ca să nu consum limita zilnică.', 1); return
             if not .4 * asteptat < d < 2.5 * asteptat + 2: pastreaza(k, w)
@@ -105,8 +163,9 @@ def main():
             return
         os.replace(cale + '.tmp', cale)
         with lacat:
-            gata[k] = d
-            if len(gata) % 20 == 0: scrie(); print(len(gata), 'din', len(replici), flush=True)
+            if proba: print('Probă:', replici[k], flush=True); return
+            gata[k] = d; noi[0] += 1; (cu_inworld.add if MOTOR == 'inworld' else cu_inworld.discard)(k)
+            if noi[0] % 20 == 0: scrie(); print(noi[0], 'din', len(lipsa), flush=True)
     with ThreadPoolExecutor(FIRE) as ex: list(ex.map(una, lipsa))
     scrie(); print(f'{len(gata)} din {len(replici)} replici, {sum(gata.values()) / 60:.1f} minute.', facute); return cod[0]
 
