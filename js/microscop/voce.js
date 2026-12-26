@@ -31,5 +31,5 @@ export function spune(t, viteza = 1) {
   const [id, rostit] = cauta(t) || [null, t], v = Math.min(1.5, Math.max(.8, viteza)), eu = acum = { tip: 'fisier' }, gata = () => { if (acum === eu) acum = null; };
   const local = () => { if (acum !== eu) return; const g = locala(); if (!g) return gata(); eu.tip = 'local'; const u = new SpeechSynthesisUtterance(rostit); u.voice = g; u.lang = g.lang; u.rate = .95 * v; u.onend = u.onerror = gata; eu.u = u; speechSynthesis.speak(u); /* unele telefoane nu anunță sfârșitul */ setTimeout(gata, rostit.length / 9 / v * 1000 + 4000); };
   if (!id || !durate[id]) return Object.keys(durate).length > 200 ? gata() : local(); /* două voci amestecate ar deruta */
-  sunet ||= new Audio(); sunet.src = BAZA + id + '.mp3'; sunet.preservesPitch = true; sunet.playbackRate = v; sunet.onended = gata; sunet.onerror = local; sunet.play().catch(e => { if (e.name !== 'AbortError') gata(); });
+  sunet ||= new Audio(); sunet.src = `${BAZA}${id}.mp3?v=${durate[id]}`; /* o replică reînregistrată are altă durată, deci nu vine cea veche din memoria browserului */ sunet.preservesPitch = true; sunet.playbackRate = v; sunet.onended = gata; sunet.onerror = local; sunet.play().catch(e => { if (e.name !== 'AbortError') gata(); });
 }
