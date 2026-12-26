@@ -10,15 +10,14 @@ on:
         default: proba-inworld
         options: [proba-inworld, lipsa-inworld, toate-inworld, proba-gemini, lipsa-gemini, toate-gemini]
       voce:
-        description: Vocea Gemini (gol = Charon sau voice_... din AI Studio)
+        description: Vocea Gemini (gol = vocea naratorului; Charon sau alt voice_... din AI Studio)
         type: string
         default: ''
   push:
     branches: [main]
     paths: [date/voce/texte.json, construire/voci/genereaza.py]
-  # oprit până se alege vocea finală, ca să nu se plătească replici care vor fi înlocuite
-  # schedule:
-  #   - cron: '20 8 * * *' # după ce se resetează limita zilnică Google; dacă nu lipsește nimic, se termină imediat
+  schedule:
+    - cron: '20 8 * * *' # după ce se resetează limita zilnică Google; dacă nu lipsește nimic, se termină imediat
 permissions:
   contents: write
   pages: write
@@ -35,8 +34,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
-          MOD: ${{ inputs.mod || 'lipsa-gemini' }}
-          VOCE_GEMINI: ${{ inputs.voce }}
+          MOD: ${{ inputs.mod || 'toate-gemini' }}
+          VOCE_GEMINI: ${{ inputs.voce || 'voice_yghhnepqt204' }} # vocea naratorului, făcută în AI Studio; codul merge doar cu cheia proiectului ei
           BRUT: ${{ runner.temp }}/brut
         run: |
           export MOTOR=${MOD#*-}; case $MOD in proba-*) ARG=--proba;; toate-*) ARG=--toate;; *) ARG=;; esac
