@@ -47,6 +47,13 @@ def una(t):
         for k_ in(0,1): t=np.char.startswith(np.array(ID),'corpus-callosum')[l]&(np.roll(l,1,k_)==SP)&(np.roll(l,-1,k_)==SP);l[t]=SP
     # firimituri: bucati mici de nume aflate cu totul in lichid si santuri subtiri dintre folii trecute la arborele vietii (semnalul din scanarea bruta)
     f=lambda n_,c_,o:np.round((c_+.2*np.arange(n_)-o)/.2).astype(int);oa,ob,oi=(OU[k_] for k_ in(a,b,i));ra=f(w,X0,oa);rb=f(h,Y0,ob);R_=np.load('/home/user/w/ex/u200.npy',mmap_mode='r');k_=int(round((v-oi)/.2));R_=np.asarray(R_[k_] if i==2 else R_[:,k_] if i==1 else R_[:,:,k_])[np.ix_(np.clip(rb,0,R_.shape[2-b]-1),np.clip(ra,0,R_.shape[2-a]-1))]
+    # pedunculii cerebelosi superiori si lingula: aici volumul este corectat pe scanare (nume_fine.py), deci si substanta alba a cerebelului se ia din el, la mai putin de un voxel (lamele albe subtiri dintre folii raman)
+    BX=((-7.,7.),(-47.,-36.),(-33.,-13.));ap4=0
+    if BX[i][0]<=v<=BX[i][1]:
+        ca,cb=X0+.2*np.arange(w),Y0+.2*np.arange(h);K=np.ix_((cb>=BX[b][0])&(cb<=BX[b][1]),(ca>=BX[a][0])&(ca<=BX[a][1]));T4=np.array([ID.index(q) for q in('corpus-medullare-cerebelli-arbor-vitae','pons','lobuli-i-iv-cerebelli-s','lobuli-i-iv-cerebelli-d')]);c=l[K];Vk=V[K];yy_,xx_=np.meshgrid(qy[(cb>=BX[b][0])&(cb<=BX[b][1])],px[(ca>=BX[a][0])&(ca<=BX[a][1])],indexing='ij');ap_=np.zeros(c.shape,bool)
+        for da,db,dc in off[:19]: ap_|=P[3+da,yy_+db,xx_+dc]==c
+        rw=gf(R_,.7)[K];z=np.isin(c,T4)&~ap_&(np.isin(Vk,T4)|(Vk==0)&(rw<75))&~((c==T4[0])&np.isin(Vk,T4[2:])&(rw>=90)&(rw<=146))|(c==0)&np.isin(Vk,T4)&(rw>=95);ap4=int(z.sum())
+        if ap4: c[z]=Vk[z];r_=dil(z,iterations=3)&np.isin(c,T4);g=np.stack([gf((c==n_).astype(np.float32),1.6) for n_ in T4]);c[r_]=T4[g.argmax(0)][r_];l[K]=c
     CM=ID.index('corpus-medullare-cerebelli-arbor-vitae');mic=np.zeros(l.shape,bool);A0=(P[2:5]==CM).any(0);A0=dil(A0)[np.ix_(qy,px)]
     for n_ in np.unique(l):
         if n_==0 or SCO[n_] or re.match('lobul|ventric|aqued|canalis|plexus|recess|nodul|floccul',ID[n_]): continue

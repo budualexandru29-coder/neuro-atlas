@@ -246,6 +246,8 @@ for i,o_ in enumerate(find_objects(A.astype(np.int32))):
         if len(v) and k.max()>=.85*len(v) and u[k.argmax()]>0: mic[w]|=q;n_[w][q]=u[k.argmax()]
 ALBA[mic&np.isin(n_,et('massa-alba'))]=n_[mic&np.isin(n_,et('massa-alba'))];pune(mic,n_,'puncte izolate')
 m=(A==NR['fasciculus-uncinatus-massa-alba-s'])&cut(-31.5,-24,-.5,4.5,-20,-13.5)&(gm>135);l,n=label(m);c=np.bincount(l.ravel());c[0]=0;m=c[l]>40;CXA=et('^(sulcus-circularis-insulae-pars-(ant|inf)|planum-polare).*-s$');V=np.stack([gf((A==k).astype(np.float32),1.6) for k in CXA]);pune(m,CXA[V.argmax(0)],'scoarta de la limenul insulei, numita fascicul uncinat')
+# 20. locuri mici gasite la a unsprezecea verificare (vezi nume_fine.py)
+import nume_fine;nume_fine.pas(A,ID,U5,pune)
 F_=W+'out/retus_alb.npz' # ce s-a gasit o data ramane si la rulari noi
 if os.path.exists(F_): q=np.load(F_)['n'];q[HE]=0;ALBA=np.where(ALBA>0,ALBA,q)
 ALBA[FI]=0
