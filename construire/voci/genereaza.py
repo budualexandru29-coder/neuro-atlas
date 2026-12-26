@@ -3,7 +3,7 @@
     GEMINI_API_KEY=... python3 construire/voci/genereaza.py [--limita N]
     MOTOR=inworld INWORLD_API_KEY=... python3 construire/voci/genereaza.py [--proba | --toate] [--limita N]
 
---proba înregistrează aceleași două replici cu fiecare ton din TONURI în dosarul BRUT și nu atinge atlasul. --toate înlocuiește pe rând și replicile făcute cu alt motor;
+--proba înregistrează aceleași trei replici cu fiecare ton din TONURI în dosarul BRUT și nu atinge atlasul. --toate înlocuiește pe rând și replicile făcute cu alt motor;
 cele făcute cu Inworld sunt ținute minte în date/voce/inworld.json, deci o rulare întreruptă se reia de unde a rămas.
 
 Cheia se citește doar din variabila de mediu și nu se scrie nicăieri. Rezultatul: date/voce/<id>.mp3 și date/voce/index.json, {id: secunde}.
@@ -44,10 +44,9 @@ def voce_inworld():
 
 
 # tonul naratorului: instrucțiunea se scrie în engleză, fără virgule, și nu se rostește (https://docs.inworld.ai/tts/capabilities/steering)
-TONURI = {'cald': ('BALANCED', 'say warmly like a good teacher explaining to one student with natural pitch variation and gentle emphasis on key words'),
-          'documentar': ('CREATIVE', 'narrate like a nature documentary with quiet wonder and expressive intonation and unhurried pauses'),
-          'conversatie': ('CREATIVE', 'speak in a relaxed conversational tone with lively intonation and natural rhythm')}
-TON = os.environ.get('TON') or 'cald'
+FERM = 'narrate like a confident science documentary presenter with a firm energetic voice and crisp articulation and dynamic intonation at a brisk pace'
+TONURI = {'documentar-alert': ('CREATIVE', FERM, 1.08), 'documentar-rapid': ('CREATIVE', FERM, 1.18)}  # al treilea număr este viteza
+TON = os.environ.get('TON') or 'documentar-alert'
 PRONUNTIE = dict(l.strip().split('|') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pronuntie.txt')) if l.strip() and l[0] != '#')
 def cu_pronuntie(text):
     """Pune pronunția scrisă fonetic la cuvintele din pronuntie.txt (https://docs.inworld.ai/tts/capabilities/custom-pronunciation)."""
@@ -55,12 +54,12 @@ def cu_pronuntie(text):
 
 
 def cere_inworld(text, ton=TON):
-    mod, stil = TONURI[ton]
+    mod, stil, viteza = TONURI[ton]
     asteapta = 3
     for _ in range(7):
         if oprit.is_set(): return None
         try:
-            r = inworld('/tts/v1/voice', {'text': f'[{stil}] {cu_pronuntie(text)}', 'voiceId': NARATOR_ID[0], 'modelId': MODEL_INWORLD, 'language': 'ro-RO', 'deliveryMode': mod, 'audioConfig': {'audioEncoding': 'WAV', 'sampleRateHertz': 24000}})
+            r = inworld('/tts/v1/voice', {'text': f'[{stil}] {cu_pronuntie(text)}', 'voiceId': NARATOR_ID[0], 'modelId': MODEL_INWORLD, 'language': 'ro-RO', 'deliveryMode': mod, 'audioConfig': {'audioEncoding': 'WAV', 'sampleRateHertz': 24000, 'speakingRate': viteza}})
             if a := r.get('audioContent'): facute[MODEL_INWORLD] = facute.get(MODEL_INWORLD, 0) + 1; return base64.b64decode(a)
             motiv = 'răspuns fără sunet'
         except urllib.error.HTTPError as e:
@@ -145,7 +144,7 @@ def main():
     fw = f'{VOCE}/inworld.json'; cu_inworld = {k for k in (json.load(open(fw)) if os.path.exists(fw) else []) if k in gata}
     if proba:
         dosar = os.environ.get('BRUT', '/tmp/voci-brut') + '/proba'; os.makedirs(dosar, exist_ok=True); lipsa, auzite = [], set()
-        for _ in range(2):  # de fiecare dată replica scurtă cu cele mai multe cuvinte grele încă neauzite
+        for _ in range(3):  # de fiecare dată replica scurtă cu cele mai multe cuvinte grele încă neauzite
             grele = lambda k: {w for w in re.findall(r'[^\W\d_]+', replici[k].lower()) if w in PRONUNTIE}
             k = max((k for k in replici if k not in lipsa and len(replici[k]) < 220), key=lambda k: ('mesageri' in grele(k) - auzite, len(grele(k) - auzite))); lipsa.append(k); auzite |= grele(k)
         lipsa = [(t, k) for t in TONURI for k in lipsa]
