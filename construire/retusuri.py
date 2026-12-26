@@ -94,18 +94,19 @@ for s_,x0,x1,y0,y1 in(('d',2.5,12,4.7,13.3),('s',-14,-3.5,3.7,12.3)):
     n_=np.zeros(L.shape,np.uint16);n_[c0]=np.where(fa,WF,np.where(me,AS,0));ALBA[n_==WF]=WF;pune(n_==WF,n_,'fasia alba mediala de accumbens, '+s_,2);pune(n_==AS,n_,'aria subcalosa, partea numita accumbens, '+s_)
 # 14. lichid cu nume de tesut: in spatele glandei pineale, sub fornix si langa bulb; ramane tesutul legat de miezul structurii, restul ia numele lichidului de alaturi
 g4_=gf(G,.4);LI=et('^(ventric|aqued|canalis)')
-def lichid(z_,nume,din,prag,net=1.,miez=0):
+def lichid(z_,nume,din,prag,net=1.,miez=0,plin=0): # plin: tesutul gros mai luminos de atat ramane al structurii
     t=np.isin(A,din);lb=(A==0)|np.isin(A,LI);l,n=label((g4_<prag)&(t|lb));at=np.unique(l[lb]);m=t&(l>0)&np.isin(l,at[at>0]);r=t&~m # lichidul legat de lichidul din afara
     l,n=label(r);c=np.bincount(l.ravel());c[0]=0;m|=r&(l!=c.argmax())&(gf((m|lb).astype(np.float32),1.)>.35)
     if miez: k=~lb&(g4_>prag);l,n=label(~k);c=np.bincount(l.ravel());c[0]=10**9;k|=c[l]<25;l,n=label(edt(k,sampling=.5)>miez);c=np.bincount(l.ravel());c[0]=0;m|=t&~(k&(edt(l!=c.argmax(),sampling=.5)<=miez+.3)) # si tesutul subtire care nu tine de miez (vase, pie)
     m=t&z_&(gf((m|lb).astype(np.float32),net)>.5*gf((t|lb).astype(np.float32),net))&dil(m,iterations=2)
     l,n=label(t&~m);c=np.bincount(l.ravel());c[0]=10**9;m|=(c[l]<40)&dil(m) # bucatile ramase in lichid
     l,n=label(m|lb);at=np.unique(l[lb]);m&=np.isin(l,at[at>0]) # golurile din interiorul structurii raman ale ei
+    if plin: b=m&(g4_>plin);b&=edt(~(edt(b|(t&~m),sampling=.5)>.8),sampling=.5)<=.9;l,n=label(b);c=np.bincount(l.ravel());c[0]=0;m&=~(c[l]>=16)
     ix=edt(~lb,return_indices=True,return_distances=False);n_=A[tuple(ix)];pune(m,n_,nume);return m
 FI|=lichid(cut(-4,4,-41.5,-29.5,-6.5,2.5),'in spatele glandei pineale',et('^mesencephalon'),70)
-FI|=lichid(cut(-22,22,-40,2,5,22),'sub fornix',et('^(fornix|crus-forn|corpus-forn|columna-forn|commissura-forn|fibrae-forn)'),50,.5)
+FI|=lichid(cut(-22,22,-40,2,5,22),'sub fornix',et('^(fornix|crus-forn|corpus-forn|columna-forn|commissura-forn|fibrae-forn)'),50,.5,0,120)
 FI|=lichid(cut(-20,20,-50,-24,-60,-38),'langa bulb',et('^medulla-oblongata'),45,1.,1.2)
-FI|=lichid(cut(-20,20,-42,-10,-24,2),'langa mezencefal',et('^mesencephalon'),42,1.,1.2)
+FI|=lichid(cut(-20,20,-42,-10,-24,2),'langa mezencefal',et('^mesencephalon'),42,1.,1.2,110)
 # 15. amigdala: in fata se opreste la linia alba dintre ea si scoarta (suprafata din amigdala_fata.py), jos unde incepe substanta alba intunecata; insulele cenusii dintre fibre raman ale ei
 from scipy.ndimage import grey_closing as gcl,map_coordinates
 from scipy.interpolate import RegularGridInterpolator as RGI
@@ -113,15 +114,94 @@ AF=np.load(W+'out/amigdala_fata.npz')
 for s_,WT in(('d',TD),('s',TS)):
     c0=np.s_[70:116,190:234,62:112] if s_=='s' else np.s_[70:116,190:234,172:222];B=A[c0].copy();sh=B.shape;x_,y_,z_=[np.broadcast_to(v,L.shape)[c0] for v in(xx,yy,zz)];XF,ZF=AF['x'+s_],AF['z'+s_]
     yf=RGI((ZF,XF),AF['y'+s_])(np.stack([z_[:,0].clip(ZF[0],ZF[-1]),x_[:,0].clip(XF[0],XF[-1])],-1))[:,None]
-    AAn=NR['area-amygdaloidea-anterior-'+s_];aa=B==AAn;p=np.argwhere(aa);fr=RGI((ZF,XF),AF['f'+s_])(np.stack([z_[:,0].clip(ZF[0],ZF[-1]),x_[:,0].clip(XF[0],XF[-1])],-1))[:,None];d1=y_-yf;d0=np.where(d1>-4,-4+(d1+4)*(4+fr)/4,d1);aan=map_coordinates(aa.astype(np.float32),[*np.meshgrid(*map(np.arange,sh),indexing='ij')][:1]+[(yf+d0-y_[0,0,0])*2]+[np.meshgrid(*map(np.arange,sh),indexing='ij')[2]],order=1)>.5 # aria amigdaliana anterioara se strange in spatele liniei odata cu restul
+    AAn=NR['area-amygdaloidea-anterior-'+s_];aa=B==AAn # aria amigdaliana anterioara sta in fata nucleilor: lipita de linie, pe fiecare coloana
+    q=np.where(aa,y_-yf,99.).min(1);w=q<90;t=gf(w.astype(float),2.);sp_=gf(np.where(w,(q-.25).clip(0),0.),2.)/np.maximum(t,1e-3);G3=np.meshgrid(*map(np.arange,sh),indexing='ij');aan=map_coordinates(aa.astype(np.float32),[G3[0],G3[1]+2*sp_[:,None],G3[2]],order=1)>.5
     am=aa|np.isin(B,et('^(nucleus-amygdalae-(lateralis|basalis-lateralis)|corpus-amygdaloideum)-'+s_));LW=np.isin(B,LOB);h=gf(gcl(gf(G[c0],.4),(3,3,5)),.6)
     f=am&(aa|(y_>yf+.25)&(z_<=-9));w=f&(h<128);l,n=label(w|LW);w&=l==np.bincount(l[LW]).argmax();w=f&(gf((w|LW).astype(np.float32),1.)>.5);l,n=label(w|LW);w&=l==np.bincount(l[LW]).argmax() # in fata liniei: substanta alba, apoi scoarta
     CXA=et('^(sulcus-circularis-insulae|planum-polare|gyrus-parahippocampalis|gyri-temp|polus-temp)');cx=np.isin(B,CXA);ix=edt(~cx,return_indices=True,return_distances=False);V=np.stack([gf((np.where(f,B[tuple(ix)],B)==k).astype(np.float32),1.6) for k in CXA]);n0=np.where(w,WT,np.where(f,CXA[V.argmax(0)],0)).astype(np.uint16)
     n_=np.zeros(L.shape,np.uint16);n_[c0]=n0;ALBA[n_==WT]=WT;pune(n_>0,n_,'in fata amigdalei, '+s_)
-    B=A[c0];ta=np.isin(B,et('^(nucleus-amygdalae|corpus-amygdaloideum|area-amygdaloidea|area-transitionis).*-'+s_));sb=ta&(edt(edt(ta,sampling=.5)<=.9,sampling=.5)>1.2)&(y_>yf-2.5)&(np.abs(x_)>26)&(z_>-22);ix=edt(ta|(B==0),return_indices=True,return_distances=False);n_[:]=0;n_[c0]=np.where(sb,B[tuple(ix)],0);pune(n_>0,n_,'cornul subtire al amigdalei, '+s_)
-    B=A[c0];aa=aan&np.isin(B,et('^(nucleus-amygdalae|corpus-amygdaloideum)-?.*-'+s_));n_[:]=0;n_[c0]=np.where(aa,AAn,0);pune(n_>0,n_,'aria amigdaliana anterioara, '+s_)
+    B=A[c0];ta=np.isin(B,et('^(nucleus-amygdalae|corpus-amygdaloideum|area-amygdaloidea|area-transitionis).*-'+s_));sb=ta&~aan&(edt(edt(ta,sampling=.5)<=.9,sampling=.5)>1.2)&(y_>yf-2.5)&(np.abs(x_)>26)&(z_>-22);ix=edt(ta|(B==0),return_indices=True,return_distances=False);n_[:]=0;n_[c0]=np.where(sb,B[tuple(ix)],0);pune(n_>0,n_,'cornul subtire al amigdalei, '+s_)
+    B=A[c0];aa=aan&(y_>yf)&(G[c0]>60)&((B>0)&~np.isin(B,et('^(ventric|tractus|chiasma|putamen|globus|claustrum)')));n_[:]=0;n_[c0]=np.where(aa,AAn,0);pune(n_>0,n_,'aria amigdaliana anterioara, '+s_)
     B=A[c0];am=np.isin(B,et('^nucleus-amygdalae-(lateralis|basalis-lateralis)-'+s_));m=am&(z_<=-21.5)&(y_>-6.5)&(h<122);l,n=label(m|LW);m&=l==np.bincount(l[LW]).argmax();m=am&(z_<=-21.5)&(y_>-6.5)&(gf((m|LW).astype(np.float32),1.)>.5)&(h<135);l,n=label(m|LW);m&=l==np.bincount(l[LW]).argmax()
     r=am&~m;l,n=label(r);c=np.bincount(l.ravel());c[0]=0;m|=r&(c[l]<200)&(z_<=-21.5);n_[:]=0;n_[c0]=np.where(m,WT,0);ALBA[n_==WT]=WT;pune(n_>0,n_,'sub amigdala, '+s_,2)
+# 16. ventriculii laterali: numele lor se opreste la lumenul de pe scanare (ventri_lumen.py); peretele ia numele tesutului de alaturi, iar lichidul din colturi pe al ventriculului
+VL=np.load(W+'out/ventri_lumen.npz');FL=np.setdiff1d(np.arange(1,len(ID)),et('^(ventric|plexus|aqued|canalis|arteri|vena|sinus|sulcus|gyr|septum)'))
+for s_ in 'sd':
+    n=NR['ventriculus-lateralis-'+s_];M=np.unpackbits(VL[s_])[:np.prod(VL['n'+s_])].reshape(VL['n'+s_]).astype(np.float32);o_=VL['o'+s_]
+    I_=np.meshgrid((zz.ravel()-o_[2])/.25,(yy.ravel()-o_[1])/.25,(xx.ravel()-o_[0])/.25,indexing='ij');V=map_coordinates(gf(M,.8),I_,order=1)>.5;del I_
+    m=(A==n)&~V&(G>40);l,k=label(m);r=edt(~np.isin(A,np.setdiff1d(FL,et('-'+'ds'['sd'.index(s_)]+'$'))),return_indices=True,sampling=.5);n_=np.where(r[0]<=3.,A[tuple(r[1])],65535);alb=m&np.isin(n_,np.r_[LOB,et('massa-alba|^corpus-callosum|^corona|^forceps|^cingulum|^tapetum')])
+    q=np.where(np.isin(n_,CA),SM[s_],n_);ALBA[alb&(n_<65535)]=q[alb&(n_<65535)];pune(m&~alb,n_,'peretele ventriculului lateral, '+s_);pune(alb,n_,'peretele ventriculului lateral, substanta alba, '+s_,2)
+    m=V&(A!=n)&~np.isin(A,et('^plexus'))&(G<45);pune(m&(edt(A!=n,sampling=.5)<=2.5),n,'lichid in colturile ventriculului, '+s_)
+# 16b. comisura anterioara si fimbria: in sectiuni poarta numele lor pe tot traseul formei 3D trase pe scanare (comisura avea lateral numele nucleului striei terminale si al globului palid, fimbria pe al capsulei interne)
+from rep_n import umple
+U5=np.load(W+'ex/u5.npy')
+def in_forma(m): # voxelii de 0,5 mm aflati mai mult de jumatate in forma
+    P=ap(Ti,np.asarray(m['v'],float));a=np.maximum(np.floor((P.min(0)-O)*2).astype(int)-2,0);b=np.ceil((P.max(0)-O)*2).astype(int)+3;q=umple(P,m['f'],O+a*.5-.125,(b-a)*2,.25).astype(np.float32);z,y,x=q.shape;q=q.reshape(z//2,2,y//2,2,x//2,2).mean((1,3,5));r=np.zeros(L.shape,bool);r[a[2]:b[2],a[1]:b[1],a[0]:b[0]]=q>.5;return r
+_c=pickle.load(open(W+'out/rep_zw_nuclei.pkl','rb'))[('Commissura anterior','m')];_f=pickle.load(open(W+'out/rep_zzzzzz_z_fimbria.pkl','rb'))
+CO=NR['commissura-anterior'];m=in_forma(_c)&~np.isin(A,et('^(ventric|columna|area-subc|gyr|sulc)'))&(U5>60);v_=(A==CO)&~m;pune(m,CO,'comisura anterioara');pune(v_,aproape(v_,np.setdiff1d(np.arange(1,len(ID)),np.r_[CO,et('^(ventric|plexus)')]),3.),'langa comisura anterioara')
+HI_=et('^(cornu-ammonis|subiculum|presubiculum|parasubiculum|gyrus-dentatus|hippocampus|cauda-hippocampi)')
+for s_,sd in(('s','l'),('d','r')):
+    n=NR['fimbria-hippocampi-'+s_];m=in_forma(_f[('Fimbria hippocampi',sd)])&(U5>70)&~np.isin(A,et('^(ventric|fornix)'))&~(np.isin(A,HI_)&(U5>(185 if s_=='d' else 160)));v_=(A==n)&~m;pune(m,n,'fimbria, '+s_);pune(v_,aproape(v_,np.setdiff1d(np.arange(1,len(ID)),np.r_[n,et('^(ventric|plexus)')]),3.),'langa fimbrie, '+s_)
+    z_=cut(-38,-16,-37,-18,-14,8) if s_=='s' else cut(16,38,-37,-18,-14,8);k=np.isin(A,et('^capsula-interna.*-'+s_+'$'));l,nn=label(k&(edt(~z_,sampling=.5)<8));c=np.bincount(l.ravel());c[0]=0;m=k&z_&(l>0)&(l!=c.argmax())&(c[l]<1200);pune(m,aproape(m,np.r_[n,HI_],3.),'bucati de capsula sub fisura coroidiana, '+s_)
+# capatul din spate al fimbriei stangi (y -39…-35): fasia de pe hipocamp este fimbria si piciorul fornixului, fasia dintre cele doua linii de lichid este baza plexului
+b_=np.array([[-32,-11],[-39.2,-35],[-4,13]]);a_=np.round((b_-O[:,None])/.5).astype(int);sl=np.s_[a_[2,0]:a_[2,1],a_[1,0]:a_[1,1],a_[0,0]:a_[0,1]];a0=A[sl];u0=U5[sl];z1,y1,x1=np.indices(a0.shape);x1=x1*.5+O[0]+a_[0,0]*.5;z1=z1*.5+O[2]+a_[2,0]*.5
+FN=NR['fornix'];FM=NR['fimbria-hippocampi-s'];k0=np.isin(a0,et('^(capsula-interna-pars-retro|substantia-alba-lobi-(pariet|tempor)|corona-radiata-post).*-s$'))&(np.abs(z1-6.3-(x1+22.5))<3.2)|(a0==NR['stria-terminalis-s'])&(np.abs(z1-6.3-(x1+22.5))<1.8)|(a0==NR['substantia-alba-lobi-parietalis-massa-alba-s'])&(edt(a0!=FN,sampling=.5)<1.6)
+dh=edt(~np.isin(a0,HI_),sampling=(.5,50,.5));nn_=np.where(u0<80,NR['ventriculus-lateralis-s'],np.where(dh<=1.6,np.where(x1<-19.5,FM,FN),np.where((a0==NR['substantia-alba-lobi-parietalis-massa-alba-s'])&(edt(a0!=FN,sampling=.5)<1.1)&(u0>105),FN,np.where(x1>-19.5,65535,NR['plexus-choroideus-ventriculi-lateralis-s']))))
+m=np.zeros(A.shape,bool);m[sl]=k0;w_=np.full(A.shape,65535,A.dtype);w_[sl]=np.where(k0,nn_,65535);pune(m,w_,'capatul posterior al fimbriei stangi')
+MC=et('^(nucleus-(raphes|nervi|accessorius|ambiguus|dorsalis-nervi|motorius|tractus-solit)|nuclei-sensorii|locus-coer)') # nucleii mici raman deasupra substantei cenusii centrale si a formatiei reticulate
+# 16d. nucleul olivar inferior retrasat (oliva.py) si formatia reticulata din spatele lui
+_o=pickle.load(open(W+'out/rep_zzzzzz_z_oliva.pkl','rb'));BM=NR['medulla-oblongata']
+for s_,sd in(('s','l'),('d','r')):
+    n=NR['nucleus-olivaris-inferior-'+s_];n2=NR['formatio-reticularis-medullae-oblongatae-'+s_];m=in_forma(_o[('Nucleus olivaris inferior',sd)]);m2=in_forma(_o[('Formatio reticularis medullae oblongatae',sd)]);v_=(np.isin(A,[n,n2]))&~m&~m2;pune(v_,BM,'locul vechi al nucleului olivar si al formatiei reticulate, '+s_);pune(m&(A>0),n,'nucleul olivar inferior, '+s_);pune(m2&(A>0)&~m&~np.isin(A,MC),n2,'formatia reticulata a bulbului, '+s_)
+# 16e. tectul: coliculii, substanta cenusie centrala si comisura posterioara retrase (tectum.py, tectum_fata.py)
+_t=pickle.load(open(W+'out/rep_zzzzzz_z_tectum.pkl','rb'));_t.update({k:r for k,r in pickle.load(open(W+'out/rep_zzzzzz_z_tectfata.pkl','rb')).items() if k[0]=='Colliculus superior'});ME=NR['mesencephalon'];VN=et('^(ventric|aqued)');_m={}
+for (la,sd),r in _t.items(): _m[NR[{'Substantia grisea centralis':'substantia-grisea-centralis','Commissura posterior':'commissura-posterior'}.get(la) or la.lower().replace(' ','-')+{'l':'-s','r':'-d'}[sd]]]=in_forma(r)
+vv=np.isin(A,list(_m));tot=np.zeros(A.shape,bool)
+for m in _m.values(): tot|=m
+VE=np.setdiff1d(et('^(mesencephalon|pons|thalamus|nucleus-|corpus-genic|area-pret|formatio|ventriculus-tertius|aqued)'),MC);v_=vv&~tot;pune(v_,np.where(U5<62,0,aproape(v_,VE,4.)),'locul vechi al coliculilor, al substantei cenusii centrale si al comisurii posterioare')
+for n,m in _m.items(): pune(m&~np.isin(A,VN)&(U5>62)&~np.isin(A,MC)&~np.isin(A,et('^(glandula|habenula|thalamus|nucleus-(pulv|mediod|centrom|parafas))')),n,'tectul: '+ID[n])
+# 16c. vase si lichid cu nume de tesut: fasia din spatele glandei pineale si o vena de langa ea, arterele vertebrale si smocurile de vase din fata bulbului
+GP=NR['glandula-pinealis'];t_=(A==GP)&(U5>75);l,nn=label(t_);c=np.bincount(l.ravel());c[0]=0;c_=fill(l==c.argmax());m=(A==GP)&~dil(c_,iterations=1)|(A==GP)&cut(-5,5,-37,-32,-3,-.5)&(U5<60)|(A==GP)&cut(-7,-3.6,-34,-29.8,-1,2.6);pune(m,0,'fluid si vena langa glanda pineala')
+b_=np.array([[-8,8.5],[-33,-24.6],[-2.6,3.5]]);a_=np.round((b_-O[:,None])/.5).astype(int);sl=np.s_[a_[2,0]:a_[2,1],a_[1,0]:a_[1,1],a_[0,0]:a_[0,1]];a0=A[sl];u0=U5[sl];z1,_y,x1=np.indices(a0.shape)*.5+(O+a_[:,0]*.5)[::-1][:,None,None,None]
+AL=np.isin(a0,et('^(mesencephalon|area-pretect|habenula|nucleus-(paraf|mediod|centrom|pulv)|commissura-post)'))|(a0==0);t_=(u0>165)&(z1>-1.8)&(np.abs(x1-.5)<6)&(AL|(a0==GP));l,nn=label(t_&~dil(np.isin(a0,et('^(thalamus|colliculus)')),iterations=1));c=np.bincount(l[a0==GP],minlength=nn+1);c[0]=0;g_=l==c.argmax();g_=g_|(a0==GP);g_=~dil(~dil(g_,iterations=2),iterations=2)|g_ # glanda este mai luminoasa decat tectul si despartita de el prin lichid
+m=np.zeros(A.shape,bool);m[sl]=g_&AL&(u0>120)&(z1>-1.8);m|=(A==NR['mesencephalon'])&cut(-2.6,3,-29.8,-26.4,-2.2,-1.8);pune(m,GP,'baza glandei pineale');m[:]=False;m[sl]=np.isin(A[sl],et('^(mesencephalon|area-pretect|habenula)'))&(u0<115);pune(m,0,'lichid intre glanda pineala si tect')
+CO_=NR['commissura-posterior'];m=dil(A==CO_,iterations=2)&cut(-2.7,3,-26.4,-23.4,-4.1,-.4)&(U5>112)&np.isin(A,[0,NR['ventriculus-tertius'],NR['mesencephalon'],NR['habenula-d'],NR['habenula-s'],NR['aqueductus-mesencephali']]);pune(m,CO_,'marginea comisurii posterioare') # cuta intreaga dintre recesul pineal si apeduct
+_h=pickle.load(open(W+'out/rep_zzzzzz_z_habenula.pkl','rb'));_m={NR[('habenula-' if la=='Habenula' else 'stria-medullaris-thalami-')+{'l':'s','r':'d'}[sd]]:in_forma(r) for (la,sd),r in _h.items()};tot=np.zeros(A.shape,bool)
+for m in _m.values(): tot|=m
+v_=np.isin(A,list(_m))&~tot;pune(v_,np.where(U5<95,0,aproape(v_,et('^(nucleus-(mediod|parafas|centrom|pulv|anterov|centralis)|area-pret|thalamus|commissura-post|mesenc|ventriculus-tert)'),4.)),'locul vechi al habenulei si al striei medulare')
+for n,m in _m.items(): pune(m&(U5>95)&~np.isin(A,[GP,CO_]),n,'retrasat: '+ID[n])
+# 16h. coloanele fornixului, tractul mamilotalamic, fornixul si septul pelucid (columne.py)
+_h=pickle.load(open(W+'out/rep_zzzzzz_z_columne.pkl','rb'));_m={NR[la.lower().replace(' ','-')+{'l':'-s','r':'-d','m':''}[sd]]:in_forma(_h[la,sd]) for la,sd in sorted(_h,key=lambda k:('Septum','Fornix','Columna','Tractus').index(k[0].split()[0]))};tot=np.zeros(A.shape,bool)
+for m in _m.values(): tot|=m
+v_=np.isin(A,list(_m))&~tot&~((A==NR['fornix'])&cut(-40,40,-60,-20,-20,40));q_=np.setdiff1d(np.arange(1,len(ID)),np.r_[list(_m),VN,et('^(gyr|sulc|area-subc|plexus)')]);pune(v_,np.where(U5<90,aproape(v_,np.r_[0,VN],5.),aproape(v_,q_,5.)),'locul vechi al coloanelor, al fornixului si al septului')
+for n,m in _m.items(): pune(m&(U5>85)&~np.isin(A,et('^(commissura|chiasma|fimbria)')),n,'retrasat: '+ID[n])
+# 16i. stria terminala si nucleul patului ei (terminala.py)
+_h=pickle.load(open(W+'out/rep_zzzzzz_z_terminala.pkl','rb'));_m={NR[la.lower().replace(' ','-')+{'l':'-s','r':'-d'}[sd]]:in_forma(_h[la,sd]) for la,sd in sorted(_h,key=lambda k:k[0])};tot=np.zeros(A.shape,bool)
+for m in _m.values(): tot|=m
+v_=np.isin(A,list(_m))&~tot;q_=np.setdiff1d(np.arange(1,len(ID)),np.r_[list(_m),VN,et('^(gyr|sulc|plexus|vena|arter|rami)')]);pune(v_,np.where(U5<90,aproape(v_,np.r_[0,VN],5.),aproape(v_,q_,6.)),'locul vechi al striei terminale si al nucleului ei')
+for n,m in _m.items(): pune(m&(U5>85)&~np.isin(A,et('^(commissura|chiasma|fimbria|columna-forn'+('' if ID[n].startswith('stria') else '|nucleus-caud')+')')),n,'retrasat: '+ID[n])
+GR=[s['g'] for s in S];DV=[i for i,n in enumerate(ID) if i and (GR[i-1]=='th' or re.match('(habenula|stria-med|area-pret|corpus-genic|pons|medulla-ob|mesencephalon|colliculus-(inf|sup)|thalamus|fornix|columna-forn)',n))];AFR=np.r_[0,VN];d_=(np.isin(A,DV)|np.isin(A,AFR))&(U5<80);l,nn=label(d_);c=np.bincount(l[np.isin(A,AFR)&d_],minlength=nn+1);c[0]=0;m=np.isin(A,DV)&(c[l]>40);pune(m,aproape(m,AFR,3.),'lichid la marginea talamusului si a trunchiului') # numele nucleilor treceau cu un voxel-doi in lichidul dintre talamus si fornix
+BU_=et('^(medulla-obl|nucleus-(oliv|ambig|hypogl|nervi-hypo|tractus-sol|dorsalis-nervi-v|sensorius|grac|cune)|formatio-ret|tractus-pyr|pyramis|pons|nuclei-pontis)');b_=np.array([[-16,16],[-42,-16],[-66,-44]]);a_=np.round((b_-O[:,None])/.5).astype(int);sl=np.s_[a_[2,0]:a_[2,1],a_[1,0]:a_[1,1],a_[0,0]:a_[0,1]]
+t_=np.isin(A[sl],et('^(medulla-obl|nucleus-|formatio-ret|pons|tractus-|fascic|lemnis)'))&(U5[sl]>80);t_=np.pad(t_,8,mode='edge');o_=edt(edt(t_)<=5)>5;o_=edt(~(edt(t_)>5))<=5;o_=(o_|dil(o_,iterations=1)&t_)[8:-8,8:-8,8:-8];m=np.zeros(A.shape,bool);m[sl]=(A[sl]==NR['medulla-oblongata'])&~o_;m|=(A==NR['medulla-oblongata'])&cut(0,10,-27.8,-18,-52,-48.7)|(A==NR['medulla-oblongata'])&cut(1.5,10,-29.2,-18,-51.4,-48.7);pune(m,0,'vase in jurul bulbului')
+# 17. tesut ramas fara nume, gasit in jurul structurilor: ia numele structurii de care este lipit. Se citeste pe scanarea nemascata (scan_mediat.py), fiindca g5 este taiata la baza cerebelului
+def fara_nume(z_,C_,nume,a_=150,b_=256,dmax=4.,gros=.6):
+    lo=tuple(slice(max(q.min()-12,0),q.max()+13) for q in np.nonzero(z_));B=A[lo];u=U5[lo];z_=z_[lo];c=np.isin(B,C_);t=(B==0)&(u>a_)&(u<b_);t=(B==0)&z_&(edt(~(edt(t|c,sampling=.5)>gros),sampling=.5)<=gros+.1)&(t|(gf((t|c).astype(np.float32),1.)>.6)&(u>90));l,n=label(t|c);at=np.zeros(n+1,bool);at[np.unique(l[c])]=True;at[0]=False;t&=at[l]
+    l,n=label(t);k=np.bincount(l.ravel());k[0]=0;t&=k[l]>=16;d,ix=edt(~c,return_indices=True,sampling=.5);t&=d<=dmax;n_=np.zeros(L.shape,np.uint16);m=np.zeros(L.shape,bool);m[lo]=t;n_[lo]=B[tuple(ix)];pune(m,n_,nume)
+fara_nume(cut(-8,8,-41,-36,-17,-9),[NR['mesencephalon']],'coliculii inferiori',120);BU=np.r_[NR['medulla-oblongata'],et('^nucle(us|i)-(gracilis|cuneatus|dorsalis-nervi-vagi|nervi-hypoglossi|tractus-solitarii|ambiguus)')];m=cut(-9,9,-49.5,-44.5,-60,-51.5)&(gf(U5.astype(np.float32),.8)<172);B_=A.copy();fara_nume(m,BU,'bulbul sub ventriculul IV',88,175,4.5);q=(B_==0)&(A>0);A[q]=NR['medulla-oblongata'];nou[q]=A[q]
+fara_nume(cut(8.5,12,-14,-8,-23,-16),SCO,'marginea mediala a uncusului drept',140);fara_nume(cut(-32,32,-70,-38,-67,-51.5),et('^lobul.*cerebelli'),'baza cerebelului: folii ale lobulilor VIII si IX',150,256,4.5)
+# 17b. hotarul dintre bulb si lobulul IX: scoarta cerebeloasa este luminoasa (peste 160), fata bulbului intunecata (sub 145); numele bulbului intra 1-1,5 mm in scoarta
+c0=np.s_[24:62,108:134,114:176];B=A[c0];u=gf(U5[c0].astype(np.float32),.35);CB_=np.isin(B,et('^lobul.*cerebelli'));BL=B==NR['medulla-oblongata'];z17=cut(-14,14,-52,-43.5,-56,-39.5)[c0]&~cut(-2.6,2.6,-49,-42,-60,-49.5)[c0]
+q=z17&BL&(u>156);q=lipite(q,CB_,8);q=z17&BL&(gf((q|CB_).astype(np.float32),.8)>.5)&(u>140);ix=edt(~CB_,return_indices=True,return_distances=False);n_=np.zeros(L.shape,np.uint16);n_[c0]=np.where(q,B[tuple(ix)],0);pune(n_>0,n_,'scoarta lobulului IX numita bulb')
+# 18. puncte de cel mult 4 voxeli, inconjurate de un singur nume: iau numele acela (structurile foarte mici raman)
+SP_=np.bincount(A.ravel(),minlength=len(ID));mic=np.zeros(L.shape,bool);n_=np.zeros(L.shape,np.uint16)
+for i,o_ in enumerate(find_objects(A.astype(np.int32))):
+    if o_ is None or SP_[i+1]<400: continue
+    l,n=label(A[o_]==i+1,np.ones((3,3,3)));c=np.bincount(l.ravel());c[0]=99
+    for j,w in enumerate(find_objects(l)) if (c<=4).any() else ():
+        if c[j+1]>4: continue
+        w=tuple(slice(max(x.start+y.start-1,0),x.start+y.stop+1) for x,y in zip(o_,w));B=A[w];q=B==i+1;v=B[dil(q)&~q];u,k=np.unique(v,return_counts=True)
+        if len(v) and k.max()>=.85*len(v) and u[k.argmax()]>0: mic[w]|=q;n_[w][q]=u[k.argmax()]
+ALBA[mic&np.isin(n_,et('massa-alba'))]=n_[mic&np.isin(n_,et('massa-alba'))];pune(mic,n_,'puncte izolate')
 m=(A==NR['fasciculus-uncinatus-massa-alba-s'])&cut(-31.5,-24,-.5,4.5,-20,-13.5)&(gm>135);l,n=label(m);c=np.bincount(l.ravel());c[0]=0;m=c[l]>40;CXA=et('^(sulcus-circularis-insulae-pars-(ant|inf)|planum-polare).*-s$');V=np.stack([gf((A==k).astype(np.float32),1.6) for k in CXA]);pune(m,CXA[V.argmax(0)],'scoarta de la limenul insulei, numita fascicul uncinat')
 F_=W+'out/retus_alb.npz' # ce s-a gasit o data ramane si la rulari noi
 if os.path.exists(F_): q=np.load(F_)['n'];q[HE]=0;ALBA=np.where(ALBA>0,ALBA,q)

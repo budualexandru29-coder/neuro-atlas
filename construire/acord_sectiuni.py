@@ -13,8 +13,8 @@ def una(t):
     ax,v=t;a,b=AX[ax];i='xyz'.index(ax);n=f'{D}sectiuni/{ax}{v}.bin';B=np.frombuffer(gzip.decompress(open(n,'rb').read()),np.uint8);w,h,k=(int(q) for q in B[:6].view('<u2'));pal=B[6:6+2*k].view('<u2');l=pal[np.bitwise_xor.accumulate(B[6+2*k:].reshape(h,w),0)].astype(np.uint16)[::-1].copy()
     s=int(round((v-O[i])/.5));N=[Z,Y,X][2-i]
     if not 3<=s<N-3: return ax,v,0,0,[]
-    L=np.load('/tmp/acord_vol.npy',mmap_mode='r');LM=np.load('/tmp/acord_lama.npy',mmap_mode='r');P=np.pad(np.moveaxis(np.asarray(L[s-3:s+4] if i==2 else L[:,s-3:s+4] if i==1 else L[:,:,s-3:s+4]),2-i,0),((0,0),(3,3),(3,3)));im=np.asarray(Image.open(n[:-3]+'webp').convert('L').resize((w,h),Image.BOX))[::-1].astype(np.float32);ims=gf(im,1.2)
-    X0,Y0=CUT[a][0],CUT[b][1]-.2*(h-1);px=np.clip(np.round((X0+.2*np.arange(w)-O[a])/.5).astype(int),-1,P.shape[2]-6)+3;qy=np.clip(np.round((Y0+.2*np.arange(h)-O[b])/.5).astype(int),-1,P.shape[1]-6)+3
+    L=np.load('/tmp/acord_vol.npy',mmap_mode='r');LM=np.load('/tmp/acord_lama.npy',mmap_mode='r');P=np.pad(np.moveaxis(np.asarray(L[s-3:s+4] if i==2 else L[:,s-3:s+4] if i==1 else L[:,:,s-3:s+4]),2-i,0),((0,0),(3,4),(3,4)));im=np.asarray(Image.open(n[:-3]+'webp').convert('L').resize((w,h),Image.BOX))[::-1].astype(np.float32);ims=gf(im,1.2)
+    X0,Y0=CUT[a][0],CUT[b][1]-.2*(h-1);px=np.clip(np.round((X0+.2*np.arange(w)-O[a])/.5).astype(int),-1,P.shape[2]-7)+3;qy=np.clip(np.round((Y0+.2*np.arange(h)-O[b])/.5).astype(int),-1,P.shape[1]-7)+3
     V=P[3][np.ix_(qy,px)];y,x=np.nonzero((l>0)&(l!=V)&~FIN[l]);t_=l[y,x]
     for da,db,dc in off:
         r=P[3+da,qy[y]+db,px[x]+dc]!=t_;y,x,t_=y[r],x[r],t_[r]

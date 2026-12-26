@@ -30,7 +30,12 @@ for s_,sd in(('s','l'),('d','r')):
     kd=KD(p1);DQ=q-p1;print(sd,'colt netezit',(w>.1).sum(),'varfuri, cel mult',np.linalg.norm(DQ,axis=1).max().round(2))
     for k,m in D.items():
         if k=='noi' or k[1]!=sd or not re.match('(Nucleus amygdalae|Area amygdaloidea|Corpus amygdaloideum|Area transitionis cort)',k[0]): continue
-        p=ap(Ti,np.asarray(m['v'],float));z=strange(p,s_)
+        p=ap(Ti,np.asarray(m['v'],float))
+        if k[0].startswith('Area amygdaloidea'): # aria amigdaliana anterioara ramane in fata nucleilor, lipita de linie
+            f_=RGI((ZF,XF),AF['y'+s_]);c_=np.round(p[:,[2,0]]).astype(int);d_=p[:,1]-f_(np.c_[p[:,2].clip(ZF[0],ZF[-1]),p[:,0].clip(XF[0],XF[-1])]);u_,j_=np.unique(c_,axis=0,return_inverse=True);j_=j_.ravel();lo_=np.full(len(u_),99.);np.minimum.at(lo_,j_,d_);T_=KD(u_);dd,ii=T_.query(p[:,[2,0]],k=min(9,len(u_)));ww=np.exp(-dd**2/3);z=p.copy();z[:,1]-=((lo_[ii]-.1).clip(0)*ww).sum(1)/ww.sum(1)
+            if np.abs(z-p).max()>.3: gata(k,m,z);print(k,'mutata cel mult',np.abs(z-p).max().round(2),'mm; volum',m.get('vol'),'->',OUT[k].get('vol'))
+            continue
+        z=strange(p,s_)
         if k[0].startswith('Corpus'): z=q
         else: dd,ii=kd.query(z,k=6);ww=1/(dd+.05)**2;z=z+(DQ[ii]*ww[...,None]).sum(1)/ww.sum(1)[:,None]*np.clip(1.5-dd[:,:1],0,1)
         mv=np.linalg.norm(z-p,axis=1)

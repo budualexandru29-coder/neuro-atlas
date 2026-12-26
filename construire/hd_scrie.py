@@ -12,6 +12,7 @@ wm=np.load(X+'wm.npy',mmap_mode='r');gm=np.load(X+'gm.npy',mmap_mode='r');hh=np.
 CX=np.array([i for i,g in K['g'].items() if g[:2]=='cx']);CB=np.array([i for i,g in K['g'].items() if g=='cbl']);WM=dict(zip(K['wside'],K['wm']));VE=[i for i,g in K['g'].items() if g=='ve']
 G=lambda a,s:cv2.GaussianBlur(a.astype(np.float32),(0,0),s) if s>0 else a
 up=lambda a,sh:cv2.resize(a.astype(np.float32),sh[::-1],interpolation=cv2.INTER_LINEAR)
+NUMIT=None # volumul tesutului cu nume (imagini_pline.py)
 def imagine(ax,v):
     ga,gb=cadru(ax);M=brut(ax,v,ga,gb);N=norm(M,ax,v,ga,gb);t=np.clip((M-50)/16,0,1);t=t*t*(3-2*t);g=t*np.maximum(74+N*92,26)+(1-t)*np.clip((M-44)*1.6,0,26)
     # stralucirea locala urmeaza volumul de 0,5 mm (normalizarea verificata), detaliul vine din 0,1 mm
@@ -19,13 +20,15 @@ def imagine(ax,v):
     l=plan(L5,O5,.5,ax,v,ga[::5],gb[::5],0)>0;m=l.copy()
     a,b=AX[ax];Aa,Bb=np.meshgrid(ga[::5],gb[::5]);co={'xyz'.index(ax):np.full(Aa.shape,v),a:Aa,b:Bb};m|=(np.abs(co[0])<15)&(co[1]>-61)&(co[1]<-28)&(co[2]<-50)&(cv2.resize(M,(Aa.shape[1],Aa.shape[0]),interpolation=cv2.INTER_AREA)>62) # bulbul de sub volumul vechi
     d=edt(~m)*.5;p=np.pad(m,30);cl=edt(~p)*.5<=6;cl=edt(cl)*.5>6.5;cl=(cl[30:-30,30:-30]|(d<.6))
-    f=np.clip(up(G(d<2.4,1.),s)*2-.5,0,1);c=up(G(cl,1.),s)>.5;g=np.where(g>190,190+62*(1-np.exp(-(g-190)/75)),g);g=np.clip(g,0,252)*f;g=np.where(c,np.maximum(g,20),g);g[g<9]=0;return g.astype(np.uint8),M,N
+    f=np.clip(up(G(d<2.4,1.),s)*2-.5,0,1)
+    if NUMIT is not None: k=plan(NUMIT,O5,.5,ax,v,ga[::5],gb[::5],0)>0;f=np.maximum(f,np.clip(up(G(edt(~k)*.5<.6,1.),s)*2-.5,0,1)) # tesutul cu nume nu se innegreste niciodata, chiar daca masca veche are goluri
+    c=up(G(cl,1.),s)>.5;g=np.where(g>190,190+62*(1-np.exp(-(g-190)/75)),g);g=np.clip(g,0,252)*f;g=np.where(c,np.maximum(g,20),g);g[g<9]=0;return g.astype(np.uint8),M,N
 def taietura(P,F,i,a,b,v,na,nb,oa,ob,p): # interiorul unei suprafete inchise in planul x_i=v, paritate pe randuri
     s=P[:,i]-(v+1.7e-4);q=s[F]>0;c=q.any(1)&~q.all(1)
     if not c.any(): return None
     f=F[c];q=q[c];k=np.where(q.sum(1)==1,q.argmax(1),(~q).argmax(1));I=np.arange(len(f));A=f[I,k];S=[]
     for j in(1,2):
-        B=f[I,(k+j)%3];t=(s[A]/(s[A]-s[B]))[:,None];S.append(P[A][:,[a,b]]*(1-t)+P[B][:,[a,b]]*t)
+        B=f[I,(k+j)%3];C,B=np.minimum(A,B),np.maximum(A,B);t=(s[C]/(s[C]-s[B]))[:,None];S.append(P[C][:,[a,b]]*(1-t)+P[B][:,[a,b]]*t) # muchia comuna a doua triunghiuri da exact acelasi punct
     p0,p1=[(e-[oa,ob])/p for e in S];lo,hi=np.minimum(p0[:,1],p1[:,1]),np.maximum(p0[:,1],p1[:,1]);r0=np.ceil(lo-1e-4).astype(int);n=np.maximum(np.ceil(hi-1e-4).astype(int)-r0,0);j=np.repeat(np.arange(len(n)),n);r=r0[j]+np.arange(len(j))-np.repeat(np.cumsum(n)-n,n)
     y=p1[j,1]-p0[j,1];x=p0[j,0]+(r-p0[j,1])/np.where(np.abs(y)<1e-9,1e-9,y)*(p1[j,0]-p0[j,0]);x=np.clip(np.ceil(x),0,na).astype(int);ok=(r>=0)&(r<nb);d=np.zeros((nb,na+1),np.int32);np.add.at(d,(r[ok],x[ok]),1);return (np.cumsum(d,1)[:,:na]%2)==1
 def harta(ax,v,M,N):

@@ -9,6 +9,7 @@ X=W+'ex/';O=np.array([-72,-107.5,-69]);N=(305,369,289);ID=['']+[s['id'] for s in
 if AR: B=np.load(AR[0])
 else: b=np.frombuffer(gzip.decompress(open(W+'site/data/etichete.bin','rb').read()),np.uint8);k=b.size//2;B=(b[:k].astype(np.uint16)|b[k:].astype(np.uint16)<<8).reshape(N)
 CX=np.isin(B,[i for i,n in enumerate(ID) if re.match(r'^(gyr(?!us-dent)|sulc|isthmus|precun|cuneus|lobulus-par|polus|planum|area-subc|substantia-perf)',n)]);ds=edt(~CX,sampling=.5).astype(np.float32)
+PN=edt(np.isin(B,[i for i,n in enumerate(ID) if re.match(r'^(nucleus-accumbens|putamen|nucleus-caudatus|globus-pall|thalamus|claustrum)',n)]),sampling=.5).astype(np.float32) # adancimea in nucleii bazali: acolo nu poate fi scoarta
 for h in 'LR':
     P=np.load(X+f'pial_{h}.npz');v,f=P['v'].astype(float),P['f'].astype(np.int64);pe=np.load(X+f'perete_{h}.npy');z=np.load(X+f'lab_{h}.npz',allow_pickle=True);nm=[str(a) for a in z['names']];lab=z['lab'];MW=[nm.index(a) for a in('Medial_wall','Unknown') if a in nm]
     E=np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]];A=sp.csr_matrix((np.ones(len(E)),(E[:,0],E[:,1])),(len(v),)*2);A=((A+A.T)>0).astype(np.float32);A=sp.diags(1/np.maximum(np.asarray(A.sum(1)).ravel(),1))@A
@@ -16,6 +17,7 @@ for h in 'LR':
     d=mc(ds,((v-O)*2)[:,::-1].T,order=1,mode='nearest');per=pe|np.isin(lab,MW);s=d.copy()
     for _ in range(6): s=.4*s+.6*(A@s) # marginea taieturii: neteda
     m=(s>1.)&~per;q=np.flatnonzero(m);_,c=cc(A[q][:,q],directed=False);a=np.bincount(c,ar[q]);mx=np.zeros(len(a));np.maximum.at(mx,c,d[q]);ok=(a>4)&(mx>2);r=np.zeros(len(v),bool);r[q[ok[c]]]=True
+    b_=(mc(PN,((v-O)*2)[:,::-1].T,order=1,mode='nearest')>.6)&~per;b_|=(np.asarray(A@b_.astype(np.float32))>0)&(d>.6)&~per;print(h,'in nucleii bazali',round(ar[b_&~r].sum(),1),'mm2',[(k_,round(ar[b_&~r&(lab==nm.index(k_))].sum(),1)) for k_ in {nm[j] for j in np.unique(lab[b_&~r])}]);r|=b_
     # petice mici de scoarta ramase singure intre foaie si perete
     q=np.flatnonzero(~per&~r);_,c=cc(A[q][:,q],directed=False);a=np.bincount(c,ar[q]);mic=np.zeros(len(v),bool);mic[q[(a<25)[c]]]=True;mic&=np.asarray(A@r.astype(np.float32)>0)|mic;w=np.zeros(len(v),bool)
     for k in np.flatnonzero(a<25):

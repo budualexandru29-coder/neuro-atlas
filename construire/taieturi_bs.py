@@ -41,6 +41,14 @@ for i in mici:
     f=FU[LF==i];q,g=np.unique(f,return_inverse=True);g=g.reshape(-1,3);p=u[q];n=NU[q];e=np.sort(np.r_[g[:,[0,1]],g[:,[1,2]],g[:,[2,0]]],1);ue,c=np.unique(e,axis=0,return_counts=True);b=np.zeros(len(q),bool);b[ue[c==1].ravel()]=True
     m=ue[c==1];ln=np.concatenate([p[m[:,0]]*(1-t)+p[m[:,1]]*t for t in(0,.33,.67)]);s=cKDTree(ln).query(p)[0];D=next(v for k,v in ADA.items() if S[i]['id'].startswith(k));D=min(D,1.5*max(s.max(),.2));t=np.clip(s/D,0,1);dl=D*np.sqrt(1-(1-t)**2);x=p-n*dl[:,None];A2=vecini(len(q),g)
     for it in range(30): y=A2@x;x=np.where(b[:,None],p,x+(.55 if it%2==0 else -.5)*(y-x))
+    if S[i]['id'].startswith('lamina-tecti'): # suprafata ei este adanc scobita la mijloc, iar lentila iesea prin spate: aici fata este membrana intinsa pe contur, tinuta la cel putin 1 mm sub suprafata
+        li=np.flatnonzero(~b);I_=sp.eye(len(q)).tocsr()-A2;from scipy.sparse.linalg import splu;lu=splu(I_[li][:,li].tocsc());rs=-(I_[li][:,b]@p[b]);x=p.copy();x[li]=np.stack([lu.solve(np.asarray(rs[:,z]).ravel()) for z in range(3)],1)
+        kp=cKDTree(p);_z=np.load(X+'apeduct_perete.npz');Pq,Nq=_z['p'],_z['n']/np.linalg.norm(_z['n'],axis=1,keepdims=True);kq=cKDTree(Pq) # fata ramane in spatele apeductului
+        for it in range(40):
+            d_,j_=kp.query(x[li],k=5);pw=1/(d_+.1)**2;h=((np.einsum('ijk,ijk->ij',p[j_]-x[li][:,None],n[j_])*pw).sum(1)/pw.sum(1));lip=(np.minimum(1.,.8*s[li])-h).clip(0,.4);nm_=(n[j_]*pw[...,None]).sum(1);nm_/=np.maximum(np.linalg.norm(nm_,axis=1,keepdims=True),1e-9);x[li]-=nm_*lip[:,None]
+            y=A2@x;x[li]=x[li]+.3*(y-x)[li]
+            d_,j_=kq.query(x[li],k=5);h=np.einsum('ijk,ijk->ij',Pq[j_]-x[li][:,None],Nq[j_]).mean(1);k_=(d_[:,0]<3.5)&(h<.5);x[li[k_]]-=(Nq[j_].mean(1)*(.5-h).clip(0,.5)[:,None])[k_]
+        d_,j_=kp.query(x[li],k=5);h=np.einsum('ijk,ijk->ij',p[j_]-x[li][:,None],n[j_]).mean(1);print('lama: adancimea fetei sub suprafata',np.quantile(h,[0,.05,.5,1]).round(2))
     r=mz(x[g].mean(1))
     for a,gr_ in zip(mari,GR):
         if i in gr_: r[:]=a

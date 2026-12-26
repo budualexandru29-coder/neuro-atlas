@@ -4,20 +4,25 @@ import sys;sys.path.insert(0,'/home/user/w/scripts')
 import os;os.environ['ATLAS']='/home/user/w/ex/atlas3/'
 from hd_scrie import taietura
 from common import *
-import json,gzip,poz_tal,vermis
+import json,gzip,glob,re,poz_tal,vermis
 from poz_tal import NR,SD,ID,G,S,D,AX,CUT,g,alb,BS,GOL,CX,vez,una,vol,cKDTree,edt
 from scipy.ndimage import gaussian_filter as gf,label,binary_opening
 from multiprocessing import Pool
 F=pickle.load(open(W+'out/rep_zw_nuclei.pkl','rb'));inc=lambda n:pickle.load(open(W+f'out/{n}.pkl','rb'))
 # formele refacute mai tarziu: chiasma si tracturile optice, nucleul dintat, ventriculul IV cu apeductul, claustrul
-F.update({k:r for n,ce in(('rep_zz_chiasma',('Chiasma','Tractus opticus')),('rep_zzz_dintat',('Nucleus dentatus',)),('rep_zzz_v4',('Ventriculus quartus','Aqueductus')),('rep_zzz_forme',('Claustrum',)),('rep_zzzz_forme',('Ventriculus lateralis','Corpus callosum'))) for k,r in inc(n).items() if isinstance(k,tuple) and k[0].startswith(ce)});INT=('Thalamus','Hippocampus','Corpus amygdaloideum');Q=[]
+F.update({k:r for n,ce in(('rep_zz_chiasma',('Chiasma','Tractus opticus')),('rep_zzz_dintat',('Nucleus dentatus',)),('rep_zzz_v4',('Ventriculus quartus','Aqueductus')),('rep_zzz_forme',('Claustrum',)),('rep_zzzz_forme',('Ventriculus lateralis','Corpus callosum')),('rep_zzzzzz_z_ventri',('Ventriculus lateralis',)),('rep_zzzzzz_z_fimbria',('Fimbria',)),('rep_zzzzzz_z_oliva',('Nucleus olivaris','Formatio reticularis medullae')),('rep_zzzzzz_z_tectum',('Substantia grisea','Commissura posterior','Colliculus inferior')),('rep_zzzzzz_z_pineala',('Glandula pinealis',)),('rep_zzzzzz_z_columne',('Columna fornicis','Tractus mammillo','Fornix','Septum')),('rep_zzzzzz_z_habenula',('Habenula','Stria medullaris')),('rep_zzzzzz_z_terminala',('Stria terminalis','Nucleus interstitialis')),('rep_zzzzzz_z_tectfata',('Colliculus superior',))) for k,r in inc(n).items() if isinstance(k,tuple) and k[0].startswith(ce)});INT=('Thalamus','Hippocampus','Corpus amygdaloideum');COMA=int(np.flatnonzero(ID=='commissura-anterior')[0]);Q=[]
+PESTE=[i for i,n in enumerate(ID) if n=='substantia-grisea-centralis' or n.startswith('formatio-reticularis-medullae')];MICI=[i for i,n in enumerate(ID) if re.match('nucleus-(raphes|nervi|accessorius|ambiguus|dorsalis-nervi|motorius|tractus-solit)|nuclei-sensorii|locus-coer|area-tegm',n)] # nucleii mici din interiorul lor raman deasupra
+NOI={k for q in glob.glob(W+'out/rep_zzzzzz_z_*.pkl') for k in inc(os.path.basename(q)[:-4])} # retrasate ultimele: conturul lor este cel bun, nu cel vechi din net_*.pkl
 def rang(la):
     if la in INT: return 0
     if la in('Ventriculus lateralis','Ventriculus tertius','Ventriculus quartus','Aqueductus mesencephali'): return 1
     if la in('Nucleus caudatus','Septum pellucidum'): return 2
-    if la in('Colliculus superior','Commissura anterior'): return 3
+    if la.startswith('Colliculus'): return 3
+    if la=='Substantia grisea centralis': return .5 # apeductul trece prin ea
+    if la=='Commissura posterior': return .8
     s=[s for s in S if s['la'].replace(')','')==la];gr=s[0]['g'] if s else ''
     if gr in('th','hp','am'): return 4
+    if la=='Commissura anterior': return 5.5
     return 6 if la in('Chiasma opticum','Tractus opticus','Columna fornicis','Glandula pinealis','Fimbria hippocampi','Fornix','Commissura fornicis') else 5
 _i=json.load(open(D+'atlas.json'))['structuri'];INCH={}
 for q in('net_s','net_d','tras_hp'):
@@ -27,7 +32,7 @@ LAN={(s['la'].replace(')',''),s['s']):i+1 for i,s in enumerate(S)}
 for (la,sd),r in F.items():
     n=LAN.get((la,SD[sd]))
     if n is None: print('fara numar',la,sd);continue
-    k=ID[n];P,f=(np.asarray(INCH[k][0],np.float32),np.asarray(INCH[k][1],np.int32)) if k in INCH else (ap(Ti,np.asarray(r['v'],float)).astype(np.float32),np.asarray(r['f'],np.int32));Q.append((n,P,f,rang(la),la))
+    k=ID[n];P,f=(np.asarray(INCH[k][0],np.float32),np.asarray(INCH[k][1],np.int32)) if k in INCH and (la,sd) not in NOI else (ap(Ti,np.asarray(r['v'],float)).astype(np.float32),np.asarray(r['f'],np.int32));Q.append((n,P,f,rang(la),la))
 Q.sort(key=lambda q:(q[3],-np.prod(np.ptp(q[1],0))));AF=np.array([q[0] for q in Q]);PLX=vez('plexus-chor');LVN=np.array([NR['Ventriculus lateralis',c] for c in 'sd']);TREI=NR['Ventriculus tertius',''];PATRU=np.array([NR['Ventriculus quartus',''],NR['Aqueductus mesencephali','']]);VENT=np.r_[LVN,TREI,PATRU];NUC=np.setdiff1d(AF,VENT);UM=np.r_[alb,BS,vez('corpus-callosum'),vez('capsula'),vez('forceps'),vez('tapetum'),vez('corpus-medullare'),g('hy','bg','bn')];UM=np.setdiff1d(UM,AF);PROT=np.setdiff1d(np.r_[g('bg'),vez('claustrum'),vez('nucleus-accumbens')],AF) # putamen, palid, claustru, accumbens raman cum sunt
 # cerebelul: suprafata inchisa (lobulii si fetele albe ale pedunculilor) si lobulii noi ai fiecarui punct
 CB=inc('rep_zzz_cerebel');_a=inc('cbl_alb');LOB=np.array(sorted(NR[la,SD[s]] for la,s in CB if 'obul' in la));ALBC=int(vez('corpus-medullare')[0]);CBT=np.r_[LOB,ALBC];_p=[(NR[k[0],SD[k[1]]],r) for k,r in CB.items() if 'obul' in k[0]]+[(ALBC,_a)];_k=np.cumsum([0]+[len(r['v']) for _,r in _p]);CP=ap(Ti,np.concatenate([r['v'] for _,r in _p])).astype(np.float32);CF=np.concatenate([np.asarray(r['f'],np.int64)+a for (_,r),a in zip(_p,_k)]).astype(np.int32);CL=np.concatenate([np.full(len(r['v']),n) for n,r in _p]);CT={int(n):cKDTree(CP[CL==n]) for n in LOB};CTT=cKDTree(CP)
@@ -140,7 +145,8 @@ def pune(l,ax,v,x0,y0,pas,im):
     plx=np.isin(l0,PLX);pr=np.isin(l0,PROT)
     for n,m,r in M:
         if n in VENT: m=m&~(np.isin(l0,PROT))
-        else: m=m&~pr
+        elif n in PESTE: m=m&~np.isin(l0,MICI)
+        elif n!=COMA: m=m&~pr # comisura anterioara trece prin globul palid
         l[m]=n
     vn=np.zeros(l.shape,bool);[np.logical_or(vn,m,out=vn) for n,m,_ in M if n in VENT];t=plx&(vn|np.isin(l,VENT));l[t]=l0[t]
     z=plx&~t&(l==l0)
