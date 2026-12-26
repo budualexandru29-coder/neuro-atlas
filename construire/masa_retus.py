@@ -30,4 +30,5 @@ _C=np.load(W+'ex/crop.npy');_O4=np.load(W+'ex/A400.npy')[:3,3]+.4*_C[::-1,0];_wm
 a=np.isin(L,LOB);p=np.argwhere(a);w=np.zeros(L.shape,np.float32);w[a]=mc(_wm,((p*.5+O[::-1]-_O4[::-1])/.4).T,order=1);f=gf((((L>0)&~a)|(a&(w>.4))).astype(np.float32),1.4);fr=f/(f+gf((np.isin(V,SCO)&~(L>0)).astype(np.float32),1.4)+1e-3);from santuri import lama;pune(lama(a&(w<.25)&(fr<.6)),0,'lama din santuri')
 pune(np.load(W+'out/pliuri.npz')['m']&np.isin(L,LOB),0,'scoarta din pliurile stranse (pliuri.py)')
 pune(np.load(W+'out/margini.npz')['m']&np.isin(L,LOB),0,'marginea prea groasa (margini.py)')
+if os.path.exists(W+'out/retus_alb.npz'): q_=np.load(W+'out/retus_alb.npz')['n'];pune((q_>0)&(L==0),q_[(q_>0)&(L==0)],'substanta alba taiata prea mult (retusuri.py)')
 np.savez_compressed(W+'out/masa.npz',**z)

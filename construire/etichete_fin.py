@@ -183,3 +183,5 @@ def piese(nume):
 piese('numele piesei 3D')
 [print(f'{a:46s} {b_:8.1f} mm3') for a,b_ in gata]
 np.savez_compressed(W+'out/corectii.npz',nou=nou,vechi=vechi);print(gata[-1]);np.save('/tmp/f/L1.npy',acum());np.savez_compressed(W+'out/lama.npz',m=LAMA)
+import shutil
+for n_ in('corectii','lama'): shutil.copy(W+f'out/{n_}.npz',W+f'out/{n_}_fin.npz') # de aici continua retusuri.py
