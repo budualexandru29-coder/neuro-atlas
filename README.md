@@ -1,6 +1,6 @@
 # Atlas 3D al sistemului nervos
 
-Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1242 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, coloana vertebrală, mușchii ochiului.
+Model anatomic 3D interactiv al sistemului nervos uman, în română și latină. Rulează direct în browser, pe laptop și pe telefon. Scoarța, cerebelul și secțiunile vin dintr-un creier uman real, scanat la 0,1 mm. Conține 1244 de structuri: cortex, nuclei, căi, trunchi, cerebel, ventriculi, măduvă, meninge, nervi cranieni și spinali, vase, coloana vertebrală, mușchii ochiului.
 
 Este fundația anatomică a proiectului. Histologia, fiziologia, farmacologia și patologia se vor lega de structurile de aici prin identificatorii lor.
 
@@ -104,6 +104,16 @@ Capetele deschise ale nervilor și ale nucleilor mici sunt închise de `inchide`
 - `nervi_cor` reface plexul brahial (fasciculele lateral și medial, cele două rădăcini ale nervului median, originea nervilor musculocutanat și axilar) și leagă ramurile care se opreau la câțiva milimetri de trunchiul lor. `accesor` așază nucleul nervului accesor în cornul anterior, de la decusație până la C5.
 - `final_tal` aduce toate acestea în etichetele secțiunilor. Palidul, substanța neagră, nucleul roșu și nucleul subtalamic sunt bogate în fier și apar întunecate, așa că pragul de luminozitate le scotea din etichete; acum sunt pictate după forma lor.
 
+**A doua verificare** (26 decembrie 2026). Două verificări independente, una după surse și una vizuală, au dat 73 de puncte, corectate cu scripturile de mai jos. Datele de pornire sunt cele ale primei verificări (`ATLAS`), iar `pack` aplică fișierele `out/rep_*.pkl` în ordinea numelui.
+
+- Nucleii și ventriculii: `contururi`, `tras` și `neted` desenează după imagine, apoi `hipocamp`, `caudat`, `sept`, `ventricule`, `rep_zw_nuclei`, `insula` și `forme_rupte` (claustrul, plexul coroid, discul C6-C7, mușchii ochiului).
+- Substanța albă: `masa` și `masa_forme` împart masa albă a emisferei, `masa_insule` și `masa_aschii` înlătură bucățile rătăcite, `radiatii` calculează radiația acustică și bucla Meyer, `rep_zy_cai` și `linii` reașază căile.
+- Nervii: `nervi2` (cu `nervi2_date` și `nervi2_corp`) reface traseele care treceau prin oase sau vase, nervii laringei recurenți și trunchiul simpatic. `chiasma` reface nervii, chiasma și tracturile optice, iar `chiasma_imagine` le aduce în imaginea secțiunilor.
+- Craniul și vasele: `oase_craniu`, `meninge` și `artere` le așază pe creierul scanat, cu canalele osoase deschise.
+- Cerebelul: `ventricul4`, `dintat`, `cerebel2` și `vermis` (fisurile vermisului, citite pe cinci planuri sagitale). `cordon` găsește măduva pliată a piesei scanate, ca să nu mai primească nume de lobul.
+- Fețele de tăiere: `taieturi`, `taieturi2` și `taieturi_bs`.
+- Etichetele secțiunilor: `ultim_tal vol fara_corectii`, apoi `insule_etichete` (bucățile aflate departe de structura lor) și din nou `ultim_tal`, pentru toate cele 480 de planuri și pentru volumul de 0,5 mm.
+
 **Culorile.** Implicit, modelul folosește culorile unui creier irigat (scoarță roz-roșiatică, cerebel brun, trunchi bej-piersică, nervi gălbui), definite în `js/atlas.js`: `TESUT` este culoarea fiecărui grup, `URMA` cât se păstrează din culoarea de atlas a structurii, `SEPARATE` cât se păstrează când părțile unui întreg sunt arătate separat, iar `ANUME` culorile câtorva structuri care se recunosc după culoare (substanța neagră, plexul coroid). Butonul cu paletă arată culorile din `atlas.json`. Secțiunile folosesc aceeași paletă. În secțiuni, opțiunea „Deosebește nucleii și structurile profunde” (pornită implicit) dă fiecărui nucleu, comisură și ventricul culoarea din `DISTINCT` și îi scrie numele pe felie; scoarța și substanța albă rămân în culoarea țesutului. Vederile cu `et0: false` nu o folosesc.
 
 **Suprafața și numele.** Grăuntele de țesut (`GRAUNTE` din `js/atlas.js`) este un zgomot calculat, doar pentru aspect; nu vine dintr-o măsurătoare. Părțile talamusului, hipotalamusului, hipocampului și amigdalei au granița desenată ca o linie subțire (cu `li` = 2, octetul `ao` al fiecărui vârf ține distanța până la graniță, 0-2,5 mm, iar `matSolid` trage din ea o linie de grosime constantă); `DESFACUT` dă câte o culoare fiecărui grup de nuclei, iar părțile aceluiași grup au nuanțe apropiate. `numeLiber` numește structurile care ocupă cel mai mult din ecran: scena se desenează o dată foarte mic, cu câte un cod de culoare pe structură, după ce imaginea se oprește. Numele care încape se scrie direct pe structură (întreg sau codul consacrat din `COD`, de exemplu VPL), iar restul primesc o linie spre margine.
@@ -116,12 +126,13 @@ Câmpul `fid` din catalog, afișat și în fișa structurii:
 |---|---|
 | `S` | segmentată din date IRM |
 | `T` | reconstruită prin tractografie: traiect probabil, nu axoni individuali |
+| `L` | traseu calculat prin substanța albă a creierului scanat, între două capete cunoscute (radiația acustică; `src` = `Y`) |
 | `M` | model al unui singur corp de referință |
 | `A` | aproximată: sub 20 mm³ în sursă |
 | `R` | așezată pe imaginile creierului ex vivo, după repere, cu formă simplificată (nucleii nervilor cranieni, locus coeruleus, nucleii gracil, cuneat și olivar superior, nucleii septali și fastigiali) |
 | `P` | poziție schematică (nucleul propriu, nucleul intermediolateral, canalul central, tracturile Lissauer și Flechsig, nucleul nervului accesor) |
 
-Tot cu `P` sunt plexul cervical, nervul frenic, trunchiul vagal anterior (parte din nervul vag stâng), arterele spinale longitudinale și fasciculele lateral și medial ale plexului brahial: Z-Anatomy nu le conține, iar traseul lor a fost ales după vertebrele, mușchii, vasele, inima și diafragma din același model (`src` = `X`).
+Tot cu `P` sunt plexul cervical, nervul frenic, nervii laringei recurenți, trunchiul vagal anterior (parte din nervul vag stâng), arterele spinale longitudinale și fasciculele lateral și medial ale plexului brahial: Z-Anatomy nu le conține, iar traseul lor a fost ales după vertebrele, mușchii, vasele, inima și diafragma din același model (`src` = `X`).
 
 Lipsesc din surse: ramurile posterioare ale nervilor spinali, aria preoptică laterală și eminența mediană, arahnoida, pia mater și cisternele.
 

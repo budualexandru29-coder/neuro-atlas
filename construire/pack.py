@@ -17,9 +17,14 @@ for p in sorted(glob.glob(W+'out/rep_*.pkl')):
         r=K.get((la.replace(')',''),sd))
         if r is None: print('necunoscut',p,la,sd);continue
         if m is None: R.remove(r);continue
-        for k in('v','f','n','ao'): r[k]=m.get(k)
+        if 'lines' in m: r.update(lines=m['lines'],cnt=m['cnt'])
+        else:
+            for k in('v','f','n','ao'): r[k]=m.get(k)
         r.update({k:m[k] for k in('fid','vol','lim','dist','src','fis','nota') if k in m})
     R+=ex # structurile noi raman la sfarsit, ca etichetele din sectiuni sa-si pastreze numerele
+for r in R: # nume corectate dupa Terminologia Anatomica
+    for (la,sd),(ro,l2) in {('Radix anterior nervi cutanei femoris',None):('Rădăcina anterioară a nervului cutanat posterior al coapsei','Radix anterior nervi cutanei posterioris femoris'),('Nuclei sensorii nervi trigemini',None):('Nucleii senzitivi ai trigemenului: mezencefalic, principal și spinal (V)','Nuclei sensorii nervi trigemini'),('Tractus dentatorubrothalamicus decussatus sinister',None):('Tract dentorubrotalamic încrucișat, dreapta spre stânga','Tractus dentatorubrothalamicus decussatus sinister'),('Tractus dentatorubrothalamicus decussatus dexter',None):('Tract dentorubrotalamic încrucișat, stânga spre dreapta','Tractus dentatorubrothalamicus decussatus dexter')}.items():
+        if r['la']==la: r.update(ro=ro,la=l2)
 for r in R: # reliefurile trunchiului: culori care se deosebesc intre ele cand sunt cerute separat
     if r['g']=='bs' and r['la'] in ('Oliva','Pyramis medullae oblongatae','Basis pedunculi'): r['c']={'O':'#d9a441','P':'#c4574e','B':'#9a7fb8'}[r['la'][0]]
 ORD=['cxf','cxp','cxt','cxo','cxi','cxl'];R.sort(key=lambda r:0) # ordinea din fisiere se pastreaza
@@ -87,6 +92,34 @@ def inchide(r): # capetele deschise ale nervilor, chiasmei, hipofizei si nucleil
         if r['n'] is not None: r['n']=np.concatenate(N)
         if A[0] is not None: r['ao']=np.concatenate(A)
         print('capace',r['la'],r['side'],len(V)-1)
+def aschii(R): # bucatelele desprinse (sub 12 mm2 si sub 4% din piesa) trec la vecinul cu care au cel mai mult hotar, ca sa nu ramana pete de alta culoare
+    from scipy.sparse.csgraph import connected_components as cc
+    import scipy.sparse as sp
+    FAM=[('cxf','cxp','cxt','cxo','cxi','cxl')];mut=0
+    for fam in FAM:
+        L=[r for r in R if r['g'] in fam and 'lines' not in r and r.get('n') is not None]
+        for sd in sorted({r['side'] for r in L}):
+            Q=[r for r in L if r['side']==sd];V=np.concatenate([np.asarray(r['v'],float) for r in Q]);nr=[len(r['v']) for r in Q];of=np.r_[0,np.cumsum(nr)];u,iv=np.unique(np.round(V,2),axis=0,return_inverse=True);iv=iv.ravel()
+            F=[np.asarray(r['f'],np.int64) for r in Q];G=np.concatenate([iv[f+o] for f,o in zip(F,of)]);P=np.repeat(np.arange(len(Q)),[len(f) for f in F]);t=u[G];ar=np.linalg.norm(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]),axis=1)/2
+            e=np.sort(np.r_[G[:,[0,1]],G[:,[1,2]],G[:,[2,0]]],1);fi=np.tile(np.arange(len(G)),3);k=e[:,0]*len(u)+e[:,1];o=np.argsort(k,kind='stable');k,fi=k[o],fi[o];s_=np.flatnonzero(k[1:]==k[:-1]);a,b=fi[s_],fi[s_+1];le=np.linalg.norm(u[k[s_]//len(u)]-u[k[s_]%len(u)],axis=1);w=P[a]==P[b]
+            C=cc(sp.coo_matrix((np.ones(w.sum()),(a[w],b[w])),(len(G),)*2),directed=False)[1];A=np.bincount(C,ar);cp=np.zeros(len(A),int);cp[C]=P;tot=np.bincount(P,ar);mic=(A<12)&(A<.04*tot[cp])
+            if not mic.any(): continue
+            x=np.r_[a[~w],b[~w]];y=np.r_[b[~w],a[~w]];l2=np.r_[le[~w],le[~w]];z=mic[C[x]]&~mic[C[y]];H=sp.coo_matrix((l2[z],(C[x[z]],P[y[z]])),(len(A),len(Q))).toarray();dest=np.where(H.sum(1)>0,H.argmax(1),-1);off=np.r_[0,np.cumsum([len(f) for f in F])]
+            for i,r in enumerate(Q):
+                c=C[off[i]:off[i+1]];m=mic[c]
+                if m.any():
+                    d=dest[c]
+                    for j in np.unique(d[m]):
+                        q=m&(d==j);g=F[i][q]
+                        if j>=0:
+                            v_,ix=np.unique(g,return_inverse=True);r2=Q[j];n0=len(r2['v']);r2['f']=np.r_[np.asarray(r2['f'],np.int64),ix.reshape(-1,3)+n0]
+                            for kk in('v','n','ao','lim','dist'):
+                                if r2.get(kk) is not None: x_=r.get(kk);x_=np.asarray(x_)[v_] if x_ is not None else (np.ones(len(v_)) if kk=='ao' else np.zeros(len(v_)) if kk=='lim' else np.full(len(v_),2.5));r2[kk]=np.concatenate([np.asarray(r2[kk]),x_])
+                        elif np.bincount(c[q]).max()>0 and A[np.unique(c[q])].max()>.5 and fam[0]!='cxf': m[q]=False;continue
+                        mut+=len(np.unique(c[q]))
+                    keep=~m;f0=np.asarray(r['f'],np.int64);r['f']=np.r_[f0[:len(F[i])][keep],f0[len(F[i]):]]
+    print('aschii mutate la vecini',mut)
+aschii(R)
 for r in R:
     if 'lines' not in r and (r['g'] in('di','nc','mg','er') or r['la'].startswith('Canalis centralis')): inchide(r)
 tot=0

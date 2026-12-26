@@ -59,6 +59,7 @@ if __name__=='__main__' and sys.argv[1] in 'LR':
     MW=[names.index(a) for a in('Medial_wall','Unknown') if a in names];K=len(names);l0=np.where(np.isin(lab,MW),MW[0],lab)
     # limita scoartei spre linia mediana urmeaza conturul fetei mediane (median2.py): scoarta coboara pana la corpul calos, iar ce tine de fata mediana trece la ea
     m2=np.load(W+f"out/med2_{dict(L='s',R='d')[h]}.npz");x0=float(m2['p']);rr=((v[:,2]+36)/.2,(v[:,1]+76)/.2);mv=map_coordinates(m2['m'],rr,order=1,mode='constant',cval=-2.);dv=map_coordinates(m2['d'],rr,order=1,mode='nearest');af=np.abs(v[:,0]-x0);mw=l0==MW[0];l0[(mv>.6)&(af<dv+1.2)|(mv>1.2)&(af<dv+3.5)]=MW[0];cx=np.flatnonzero(~mw);gd,gj=cKDTree(v[cx]).query(v);u=mw&(mv<.2)&(gd<7.5);l0[u]=lab[cx[gj[u]]]
+    l0[np.load(X+f'perete_{h}.npy')]=MW[0] # peretele ventriculului lateral (insula.py) nu este scoarta
     o=v.min(0)-4*H;N=np.ceil((v.max(0)+4*H-o)/H).astype(int)+1;U=umple(v,f,o,N,H);Tv=cKDTree(v);k,j,i=np.nonzero(U);p=np.stack([i,j,k],1)*H+o;d,q=Tv.query(p,workers=2)
     D=np.zeros(U.shape,np.float32);D[U]=d;IX=np.full(U.shape,-1,np.int32);IX[U]=q;say(h,'grila',U.shape,len(p))
     # legaturi rupte: doi voxeli vecini aflati pe maluri diferite ale unui sant inchis

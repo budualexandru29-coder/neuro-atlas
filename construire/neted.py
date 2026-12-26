@@ -28,8 +28,8 @@ def vecine(nume,Mk,M,g,sd,vox,vA): # nuclei de cativa mm3 pe care segmentarea i-
     for i,(dela,vol,feres) in dict(VECINE.get(g,{})).items():
         k=nume.index(i+'-'+sd);feres=[nume.index(f+'-'+sd) for f in feres]
         if dela==sd: m=Mk[k].copy()
-        else: m=vA(i)&M
-        l,_=label(m);c=np.bincount(l.ravel());c[0]=0;m=l==c.argmax();nv=max(int(vol/h**3),0);d_=np.where(M,E(~m),99.)
+        else: m=vA(i)
+        l,_=label(m);c=np.bincount(l.ravel());c[0]=0;m0=l==c.argmax();m=m0&M;nv=max(int(vol/h**3),0);d_=np.where(M,E(~m0),99.)
         for f in feres: d_[Mk[f]]=99.
         if vol and m.sum()<nv: m=d_<=np.partition(d_.ravel(),nv)[nv]
         say('asezat',i,sd,'mm3',round(Mk[k].sum()*h**3,1),'->',round(m.sum()*h**3,1));Mk[k]=m
@@ -63,10 +63,12 @@ def parti(nume,Mk,phi,sb,it,o,pi_=2,extra=None):
         for s in range(60): c=np.bincount((g+b[:,None]).argmax(0),minlength=K)*3.;e=np.clip((tv-c)/np.maximum(tv,1),-1,1);b+=.06*e*(.95**s);b-=np.average(b,weights=tv)
         G+=b[:,None,None,None].astype(np.float32);l=G.argmax(0);
     for k in range(K): G[k]=gf(G[k],.35/h)
-    if extra: i,f_=extra(G);nume=nume+[i];K+=1;tv=np.r_[tv,0];G=np.concatenate([G,(G.max(0)+f_*.25)[None]])
+    ne=0
+    if extra:
+        for i,f_ in extra(G): nume=nume+[i];K+=1;ne+=1;tv=np.r_[tv,0];G=np.concatenate([G,(G.max(0)+f_*.25)[None]])
     l=np.where(M,G.argmax(0),-1)
     for k in range(K): # insulele mici trec la vecin
-        if extra and k==K-1: continue
+        if k>=K-ne: continue
         q,nq=label(l==k,np.ones((3,3,3)))
         if nq>1: c=np.bincount(q.ravel());c[0]=0;m=(q>0)&(c[q]<.12*c.max());G[k]=np.where(E(~m)<=.5,G[k]-1.5,G[k])
     c=np.bincount(G[:,M].argmax(0),minlength=K);cv=c;say('volume',{n[:22]:(round(tv[k]*h**3),round(c[k]*h**3)) for k,n in enumerate(nume)})
@@ -126,18 +128,31 @@ if __name__=='__main__':
         nume=[i for i in X_ if i!=w and i in S and S[i]['g']==g and not re.match('hypothalamus|nucleus-reticularis-th|corpus-mamm|columna|tractus|area-pretect',i)]
         PQ=np.concatenate([X_[i]['v'] for i in nume+[w]]);o=PQ.min(0)-4;n=np.ceil((PQ.max(0)+4-o)/h).astype(int);n+=n%2;vox=lambda i,Q=X_:umple(np.asarray(Q[i]['v'],float),np.asarray(Q[i]['f']),o,n,h)
         Mk=[vox(i) for i in nume];say(w,n,len(nume));U=np.logical_or.reduce(Mk);MW=vox(w)
+        if g=='th': # corpii geniculati sunt cei trasati pe scanare (contururi.py)
+            tr=pickle.load(open(W+'out/tras.pkl','rb'));LL=np.stack([E(~m) if m.any() else np.full(m.shape,99.,np.float32) for m in Mk]).argmin(0);ig=[k for k,i in enumerate(nume) if 'geniculatum' in i]
+            for k in ig: Mk[k]=umple(np.asarray(tr[nume[k]]['v'],float),np.asarray(tr[nume[k]]['f']),o,n,h)
+            MW&=~np.isin(LL,ig);
+            for j in range(len(Mk)):
+                if j not in ig: Mk[j]=Mk[j]&~Mk[ig[0]]&~Mk[ig[1]]
+            U=np.logical_or.reduce(Mk);say('geniculati',[round(Mk[k].sum()*h**3) for k in ig])
         if g=='th':
-            ret=vox('nucleus-reticularis-thalami-'+sd);lam=vox('lamina-medullaris-interna-thalami-'+sd);N=(MW|U|lam)&~ret;N=E(E(~N)<=.6)>.6 if 0 else N;l,_=label(N);c=np.bincount(l.ravel());c[0]=0;N=l==c.argmax();phi=net(N,s1,i1)
+            ret=vox('nucleus-reticularis-thalami-'+sd);lam=vox('lamina-medullaris-interna-thalami-'+sd);N=(MW|U|lam)&~ret;N=E(E(~N)<=.6)>.6 if 0 else N;l,_=label(N);c=np.bincount(l.ravel());c[0]=0;N=l==c.argmax();N|=Mk[ig[0]]|Mk[ig[1]];phi=net(N,s1,i1);l,_=label(phi>0);c=np.bincount(l.ravel());c[0]=0;phi=np.where((l>0)&(c[l]<40/h**3),-.3,phi).astype(np.float32);say('bucati',[round(q*h**3,1) for q in c if q])
         else: N=MW|U if g!='hy' else U|vox('tractus-mammillothalamicus-'+sd)&MW|vox('columna-fornicis-'+sd)&MW;phi=net(N,s1,i1)
+        if g=='th': # linia mediana: fanta dintre cele doua talamusuri si ventriculul III, asa cum se vad pe scanare; aderenta interthalamica se imparte in doua
+            q=np.load(W+'out/fanta.npy',allow_pickle=True).item();fy,fz=np.nonzero(q['fan'].T);zz,yy=np.nonzero(q['fan']&(np.abs(q['xm'])<.5));w_=q['xm'][zz,yy];B_=np.c_[np.ones(len(zz)),q['o'][1]+yy*.2,q['o'][2]+zz*.2];k_=np.linalg.lstsq(B_,w_,rcond=None)[0];say('linia mediana x =',k_.round(3),'abatere',np.abs(B_@k_-w_).max().round(2))
+            X1,Y1,Z1=[o[i]+(np.arange(n[i])+.5)*h for i in range(3)];XM=(k_[0]+k_[1]*Y1[None,:,None]+k_[2]*Z1[:,None,None]);phi=np.minimum(phi,((X1[None,None,:]-XM)*(1 if sd=='d' else -1)-.1).astype(np.float32))
+            t3=pickle.load(open(W+'out/tras_ve.pkl','rb'))['ventriculus-tertius'];V3=umple(np.asarray(t3['v'],float),np.asarray(t3['f']),o,n,h);phi=gf(np.minimum(phi,-sdf(V3)-.05),.2/h)
         def lama(G): # lama medulara interna: foaie de aceeasi grosime pe granita dintre grupuri
             gr=lambda rx:np.max([G[k] for k,i in enumerate(nume) if re.search(rx,i)],0);Q=np.stack([gr('mediodors|reuniens|centralis-medialis'),gr('anteroventr'),gr('centromed|parafasc|centralis-lat'),gr('lateralis-dors|lateralis-post|limitans|pulvinar|ventralis|geniculat')])
             GL=Q.argmax(0);dg_=np.full(phi.shape,99.,np.float32)
             for a in range(4): m=GL==a;dg_[m]=E(m)[m]
-            f=gf(np.clip(.56+h/2-dg_,-1.6,1),.6/h);l,_=label((f>0)&(phi>-1));c=np.bincount(l.ravel());c[0]=0;f[(l>0)&(c[l]<.05*c.max())]=-.1;return 'lamina-medullaris-interna-thalami-'+sd,f
+            f=gf(np.clip(.56+h/2-dg_,-1.6,1),.6/h);l,_=label((f>0)&(phi>-1));c=np.bincount(l.ravel());c[0]=0;f[(l>0)&(c[l]<.05*c.max())]=-.1;du=np.maximum(E(~(GL==0)),E(~(GL==3)));ce=gf(np.clip(np.minimum(.85-du,2.5-E(~CL)),-2,1.2).astype(np.float32),.45/h);l,_=label((ce>0)&(phi>0));c=np.bincount(l.ravel());c[0]=0;ce[(l>0)&(l!=c.argmax())]=-.1;return [('lamina-medullaris-interna-thalami-'+sd,f),('nucleus-centralis-lateralis-thalami-'+sd,ce)]
         AL='d' if sd=='s' else 's'
         if g in VECINE:
             A2=pickle.load(open(W+f'out/ad_{AL}.pkl','rb'));wa=np.asarray(A2[w[:-1]+AL]['v'],float);wb=np.asarray(X_[w]['v'],float);ca,cb=(wa.min(0)+wa.max(0))/2,(wb.min(0)+wb.max(0))/2;k_=np.ptp(wb,axis=0)/np.ptp(wa,axis=0)*[-1,1,1];vA=lambda i:umple((np.asarray(A2[i+'-'+AL]['v'],float)-ca)*k_+cb,np.asarray(A2[i+'-'+AL]['f']),o,n,h)
         else: vA=None
+        if g=='th': # nucleul central lateral: fasie in lama medulara interna, dupa partea stanga a segmentarii (pe dreapta a ramas doar capatul de jos)
+            i_='nucleus-centralis-lateralis-thalami';CL=vox(i_+'-s') if sd=='s' else vA(i_);j=nume.index(i_+'-'+sd);nume.pop(j);Mk.pop(j);say('central lateral',round(CL.sum()*h**3),'mm3',[(round(float((p_[k_].min())),1),round(float(p_[k_].max()),1)) for p_,k_ in zip(([o[2]+np.arange(n[2])*h,o[1]+np.arange(n[1])*h,o[0]+np.arange(n[0])*h]),np.nonzero(CL))])
         Mk=vecine(nume,Mk,phi>0,g,sd,vox,vA)
         O_,G,_,_=parti(nume,Mk,phi,s2,i2,o,3 if g=='am' else 2,lama if g=='th' else None)
         if g=='th':

@@ -163,3 +163,4 @@ dialog button{background:var(--acc-f);border-color:var(--acc);color:#d9ccff;marg
  #nume button{min-height:23px;font-size:12px;padding:0 5px;line-height:21px;max-width:118px;overflow:hidden;text-overflow:ellipsis}#nume button.pe{font-size:12px;max-width:none;overflow:visible;padding:0}
  #nume button.med{font-size:10.5px;line-height:1.15;padding:3px 5px;max-width:88px;min-height:0;overflow:visible}#mad-cap span{font-size:11px}#mad-cap small{font-size:9.5px}
 }
+@media (max-height:480px){#nume button.med{max-width:none;white-space:nowrap;font-size:11px;padding:2px 5px}}

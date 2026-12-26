@@ -143,8 +143,8 @@ def segmente(): # capetele segmentelor medulare: discuri cu substanta cenusie in
         if a in fol: continue
         i,R_,c=L[a];b=next((x for x in range(a+1,len(L)) if x not in fol and np.linalg.norm(L[x][2]-c)<1.5 and L[x][0]!=i),None);j=None if b is None else L[b][0];fol|={a,b}
         if j is None and a==0: j=ID['medulla-oblongata']
-        _,_,vt=np.linalg.svd(R_-c);x=(R_-c)@vt[:2].T;o=np.argsort(np.arctan2(x[:,1],x[:,0]));x=x[o];m=np.abs(x).max()+.4;gx=np.stack(np.meshgrid(np.arange(-m,m,.32),np.arange(-m,m,.32)),-1).reshape(-1,2);gx=gx[points_in_poly(gx,x*.97)];y=np.r_[x,gx];h=np.zeros((len(y),1));h[:len(x),0]=((R_[o]-c)@vt[2]);p=c+y@vt[:2]+h*vt[2]
-        t=Delaunay(y).simplices;sd=gri(c,vt,y,h);V.append(p);F.append(t+k0);k0+=len(p);Q.append(np.clip(sd,-2.9,2.9));Pa.append((i,-1 if j is None else j,len(t)))
+        _,_,vt=np.linalg.svd(R_-c);x=(R_-c)@vt[:2].T;o=np.argsort(np.arctan2(x[:,1],x[:,0]));x=x[o];m=np.abs(x).max()+.4;gp=min(.32,m/18);gx=np.stack(np.meshgrid(np.arange(-m,m,gp),np.arange(-m,m,gp)),-1).reshape(-1,2);gx=gx[points_in_poly(gx,x*.97)];y=np.r_[x,gx];h=np.zeros((len(y),1));h[:len(x),0]=((R_[o]-c)@vt[2]);p=c+y@vt[:2]+h*vt[2]
+        t=Delaunay(y).simplices;sd=gri(c-(np.array([0,4.,0]) if j is not None and S[j]['id']=='medulla-oblongata' else 0),vt,y,h);rr_=np.linalg.norm(y,axis=1);sd=(rr_-.8*np.interp(np.arctan2(y[:,1],y[:,0]),np.arctan2(x[:,1],x[:,0]),np.linalg.norm(x,axis=1),period=2*np.pi)) if m<1.1 else sd;V.append(p);F.append(t+k0);k0+=len(p);Q.append(np.clip(sd,-2.9,2.9));Pa.append((i,-1 if j is None else j,len(t)))
     print('ms',len(Pa),[ (S[a]['id'][-3:],b if b<0 else S[b]['id'][-3:]) for a,b,_ in Pa][:4]);np.savez(W+'out/tai_ms.npz',v=np.concatenate(V),f=np.concatenate(F),q=np.concatenate(Q),p=np.array(Pa))
 if __name__=='__main__':
     x=sys.argv[1]
@@ -168,7 +168,13 @@ if __name__=='__main__':
         json.dump(J,open(W+'site/data/taieturi.json','w'),separators=(',',':'))
     elif x=='cbl':
         z=np.load(X+'cbl3.npz');ids=[i for i,s in enumerate(S) if s['g']=='cbl'];P=z['v'].astype(float);H=.4;o=P.min(0)-2;n=np.ceil((P.max(0)+2-o)/H).astype(int)+1
-        pw,fw=ia(S[ID['corpus-medullare-cerebelli-arbor-vitae']]);w=umple(ap(Ti,pw),fw,o,n,H)
+        cb=ID['corpus-medullare-cerebelli-arbor-vitae'];q=pickle.load(open(W+'out/rep_x.pkl','rb'))[('Corpus medullare cerebelli, arbor vitae','m')];w=umple(ap(Ti,np.asarray(q['v'],float)),np.asarray(q['f'],np.int64),o,n,H)
+        # fetele pedunculilor (cerebel2.py) tin de miezul alb: intra in suprafata cu eticheta lui, cu pozitiile din pachet
+        al=pickle.load(open(W+'out/cbl_alb.pkl','rb'));pq=ap(Ti,ia(S[cb])[0]);bu0=bucati
+        def bucati(ids_,bu0=bu0):
+            V,F,L,B=bu0(ids_);v=ap(Ti,np.asarray(al['v'],float));d,j=cKDTree(pq).query(v);v=np.where((d<.05)[:,None],pq[j],v);f=al['f'];e=np.sort(np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]],1);u,c=np.unique(e,axis=0,return_counts=True);b=np.zeros(len(v),bool);b[u[c==1].ravel()]=True;MU.append(u[c==1]+len(V))
+            # marginea se lipeste de varfurile lobulilor vecini (acelasi hotar)
+            i=np.flatnonzero(b);j0=np.flatnonzero(B);d,j=cKDTree(V[j0]).query(v[i]);v[i]=np.where((d<.03)[:,None],V[j0[j]],v[i]);print('petic alb',len(v),'margine lipita',(d<.03).mean().round(3));return np.r_[V,v],np.r_[F,f+len(V)],np.r_[L,np.full(len(v),cb)],np.r_[B,b]
         for i,s in enumerate(S):
             if s['g']=='cbn': a,b=ia(s);w&=~umple(ap(Ti,a),b,o,n,H)
         cb=ID['corpus-medullare-cerebelli-arbor-vitae'];lucru('cbl',ids,lambda p:cb,(P,z['f'].astype(np.int64)),.5,7.5,gm=camp(w,H,o),tinta=160000,sig=1.2,miez_min=1500)
