@@ -8,7 +8,11 @@ on:
         description: Ce se înregistrează
         type: choice
         default: proba-inworld
-        options: [proba-inworld, lipsa-inworld, toate-inworld, lipsa-gemini]
+        options: [proba-inworld, lipsa-inworld, toate-inworld, proba-gemini, lipsa-gemini, toate-gemini]
+      voce:
+        description: Vocea Gemini (gol = Charon sau voice_... din AI Studio)
+        type: string
+        default: ''
   push:
     branches: [main]
     paths: [date/voce/texte.json, construire/voci/genereaza.py]
@@ -32,6 +36,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
           MOD: ${{ inputs.mod || 'lipsa-gemini' }}
+          VOCE_GEMINI: ${{ inputs.voce }}
           BRUT: ${{ runner.temp }}/brut
         run: |
           export MOTOR=${MOD#*-}; case $MOD in proba-*) ARG=--proba;; toate-*) ARG=--toate;; *) ARG=;; esac

@@ -1,10 +1,11 @@
 """Înregistrează vocea naratorului cu Gemini sau cu Inworld, pornind de la date/voce/texte.json.
 
-    GEMINI_API_KEY=... python3 construire/voci/genereaza.py [--limita N]
+    GEMINI_API_KEY=... python3 construire/voci/genereaza.py [--proba | --toate] [--limita N]
     MOTOR=inworld INWORLD_API_KEY=... python3 construire/voci/genereaza.py [--proba | --toate] [--limita N]
 
---proba înregistrează aceleași trei replici cu fiecare ton din TONURI în dosarul BRUT și nu atinge atlasul. --toate înlocuiește pe rând și replicile făcute cu alt motor;
-cele făcute cu Inworld sunt ținute minte în date/voce/inworld.json, deci o rulare întreruptă se reia de unde a rămas.
+--proba înregistrează aceleași trei replici cu fiecare ton (TONURI sau STILURI) în dosarul BRUT și nu atinge atlasul. --toate înlocuiește pe rând și replicile făcute cu altă voce;
+cele făcute cu vocea cerută sunt ținute minte în date/voce/facute-cu.json, deci o rulare întreruptă se reia de unde a rămas.
+VOCE_GEMINI poate fi o voce din catalog (Charon) sau o voce proprie din AI Studio (voice_...), din același proiect cu cheia.
 
 Cheia se citește doar din variabila de mediu și nu se scrie nicăieri. Rezultatul: date/voce/<id>.mp3 și date/voce/index.json, {id: secunde}.
 Se poate opri și relua oricând: o replică deja înregistrată nu se mai cere. Când un model își atinge limita zilnică, se trece la următorul; după ultimul, scriptul se oprește cu ce a făcut.
@@ -21,9 +22,12 @@ MODEL_INWORLD, VOCE_INWORLD = 'inworld-tts-2', os.environ.get('VOCE_INWORLD') or
 # fiecare model are limita lui zilnică; se trece la următorul când limita e atinsă, modelul nu mai există sau refuză cererile. Vocea (Charon) rămâne aceeași
 MODELE = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts']
 NARATOR = os.environ.get('VOCE_GEMINI') or 'Charon'
-STIL = 'Romanian narrator of a calm science documentary. Unhurried pace, clear diction of anatomical and pharmacological terms, warm and natural, no theatrics.'
+PROPRIE = NARATOR.startswith('voice_')
+if PROPRIE: MODELE = MODELE[:2]  # vocile proprii merg doar cu modelele 3.8 (https://ai.google.dev/gemini-api/docs/voice-design)
+STILURI = {'documentar': 'Calm, confident science documentary presenter speaking Romanian. Steady moderate pace, natural intonation, clear diction of anatomical and pharmacological terms.', 'fara-stil': ''}
+STIL = STILURI['documentar'] if PROPRIE else 'Romanian narrator of a calm science documentary. Unhurried pace, clear diction of anatomical and pharmacological terms, warm and natural, no theatrics.'
 MINUTE, FIRE = float(os.environ.get('MINUTE', 45)), 3
-oprit, lacat, start = threading.Event(), threading.Lock(), time.time(); NARATOR_ID = [None]; model = [0]; refuzate = {}; facute = {}
+oprit, lacat, start = threading.Event(), threading.Lock(), time.time(); NARATOR_ID = [None]; model = [0]; refuzate = {}; facute = {}; jetoane = [0]; refuz429 = [0]
 
 
 def inworld(cale, corp=None):
@@ -79,27 +83,30 @@ def alt_model(m, motiv, c=0):
     opreste(f'{MODELE[m]}: {motiv}. Nu mai este alt model, restul se face la următoarea rulare.', c)
 
 
-def cere(text):
+def cere(text, stil=STIL):
     """WAV pentru o replică sau None dacă trebuie să ne oprim."""
     asteapta = 5
     for _ in range(8 + len(MODELE)):
         if oprit.is_set(): return None
         m = model[0]
         parte = {'type': 'text', 'text': text}
-        if MODELE[m].startswith('gemini-3.8'): parte['annotations'] = [{'type': 'speech_metadata', 'style': STIL}]  # modelele mai vechi nu acceptă stilul separat, iar pus în text l-ar putea citi cu voce tare
+        if stil and MODELE[m].startswith('gemini-3.8'): parte['annotations'] = [{'type': 'speech_metadata', 'style': stil}]  # modelele mai vechi nu acceptă stilul separat, iar pus în text l-ar putea citi cu voce tare
         corp = {'model': MODELE[m], 'input': [{'type': 'user_input', 'content': [parte]}],
                 'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': NARATOR}]}}
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(API, json.dumps(corp).encode(), {'x-goog-api-key': CHEIE, 'Content-Type': 'application/json'}), timeout=120))
             a = [c['data'] for s in r.get('steps', []) if s.get('type') == 'model_output' for c in s.get('content', []) if c.get('type') == 'audio' and c.get('data')]
-            if a: facute[MODELE[m]] = facute.get(MODELE[m], 0) + 1
-            if a: return base64.b64decode(a[-1])
+            if a:
+                facute[MODELE[m]] = facute.get(MODELE[m], 0) + 1
+                with lacat: jetoane[0] += (r.get('usage') or {}).get('total_output_tokens') or 0
+                return base64.b64decode(a[-1])
             motiv = 'răspuns fără sunet'
         except urllib.error.HTTPError as e:
             t = e.read().decode(errors='replace'); motiv = f'HTTP {e.code}'
             if e.code in (401, 403) or 'API_KEY_INVALID' in t or 'API key not valid' in t: opreste('Cheia nu este acceptată de Google. Verific-o în Google AI Studio.', 1); return None
             if e.code == 404: alt_model(m, 'modelul nu există'); continue
             if e.code == 429:
+                if refuz429[0] < 2: refuz429[0] += 1; print('Limită Google:', MODELE[m], t[:600], flush=True)
                 if re.search(r'per.?day', t, re.I): alt_model(m, 'limita zilnică este atinsă'); continue
                 if d := re.search(r'"retryDelay":\s*"(\d+)', t): asteapta = max(asteapta, int(d[1]) + 1)
             elif e.code == 400:
@@ -133,7 +140,6 @@ def mp3(wav, cale):
 
 def main():
     proba, toate = '--proba' in sys.argv, '--toate' in sys.argv
-    if (proba or toate) and MOTOR != 'inworld': print('::error::--proba și --toate merg doar cu MOTOR=inworld.'); return 1
     if not CHEIE: print(f'::notice::Lipsește cheia pentru {MOTOR}. Simulatoarele folosesc vocea dispozitivului.'); return 0
     replici = dict(json.load(open(f'{VOCE}/texte.json')).values()); fi = f'{VOCE}/index.json'; gata = json.load(open(fi)) if os.path.exists(fi) else {}
     gata = {k: v for k, v in gata.items() if k in replici and os.path.exists(f'{VOCE}/{k}.mp3')}
@@ -141,34 +147,35 @@ def main():
         try: NARATOR_ID[0] = voce_inworld()
         except urllib.error.HTTPError as e: print(f'::error::Lista de voci Inworld nu poate fi citită: HTTP {e.code}. Cheia are nevoie de drept de citire pentru voci și de sinteză.'); return 1
         if not NARATOR_ID[0]: return 1
-    fw = f'{VOCE}/inworld.json'; cu_inworld = {k for k in (json.load(open(fw)) if os.path.exists(fw) else []) if k in gata}
+    voce = VOCE_INWORLD if MOTOR == 'inworld' else NARATOR
+    fw = f'{VOCE}/facute-cu.json'; stiute = json.load(open(fw)) if os.path.exists(fw) else {}; cu_vocea = {k for k in stiute.get(voce, []) if k in gata}
     if proba:
         dosar = os.environ.get('BRUT', '/tmp/voci-brut') + '/proba'; os.makedirs(dosar, exist_ok=True); lipsa, auzite = [], set()
         for _ in range(3):  # de fiecare dată replica scurtă cu cele mai multe cuvinte grele încă neauzite
             grele = lambda k: {w for w in re.findall(r'[^\W\d_]+', replici[k].lower()) if w in PRONUNTIE}
             k = max((k for k in replici if k not in lipsa and len(replici[k]) < 220), key=lambda k: ('mesageri' in grele(k) - auzite, len(grele(k) - auzite))); lipsa.append(k); auzite |= grele(k)
-        lipsa = [(t, k) for t in TONURI for k in lipsa]
+        lipsa = [(t, k) for t in (TONURI if MOTOR == 'inworld' else STILURI) for k in lipsa]
     else:
         dosar = VOCE
         for f in os.listdir(VOCE):
             if f.endswith(('.mp3', '.tmp')) and f[:-4] not in gata: os.remove(f'{VOCE}/{f}')
-        lipsa = [k for k in replici if k not in (cu_inworld if toate else gata)]
+        lipsa = [k for k in replici if k not in (cu_vocea if toate else gata)]
     if '--limita' in sys.argv: lipsa = lipsa[:int(sys.argv[sys.argv.index('--limita') + 1])]
-    print(f'{len(gata)} replici gata, {len(lipsa)} de înregistrat, vocea {VOCE_INWORLD if MOTOR == "inworld" else NARATOR} ({MOTOR}).')
+    print(f'{len(gata)} replici gata, {len(lipsa)} de înregistrat, vocea {voce} ({MOTOR}).')
 
     def scrie():
         if proba: return
         json.dump(dict(sorted(gata.items())), open(fi, 'w'), indent=0)
-        if cu_inworld: json.dump(sorted(cu_inworld), open(fw, 'w'), indent=0)
+        json.dump({v: l for v, l in {**{v: sorted(set(l) & gata.keys() - noi_id) for v, l in stiute.items()}, voce: sorted(cu_vocea)}.items() if l}, open(fw, 'w'), indent=0)
 
-    noi = [0]
+    noi, noi_id = [0], set()
 
     def una(k):
         ton, k = k if proba else (TON, k)
         if time.time() - start > MINUTE * 60: opreste('Timpul rulării s-a terminat. Restul se face la următoarea rulare.')
         asteptat, cale = len(replici[k]) / 13.5, f'{dosar}/{ton + "-" if proba else ""}{k}.mp3'
         for incercare in range(2):
-            if not (w := cere_inworld(replici[k], ton) if MOTOR == 'inworld' else cere(replici[k])): return
+            if not (w := cere_inworld(replici[k], ton) if MOTOR == 'inworld' else cere(replici[k], STILURI[ton] if proba else STIL)): return
             try: d = mp3(w, cale)
             except (subprocess.CalledProcessError, ValueError): pastreaza(k, w); opreste('Sunetul primit nu poate fi convertit; mă opresc ca să nu consum limita zilnică.', 1); return
             if not .4 * asteptat < d < 2.5 * asteptat + 2: pastreaza(k, w)
@@ -180,10 +187,10 @@ def main():
         os.replace(cale + '.tmp', cale)
         with lacat:
             if proba: print('Probă:', ton, d, 's:', replici[k], flush=True); return
-            gata[k] = d; noi[0] += 1; (cu_inworld.add if MOTOR == 'inworld' else cu_inworld.discard)(k)
+            gata[k] = d; noi[0] += 1; cu_vocea.add(k); noi_id.add(k)
             if noi[0] % 20 == 0: scrie(); print(noi[0], 'din', len(lipsa), flush=True)
     with ThreadPoolExecutor(FIRE) as ex: list(ex.map(una, lipsa))
-    scrie(); print(f'{len(gata)} din {len(replici)} replici, {sum(gata.values()) / 60:.1f} minute.', facute); return cod[0]
+    scrie(); print(f'{len(gata)} din {len(replici)} replici, {sum(gata.values()) / 60:.1f} minute.', facute, f'jetoane de sunet: {jetoane[0]}'); return cod[0]
 
 
 if __name__ == '__main__': sys.exit(main())
