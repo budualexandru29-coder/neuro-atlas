@@ -62,7 +62,8 @@ for nume,(sg,raza,ds) in CFG_.items():
     else: phi=net(M,sg,1 if sg<1 else 2);phi=legate(phi,M,raza) if raza else phi;oo=O+h*np.array(lo[::-1])
     if raza: phi=curat(phi,M,raza,.45 if fin else .75);phi=legate(phi,M if not fin or phi.shape==M.shape else phi>-.6,raza)
     if not raza:
-        l,c=label(phi>0,np.ones((3,3,3)));sz=np.bincount(l.ravel())*h**3;sz[0]=0;mic=(l>0)&(sz[l]<(25 if 'lobi' in nume else 40));phi=np.where(mic,-.2,phi)
+        l,c=label(phi>0,np.ones((3,3,3)));sz=np.bincount(l.ravel())*h**3;sz[0]=0;mic=(l>0)&(sz[l]<(100 if 'lobi' in nume else 50));phi=np.where(mic,-.2,phi)
+        if 'basalis' not in nume and phi.shape==M.shape: phi=legate(phi,M,.8) # varfurile de girus desprinse de netezire raman legate de miez
     # gauri mici in lamine: inchidere
     r=intreg(phi,oo,1 if not fin and sg<1 else 2);v,f=np.asarray(r['v'],float),np.asarray(r['f']);P_=v[f];ar=np.linalg.norm(np.cross(P_[:,1]-P_[:,0],P_[:,2]-P_[:,0]),axis=1).sum()/2;nt=int(min(len(f),max(1500,ar*ds)));v,f=simp(v,f,nt);v=np.asarray(v,float);f=np.asarray(f,np.int64)
     x=((v-oo)/h)[:,::-1].T;g=np.gradient(gf(phi,1.));nn=un(-np.stack([mc(d,x,order=1,mode='nearest') for d in g],1))[:,::-1]

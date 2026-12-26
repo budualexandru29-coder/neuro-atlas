@@ -81,6 +81,24 @@ if os.path.exists(W+'out/rep_zzzzz_zona.pkl'):
             for e_ in q_.entities: dr.polygon([tuple(((w_[:2]-O[:2])*2*4+2).tolist()) for w_ in q_.vertices[e_.points]],fill=1)
             m[k_]=np.asarray(im)[2::4,2::4]
         schimba(m&(np.isin(A,BZ)|(A==MS)|(A==0)|ALB[A]),NR['zona-incerta-'+c],'zona incerta intreaga '+c)
+# substanta perforata anterioara (perforata.py): fasia de tesut cenusiu de sub nuclei; dedesubtul ei, substanta innominata tine de substanta alba bazala, iar fata uncusului de vecinii ei
+if os.path.exists(W+'out/perforata.npz'):
+    _p=np.load(W+'out/perforata.npz');k=[int(round((_p['o'][a]-O[a])*2)) for a in(2,1,0)];sl=tuple(slice(a,a+n) for a,n in zip(k,_p['aps'].shape));pa,re_=np.zeros(L.shape,np.uint8),np.zeros(L.shape,np.uint8);pa[sl]=_p['aps'];re_[sl]=_p['rest'];st=np.broadcast_to(xx<0,L.shape)
+    for i,c in enumerate('sd'): schimba(pa==i+1,NR['substantia-perforata-anterior-'+c],'substanta perforata anterioara '+c)
+    A=acum();CX=etich('^(area-subcallosa|gyri-orbitales|sulcus-olfactorius)');q_=np.isin(A,CX);m=q_&(re_==1);schimba(m,np.where(st,NR['substantia-alba-basalis-massa-alba-s'],NR['substantia-alba-basalis-massa-alba-d']),'substanta innominata')
+    A=acum();m=np.isin(A,CX)&(re_==2);r=cel_mai_aproape(m,etich('^(area-transitionis|nucle.*amygdal|corpus-amygdal|gyrus-parahippocampalis|area-amygdal|polus-temp|planum-polare)'),A,4.);schimba(m,r,'fata uncusului')
+    A=acum();m=np.isin(A,CX)&(re_==3);schimba(m,65535,'cisterna si vase');m=np.isin(A,CX)&(re_>=4);schimba(m,np.where(re_==4,NR['sulcus-olfactorius-s'],NR['sulcus-circularis-insulae-pars-anterior-s']),'trigonul olfactiv')
+# plexul si radacinile de pe marginea bulbului nu sunt bulb: foliile lobulilor IX si X isi iau numele, restul ramane fara nume
+A=acum();m=(A==NR['medulla-oblongata'])&(abs(xx)>12)&(zz<-44);r=cel_mai_aproape(m,etich('^lobul.*cerebelli'),A,3.);schimba(m,np.where(gm>=112,r,65535),'marginea bulbului')
+# bucata de sub operculul orbital stang, dincolo de santul lateral, este girus orbital, nu planum polare
+A=acum();m=(A==NR['planum-polare-s'])&(xx>-37.2)&(yy>13)&(zz>-28);schimba(m,NR['gyri-orbitales-s'],'operculul orbital stang')
+# resturi sub corpul calos si fornix: lichidul ramane fara nume
+A=acum();m=(etich('^corpus-callosum-massa')[:,None,None,None]==A).any(0)&(abs(xx)<5)&(yy>-24)&(yy<-4)&(zz<17.5);r=cel_mai_aproape(m,etich('^fornix|^nucle.*thalam|^stria-med'),A,2.);schimba(m,np.where(gm<62,65535,r),'corp calos sub fornix')
+# tesut fara nume inconjurat de structuri: gaurile din substanta alba si scoarta lipita dintre doua girusuri
+A=acum();f=gf((A>0).astype(np.float32),2.2);m=(A==0)&(((f>.9)&(gm>=58))|((f>.62)&(gm>=112)));r=cel_mai_aproape(m,np.setdiff1d(np.arange(1,len(ID)),etich('^(ventric|aqued|plexus|arteri|vena|sinus|dura|nervus|cistern)')),A,1.6);m&=r!=65535;schimba(m,r,'tesut fara nume')
+# substanta alba adanca este aproape la fel de inchisa ca lichidul: gaurile din mijlocul ei isi iau numele de la margini; la fel marginea piciorului peduncular
+A=acum();f=gf((A>0).astype(np.float32),4.);BSP=np.r_[np.where(ALB)[0],etich('^(mesenceph|basis-ped|pons$|medulla-obl|pedunc|corpus-medull)')];r=cel_mai_aproape(A==0,np.arange(1,len(ID)),A,3.);m=(A==0)&(gm>=46)&(f>.72)&np.isin(r,BSP)&(edt(A==0,sampling=.5)<=3);schimba(m,r,'gauri in substanta alba')
+for c in 'sd': A=acum();ax=xx*(-1 if c=='s' else 1);m=(A==0)&(gm>=72)&(ax>14)&(ax<24)&(yy>-28)&(yy<-19)&(zz>-13)&(zz<-9)&(edt(A!=NR['basis-pedunculi-'+c],sampling=.5)<1.8);schimba(m,NR['basis-pedunculi-'+c],'marginea piciorului peduncular '+c)
 # faramiturile lasate de corectari (sub 5 mm3, desprinse) iau numele din jurul lor
 for _ in range(2):
     A=acum();sch=(nou>0)&(vechi==L);n2=np.zeros(L.shape,np.uint16);m=np.zeros(L.shape,bool);ob=find_objects(A.astype(np.int32));PLX=etich('^(ventric|aqued|plexus)')
