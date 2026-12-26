@@ -126,7 +126,7 @@ input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px;margin:0;fle
 #nume button:hover{border-color:var(--cul)}
 /* secțiunea prin măduvă: roșu motor, albastru senzorial */
 #mad-cap span{position:fixed;left:0;top:0;pointer-events:none;font:600 14px/1.2 var(--f-date);letter-spacing:.06em;text-transform:uppercase}#mad-cap small{display:block;font-size:11px;font-weight:400;letter-spacing:.04em}#mad-cap .mot{color:#ff6b74}#mad-cap .sen{color:#5cb8ff;text-align:right}
-#nume button.med{white-space:normal;text-align:left;line-height:1.2;padding:3px 8px;border-left-width:1px;max-width:190px}#nume button.mot{color:#ff9aa0;border-left:3px solid #e23a48}#nume button.sen{color:#93d0ff;text-align:right;border-right:3px solid #2f8fdc}
+#nume button.med{white-space:normal;text-align:left;line-height:1.2;padding:3px 8px;border-left-width:1px;max-width:190px}#nume button.med.ing{font-size:11.5px;line-height:1.15;padding:3px 5px;max-width:102px;min-height:0}#mad-cap.ing span{font-size:12px}#mad-cap.ing small{font-size:10px}#nume button.mot{color:#ff9aa0;border-left:3px solid #e23a48}#nume button.sen{color:#93d0ff;text-align:right;border-right:3px solid #2f8fdc}
 #linii .mot{stroke:#ff9aa0;stroke-opacity:.85}#linii .sen{stroke:#93d0ff;stroke-opacity:.85}
 #o-st,#o-dr,#o-su,#o-jo{font-size:13px!important}
 #eticheta{position:fixed;z-index:6;pointer-events:none;background:var(--text);color:#0a0f18;border-radius:var(--raza);padding:3px 9px;font-size:14px;max-width:280px;line-height:1.3}

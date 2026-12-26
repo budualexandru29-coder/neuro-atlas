@@ -8,7 +8,7 @@ from scipy.ndimage import zoom
 from rep_n import simp
 S=json.load(open('/home/user/w/site/data/atlas.json'))['structuri'];neted.h=h=.5;q=json.load(open('/home/user/w/site/data/irm.json'));O=np.array(q['org'],float);L=np.load(W+'out/masa.npz')['L'];SI={'s':'l','d':'r'};R={};T_=np.array(json.load(open('/home/user/w/site/data/atlas.json'))['meta']['T']).reshape(3,4)
 # pasul de netezire (mm), grosimea legaturii (mm), triunghiuri pe mm2
-CFG_={'corpus-callosum':(1.0,1.6,.9),'forceps-minor':(1.4,2.2,.8),'forceps-major':(1.2,2.,.9),'tapetum':(.75,1.3,1.4),'fasciculus-uncinatus':(1.2,1.9,1.),'cingulum':(1.1,1.6,1.),'capsula-externa':(.45,.8,1.6),'capsula-extrema':(.45,.8,1.6),'capsula-interna-crus-anterius':(1.,1.6,1.),'capsula-interna-genu':(1.,1.6,1.4),'capsula-interna-crus-posterius':(1.,1.6,1.),'capsula-interna-pars-retrolentiformis':(1.,1.6,1.),'corona-radiata-anterior':(1.4,2.,.7),'corona-radiata-superior':(1.4,2.,.7),'corona-radiata-posterior':(1.3,2.,.8),'fasciculus-longitudinalis-superior-et-arcuatus':(1.4,2.,.7),'stratum-sagittale':(1.1,1.7,.9),'centrum-semiovale':(1.5,2.,.7),'substantia-alba-lobi-parietalis':(.8,0,.62),'substantia-alba-lobi-frontalis':(.8,0,.58),'substantia-alba-lobi-temporalis':(.8,0,.62),'substantia-alba-lobi-occipitalis':(.8,0,.62),'substantia-alba-basalis':(.7,0,1.),'substantia-alba-insulae':(.75,0,1.)}
+CFG_={'corpus-callosum':(1.0,1.6,.9),'forceps-minor':(1.4,2.2,.8),'forceps-major':(1.2,2.,.9),'tapetum':(.75,1.3,1.4),'fasciculus-uncinatus':(1.2,2.7,1.),'cingulum':(1.1,1.6,1.),'capsula-externa':(.45,.8,1.6),'capsula-extrema':(.45,.8,1.6),'capsula-interna-crus-anterius':(1.,1.6,1.),'capsula-interna-genu':(1.,1.6,1.4),'capsula-interna-crus-posterius':(1.,1.6,1.),'capsula-interna-pars-retrolentiformis':(1.,1.6,1.),'corona-radiata-anterior':(1.4,2.,.7),'corona-radiata-superior':(1.4,2.,.7),'corona-radiata-posterior':(1.3,2.,.8),'fasciculus-longitudinalis-superior-et-arcuatus':(1.4,2.,.7),'stratum-sagittale':(1.1,1.7,.9),'centrum-semiovale':(1.5,2.,.7),'substantia-alba-lobi-parietalis':(.8,0,.62),'substantia-alba-lobi-frontalis':(.8,0,.58),'substantia-alba-lobi-temporalis':(.8,0,.62),'substantia-alba-lobi-occipitalis':(.8,0,.62),'substantia-alba-basalis':(.7,0,1.),'substantia-alba-insulae':(.75,0,1.)}
 def legate(phi,M,raza): # bucatile rupte de netezire se leaga pe drumul cel mai gros prin masca de plecare
     for _ in range(14):
         l,c=label(phi>0,np.ones((3,3,3)));s=np.bincount(l.ravel());s[0]=0
@@ -27,6 +27,25 @@ def lamine(): # capsula externa si cea extrema ca foi continue: grosimea lor se 
     D=(cos<-.2)&(dp+di<11)&(si<.2);D=E(E(~D)<=3.5)>3.5;l,_=label(D);D=l==np.bincount(l.ravel())[1:].argmax()+1
     e1=(sp<=0)&(dp<=t1)&(E(~D)<1.0)&(ar|(dp<.8));e2=(dp>=t2)&(dp<=np.where(dp+di-t2>.8,np.minimum(t2+1.7,9),t2+.8))&ar&(E(~D)<1.);o=O+.5*np.array([a.start for a in b][::-1])-.125;return dict(zip(('capsula-externa','capsula-extrema'),(e1,e2))),o
 from scipy.ndimage import binary_fill_holes,binary_closing
+def curat(phi,M,raza,t,mare=.09): # bucati tinute doar de un fir: cele mici se scot, cele mari se leaga gros
+    D=E(phi>0);l,c=label(D>t)
+    if c<2: return phi
+    s=np.bincount(l.ravel()).astype(float);s[0]=0;ii=DT_(l==0,return_distances=False,return_indices=True);v=np.where(phi>0,l[tuple(ii)],0);s=np.bincount(v.ravel(),minlength=len(s)).astype(float);s[0]=0;o_=np.argsort(-s);mic=np.isin(v,[a for a in o_ if 0<s[a]<mare*s[o_[0]]])
+    # din bucatile mici raman cele late cat gatul: se scot numai varfurile desprinse
+    q,_=label(mic,np.ones((3,3,3)));z=np.bincount(q.ravel());z[0]=0;mic=(z*h**3>2.5)[q]
+    if mic.any(): say('   scos',[round(x) for x in sorted(z*h**3)[::-1][:5] if x>2.5]);phi=np.where(mic,-.3,phi);phi=np.where(E(~mic)<=h*1.01,np.minimum(phi,.15*h),phi)
+    for a in o_[1:]:
+        if s[a]<mare*s[o_[0]]: break
+        A=v==o_[0];B=v==a;hot=E(~A)<=h*1.8;hot&=B
+        if not hot.any(): continue
+        # grosimea locului de trecere
+        c0=np.argwhere(hot);gr=D[tuple(c0.T)].max()
+        if gr>raza*.8: say('   gat bun',round(float(gr),2));continue
+        p=c0[np.argmin(((c0-c0.mean(0))**2).sum(1))];ax=[np.argwhere(m&(E(~hot)<raza*2.6)) for m in(A&(D>t),B&(D>t))]
+        if min(map(len,ax))==0: continue
+        i0,i1=[x.mean(0) for x in ax];i0,i1=[x[np.argmin(((x-q_)**2).sum(1))] for x,q_ in zip(ax,(i0,i1))];tr=np.zeros(phi.shape,bool);ln=np.concatenate([np.linspace(i0,p,60),np.linspace(p,i1,60)]).round().astype(int);tr[tuple(ln.T)]=True;f=raza-E(~tr);k=1.2;phi=np.maximum(phi,f)+np.maximum(k-np.abs(phi-f),0)**2/(4*k);say('   gat ingrosat',[round(s[o_[0]]*h**3),round(s[a]*h**3)],'de la',round(float(gr),2),'la',raza)
+    return phi
+from scipy.ndimage import distance_transform_edt as DT_
 def umple_foaie(M): # gaurile unei foi, vazute din lateral, se acopera cu foaia vecina
     s=M.any(2);d=edt_.edt(~s)*h;c=edt_.edt(d<=2.5)*h>2.5;c=binary_fill_holes(c|s);X_=np.arange(M.shape[2]);t=M.sum(2);xm=np.where(s,(M*X_).sum(2)/np.maximum(t,1),0);w=gf(s.astype(np.float32),6);w3=gf(s.astype(np.float32),3);xg=np.where(w3>.05,gf(xm.astype(np.float32),3)/np.maximum(w3,1e-6),gf(xm.astype(np.float32),6)/np.maximum(w,1e-6));s=s&(t>=.6/h);g=c&~(edt_.edt(s)*h>.5);say('  acoperit mm2',round((c&~s).sum()*h*h));return M|(g[...,None]&(np.abs(X_[None,None]-xg[...,None])<.55/h))
 LAM=None
@@ -41,6 +60,7 @@ for nume,(sg,raza,ds) in CFG_.items():
     elif fin: # laminele: grila de doua ori mai fina
         f0=np.clip(sdf(M),-4,4);f2=zoom(f0,2,order=1,grid_mode=True,mode='nearest');neted.h=h=.25;Mf=f2>0;phi=net(Mf,sg,1);phi=legate(phi,Mf,raza) if raza else phi;lb,cb=label(phi>0);oo=O+.5*np.array(lo[::-1])-.125
     else: phi=net(M,sg,1 if sg<1 else 2);phi=legate(phi,M,raza) if raza else phi;oo=O+h*np.array(lo[::-1])
+    if raza: phi=curat(phi,M,raza,.45 if fin else .75);phi=legate(phi,M if not fin or phi.shape==M.shape else phi>-.6,raza)
     if not raza:
         l,c=label(phi>0,np.ones((3,3,3)));sz=np.bincount(l.ravel())*h**3;sz[0]=0;mic=(l>0)&(sz[l]<(25 if 'lobi' in nume else 40));phi=np.where(mic,-.2,phi)
     # gauri mici in lamine: inchidere

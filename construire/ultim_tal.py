@@ -10,7 +10,7 @@ from scipy.ndimage import gaussian_filter as gf,label,binary_opening
 from multiprocessing import Pool
 F=pickle.load(open(W+'out/rep_zw_nuclei.pkl','rb'));inc=lambda n:pickle.load(open(W+f'out/{n}.pkl','rb'))
 # formele refacute mai tarziu: chiasma si tracturile optice, nucleul dintat, ventriculul IV cu apeductul, claustrul
-F.update({k:r for n,ce in(('rep_zz_chiasma',('Chiasma','Tractus opticus')),('rep_zzz_dintat',('Nucleus dentatus',)),('rep_zzz_v4',('Ventriculus quartus','Aqueductus')),('rep_zzz_forme',('Claustrum',))) for k,r in inc(n).items() if isinstance(k,tuple) and k[0].startswith(ce)});INT=('Thalamus','Hippocampus','Corpus amygdaloideum');Q=[]
+F.update({k:r for n,ce in(('rep_zz_chiasma',('Chiasma','Tractus opticus')),('rep_zzz_dintat',('Nucleus dentatus',)),('rep_zzz_v4',('Ventriculus quartus','Aqueductus')),('rep_zzz_forme',('Claustrum',)),('rep_zzzz_forme',('Ventriculus lateralis','Corpus callosum'))) for k,r in inc(n).items() if isinstance(k,tuple) and k[0].startswith(ce)});INT=('Thalamus','Hippocampus','Corpus amygdaloideum');Q=[]
 def rang(la):
     if la in INT: return 0
     if la in('Ventriculus lateralis','Ventriculus tertius','Ventriculus quartus','Aqueductus mesencephali'): return 1
@@ -37,6 +37,22 @@ def cordon(ax,v,x0,y0,pas,h,w):
     if not 0<=k<d[i]: return R
     A=CORD[k] if i==2 else CORD[:,k] if i==1 else CORD[:,:,k];p_=np.round((x0+pas*np.arange(w)-CO[a])/.4).astype(int);q_=np.round((y0+pas*np.arange(h)-CO[b])/.4).astype(int);p=(p_>=0)&(p_<d[a]);q=(q_>=0)&(q_<d[b]);R[np.ix_(q,p)]=A[np.ix_(q_[q],p_[p])];return R
 LB=lambda q,s:NR['Lobulus '+q+' cerebelli',s]
+# hotarele lobulilor asezate pe fisuri si scoarta regasita sub eticheta alba (lobuli_fisuri.py)
+FIS=None
+if os.path.exists(W+'out/cbl_lob.npz') and 'fara_fisuri' not in sys.argv:
+    _z=np.load(W+'out/cbl_lob.npz');_n=tuple(_z['forma']);FIS=dict(C=_z['C'],V=np.unpackbits(_z['conv'])[:int(np.prod(_n))].reshape(_n).astype(bool),o=_z['o']);_c=[str(c) for c in _z['clase']];CLN=np.zeros(len(ID)+1,np.uint8)
+    for n in LOB: CLN[n]=next(k+1 for k,c in enumerate(_c) if ID[n].startswith(c+'-cerebelli'))
+    _v=CLN[CL];CTC={c:(cKDTree(CP[_v==c]),CL[_v==c]) for c in range(3,11)}
+def fisuri(l,i,a,b,v,x0,y0,pas):
+    y,x=np.nonzero(np.isin(l,CBT))
+    if not len(y): return
+    p=np.empty((len(y),3));p[:,i]=v;p[:,a]=x0+x*pas;p[:,b]=y0+y*pas;j=np.round((p-FIS['o'])/.2).astype(int)[:,::-1];ok=((j>=0)&(j<FIS['C'].shape)).all(1);y,x,p,j=y[ok],x[ok],p[ok],tuple(j[ok].T);q=l[y,x].astype(int);c=FIS['C'][j].astype(int);alb_=q==ALBC;c[alb_&~FIS['V'][j]]=0;c0=CLN[q];c[(c==10)!=(c0==10)]=0 # nodulul ramane cum este
+    t=(c==1)|(c==2)
+    for k_,la_ in((1,'Lobuli I-IV cerebelli'),(2,'Lobulus V cerebelli')): t=c==k_;q[t]=np.where(p[t,0]<-.05,NR[la_,'s'],NR[la_,'d'])
+    for k_ in range(3,10):
+        t=np.flatnonzero((c==k_)&((c0!=k_)|(abs(p[:,0])<16) if k_!=9 else c0!=9))
+        if len(t): q[t]=CTC[k_][1][CTC[k_][0].query(p[t])[1]]
+    l[y,x]=q
 def cerebel(l,ax,v,x0,y0,pas,ims,nuc):
     h,w=l.shape;i='xyz'.index(ax);a,b=AX[ax]
     if not CP[:,i].min()-1<=v<=CP[:,i].max()+1: 
@@ -131,6 +147,7 @@ def pune(l,ax,v,x0,y0,pas,im):
     # plexul ramas in afara ventriculului nou: tesutul vecin
     if z.any() and vn.any(): d=edt(~vn)*pas;q=z&(d>1.2)&~inch&np.isin(l0,vez('plexus-choroideus-ventriculi-lateralis'));aproape(l,q,np.r_[UM,CX,NUC])
     cerebel(l,ax,v,x0,y0,pas,ims,None)
+    if FIS is not None: fisuri(l,i,a,b,v,x0,y0,pas)
     if MW_ is not None: # regiunile substantei albe din masa.py
         A=plan(MW_['L'],ax,v,x0,y0,pas,h,w);r=(A>0)&np.isin(l,MASA)
         if r.any():

@@ -63,6 +63,11 @@ def parti(nume,Mk,phi,sb,it,o,pi_=2,extra=None):
         for s in range(60): c=np.bincount((g+b[:,None]).argmax(0),minlength=K)*3.;e=np.clip((tv-c)/np.maximum(tv,1),-1,1);b+=.06*e*(.95**s);b-=np.average(b,weights=tv)
         G+=b[:,None,None,None].astype(np.float32);l=G.argmax(0);
     for k in range(K): G[k]=gf(G[k],.35/h)
+    for k,i in enumerate(nume): # corpul geniculat lateral nu trece dincolo de conturul trasat pe scanare: compensarea volumului il facea sa apara si intre nucleul ventral posterolateral si pulvinar
+        if 'geniculatum-laterale' in i:
+            G[k]+=.8*gf(Mk[k].astype(np.float32),.35/h);l0=G.argmax(0);Z=M&(l0==k)&(E(~Mk[k])>.7);ix=DT(~(M&(l0!=k)),return_distances=False,return_indices=True);ln=l0[tuple(ix)]
+            for j in np.unique(ln[Z]): G[j]+=1.5*gf((Z&(ln==j)).astype(np.float32),.35/h)
+            G[k]-=1.5*gf(Z.astype(np.float32),.35/h);say(i,'in afara conturului',round(Z.sum()*h**3,1),'mm3 ->',[nume[j] for j in np.unique(ln[Z])])
     ne=0
     if extra:
         for i,f_ in extra(G): nume=nume+[i];K+=1;ne+=1;tv=np.r_[tv,0];G=np.concatenate([G,(G.max(0)+f_*.25)[None]])
@@ -126,7 +131,10 @@ if __name__=='__main__':
             OUT.update(O_);say('bg fete',sum(len(r['f']) for r in O_.values()),{i:(round(A[i]['vol']) if 'vol' in A[i] else '',round(r['vol'])) for i,r in O_.items()});continue
         w={'th':'thalamus','hp':'hippocampus','am':'corpus-amygdaloideum','hy':'hypothalamus'}[g]+'-'+sd;X_=H if g=='hy' else A;s1,i1,s2,i2=CFG[g]
         nume=[i for i in X_ if i!=w and i in S and S[i]['g']==g and not re.match('hypothalamus|nucleus-reticularis-th|corpus-mamm|columna|tractus|area-pretect',i)]
-        PQ=np.concatenate([X_[i]['v'] for i in nume+[w]]);o=PQ.min(0)-4;n=np.ceil((PQ.max(0)+4-o)/h).astype(int);n+=n%2;vox=lambda i,Q=X_:umple(np.asarray(Q[i]['v'],float),np.asarray(Q[i]['f']),o,n,h)
+        PQ=np.concatenate([X_[i]['v'] for i in nume+[w]]);o=PQ.min(0)-4;n=np.ceil((PQ.max(0)+4-o)/h).astype(int);n+=n%2
+        if g=='th': # grila cuprinde si corpii geniculati trasati pe scanare, altfel ii taia drept pe dedesubt
+            _t=pickle.load(open(W+'out/tras.pkl','rb'));_t=np.concatenate([np.asarray(_t[i]['v'],float) for i in nume if 'geniculatum' in i]);k_=np.maximum(np.ceil((o-_t.min(0)+3)/(2*h)),0).astype(int);o=o-k_*2*h;n=n+2*k_;k_=np.maximum(np.ceil((_t.max(0)+3-(o+n*h))/(2*h)),0).astype(int);n=n+2*k_
+        vox=lambda i,Q=X_:umple(np.asarray(Q[i]['v'],float),np.asarray(Q[i]['f']),o,n,h)
         Mk=[vox(i) for i in nume];say(w,n,len(nume));U=np.logical_or.reduce(Mk);MW=vox(w)
         if g=='th': # corpii geniculati sunt cei trasati pe scanare (contururi.py)
             tr=pickle.load(open(W+'out/tras.pkl','rb'));LL=np.stack([E(~m) if m.any() else np.full(m.shape,99.,np.float32) for m in Mk]).argmin(0);ig=[k for k,i in enumerate(nume) if 'geniculatum' in i]
@@ -136,7 +144,7 @@ if __name__=='__main__':
                 if j not in ig: Mk[j]=Mk[j]&~Mk[ig[0]]&~Mk[ig[1]]
             U=np.logical_or.reduce(Mk);say('geniculati',[round(Mk[k].sum()*h**3) for k in ig])
         if g=='th':
-            ret=vox('nucleus-reticularis-thalami-'+sd);lam=vox('lamina-medullaris-interna-thalami-'+sd);N=(MW|U|lam)&~ret;N=E(E(~N)<=.6)>.6 if 0 else N;l,_=label(N);c=np.bincount(l.ravel());c[0]=0;N=l==c.argmax();N|=Mk[ig[0]]|Mk[ig[1]];phi=net(N,s1,i1);l,_=label(phi>0);c=np.bincount(l.ravel());c[0]=0;phi=np.where((l>0)&(c[l]<40/h**3),-.3,phi).astype(np.float32);say('bucati',[round(q*h**3,1) for q in c if q])
+            ret=vox('nucleus-reticularis-thalami-'+sd);lam=vox('lamina-medullaris-interna-thalami-'+sd);N=(MW|U|lam)&~ret;N=E(E(~N)<=.6)>.6 if 0 else N;l,_=label(N);c=np.bincount(l.ravel());c[0]=0;N=l==c.argmax();N|=Mk[ig[0]]|Mk[ig[1]];kl=next(k for k in ig if 'laterale' in nume[k]);rc={'s':1.5,'d':2.4}[sd];N|=(E(E(~N)<=rc)>rc)&(E(~Mk[kl])<3.5)&((o[2]+np.arange(n[2])*h>-6.2)[:,None,None]);phi=net(N,s1,i1);l,_=label(phi>0);c=np.bincount(l.ravel());c[0]=0;phi=np.where((l>0)&(c[l]<40/h**3),-.3,phi).astype(np.float32);say('bucati',[round(q*h**3,1) for q in c if q])
         else: N=MW|U if g!='hy' else U|vox('tractus-mammillothalamicus-'+sd)&MW|vox('columna-fornicis-'+sd)&MW;phi=net(N,s1,i1)
         if g=='th': # linia mediana: fanta dintre cele doua talamusuri si ventriculul III, asa cum se vad pe scanare; aderenta interthalamica se imparte in doua
             q=np.load(W+'out/fanta.npy',allow_pickle=True).item();fy,fz=np.nonzero(q['fan'].T);zz,yy=np.nonzero(q['fan']&(np.abs(q['xm'])<.5));w_=q['xm'][zz,yy];B_=np.c_[np.ones(len(zz)),q['o'][1]+yy*.2,q['o'][2]+zz*.2];k_=np.linalg.lstsq(B_,w_,rcond=None)[0];say('linia mediana x =',k_.round(3),'abatere',np.abs(B_@k_-w_).max().round(2))
@@ -155,6 +163,10 @@ if __name__=='__main__':
             i_='nucleus-centralis-lateralis-thalami';CL=vox(i_+'-s') if sd=='s' else vA(i_);j=nume.index(i_+'-'+sd);nume.pop(j);Mk.pop(j);say('central lateral',round(CL.sum()*h**3),'mm3',[(round(float((p_[k_].min())),1),round(float(p_[k_].max()),1)) for p_,k_ in zip(([o[2]+np.arange(n[2])*h,o[1]+np.arange(n[1])*h,o[0]+np.arange(n[0])*h]),np.nonzero(CL))])
         Mk=vecine(nume,Mk,phi>0,g,sd,vox,vA)
         O_,G,_,_=parti(nume,Mk,phi,s2,i2,o,3 if g=='am' else 2,lama if g=='th' else None)
+        if g=='th': # nucleul central lateral este o banda subtire: fata ei se ia din corpul inchis, nu din petice
+            r=O_['nucleus-centralis-lateralis-thalami-'+sd];vi,fi=r['inch'];P_=vi[fi];c_=np.cross(P_[:,1]-P_[:,0],P_[:,2]-P_[:,0]);fi=fi[:,::-1] if np.einsum('ij,ij->i',P_[:,0]-vi.mean(0),c_).sum()<0 else fi
+            for _ in range(3): vv=np.zeros_like(vi);cn=np.zeros(len(vi));[(np.add.at(vv,fi[:,a_],vi[fi[:,b_]]),np.add.at(cn,fi[:,a_],1)) for a_,b_ in((0,1),(1,2),(2,0))];vi=vi*.5+.5*vv/cn[:,None]
+            P_=vi[fi];c_=np.cross(P_[:,1]-P_[:,0],P_[:,2]-P_[:,0]);n_=np.zeros_like(vi);[np.add.at(n_,fi[:,a_],c_) for a_ in range(3)];r.update(v=vi,f=fi,n=un(n_),d=np.full(len(vi),9.))
         if g=='th':
             d=-phi;m=gf(ret.astype(np.float32),2./h)/np.maximum(gf((ret|(E(ret|(phi>0))>0)&(np.abs(phi)<1.4)).astype(np.float32),2./h),.02);rt=np.minimum(np.minimum(d-.02,1.25-d),(m-.5)*5).astype(np.float32);rt=gf(rt,.35/h)+.05;l,_=label(rt>0);c=np.bincount(l.ravel());c[0]=0;rt[(l>0)&(l!=c.argmax())]=-.1;r=intreg(rt,o,1);O_['nucleus-reticularis-thalami-'+sd]=r;say('reticular',round(r['vol']))
             phi=gf(np.maximum(phi,rt),.5/h)

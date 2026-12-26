@@ -5,7 +5,7 @@ import sys;sys.path.insert(0,'/home/user/w/scripts');_a=sys.argv[:];sys.argv=['x
 from ex_cx import *
 from hd_scrie import taietura
 sys.argv=_a
-import time,json,numba as nb,edt as edt_,pyfqmr
+import os,time,json,numba as nb,edt as edt_,pyfqmr
 from scipy.spatial import cKDTree
 from scipy.ndimage import label
 t0=time.time();say=lambda *a:print(round(time.time()-t0),*a,flush=True);E=lambda m,H:edt_.edt(np.ascontiguousarray(m),parallel=2)*H
@@ -60,6 +60,30 @@ if __name__=='__main__' and sys.argv[1] in 'LR':
     # limita scoartei spre linia mediana urmeaza conturul fetei mediane (median2.py): scoarta coboara pana la corpul calos, iar ce tine de fata mediana trece la ea
     m2=np.load(W+f"out/med2_{dict(L='s',R='d')[h]}.npz");x0=float(m2['p']);rr=((v[:,2]+36)/.2,(v[:,1]+76)/.2);mv=map_coordinates(m2['m'],rr,order=1,mode='constant',cval=-2.);dv=map_coordinates(m2['d'],rr,order=1,mode='nearest');af=np.abs(v[:,0]-x0);mw=l0==MW[0];l0[(mv>.6)&(af<dv+1.2)|(mv>1.2)&(af<dv+3.5)]=MW[0];cx=np.flatnonzero(~mw);gd,gj=cKDTree(v[cx]).query(v);u=mw&(mv<.2)&(gd<7.5);l0[u]=lab[cx[gj[u]]]
     l0[np.load(X+f'perete_{h}.npy')]=MW[0] # peretele ventriculului lateral (insula.py) nu este scoarta
+    # suprafata din santul hipocampului (subicul, cornul lui Ammon, girus dintat) tine de hipocamp, iar cea care iese spre trunchi si talamus nu este scoarta
+    from citire import S as S0
+    hl=np.load(os.environ.get('HARTA','/tmp/tr/L3.npy'),mmap_mode='r');gr=np.array(['']+[a['g'] for a in S0]);gi=np.array(['']+[a['id'] for a in S0]);at=lambda q:hl[tuple(np.clip(np.round((q-np.array([-72,-107.5,-69]))*2).astype(int)[:,::-1],0,np.array(hl.shape)-1).T)];hp=(gr=='hp');al=np.isin(gr,['bs','th','hy','ve'])|(gi=='mesencephalon')|(gi=='pons')
+    zt=np.isin(np.array(names)[l0],['G_oc-temp_med-Parahip','S_oc-temp_med_and_Lingual','G_oc-temp_med-Lingual','G_cingul-Post-ventral','G_oc-temp_lat-fusifor','S_pericallosal']);q=np.maximum(np.maximum(hp[at(v)],hp[at(v-.5*n)]*1.),hp[at(v+.5*n)]*1.)*1.;q=np.maximum(q,np.maximum(al[at(v)],al[at(v+.5*n)])*1.)*zt;a_=adj(len(v),f);dg=np.maximum(np.asarray(a_.sum(1)).ravel(),1)
+    for _ in range(8): q=.4*q+.6*(a_@q)/dg
+    q=(q>.5)&zt;say(h,'suprafata in hipocamp',int(q.sum()),[(names[k_],int(n_)) for k_,n_ in zip(*np.unique(l0[q],return_counts=True))]);l0[q]=MW[0]
+    # foaia care iese din girusul parahipocampal peste cisterna, spre pedunculul cerebral, are lichid dedesubt: nu este scoarta
+    ph=names.index('G_oc-temp_med-Parahip');sc=np.load('/home/user/w/ex/g5.npy',mmap_mode='r');og=np.array([-72,-107.5,-69]);sg=lambda q_:map_coordinates(np.asarray(sc,np.float32) if 0 else sc_,((q_-og)*2).T[::-1],order=1,mode='nearest');sc_=np.asarray(sc,np.float32)
+    zp=l0==ph;q=np.zeros(len(v));q[zp]=(np.mean([sg(v[zp]-t_*n[zp]) for t_ in (1.,1.6,2.2)],0)<85)*1.
+    for _ in range(6): q=.4*q+.6*(a_@q)/dg
+    # foaia de deasupra girusului, cu fata in jos (fundul diencefalului): are sub ea chiar fata de sus a girusului
+    zb=zp&(v[:,1]<-18)&(v[:,1]>-43)&(np.abs(v[:,0])<27)&(v[:,2]>-20);sus=np.flatnonzero(zb&(n[:,2]>.25));jos=np.flatnonzero(zb&(n[:,2]<-.15));Tx=cKDTree(v[sus,:2])
+    for i_,c_ in zip(jos,Tx.query_ball_point(v[jos,:2],1.2)):
+        dz_=v[i_,2]-v[sus[c_],2] if len(c_) else np.zeros(1)
+        if ((dz_>.2)&(dz_<7)).any(): q[i_]=1
+    for _ in range(3): q=np.maximum(q*.0+(.4*q+.6*(a_@q)/dg),0)
+    q=(q>.45)&zp;l0[q]=MW[0];g_=a_[l0==ph][:,l0==ph];from scipy.sparse.csgraph import connected_components as cc_
+    nc_,cl_=cc_(g_,directed=False);sz=np.bincount(cl_);wp=np.flatnonzero(l0==ph);print('parahipocampal, bucati',sorted(sz)[::-1][:8],[v[wp[cl_==c_]].mean(0).round(0).tolist() for c_ in np.argsort(-sz)[1:6]]);r_=cl_!=sz.argmax();l0[wp[r_]]=MW[0]
+    # marginea dinspre hipocamp: neteda, fara gauri mici ramase in girus
+    e_=np.isin(l0,[ph,MW[0]])&(v[:,1]<-15)&(v[:,1]>-48)&(np.abs(v[:,0])<30)&(v[:,2]<4);q=(l0==MW[0])*1.;fx=~np.isin(l0,[ph,MW[0]])
+    for _ in range(10): q=np.where(e_,.3*q+.7*(a_@(q*~fx))/np.maximum(a_@(~fx*1.),1e-6),q)
+    l0[e_]=np.where(q[e_]>.5,MW[0],ph);g_=np.flatnonzero(l0==MW[0]);nc_,cl_=cc_(a_[g_][:,g_],directed=False);sz=np.bincount(cl_);r_=(sz[cl_]<200)&e_[g_];say(h,'gauri umplute',int(r_.sum()));l0[g_[r_]]=ph
+    g_=np.flatnonzero(l0==ph);nc_,cl_=cc_(a_[g_][:,g_],directed=False);l0[g_[cl_!=np.bincount(cl_).argmax()]]=MW[0]
+    say(h,'foaie peste lichid',int(q.sum()),'bucati mici',int(r_.sum()))
     o=v.min(0)-4*H;N=np.ceil((v.max(0)+4*H-o)/H).astype(int)+1;U=umple(v,f,o,N,H);Tv=cKDTree(v);k,j,i=np.nonzero(U);p=np.stack([i,j,k],1)*H+o;d,q=Tv.query(p,workers=2)
     D=np.zeros(U.shape,np.float32);D[U]=d;IX=np.full(U.shape,-1,np.int32);IX[U]=q;say(h,'grila',U.shape,len(p))
     # legaturi rupte: doi voxeli vecini aflati pe maluri diferite ale unui sant inchis
@@ -79,6 +103,17 @@ if __name__=='__main__' and sys.argv[1] in 'LR':
             s=tuple(slice(x.min(),x.max()+1) for x in np.nonzero(m));c,g=label(m[s])
             if g>1: y=np.bincount(c.ravel());y[0]=0;rau[s]|=((y<max(.04*y.max(),80/H**3))&(y>0))[c]
         if rau.any(): ix=dt(rau|~U,return_distances=False,return_indices=True);R[rau]=R[tuple(ix)][rau]
+    # bucati prinse numai printr-un fir sau foite subtiri desprinse de restul ariei: trec la aria vecina
+    for a_,gros in(('G_cingul-Post-ventral',.9),*((('G_subcallosal',1.0),) if h=='R' else ())):
+        a=names.index(a_);m=R==a;c,g=label(E(m,H)>gros);y=np.bincount(c.ravel());y[0]=0;mm=E(~(c==y.argmax()),H)<=gros+H;rau=m&~mm;c,g=label(rau);y=np.bincount(c.ravel())*H**3;y[0]=0;rau=(y>25)[c];w=np.argsort(-y)[:4];say(h,a_,'mutat mm3',round(rau.sum()*H**3),[(int(y[k]),(np.argwhere(c==k).min(0)[::-1]*H+o).round().astype(int).tolist(),(np.argwhere(c==k).max(0)[::-1]*H+o).round().astype(int).tolist()) for k in w if y[k]>25])
+        if rau.any(): ix=dt(m|~U|(R==MW[0]),return_distances=False,return_indices=True);R[rau]=R[tuple(ix)][rau];say('   la',[(names[k],int(n_*H**3)) for k,n_ in zip(*np.unique(R[rau],return_counts=True))])
+    if len(_a)>2 and _a[2]=='bucati':
+        for a in range(K):
+            m=R==a
+            if not m.any() or a in MW: continue
+            s=tuple(slice(x.min(),x.max()+1) for x in np.nonzero(m));c,g=label(m[s])
+            if g>1: y=np.bincount(c.ravel())*H**3;y[0]=0;w=np.argsort(-y)[:g];print(h,names[a],[(int(y[k]),((np.argwhere(c==k).mean(0)+[x.start for x in s])[::-1]*H+o).round().astype(int).tolist()) for k in w][:6])
+        sys.exit()
     it=int(round(SIG**2/(2/7*H**2)));M=np.full(U.shape,255,np.uint8);M[U]=0
     for a in(1,2):
         g=(M<a);e=np.zeros_like(g)

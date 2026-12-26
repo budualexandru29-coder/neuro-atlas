@@ -39,13 +39,15 @@ def aripa(V,val): # aripa mica a sfenoidului si tavanul orbitei coboara cu cat i
             if g: q[i,2]-=(n[g]*np.exp(-((p[k][g][:,:2]-v[i,:2])**2).sum(1)/2/2.6**2)).max()*np.clip((abs(v[i,0])-10)/5,0,1)*np.clip((v[i,2]+40)/6,0,1)*np.clip((-8-v[i,2])/4,0,1)
         O_.append(q)
     return O_
+def orbita(p): # orbita ramane cum era: acolo creierul e departe, iar osul mutat ar intra peste muschii si nervii ochiului; p in coordonatele corpului
+    n=lambda x,a,b:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1));x=np.abs(p[:,0]);return 1-n(p[:,2],37,43)*n(x,8,14)*(1-n(x,46,56))*(1-n(p[:,1],1599,1607))
 if __name__=='__main__':
     R_={};PQ={};
     for s in BN: PQ[s['id']]=muta(V[s['id']],K)
     nm=['os-frontale','os-sphenoidale']
     PQ.update(zip(nm,aripa([PQ[i] for i in nm],val)))
     for s in BN:
-        P,f_=ia(s)[:2];p=ap(Ti,np.asarray(P,float));q=PQ[s['id']];d=np.linalg.norm(q-p,axis=1)
+        P,f_=ia(s)[:2];p=ap(Ti,np.asarray(P,float));q=PQ[s['id']];q=p+(q-p)*orbita(np.asarray(P,float))[:,None];d=np.linalg.norm(q-p,axis=1)
         if d.max()<.15: continue
         v=ap(T,q);t=v[f_];cr=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);u,iv=np.unique(np.round(np.asarray(P,float),3),axis=0,return_inverse=True);iv=iv.ravel();nn=np.zeros_like(u);[np.add.at(nn,iv[f_[:,k]],cr) for k in range(3)]
         R_[s['la'].replace(')',''),{'s':'l','d':'r'}.get(s['s'],'m')]=dict(v=v,f=f_,n=un(nn)[iv]);dd=val(q);print(s['id'],'mutat max',d.max().round(1),'ramas in creier',(dd<0).sum(),dd.min().round(1))
