@@ -25,7 +25,7 @@ Q=[r for r in pickle.load(open(W+'out/b_bs.pkl','rb')) if r['g']=='bs'];R_=pickl
 UMP=np.r_[np.setdiff1d(alb,vez('substantia-alba-hemispherii')),BS,vez('corpus-callosum')];UMP_V=np.r_[UMP,g('bg','ve','th','hy','di','bn','cn','wa','wc','cxl','cxf','cxp','cxt','cxo','cxi','hp','am')];CLF=np.r_[vez('claustrum'),vez('fornix')];SUBC=vez('area-subcallosa');BAZ=[NR['Substantia alba basalis (massa alba)',c] for c in 'sd'];VECHI=np.array([c[0] for c in C]);CUT=[(-72,72),(-108,77),(-70,83)];AX=dict(x=(1,2),y=(0,2),z=(0,1));CX=g('cxf','cxp','cxt','cxo','cxi','cxl')
 KX={(r['key'],r['side']):NR[r['la'],SD[r['side']]] for r in pickle.load(open(W+'out/b_cortex.pkl','rb'))};SC={}
 for h in 'LR':
-    z=np.load(W+f'ex/lab_{h}.npz');nm=np.array([KX.get((str(x),h.lower()),0) for x in z['names']]);v,l,l0=z['v'],nm[z['lab']],nm[z['lab0']];SC[h]=(cKDTree(v),l,cKDTree(v[l!=l0]) if (l!=l0).any() else None);print(h,'puncte schimbate',(l!=l0).sum()) if __name__=='__main__' else 0
+    z=np.load(W+f'ex/nume/lab_{h}.npz');nm=np.array([KX.get((str(x),h.lower()),0) for x in z['names']]);v,l,l0=z['v'],nm[z['lab']],nm[z['lab0']];SC[h]=(cKDTree(v),l,cKDTree(v[l!=l0]) if (l!=l0).any() else None);print(h,'puncte schimbate',(l!=l0).sum()) if __name__=='__main__' else 0
 def pune(l,ax,v,x0,y0,pas,tes):
     h,w=l.shape;i='xyz'.index(ax);a,b=AX[ax];c=0
     def m_(P,f): return taietura(P,f,i,a,b,v,w,h,x0,y0,pas) if P[:,i].min()<=v<=P[:,i].max() else None

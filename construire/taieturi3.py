@@ -170,6 +170,7 @@ if __name__=='__main__' and sys.argv[1] in 'LR':
     # ---- scoarta: aceleasi campuri, citite pe suprafata
     g=((v-n*.15-o)/H)[:,::-1];S=np.zeros((len(v),K),np.float32)
     for a in F: S[:,a]=F[a](g)
+    z=S.max(1)<=0;S[z,l0[z]]=1e-6 # varfuri iesite din campuri: raman la aria lor
     S[:,MW[0]]+=1e-6;q=S.copy();q[:,MW[0]]=0;S[:,MW[0]]=np.maximum(S[:,MW[0]]+q.max(1)-.5,0);lb=S.argmax(1);a=adj(len(v),f)
     for _ in range(3): # firimituri
         e=a.tocoo();k=lb[e.row]==lb[e.col];nc,cc=connected_components(sp.csr_matrix((np.ones(k.sum()),(e.row[k],e.col[k])),a.shape),directed=False);sz=np.bincount(cc);mx=np.zeros(K);fi=np.zeros(nc,int);fi[cc]=lb;np.maximum.at(mx,fi,sz);bad=sz[cc]<np.maximum(40,.12*mx[lb]);print('firimituri',int(bad.sum()))
@@ -215,6 +216,21 @@ if __name__=='__main__' and sys.argv[1]=='fete': # simplificare pe perechi, cu m
     m2=np.load(W+f'out/med2_{x}.npz');dd,mk,et,x0=m2['d'],m2['m'],m2['e'],float(m2['p']);sg=-1 if h=='L' else 1;G_=[''] +[s['g'] for s in ST];I_=['']+[s['id'] for s in ST]
     cls=lambda e:(lambda a,b:'T' if a=='th' else 'H' if a=='hy' else 'P' if a=='hp' else 'A' if a=='am' else 'S' if b.startswith('septum') else 'C' if b.startswith('corpus-callosum') else 'F' if b.startswith(('fornix','fibrae-fornicis')) else 'E' if b.startswith(('glandula','haben','stria-med')) else 'W' if a in('wm','wc','wa','wp','','so') else 'X'+b)(G_[e],I_[e]);ue,ei=np.unique(et,return_inverse=True);cl=np.array([cls(e) for e in ue]);uc,ci=np.unique(cl,return_inverse=True);cm=ci[ei.reshape(et.shape)]
     O=np.stack([gaussian_filter((cm==a).astype(np.float32),3.5) for a in range(len(uc))]);cm=O.argmax(0);p2=2;dg,mg,cg=dd[::p2,::p2],mk[::p2,::p2],cm[::p2,::p2];zg,yg=np.meshgrid(-36+.2*p2*np.arange(dg.shape[0]),-76+.2*p2*np.arange(dg.shape[1]),indexing='ij');Vg=np.stack([x0+sg*dg,yg,zg],-1).reshape(-1,3);ix_=np.arange(dg.size).reshape(dg.shape);c4=np.stack([ix_[:-1,:-1],ix_[:-1,1:],ix_[1:,1:],ix_[1:,:-1]],-1).reshape(-1,4);ok=(mg.ravel()[c4]>-.45).any(1);c4=c4[ok];t3=np.concatenate([c4[:,[0,1,2]],c4[:,[0,2,3]]]);t3=t3 if sg>0 else t3[:,::-1];kt=np.concatenate([cg.ravel()[c4[:,0]]]*2)
+    v0p=W+f'out/med2_v0_{x}.npz'
+    if os.path.exists(v0p): # marginea mutata de median2_margine.py se taie exact pe contur, nu pe patratele grilei
+        niv=-.45;sm_=mg.ravel().astype(float);sch=(np.abs(np.load(v0p)['m'][::p2,::p2]-mg)>.02).ravel();din=sm_[t3]>niv;tai=~din.all(1)&sch[t3].any(1);pas_=t3[tai];kp=kt[tai];ds_=din[tai];Nou=[];idx={};Tn=[];Kn=[]
+        def pe(i,j):
+            c=(min(i,j),max(i,j))
+            if c not in idx: s_=(niv-sm_[c[0]])/(sm_[c[1]]-sm_[c[0]]);idx[c]=len(Vg)+len(Nou);Nou.append(Vg[c[0]]*(1-s_)+Vg[c[1]]*s_)
+            return idx[c]
+        for tr_,k_,b_ in zip(pas_.tolist(),kp.tolist(),ds_.tolist()):
+            n_=sum(b_)
+            if n_==0: continue
+            r_=b_.index(True) if n_==1 else (b_.index(False)+1)%3;i_,j_,l_=tr_[r_],tr_[(r_+1)%3],tr_[(r_+2)%3]
+            if n_==1: Tn.append((i_,pe(i_,j_),pe(i_,l_)));Kn.append(k_)
+            else: q1,q2=pe(j_,l_),pe(i_,l_);Tn+=[(i_,j_,q1),(i_,q1,q2)];Kn+=[k_,k_]
+        if Nou: Vg=np.concatenate([Vg,np.array(Nou)])
+        t3=np.concatenate([t3[~tai],np.array(Tn,int).reshape(-1,3)]);kt=np.concatenate([kt[~tai],np.array(Kn,int)]);print(x,'marginea fetei mediane taiata pe contur:',int(tai.sum()),'triunghiuri')
     def pune_(V0,g,ident,al,fel,rap,n0):
         global k0
         u,g=np.unique(g,return_inverse=True);g=g.reshape(-1,3).astype(np.int32);y=V0[u].astype(float);y0,ny=y,n0[u]

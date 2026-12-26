@@ -161,15 +161,22 @@ if __name__=='__main__' and sys.argv[1] in 'LR':
     # ---- scoarta: aceleasi campuri, citite pe suprafata
     g=((v-n*.15-o)/H)[:,::-1];S=np.zeros((len(v),K),np.float32)
     for a in F: S[:,a]=F[a](g)
+    z=S.max(1)<=0;S[z,l0[z]]=1e-6 # varfuri iesite din campuri: raman la aria lor
     S[:,MW[0]]+=1e-6;q=S.copy();q[:,MW[0]]=0;S[:,MW[0]]=np.maximum(S[:,MW[0]]+q.max(1)-.5,0);lb=S.argmax(1);a=adj(len(v),f)
     for _ in range(3): # firimituri
         e=a.tocoo();k=lb[e.row]==lb[e.col];nc,cc=connected_components(sp.csr_matrix((np.ones(k.sum()),(e.row[k],e.col[k])),a.shape),directed=False);sz=np.bincount(cc);mx=np.zeros(K);fi=np.zeros(nc,int);fi[cc]=lb;np.maximum.at(mx,fi,sz);bad=sz[cc]<np.maximum(40,.12*mx[lb]);print('firimituri',int(bad.sum()))
         if not bad.any(): break
         S[bad,lb[bad]]=0;S[bad]+=1e-3*(a[np.flatnonzero(bad)]@S);S[bad,lb[bad]]=0;lb=S.argmax(1)
+    fr=np.flatnonzero(lb==names.index('Unknown')) if MW[0]!=names.index('Unknown') else np.zeros(0,int) # varfuri ramase fara arie: aria celui mai apropiat varf
+    if len(fr): cu=np.flatnonzero(lb!=names.index('Unknown'));lb[fr]=lb[cu[cKDTree(v[cu]).query(v[fr])[1]]];S[fr]=0;S[fr,lb[fr]]=1e-3
+    say('fara camp',int(z.sum()),'ramase fara arie',len(fr),np.round(v[fr][:6],1).tolist())
     def nbuc(l): e=a.tocoo();k=l[e.row]==l[e.col];nc,cc=connected_components(sp.csr_matrix((np.ones(k.sum()),(e.row[k],e.col[k])),a.shape),directed=False);sz=np.bincount(cc);t=np.zeros(nc,int);t[cc]=l;return np.bincount(t[sz>40],minlength=K)
     n0,n1=nbuc(l0),nbuc(lb);say('varfuri cu alta arie',round(float((lb!=l0).mean()*100),2),'%; arii rupte in plus',[(names[i],int(n0[i]),int(n1[i])) for i in np.flatnonzero(n1>n0)]);np.savez(X+f'lab2_{h}.npz',lab=lb,names=np.array(names))
     oB=np.load(X+'br.npy',mmap_mode='r');C=np.load(X+'crop.npy');A4=np.load(X+'A400.npy');O=A4[:3,3]+.4*C[::-1,0];hh=np.load(X+'h.npy',mmap_mode='r')
     oc=((np.asarray(oB)>0)&(np.asarray(hh)==(1 if h=='L' else 2))).astype(np.float32);sm=lambda g,k:map_coordinates(g,((v+n*k-O)/.4)[:,::-1].T,order=1);ao=np.ones(len(v))
+    if os.path.exists(X+'mediala_dif.npz'): # fata mediala refacuta (fata_mediala.py): umbrirea se calculeaza pe forma noua
+        q_=np.load(X+'mediala_dif.npz');e_=q_[h].astype(np.float32);H_=float(q_['H']);i0=np.ceil((q_['o']-O)/.4).astype(int);i1=np.floor((q_['o']+H_*(np.array(e_.shape)[::-1]-1)-O)/.4).astype(int);ax_=[(O[a_]+.4*np.arange(i0[a_],i1[a_]+1)-q_['o'][a_])/H_ for a_ in range(3)]
+        b_=np.stack(np.meshgrid(ax_[2],ax_[1],ax_[0],indexing='ij'));s_=tuple(slice(i0[a_],i1[a_]+1) for a_ in(2,1,0));oc[s_]=np.clip(oc[s_]+map_coordinates(e_,b_,order=1),0,1)
     for s,k,c0,m1,m2 in((1.6,.5,.36,1.9,.62),(3.5,1.2,.44,1.9,.5),(9,2.4,.46,1.8,.4)): ao*=1-np.clip((sm(gaussian_filter(oc,s,truncate=3),k)-c0)*m1,0,1)*m2
     V2,F2,L2=split(v,f,np.c_[n,ao],S,lb);nz=V2[:,3:6]@T[:3,:3].T;nz/=np.maximum(np.linalg.norm(nz,axis=1,keepdims=True),1e-9);vv=mni(V2[:,:3]);fn=np.cross(vv[F2[:,1]]-vv[F2[:,0]],vv[F2[:,2]]-vv[F2[:,0]])
     if (fn*nz[F2[:,0]]).sum()<0: F2=F2[:,::-1]

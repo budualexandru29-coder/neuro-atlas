@@ -95,10 +95,10 @@ def cerebel(l,ax,v,x0,y0,pas,ims,nuc):
     u=m&(l==0)&(ims>=75)&~co
     if u.any() and np.isin(l,CBT).any(): aproape(l,u,CBT)
 MASA=np.flatnonzero(['-massa-alba-' in i or i.startswith('substantia-alba') for i in ID])
-# scoarta: numele vechi -> numele nou, dupa cel mai apropiat punct cu acelasi nume vechi
+# scoarta: numele vechi -> numele nou, dupa cel mai apropiat punct cu acelasi nume vechi (ex/nume: suprafata dinaintea fetei mediale noi, cu aceleasi varfuri ca ex/vechi)
 KX={(r['key'],r['side']):NR[r['la'],SD[r['side']]] for r in pickle.load(open(W+'out/b_cortex.pkl','rb'))};SC={}
 for h in 'LR':
-    a=np.load(W+f'ex/vechi/lab2_{h}.npz');b=np.load(W+f'ex/lab2_{h}.npz');v=np.load(W+f'ex/lab_{h}.npz')['v'];nv,nn=[np.array([KX.get((str(x),h.lower()),0) for x in z['names']])[z['lab']] for z in(a,b)]
+    a=np.load(W+f'ex/vechi/lab2_{h}.npz');b=np.load(W+f'ex/nume/lab2_{h}.npz');v=np.load(W+f'ex/nume/lab_{h}.npz')['v'];nv,nn=[np.array([KX.get((str(x),h.lower()),0) for x in z['names']])[z['lab']] for z in(a,b)]
     for k in np.unique(nv[nv!=nn]):
         if k: m=nv==k;SC[int(k)]=(cKDTree(v[m]),nn[m],cKDTree(v[m&(nn!=k)]))
 MW_=dict(L=np.load(W+'out/masa.npz')['L']) if os.path.exists(W+'out/masa.npz') and 'fara_masa' not in sys.argv else None
