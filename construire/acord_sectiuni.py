@@ -12,14 +12,31 @@ LIC=np.array([not i or bool(re.match(r'ventric|aqued|canalis|plexus|recess|arter
 PI=json.load(open('/home/user/w/scripts/prag_imagine.json'));KX=np.array([k in PI and (PI[k][0]>=40 or PI[k][1]>=110 or bool(re.match(r'gyr|sulc|lobul(us|i)-|polus|planum|(pre)?cuneus|insula',k)) and 'massa-alba' not in k) for k in ID]) # structuri al caror interior este mai luminos decat lichidul pe imaginea curatata (prag_imagine.py); gelul din jurul creierului are 85-125 pe scanarea bruta, dar pe imagine arata ca lichidul
 CB=np.array([k.startswith('lobul') and 'cerebelli' in k for k in ID]);RA=np.load('/home/user/w/out/ramuri_albe.npz');RA=(RA['m'],RA['o'])
 PED=np.array([bool(re.match(r'basis-ped|substantia-nigra',k)) for k in ID])
+UNC=np.array([bool(re.match(r'gyrus-(para|dent)|cornu-amm|subic|parasub|presub|area-trans|hippoc|area-ent|nucle.*-amygd|planum-pol',k)) for k in ID])
 POL=np.array([bool(re.match(r'(gyrus|sulcus)-(et-sulcus-)?front',i)) for i in ID]) # la polul frontal scoarta are semnal slab
 PL=json.load(open('/home/user/w/scripts/prag_lichid.json'));PRL=np.array([80. if LIC[i] else np.clip(46+.6*(PL.get(k,100)-46),57,90) for i,k in enumerate(ID)]) # pragul de lichid: intre lichid (46) si partea cea mai inchisa a structurii (percentila 1 a interiorului ei)
+import mezencefal_nume as MZ
+MZH={k:v for k,v in np.load('/home/user/w/out/mezencefal_nume.npz').items() if k[:2] in('A_','B_','o_') or k[:3]=='fl_'} if os.path.exists('/home/user/w/out/mezencefal_nume.npz') else {} # piciorul si acoperisul mezencefalului, marginea laterala a talamusului, uncusul (mezencefal_nume.py)
+def mezencefal(l,c): # c = coordonatele MNI (x, y, z) ale liniilor, pe axele lui l; pune hartile de 0,2 mm peste etichete
+    for g in 'sd' if MZH else '':
+        o,A,fl,B=(MZH[k+'_'+g] for k in('o','A','fl','B'));ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<A.shape[2-e]) for e in range(3)]
+        if not all(q.any() for q in ok): continue
+        k=np.ix_(*[ix[e][ok[e]] for e in(2,1,0)]);d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);u[d]=MZ.aplica(u[d],A[k],fl[k],B[k],g)
+    return l
+MBR=dict(np.load('/home/user/w/out/membrane.npz')) if os.path.exists('/home/user/w/out/membrane.npz') else {} # membrane.py
+def membrane(l,c): # ca mezencefal: membranele de sub polul temporal drept si din fata lobulului VIIIB drept raman fara nume
+    for j in range(len(MBR)//3):
+        o,m,n_=MBR['o%d'%j],MBR['m%d'%j],int(MBR['n%d'%j]);ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<m.shape[2-e]) for e in range(3)]
+        if not all(q.any() for q in ok): continue
+        d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);k=u[d];k[m[np.ix_(*[ix[e][ok[e]] for e in(2,1,0)])]&(k==n_)]=0;u[d]=k
+    return l
 OU=(-98.05,-134.05,-72.05) # originea scanarii brute, 0,2 mm
 off=sorted(((a,b,c) for a in range(-3,4) for b in range(-3,4) for c in range(-3,4) if a*a+b*b+c*c<=9.5),key=lambda t:sum(q*q for q in t))
 def una(t):
     ax,v=t;a,b=AX[ax];i='xyz'.index(ax);n=f'{D}sectiuni/{ax}{v}.bin';B=np.frombuffer(gzip.decompress(open(n,'rb').read()),np.uint8);w,h,k=(int(q) for q in B[:6].view('<u2'));pal=B[6:6+2*k].view('<u2');l=pal[np.bitwise_xor.accumulate(B[6+2*k:].reshape(h,w),0)].astype(np.uint16)[::-1].copy()
     s=int(round((v-O[i])/.5));N=[Z,Y,X][2-i]
     if not 0<=s<N: return ax,v,0,0,0,0,[]
+    c_=[None]*3;c_[i]=v;c_[a]=CUT[a][0]+.2*np.arange(w);c_[b]=CUT[b][1]-.2*(h-1)+.2*np.arange(h);lb0=l.copy();l=membrane(mezencefal(l,c_),c_)
     I7=np.clip(np.arange(s-3,s+4),0,N-1)
     L=np.load('/tmp/acord_vol.npy',mmap_mode='r');LM=np.load('/tmp/acord_lama.npy',mmap_mode='r');P=np.pad(np.moveaxis(np.asarray(L[I7] if i==2 else L[:,I7] if i==1 else L[:,:,I7]),2-i,0),((0,0),(3,4),(3,4)));im=np.asarray(Image.open(n[:-3]+'webp').convert('L').resize((w,h),Image.BOX))[::-1].astype(np.float32);ims=gf(im,1.2)
     X0,Y0=CUT[a][0],CUT[b][1]-.2*(h-1);px=np.clip(np.round((X0+.2*np.arange(w)-O[a])/.5).astype(int),-1,P.shape[2]-7)+3;qy=np.clip(np.round((Y0+.2*np.arange(h)-O[b])/.5).astype(int),-1,P.shape[1]-7)+3
@@ -88,6 +105,13 @@ def una(t):
         if len(c): c_=np.isin(label(~LIC[l])[0],c);l[c_]=l[tuple(ix)][c_]
     # artera cerebrala posterioara stanga lipita de peduncul: tub luminos pe tesut inchis, ramane fara nume; varful posterior al ariei subcalosale stangi are nume pe toata pata
     G3=[None]*3;G3[i]=np.full(l.shape,float(v));G3[a]=np.broadcast_to((X0+.2*np.arange(w))[None],l.shape);G3[b]=np.broadcast_to((Y0+.2*np.arange(h))[:,None],l.shape);cut=lambda B_:np.logical_and.reduce([(G3[e]>=B_[e][0])&(G3[e]<=B_[e][1]) for e in range(3)])
+    for BP in(ID.index('basis-pedunculi-s'),ID.index('basis-pedunculi-d')): # fata mediala a uncusului purta numele bazei pedunculului: petele luminoase inconjurate de cortexul temporal iau numele lui
+        q,j=label(l==BP)
+        if not j: continue
+        nu=np.zeros(j+1);no=np.zeros(j+1);ar=np.bincount(q.ravel());lu=np.bincount(q.ravel(),(im>80).ravel(),j+1)/ar
+        for e_,sh in((0,1),(0,-1),(1,1),(1,-1)): k_=np.roll(l,sh,e_);z=(q>0)&(k_!=BP)&(k_>0);np.add.at(nu,q[z&UNC[k_]],1);np.add.at(no,q[z&~UNC[k_]],1)
+        k_=(nu>=4)&(nu>=.7*(nu+no))&(lu>=.4);k_[0]=False
+        if k_.any(): t=k_[q];ix=edt(~UNC[l],return_distances=False,return_indices=True);l[t]=l[tuple(ix)][t]
     z=cut(((-17.6,-5.6),(-17.4,-8.4),(-22.4,-17.4)))&((G3[0]<-7.5)|(G3[1]>-12))&(l==ID.index('basis-pedunculi-s'))
     if z.any(): t=z&(gf(im,.7)>42);q,j=label(t);ar=np.bincount(q.ravel());k_=np.bincount(q.ravel(),dil(l==0).ravel(),j+1)>=3;k_&=ar>=8;k_[0]=False;t=k_[q];t&=edt(~(z&(im>85)|(l==0)&(im>85)))<=2.3;l[t]=0
     z=cut(((-10.8,-7.2),(4.,6.2),(-20.2,-15.4)))
@@ -111,12 +135,13 @@ def una(t):
             own=c[tuple(ix)];nb=np.bincount(own[d1],minlength=j+1);nv=np.bincount(own[d1],VEN[l[d1]],minlength=j+1);g=mic_&(nv>=.4*np.maximum(nb,1))[c]
             if g.any():
                 iv=edt(~VEN[l],return_distances=False,return_indices=True);it=edt((l==0)|VEN[l],return_distances=False,return_indices=True);l[g]=np.where(dk[g],l[tuple(iv)][g],l[tuple(it)][g])
-    if 'proba' not in sys.argv and (l!=l0).any():
+    if 'proba' not in sys.argv and (l!=lb0).any():
         l=l[::-1];u,x=np.unique(l,return_inverse=True);assert len(u)<257;x=x.reshape(l.shape).astype(np.uint8);x[1:]^=x[:-1].copy();open(n,'wb').write(gzip.compress(np.array([w,h,len(u)],'<u2').tobytes()+u.astype('<u2').tobytes()+x.tobytes(),9,mtime=0))
     u,c=np.unique(np.c_[l0[rau],(l if 'proba' in sys.argv else l[::-1])[rau]],axis=0,return_counts=True) if rau.any() else ([],[]);return ax,v,int(rau.sum()),int(gol.sum()),int(mic.sum()),lic,[(int(p[0]),int(p[1]),int(k_)) for p,k_ in zip(u,c)]
 if __name__=='__main__':
     import collections
     b=np.frombuffer(gzip.decompress(open(D+'etichete.bin','rb').read()),np.uint8);N=X*Y*Z;V=(b[:N].astype(np.uint16)|b[N:].astype(np.uint16)<<8).reshape(Z,Y,X);del b
+    V0_=V.copy();c_=[O[e]+.5*np.arange(n_) for e,n_ in enumerate((X,Y,Z))];V=membrane(mezencefal(V,c_),c_);mz_=V!=V0_;del V0_;print('mezencefal, talamus, uncus, membrane',mz_.sum()/8,'mm3')
     # marginea septului pelucid, ramasa fara nume intre forma lui si cea a ventriculului
     from scipy.ndimage import binary_dilation as dil3;SP=ID.index('septum-pellucidum');q=(V==0)&(np.load('/home/user/w/ex/u5.npy',mmap_mode='r')>90);w=np.zeros(V.shape,bool);w[tuple(slice(int(2*(a-O[i])),int(2*(c-O[i]))+1) for i,a,c in((2,-1.,20.),(1,1.,21.),(0,-2.5,2.5)))]=True;q&=w;q&=dil3(V==SP,np.ones((3,3,3)));V[q]=SP;print('sept completat',q.sum()/8,'mm3')
     # marginea de jos a corpului calos si a fornixului: tesut fara nume cu majoritatea vecinilor numiti (firele de pie si vasele de dedesubt raman fara nume)
@@ -127,7 +152,7 @@ if __name__=='__main__':
     d,ix=edt3(~et('corpus-callosum|commissura-fornicis|fornix$|septum-pell')[v],sampling=.5,return_indices=True);q2&=d<=1.2;v[q2]=v[tuple(ix)][q2];Q=np.zeros(V.shape,bool);Q[S3]=et('corpus-callosum|commissura-fornicis|fornix$')[v];print('sub corpul calos si fornix',q2.sum()/8,'mm3')
     # ramurile arborelui vietii care purtau numele lobulului (ramuri_albe.py), la 0,5 mm; la 0,2 mm sunt puse in fiecare sectiune
     w=np.argwhere(RA[0]);j=np.round((w[:,::-1]*.2+RA[1]-np.array(O))/.5).astype(int)[:,::-1];k=np.bincount(np.ravel_multi_index(j.T,V.shape),minlength=V.size).reshape(V.shape);k=(k>=6)&CB[V];V[k]=ID.index('corpus-medullare-cerebelli-arbor-vitae');print('ramuri ale arborelui vietii',k.sum()/8,'mm3')
-    if q.any() or q2.any() or k.any(): open(D+'etichete.bin','wb').write(gzip.compress((V&255).astype(np.uint8).tobytes()+(V>>8).astype(np.uint8).tobytes(),9,mtime=0))
+    if q.any() or q2.any() or k.any() or mz_.any(): open(D+'etichete.bin','wb').write(gzip.compress((V&255).astype(np.uint8).tobytes()+(V>>8).astype(np.uint8).tobytes(),9,mtime=0))
     np.save('/tmp/acord_vol.npy',V);np.save('/tmp/acord_lichid.npy',np.load('/home/user/w/out/lichid_vol.npz')['m']);np.save('/tmp/acord_jos.npy',Q);del V,Q;from scipy.ndimage import grey_dilation as gd;np.save('/tmp/acord_lama.npy',gd(np.load('/home/user/w/out/lama.npz')['m'].astype(np.uint8),size=(3,3,3))) # lama.npz: etichete_fin.py
     J=[(k,v) for k in 'xyz' for v in range(-108,84) if os.path.exists(f'{D}sectiuni/{k}{v}.bin')]
     with Pool(3) as p: r=p.map(una,J,chunksize=8)

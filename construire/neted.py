@@ -119,7 +119,7 @@ def coada(M,rmin,rth=1.45): # corpul gros se netezeste ca intreg; coada subtire 
 def intreg(phi,o,pas=2): v,f=izo(phi,o,pas);p,f,n=gata(v,f,np.gradient(phi),o,-1);return dict(v=p,f=f,n=n,vol=(phi>0).sum()*h**3)
 CFG=dict(th=(1.15,2,1.1,5),hp=(.9,1,.7,3),am=(1.5,2,1.,5),hy=(.9,1,.7,3),bg=0) # netezirea conturului (mm, treceri), a granitelor (mm, treceri)
 if __name__=='__main__':
-    sd=A_[0];CARE=A_[1:] or list(CFG);A=pickle.load(open(W+f'out/ad_{sd}.pkl','rb'));H=pickle.load(open(W+f'out/hip_{sd}.pkl','rb'));import json,os;S={s['id']:s for s in json.load(open('/tmp/atlas0.json'))['structuri']};PF=W+f'out/net_{sd}.pkl';OUT=pickle.load(open(PF,'rb')) if len(A_)>1 and os.path.exists(PF) else {}
+    sd=A_[0];CARE=A_[1:] or list(CFG);A=pickle.load(open(W+f'out/ad_{sd}.pkl','rb'));H=pickle.load(open(W+f'out/hip_{sd}.pkl','rb'));import json,os;S={s['id']:s for s in json.load(open('/tmp/atlas0.json'))['structuri']};PF=os.environ.get('NET',W+f'out/')+f'net_{sd}.pkl';OUT=pickle.load(open(PF,'rb')) if len(A_)>1 and os.path.exists(PF) else {}
     for g in CARE:
         if g=='bg': # nucleii bazali, cei subtalamici si cei din mezencefal: fara subdiviziuni proprii, in afara de putamen-accumbens si palid
             def lucru(L_,fc):
@@ -142,9 +142,17 @@ if __name__=='__main__':
             MW&=~np.isin(LL,ig);
             for j in range(len(Mk)):
                 if j not in ig: Mk[j]=Mk[j]&~Mk[ig[0]]&~Mk[ig[1]]
+            MG=None
+            if os.path.exists(W+'out/mezencefal_nume.npz'): # marginea laterala si de jos a talamusului, urmarita pe scanarea la 0,2 mm (mezencefal_nume.py)
+                q_=np.load(W+'out/mezencefal_nume.npz');AT=[''] + [s_['id'] for s_ in json.load(open('/home/user/w/site/data/atlas.json'))['structuri']];ix=[np.round((o[a_]+np.arange(n[a_])*h-q_['o_'+sd][a_])/.2).astype(int) for a_ in range(3)];nz=q_['N_'+sd].shape[::-1];ok=[(ix[a_]>=0)&(ix[a_]<nz[a_]) for a_ in range(3)];OK=ok[2][:,None,None]&ok[1][None,:,None]&ok[0][None,None];g_=np.ix_(*[ix[a_].clip(0,nz[a_]-1) for a_ in(2,1,0)]);MG={k_:np.where(OK,q_[k_+'_'+sd][g_],0) for k_ in('N','z','IN')};zt_=q_['ZT_'+sd][ix[1].clip(0,nz[1]-1)];MG['z']=MG['z'].astype(bool);MG['IN']=MG['IN'].astype(bool);nr=lambda i:AT.index(i);RTn=MG['N']==nr('nucleus-reticularis-thalami-'+sd);ZG=OK
+                for k,i in enumerate(nume):
+                    e_=MG['N']==nr(i)
+                    if k in ig: Mk[k]=e_|(Mk[k]&~OK)
+                    else: Mk[k]=(Mk[k]&~(MG['z']&~e_)&~(np.isin(MG['N'],[nr(nume[a_]) for a_ in ig])))|(e_&MG['z'])
+                say('margine noua: adaugat mm3',{i[:24]:round((MG['z']&(MG['N']==nr(i))).sum()*h**3) for i in nume if (MG['z']&(MG['N']==nr(i))).any()})
             U=np.logical_or.reduce(Mk);say('geniculati',[round(Mk[k].sum()*h**3) for k in ig])
         if g=='th':
-            ret=vox('nucleus-reticularis-thalami-'+sd);lam=vox('lamina-medullaris-interna-thalami-'+sd);N=(MW|U|lam)&~ret;N=E(E(~N)<=.6)>.6 if 0 else N;l,_=label(N);c=np.bincount(l.ravel());c[0]=0;N=l==c.argmax();N|=Mk[ig[0]]|Mk[ig[1]];kl=next(k for k in ig if 'laterale' in nume[k]);rc={'s':1.5,'d':2.4}[sd];N|=(E(E(~N)<=rc)>rc)&(E(~Mk[kl])<3.5)&((o[2]+np.arange(n[2])*h>-6.2)[:,None,None]);phi=net(N,s1,i1);l,_=label(phi>0);c=np.bincount(l.ravel());c[0]=0;phi=np.where((l>0)&(c[l]<40/h**3),-.3,phi).astype(np.float32);say('bucati',[round(q*h**3,1) for q in c if q])
+            ret=vox('nucleus-reticularis-thalami-'+sd);lam=vox('lamina-medullaris-interna-thalami-'+sd);ret=ret if MG is None else ((ret&~MG['z'])|(RTn&OK));MW=MW if MG is None else MW&~(MG['z']&~np.isin(MG['N'],[nr(i) for i in nume]));N=(MW|U|lam)&~ret;N=E(E(~N)<=.6)>.6 if 0 else N;l,_=label(N);c=np.bincount(l.ravel());c[0]=0;N=l==c.argmax();N|=Mk[ig[0]]|Mk[ig[1]];kl=next(k for k in ig if 'laterale' in nume[k]);rc={'s':1.5,'d':2.4}[sd];N|=(E(E(~N)<=rc)>rc)&(E(~Mk[kl])<3.5)&((o[2]+np.arange(n[2])*h>-6.2)[:,None,None]);phi=net(N,s1,i1);l,_=label(phi>0);c=np.bincount(l.ravel());c[0]=0;phi=np.where((l>0)&(c[l]<40/h**3),-.3,phi).astype(np.float32);say('bucati',[round(q*h**3,1) for q in c if q])
         else: N=MW|U if g!='hy' else U|vox('tractus-mammillothalamicus-'+sd)&MW|vox('columna-fornicis-'+sd)&MW;phi=net(N,s1,i1)
         if g=='th': # linia mediana: fanta dintre cele doua talamusuri si ventriculul III, asa cum se vad pe scanare; aderenta interthalamica se imparte in doua
             q=np.load(W+'out/fanta.npy',allow_pickle=True).item();fy,fz=np.nonzero(q['fan'].T);zz,yy=np.nonzero(q['fan']&(np.abs(q['xm'])<.5));w_=q['xm'][zz,yy];B_=np.c_[np.ones(len(zz)),q['o'][1]+yy*.2,q['o'][2]+zz*.2];k_=np.linalg.lstsq(B_,w_,rcond=None)[0];say('linia mediana x =',k_.round(3),'abatere',np.abs(B_@k_-w_).max().round(2))
@@ -168,7 +176,10 @@ if __name__=='__main__':
             for _ in range(3): vv=np.zeros_like(vi);cn=np.zeros(len(vi));[(np.add.at(vv,fi[:,a_],vi[fi[:,b_]]),np.add.at(cn,fi[:,a_],1)) for a_,b_ in((0,1),(1,2),(2,0))];vi=vi*.5+.5*vv/cn[:,None]
             P_=vi[fi];c_=np.cross(P_[:,1]-P_[:,0],P_[:,2]-P_[:,0]);n_=np.zeros_like(vi);[np.add.at(n_,fi[:,a_],c_) for a_ in range(3)];r.update(v=vi,f=fi,n=un(n_),d=np.full(len(vi),9.))
         if g=='th':
-            d=-phi;m=gf(ret.astype(np.float32),2./h)/np.maximum(gf((ret|(E(ret|(phi>0))>0)&(np.abs(phi)<1.4)).astype(np.float32),2./h),.02);rt=np.minimum(np.minimum(d-.02,1.25-d),(m-.5)*5).astype(np.float32);rt=gf(rt,.35/h)+.05;l,_=label(rt>0);c=np.bincount(l.ravel());c[0]=0;rt[(l>0)&(l!=c.argmax())]=-.1;r=intreg(rt,o,1);O_['nucleus-reticularis-thalami-'+sd]=r;say('reticular',round(r['vol']))
+            d=-phi;m=gf(ret.astype(np.float32),2./h)/np.maximum(gf((ret|(E(ret|(phi>0))>0)&(np.abs(phi)<1.4)).astype(np.float32),2./h),.02);rt=np.minimum(np.minimum(d-.02,1.25-d),(m-.5)*5).astype(np.float32);
+            if MG is not None: # foaie neteda: intinderea se ia de pe suprafata talamusului (unde nucleul din harta este la sub 1 mm), grosimea pana la fibre, ambele netezite in lungul foii
+                sh=np.abs(phi)<.3;m=gf((sh&(E(~ret)<1.)).astype(np.float32),2./h)/np.maximum(gf(sh.astype(np.float32),2./h),.01);B=(d>-.3)&(d<2.8);gT=np.where(ZG,np.clip(d+sdf(MG['IN'])+.12,.6,2.),1.25);gT=gf(np.where(B,gT,0).astype(np.float32),1.4/h)/np.maximum(gf(B.astype(np.float32),1.4/h),.01);rt=np.minimum(np.minimum(d-.02,gT-d),(m-.5)*3.5).astype(np.float32)
+            rt=gf(rt,.35/h)+.05;l,_=label(rt>0);c=np.bincount(l.ravel());c[0]=0;rt[(l>0)&(l!=c.argmax())]=-.1;r=intreg(rt,o,1);O_['nucleus-reticularis-thalami-'+sd]=r;say('reticular',round(r['vol']))
             phi=gf(np.maximum(phi,rt),.5/h)
         O_[w]=intreg(phi,o);OUT.update(O_);say(g,'fete',sum(len(r['f']) for r in O_.values()),'volum',round(N.sum()*h**3),round(O_[w]['vol']))
     pickle.dump(OUT,open(PF,'wb'));say('gata',len(OUT))
