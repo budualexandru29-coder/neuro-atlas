@@ -8,12 +8,15 @@ from scipy.ndimage import distance_transform_edt as edt,label,gaussian_filter as
 D='/home/user/w/site/data/';q_=json.load(open(D+'irm.json'));X,Y,Z=q_['dim'];O=np.array(q_['org'],float);AX={'x':(1,2),'y':(0,2),'z':(0,1)};CUT=[[-72.,72.],[-108.,77.],[-70.,83.]]
 ID=['']+[s['id'] for s in json.load(open(D+'atlas.json'))['structuri']];FIN=np.array([bool(re.match(r'corpus-medullare|plexus|stria-|fornix|fimbria|lamina|pontes|ventric|aqued|tractus|nervus|arteri|vena|dura|canalis|septum|habenula|commissura|sulcus-medianus|substantia-grisea',i)) or not i for i in ID])
 SCO=np.array([bool(re.match(r'gyr|sulc|lobulus-par|cuneus|precun|polus|planum|area-subc|incis|operc|isthmus|limen',i)) for i in ID]);LOB=np.array([i.startswith(('substantia-alba-lobi','substantia-alba-insulae')) for i in ID]);ADC=np.array(['massa-alba' in i or i.startswith(('substantia-alba','pons','mesenc','medulla-ob','pedunc','corpus-med','basis-ped','nucleus-ruber','substantia-nigra')) for i in ID])
+LIC=np.array([not i or bool(re.match(r'ventric|aqued|canalis|plexus|recess|arteri|vena|dura|sinus|nervus',i)) for i in ID]);VEN=np.array([bool(re.match(r'ventric|aqued',i)) for i in ID]);INC=np.array([bool(re.match(r'substantia-alba-lobi|stratum-sag|forceps-major|globus|septum-pell',i)) for i in ID]) # INC: tesut inchis la culoare pe scanare
+POL=np.array([bool(re.match(r'(gyrus|sulcus)-(et-sulcus-)?front',i)) for i in ID]) # la polul frontal scoarta are semnal slab
+PL=json.load(open('/home/user/w/scripts/prag_lichid.json'));PRL=np.array([80. if LIC[i] else np.clip(46+.6*(PL.get(k,100)-46),57,90) for i,k in enumerate(ID)]) # pragul de lichid: intre lichid (46) si partea cea mai inchisa a structurii (percentila 1 a interiorului ei)
 OU=(-98.05,-134.05,-72.05) # originea scanarii brute, 0,2 mm
 off=sorted(((a,b,c) for a in range(-3,4) for b in range(-3,4) for c in range(-3,4) if a*a+b*b+c*c<=9.5),key=lambda t:sum(q*q for q in t))
 def una(t):
     ax,v=t;a,b=AX[ax];i='xyz'.index(ax);n=f'{D}sectiuni/{ax}{v}.bin';B=np.frombuffer(gzip.decompress(open(n,'rb').read()),np.uint8);w,h,k=(int(q) for q in B[:6].view('<u2'));pal=B[6:6+2*k].view('<u2');l=pal[np.bitwise_xor.accumulate(B[6+2*k:].reshape(h,w),0)].astype(np.uint16)[::-1].copy()
     s=int(round((v-O[i])/.5));N=[Z,Y,X][2-i]
-    if not 3<=s<N-3: return ax,v,0,0,0,[]
+    if not 3<=s<N-3: return ax,v,0,0,0,0,[]
     L=np.load('/tmp/acord_vol.npy',mmap_mode='r');LM=np.load('/tmp/acord_lama.npy',mmap_mode='r');P=np.pad(np.moveaxis(np.asarray(L[s-3:s+4] if i==2 else L[:,s-3:s+4] if i==1 else L[:,:,s-3:s+4]),2-i,0),((0,0),(3,4),(3,4)));im=np.asarray(Image.open(n[:-3]+'webp').convert('L').resize((w,h),Image.BOX))[::-1].astype(np.float32);ims=gf(im,1.2)
     X0,Y0=CUT[a][0],CUT[b][1]-.2*(h-1);px=np.clip(np.round((X0+.2*np.arange(w)-O[a])/.5).astype(int),-1,P.shape[2]-7)+3;qy=np.clip(np.round((Y0+.2*np.arange(h)-O[b])/.5).astype(int),-1,P.shape[1]-7)+3
     V=P[3][np.ix_(qy,px)];y,x=np.nonzero((l>0)&(l!=V)&~FIN[l]);t_=l[y,x]
@@ -48,11 +51,11 @@ def una(t):
     # firimituri: bucati mici de nume aflate cu totul in lichid si santuri subtiri dintre folii trecute la arborele vietii (semnalul din scanarea bruta)
     f=lambda n_,c_,o:np.round((c_+.2*np.arange(n_)-o)/.2).astype(int);oa,ob,oi=(OU[k_] for k_ in(a,b,i));ra=f(w,X0,oa);rb=f(h,Y0,ob);R_=np.load('/home/user/w/ex/u200.npy',mmap_mode='r');k_=int(round((v-oi)/.2));R_=np.asarray(R_[k_] if i==2 else R_[:,k_] if i==1 else R_[:,:,k_])[np.ix_(np.clip(rb,0,R_.shape[2-b]-1),np.clip(ra,0,R_.shape[2-a]-1))]
     # pedunculii cerebelosi superiori si lingula: aici volumul este corectat pe scanare (nume_fine.py), deci si substanta alba a cerebelului se ia din el, la mai putin de un voxel (lamele albe subtiri dintre folii raman)
-    BX=((-7.,7.),(-47.,-36.),(-33.,-13.));ap4=0
+    BX=((-14.,14.),(-47.,-36.),(-33.,-13.));ap4=0
     if BX[i][0]<=v<=BX[i][1]:
         ca,cb=X0+.2*np.arange(w),Y0+.2*np.arange(h);K=np.ix_((cb>=BX[b][0])&(cb<=BX[b][1]),(ca>=BX[a][0])&(ca<=BX[a][1]));T4=np.array([ID.index(q) for q in('corpus-medullare-cerebelli-arbor-vitae','pons','lobuli-i-iv-cerebelli-s','lobuli-i-iv-cerebelli-d')]);c=l[K];Vk=V[K];yy_,xx_=np.meshgrid(qy[(cb>=BX[b][0])&(cb<=BX[b][1])],px[(ca>=BX[a][0])&(ca<=BX[a][1])],indexing='ij');ap_=np.zeros(c.shape,bool)
         for da,db,dc in off[:19]: ap_|=P[3+da,yy_+db,xx_+dc]==c
-        rw=gf(R_,.7)[K];z=np.isin(c,T4)&~ap_&(np.isin(Vk,T4)|(Vk==0)&(rw<75))&~((c==T4[0])&np.isin(Vk,T4[2:])&(rw>=90)&(rw<=146))|(c==0)&np.isin(Vk,T4)&(rw>=95);ap4=int(z.sum())
+        rw=gf(R_,.7)[K];z=np.isin(c,T4)&~ap_&(np.isin(Vk,T4)|(Vk==0)&(rw<75))&~((c==T4[0])&np.isin(Vk,T4[2:])&(rw>=90)&(rw<=146))|(c==0)&np.isin(Vk,T4)&(rw>=95)|(c==T4[1])&np.isin(Vk,T4[2:])&(rw>148);lat=np.full(c.shape,abs(v)>7) if i==0 else np.broadcast_to(np.abs(ca[(ca>=BX[a][0])&(ca<=BX[a][1])])[None]>7,c.shape);z&=~lat|(c==T4[1]);ap4=int(z.sum())
         if ap4: c[z]=Vk[z];r_=dil(z,iterations=3)&np.isin(c,T4);g=np.stack([gf((c==n_).astype(np.float32),1.6) for n_ in T4]);c[r_]=T4[g.argmax(0)][r_];l[K]=c
     CM=ID.index('corpus-medullare-cerebelli-arbor-vitae');mic=np.zeros(l.shape,bool);A0=(P[2:5]==CM).any(0);A0=dil(A0)[np.ix_(qy,px)]
     for n_ in np.unique(l):
@@ -65,9 +68,26 @@ def una(t):
         mic[k_]|=u_[q]
     if mic.any():
         q,j=label(mic);ix=edt(mic,return_distances=False,return_indices=True);z=l[tuple(ix)];g=np.bincount(q.ravel(),(z==0).ravel(),j+1)>.5*np.bincount(q.ravel(),minlength=j+1);l[mic]=np.where(g[q],0,z)[mic]
+    # lichidul (46 pe scanarea bruta) nu poarta nume de tesut: pixelii intunecati legati de lichidul din jur isi pierd numele sau il iau pe cel al ventriculului
+    for g_ in 'sd': # fimbria: volumul este corectat pe scanare, resturile de capsula retrolentiforma de pe marginea ei ii iau numele
+        k_=(l==ID.index('capsula-interna-pars-retrolentiformis-massa-alba-'+g_))&(V==ID.index('fimbria-hippocampi-'+g_))
+        if k_.any(): l[k_]=ID.index('fimbria-hippocampi-'+g_)
+    LQ=np.load('/tmp/acord_lichid.npy',mmap_mode='r');k_=np.pad(np.asarray(LQ[s] if i==2 else LQ[:,s] if i==1 else LQ[:,:,s]),3)[np.ix_(qy,px)] # cisternele golite de nume in volum (nume_fine.py)
+    if k_.any(): k_=(gf(k_.astype(np.float32),1.2)>.5)&~LIC[l]&LIC[V];l[k_]=V[k_]
+    r_=gf(R_.astype(np.float32),.7);dk=(r_<PRL[l])&(R_>0);q,j=label(dk);bun=np.bincount(q.ravel(),LIC[l].ravel(),j+1)>=3;bun[0]=False;t=bun[q]&~LIC[l]&~INC[l]&(im<=36);yy_=np.full(l.shape,float(v)) if i==1 else np.broadcast_to(((X0+.2*np.arange(w))[None] if a==1 else (Y0+.2*np.arange(h))[:,None]),l.shape);t&=~(POL[l]&(yy_>56));d_=edt(~LIC[l]);k_=t&(d_>=3);t&=edt(~k_)<=5 if k_.any() else False;lic=int(t.sum()) # doar unde stratul are cel putin 0,6 mm; marginea de un pixel ramane; scoarta cu semnal slab de la polul frontal nu este lichid (im)
+    if lic:
+        ix=edt(~(dk&LIC[l]),return_distances=False,return_indices=True);l[t]=l[tuple(ix)][t];c,j=label(~LIC[l]);ar=np.bincount(c.ravel());c=np.unique(c[dil(t)&(c>0)&(ar[c]<=40)]) # firele si vasele mici ramase singure in lichid
+        if len(c): c_=np.isin(label(~LIC[l])[0],c);l[c_]=l[tuple(ix)][c_]
+    c,j=label(l==0) # goluri mici, fara nume, pe peretele ventriculilor
+    if j>1:
+        ar=np.bincount(c.ravel());mic_=(ar[c]<=40)&(c>0);d1=dil(mic_)&~mic_;ix=edt(~mic_,return_distances=False,return_indices=True)if mic_.any() else None
+        if mic_.any():
+            own=c[tuple(ix)];nb=np.bincount(own[d1],minlength=j+1);nv=np.bincount(own[d1],VEN[l[d1]],minlength=j+1);g=mic_&(nv>=.4*np.maximum(nb,1))[c]
+            if g.any():
+                iv=edt(~VEN[l],return_distances=False,return_indices=True);it=edt((l==0)|VEN[l],return_distances=False,return_indices=True);l[g]=np.where(dk[g],l[tuple(iv)][g],l[tuple(it)][g])
     if 'proba' not in sys.argv and (l!=l0).any():
         l=l[::-1];u,x=np.unique(l,return_inverse=True);assert len(u)<257;x=x.reshape(l.shape).astype(np.uint8);x[1:]^=x[:-1].copy();open(n,'wb').write(gzip.compress(np.array([w,h,len(u)],'<u2').tobytes()+u.astype('<u2').tobytes()+x.tobytes(),9,mtime=0))
-    u,c=np.unique(np.c_[l0[rau],(l if 'proba' in sys.argv else l[::-1])[rau]],axis=0,return_counts=True) if rau.any() else ([],[]);return ax,v,int(rau.sum()),int(gol.sum()),int(mic.sum()),[(int(p[0]),int(p[1]),int(k_)) for p,k_ in zip(u,c)]
+    u,c=np.unique(np.c_[l0[rau],(l if 'proba' in sys.argv else l[::-1])[rau]],axis=0,return_counts=True) if rau.any() else ([],[]);return ax,v,int(rau.sum()),int(gol.sum()),int(mic.sum()),lic,[(int(p[0]),int(p[1]),int(k_)) for p,k_ in zip(u,c)]
 if __name__=='__main__':
     import collections
     b=np.frombuffer(gzip.decompress(open(D+'etichete.bin','rb').read()),np.uint8);N=X*Y*Z;V=(b[:N].astype(np.uint16)|b[N:].astype(np.uint16)<<8).reshape(Z,Y,X);del b
@@ -80,10 +100,10 @@ if __name__=='__main__':
     for _ in range(3): z=t&~q2&(uf(W,3)*27>=8.5);q2|=z;W[z]=1
     d,ix=edt3(~et('corpus-callosum|commissura-fornicis|fornix$|septum-pell')[v],sampling=.5,return_indices=True);q2&=d<=1.2;v[q2]=v[tuple(ix)][q2];Q=np.zeros(V.shape,bool);Q[S3]=et('corpus-callosum|commissura-fornicis|fornix$')[v];print('sub corpul calos si fornix',q2.sum()/8,'mm3')
     if q.any() or q2.any(): open(D+'etichete.bin','wb').write(gzip.compress((V&255).astype(np.uint8).tobytes()+(V>>8).astype(np.uint8).tobytes(),9,mtime=0))
-    np.save('/tmp/acord_vol.npy',V);np.save('/tmp/acord_jos.npy',Q);del V,Q;from scipy.ndimage import grey_dilation as gd;np.save('/tmp/acord_lama.npy',gd(np.load('/home/user/w/out/lama.npz')['m'].astype(np.uint8),size=(3,3,3))) # lama.npz: etichete_fin.py
+    np.save('/tmp/acord_vol.npy',V);np.save('/tmp/acord_lichid.npy',np.load('/home/user/w/out/lichid_vol.npz')['m']);np.save('/tmp/acord_jos.npy',Q);del V,Q;from scipy.ndimage import grey_dilation as gd;np.save('/tmp/acord_lama.npy',gd(np.load('/home/user/w/out/lama.npz')['m'].astype(np.uint8),size=(3,3,3))) # lama.npz: etichete_fin.py
     J=[(k,v) for k in 'xyz' for v in range(-108,84) if os.path.exists(f'{D}sectiuni/{k}{v}.bin')]
     with Pool(3) as p: r=p.map(una,J,chunksize=8)
-    print('sectiuni',len(r),'nume straine mm2',round(sum(q[2] for q in r)*.04),'tesut fara nume mm2',round(sum(q[3] for q in r)*.04),'firimituri mm2',round(sum(q[4] for q in r)*.04));c=collections.Counter()
+    print('sectiuni',len(r),'nume straine mm2',round(sum(q[2] for q in r)*.04),'tesut fara nume mm2',round(sum(q[3] for q in r)*.04),'firimituri mm2',round(sum(q[4] for q in r)*.04),'lichid cu nume mm2',round(sum(q[5] for q in r)*.04));c=collections.Counter()
     for q in r:
-        for a,b,k in q[5]: c[ID[a],ID[b]]+=k
+        for a,b,k in q[6]: c[ID[a],ID[b]]+=k
     [print('  ',round(k*.04,1),a,'->',b or 'fara nume') for (a,b),k in c.most_common(40)]
