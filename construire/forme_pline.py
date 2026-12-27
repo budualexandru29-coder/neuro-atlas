@@ -2,7 +2,7 @@
 #   din eticheta de 0,2 mm: substanta perforata anterioara, claustrul, capsulele externa si extrema (locurile redesenate); nucleul reticular fara carligul de sub talamus; partea retrolenticulara fara putamen;
 #   capsula interna intreaga = cele patru parti ale ei la un loc; cele doua segmente ale palidului taiate din acelasi contur, cu o singura suprafata intre ele; hipotalamusul oprit in spatele corpilor mamilari;
 #   lama terminala: structura noua (out/rep_zzzzzz_zec_lamina.pkl)
-import sys;VOL=sys.argv[1];CE=sys.argv[2:];import parti_forme as PF;from parti_forme import *;PF.REP=REP='rep_zzzzzz_zj_pline'
+import scipy.sparse as sp;import sys;VOL=sys.argv[1];CE=sys.argv[2:];import parti_forme as PF;from parti_forme import *;PF.REP=REP='rep_zzzzzz_zj_pline'
 MA=' (massa alba';MA_='-massa-alba-';import re;from scipy.ndimage import binary_fill_holes
 def grila(lo,hi,m=2.5): lo=np.asarray(lo,float)-m;q=np.round((lo-OU)/H).astype(int);o=OU+q*H;n=np.ceil((np.asarray(hi,float)+m-o)/H).astype(int);return o,n,[o[c]+H*np.arange(n[c]) for c in range(3)]
 def etic(ax): V=np.load(VOL,mmap_mode='r');return N['membrane'](np.asarray(V[np.ix_(*[np.clip(np.round((ax[c]-OA[c])*2).astype(int),0,V.shape[2-c]-1) for c in(2,1,0)])]).copy(),ax)
@@ -52,7 +52,9 @@ def foi(l): # claustrul si capsulele de langa el: eticheta in locurile redesenat
 def palid(l): # o singura suprafata intre segmentul lateral si cel medial
     import neted as NT;h=NT.h;K=['Globus pallidus lateralis','Globus pallidus medialis'];Rr=[ultima(a,l,REP) for a in K];PP=[ap(Ti,np.asarray(r['v'],float)) for r in Rr];pc=np.concatenate(PP);o=pc.min(0)-5;n=np.ceil((pc.max(0)+5-o)/h).astype(int);n+=n%2;Mk=[NT.umple(p,np.asarray(r['f'],np.int64),o,n,h) for p,r in zip(PP,Rr)];com=(Mk[0]&Mk[1]).sum()*h**3;Mk[0]&=~Mk[1]
     ax=[o[a]+h*(np.arange(n[a])+.5) for a in range(3)];sd='sd'['lr'.index(l)];L=etic(ax);ad=(L==ID.index('globus-pallidus-lateralis-'+sd))&~Mk[0]&~Mk[1];ad=NT.E(~(NT.E(ad)>.4))<=.5;ad&=~(NT.E(Mk[0]|Mk[1]|ad)<=0);Mk[0]|=ad;v_ad=ad.sum()*h**3 # marginea pe care sectiunile o au deja
-    B=Mk[0]|Mk[1];B=NT.E(NT.E(~B)<=.6)>.6;j,c=label(B);w=np.bincount(j.ravel());w[0]=0;B=j==w.argmax();phi=NT.net(B,.45,1);nm=['globus-pallidus-lateralis','globus-pallidus-medialis'];O_,_,_,_=NT.parti(nm,[m&B for m in Mk],phi,.8,2,o,2);F={};Q=np.linalg.inv(np.asarray(T)[:3,:3])
+    B=Mk[0]|Mk[1];B=NT.E(NT.E(~B)<=.6)>.6;j,c=label(B);w=np.bincount(j.ravel());w[0]=0;B=j==w.argmax();phi=NT.net(B,.45,1)
+    if v_ad>10: d_=NT.E(~ad);z=NT.E(NT.E(~B)<=1.5)>1.5;f2=NT.net(B|(z&(d_<2.5)),1.3,2);w_=np.clip((4.5-d_)/2.5,0,1);w_=w_*w_*(3-2*w_);phi=phi*(1-w_)+f2*w_ # unde s-a adaugat margine din sectiuni, suprafata se netezeste mai mult
+    nm=['globus-pallidus-lateralis','globus-pallidus-medialis'];O_,_,_,_=NT.parti(nm,[m&B for m in Mk],phi,.8,2,o,2);F={};Q=np.linalg.inv(np.asarray(T)[:3,:3])
     for a,i,r in zip(K,nm,Rr):
         m=O_[i];v=ap(T,np.asarray(m['v'],float));N_=np.asarray(m['n'],float)@Q;N_/=np.maximum(np.linalg.norm(N_,axis=1,keepdims=True),1e-9);t_=np.asarray(m['f'],np.int64)
         if (np.cross(v[t_[:,1]]-v[t_[:,0]],v[t_[:,2]]-v[t_[:,0]])*N_[t_[:,0]]).sum()<0: t_=t_[:,::-1]
@@ -112,6 +114,15 @@ def lamina(_):
     r=dict(src='E',key='LTE',side='m',ro='Lama terminală',la='Lamina terminalis',g='di',c='#d9bfa3',fid='S',vol=round(float(B.sum()*h**3)),nota='Foaia subțire de țesut care închide în față ventriculul III, de la comisura anterioară până la chiasma optică. Este locul unde s-a închis capătul din față al tubului neural. Aici se află organul vasculos, care simte osmolaritatea sângelui.',ao=None,v=v.astype(np.float32),f=t_,n=N_.astype(np.float32))
     f=W+'out/rep_zzzzzz_zec_lamina.pkl';rest=pickle.load(open(f,'rb'))['noi'][1:] if os.path.exists(f) else [];pickle.dump(dict(noi=[r]+rest),open(f,'wb')) # cenusiul periventricular ramane
     return {},f'lama terminala {B.sum()*h**3:.1f} mm3, fete {len(t_)}'
+def atinge(F,la,l,vecine): # fata refacuta din etichete se lipeste de vecinii ei: golurile sub 0,9 mm se inchid (dupa netezire ramanea o crapatura fina)
+    r=F[la,l];v=np.asarray(r['v'],float).copy();f=np.asarray(r['f'],np.int64);n=np.asarray(r['n'],float);d=np.zeros(len(v))
+    for q in vecine:
+        m=F.get((q,l)) or ultima(q,l,REP);w=np.asarray(m['v'],float);u=np.asarray(m['n'],float);D,j=cKDTree(w).query(v,k=4);e=((w[j]-v[:,None])*n[:,None]).sum(2);lat=np.sqrt(np.maximum(D**2-e**2,0));g=np.exp(-lat**2/.3)*((u[j]*n[:,None]).sum(2)<-.25);h=(e*g).sum(1)/np.maximum(g.sum(1),1e-9);k=(g.sum(1)>.35)&(h>.03)&(h<.9);d=np.where(k,np.maximum(d,h-.02),d)
+    e=np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]];A=sp.csr_matrix((np.ones(2*len(e)),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(len(v),)*2);A.data[:]=1;g=np.asarray(A.sum(1)).ravel();d1=d.copy()
+    for _ in range(10): d1=.5*d1+.5*(A@d1)/np.maximum(g,1)
+    v+=d1[:,None]*n;c=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);N=np.zeros_like(v)
+    for k in range(3): np.add.at(N,f[:,k],c)
+    N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-9);w=np.clip(d1/.05,0,1)[:,None];N=n*(1-w)+N*w;N/=np.linalg.norm(N,axis=1,keepdims=True);r.update(v=v.astype(np.float32),n=N.astype(np.float32));print('lipit',la,l,(d>0).sum(),'varfuri, cel mult %.2f mm'%d.max())
 def ruleaza(t): return globals()[t[0]](t[1])
 GATA={}
 if __name__=='__main__':
@@ -125,4 +136,8 @@ if __name__=='__main__':
         GATA.update(F)
         with Pool(2) as p:
             for x,t in p.imap(ruleaza,[('capsula',l) for l in 'lr']): print(t,flush=True);F.update(x)
+    if not CE or 'eticheta' in CE or 'lipit' in CE:
+        for l in 'lr': atinge(F,'Corpus geniculatum laterale',l,['Nucleus pulvinaris inferior','Nucleus pulvinaris lateralis','Nucleus ventralis posterolateralis thalami'])
+        for l in 'lr': # capatul tractului optic intra in corpul geniculat lateral
+            r=F.setdefault(('Tractus opticus',l),dict(ultima('Tractus opticus',l,REP)));v=np.asarray(r['v'],float);w=np.asarray(F['Corpus geniculatum laterale',l]['v'],float);D,j=cKDTree(w).query(v);k=D<1.;q=(w[j]-v)[k].mean(0) if k.any() else np.zeros(3);t=np.clip(1-D/2.5,0,1)[:,None];r['v']=(v+t*t*(3-2*t)*q/max(np.linalg.norm(q),1e-9)*.9).astype(np.float32);print('tract optic',l,D.min().round(2),k.sum())
     pickle.dump(F,open(f,'wb'))
