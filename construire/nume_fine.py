@@ -79,6 +79,10 @@ def pas(A,ID,U5,pune):
     for g_ in 'sd': ix=edt(~(np.isin(B,CC[g_])&((x<0) if g_=='s' else (x>0))),return_distances=False,return_indices=True);E_=B[tuple(ix)];Pg[g_]=np.stack([gf((E_==k_).astype(np.float32),2.) for k_ in CC[g_]])
     w=np.clip((13-np.abs(x))/3,0,1)*.5
     for g_,o_ in('sd','ds'): V=(1-w)*Pg[g_]+w*Pg[o_][...,::-1];m=np.isin(B,CC[g_])&(w>0);scrie(s,m,np.array(CC[g_])[V.argmax(0)],'genunchiul capsulei, aceeasi limita in ambele parti, '+g_)
+    B=A[s].copy();q=np.isin(B,[CC['s'][0],CC['d'][0]])&(np.abs(x)>6)&(np.abs(x)<14)&(y>2.2)&(y<5.6)&(z>0)&(z<12) # o limba a bratului anterior ramasa medial de genunchi: tine de genunchi
+    for g_,sg in(('s',-1),('d',1)): G_=(B==CC[g_][1]);G_=G_ if sg>0 else G_[...,::-1];l_=(np.cumsum(G_[...,::-1],-1)[...,::-1]>=3);l_=l_ if sg>0 else l_[...,::-1];m=q&(B==CC[g_][0])&l_;scrie(s,m,CC[g_][1],'limba medial de genunchi, '+g_)
+    # i. pedunculii cerebrali: tesutul inchis fara nume dintre substanta neagra, baza pedunculului si pia
+    s=loc(-22.,22.,-21.,-6.,-24.,-7.);B=A[s].copy();DN=np.isin(B,et('^(basis-ped|substantia-nigra)'));x=gr(s)[0];t=(B==0)&(M[s]>=70)&(M[s]<112)&(np.abs(x)>6.2);t&=edt(~(edt(t|DN)>=2.8))<=2.8;l,n=label(t);c=np.bincount(l.ravel(),dil(DN).ravel(),n+1)>=2;c[0]=False;t=c[l];ix=edt(~DN,return_distances=False,return_indices=True);scrie(s,t,B[tuple(ix)],'tesut fara nume in pedunculii cerebrali')
     # f. bucati mici ramase departe (peste 4 mm) de forma 3D a structurii cu acelasi nume: iau numele tesutului care le inconjoara
     os.environ.setdefault('ATLAS','/home/user/w/site/data/');from citire import S as ST,ia;from common import Ti,ap;from scipy.spatial import cKDTree;SI={q_['id']:q_ for q_ in ST}
     INT=re.compile('^(thalamus|hippocampus|mesencephalon|pons|medulla-ob|hypothalamus|corpus-amygdal|cerebellum|ventric|aquaed|aqueduct|plexus)');VE_=np.r_[0,et('^(ventric|aqueduct|plexus|glandula|chiasma|tractus-opt|nervus|neurohypo|infundib)')];gata=0;ndep=[]

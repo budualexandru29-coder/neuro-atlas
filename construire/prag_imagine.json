@@ -1,0 +1,1834 @@
+{
+"gyrus-et-sulcus-frontomarginalis-s": [
+98,
+158
+],
+"gyrus-et-sulcus-occipitalis-inferior-s": [
+79,
+126
+],
+"lobulus-paracentralis-s": [
+106,
+156
+],
+"gyrus-subcentralis-s": [
+87,
+149
+],
+"gyrus-frontopolaris-transversus-s": [
+73,
+129
+],
+"gyrus-cinguli-pars-anterior-s": [
+140,
+177
+],
+"gyrus-cinguli-pars-media-anterior-s": [
+121,
+180
+],
+"gyrus-cinguli-pars-media-posterior-s": [
+126,
+178
+],
+"gyrus-cinguli-pars-posterior-dorsalis-s": [
+133,
+173
+],
+"isthmus-gyri-cinguli-s": [
+112,
+174
+],
+"cuneus-s": [
+94,
+147
+],
+"gyrus-frontalis-inferior-pars-opercularis-s": [
+79,
+132
+],
+"gyrus-frontalis-inferior-pars-orbitalis-s": [
+84,
+114
+],
+"gyrus-frontalis-inferior-pars-triangularis-s": [
+81,
+109
+],
+"gyrus-frontalis-medius-s": [
+83,
+148
+],
+"gyrus-frontalis-superior-s": [
+85,
+155
+],
+"gyrus-longus-et-sulcus-centralis-insulae-s": [
+138,
+184
+],
+"gyri-breves-insulae-s": [
+134,
+175
+],
+"gyrus-occipitalis-medius-s": [
+84,
+123
+],
+"gyrus-occipitalis-superior-s": [
+80,
+122
+],
+"gyrus-occipitotemporalis-lateralis-s": [
+112,
+157
+],
+"gyrus-lingualis-s": [
+100,
+161
+],
+"gyrus-parahippocampalis-s": [
+115,
+165
+],
+"gyri-orbitales-s": [
+101,
+156
+],
+"gyrus-angularis-s": [
+102,
+150
+],
+"gyrus-supramarginalis-s": [
+126,
+164
+],
+"lobulus-parietalis-superior-s": [
+116,
+166
+],
+"gyrus-postcentralis-s": [
+101,
+151
+],
+"gyrus-precentralis-s": [
+101,
+148
+],
+"precuneus-s": [
+123,
+169
+],
+"gyrus-rectus-s": [
+119,
+170
+],
+"area-subcallosa-s": [
+140,
+181
+],
+"gyri-temporales-transversi-s": [
+105,
+158
+],
+"gyrus-temporalis-superior-s": [
+77,
+122
+],
+"planum-polare-s": [
+99,
+160
+],
+"planum-temporale-s": [
+102,
+161
+],
+"gyrus-temporalis-inferior-s": [
+79,
+133
+],
+"gyrus-temporalis-medius-s": [
+78,
+112
+],
+"sulcus-lateralis-ramus-anterior-s": [
+97,
+155
+],
+"sulcus-lateralis-ramus-ascendens-s": [
+103,
+154
+],
+"sulcus-lateralis-ramus-posterior-s": [
+126,
+184
+],
+"polus-occipitalis-s": [
+84,
+140
+],
+"polus-temporalis-s": [
+129,
+179
+],
+"sulcus-calcarinus-s": [
+122,
+176
+],
+"sulcus-centralis-s": [
+114,
+171
+],
+"sulcus-cinguli-ramus-marginalis-s": [
+115,
+177
+],
+"sulcus-circularis-insulae-pars-anterior-s": [
+133,
+173
+],
+"sulcus-circularis-insulae-pars-inferior-s": [
+101,
+174
+],
+"sulcus-circularis-insulae-pars-superior-s": [
+159,
+195
+],
+"sulcus-collateralis-transversus-anterior-s": [
+134,
+173
+],
+"sulcus-collateralis-transversus-posterior-s": [
+105,
+176
+],
+"sulcus-frontalis-inferior-s": [
+109,
+163
+],
+"sulcus-frontalis-medius-s": [
+126,
+177
+],
+"sulcus-frontalis-superior-s": [
+127,
+178
+],
+"sulcus-intermedius-primus-s": [
+122,
+176
+],
+"sulcus-intraparietalis-s": [
+126,
+179
+],
+"sulcus-lunatus-et-occipitalis-medius-s": [
+135,
+185
+],
+"sulcus-occipitalis-transversus-s": [
+112,
+169
+],
+"sulcus-occipitalis-anterior-s": [
+126,
+175
+],
+"sulcus-occipitotemporalis-s": [
+118,
+171
+],
+"sulcus-collateralis-s": [
+118,
+178
+],
+"sulcus-orbitalis-lateralis-s": [
+101,
+135
+],
+"sulcus-olfactorius-s": [
+117,
+167
+],
+"sulci-orbitales-s": [
+137,
+177
+],
+"sulcus-parietooccipitalis-s": [
+115,
+172
+],
+"sulcus-corporis-callosi-s": [
+139,
+176
+],
+"sulcus-postcentralis-s": [
+129,
+180
+],
+"sulcus-precentralis-pars-inferior-s": [
+127,
+171
+],
+"sulcus-precentralis-pars-superior-s": [
+126,
+169
+],
+"sulcus-suborbitalis-s": [
+142,
+170
+],
+"sulcus-subparietalis-s": [
+121,
+177
+],
+"sulcus-temporalis-inferior-s": [
+98,
+151
+],
+"sulcus-temporalis-superior-s": [
+108,
+160
+],
+"sulcus-temporalis-transversus-s": [
+123,
+155
+],
+"gyrus-et-sulcus-frontomarginalis-d": [
+145,
+179
+],
+"gyrus-et-sulcus-occipitalis-inferior-d": [
+84,
+126
+],
+"lobulus-paracentralis-d": [
+92,
+154
+],
+"gyrus-subcentralis-d": [
+83,
+141
+],
+"gyrus-frontopolaris-transversus-d": [
+71,
+130
+],
+"gyrus-cinguli-pars-anterior-d": [
+143,
+181
+],
+"gyrus-cinguli-pars-media-anterior-d": [
+136,
+180
+],
+"gyrus-cinguli-pars-media-posterior-d": [
+123,
+179
+],
+"gyrus-cinguli-pars-posterior-dorsalis-d": [
+136,
+175
+],
+"isthmus-gyri-cinguli-d": [
+137,
+168
+],
+"cuneus-d": [
+106,
+155
+],
+"gyrus-frontalis-inferior-pars-opercularis-d": [
+84,
+146
+],
+"gyrus-frontalis-inferior-pars-orbitalis-d": [
+130,
+169
+],
+"gyrus-frontalis-inferior-pars-triangularis-d": [
+99,
+147
+],
+"gyrus-frontalis-medius-d": [
+86,
+156
+],
+"gyrus-frontalis-superior-d": [
+99,
+165
+],
+"gyrus-longus-et-sulcus-centralis-insulae-d": [
+139,
+185
+],
+"gyri-breves-insulae-d": [
+138,
+177
+],
+"gyrus-occipitalis-medius-d": [
+78,
+125
+],
+"gyrus-occipitalis-superior-d": [
+93,
+133
+],
+"gyrus-occipitotemporalis-lateralis-d": [
+128,
+167
+],
+"gyrus-lingualis-d": [
+116,
+165
+],
+"gyrus-parahippocampalis-d": [
+109,
+161
+],
+"gyri-orbitales-d": [
+128,
+173
+],
+"gyrus-angularis-d": [
+99,
+160
+],
+"gyrus-supramarginalis-d": [
+96,
+159
+],
+"lobulus-parietalis-superior-d": [
+124,
+171
+],
+"gyrus-postcentralis-d": [
+104,
+157
+],
+"gyrus-precentralis-d": [
+75,
+143
+],
+"precuneus-d": [
+133,
+170
+],
+"gyrus-rectus-d": [
+132,
+175
+],
+"area-subcallosa-d": [
+134,
+179
+],
+"gyri-temporales-transversi-d": [
+125,
+164
+],
+"gyrus-temporalis-superior-d": [
+81,
+149
+],
+"planum-polare-d": [
+118,
+171
+],
+"planum-temporale-d": [
+85,
+135
+],
+"gyrus-temporalis-inferior-d": [
+86,
+159
+],
+"gyrus-temporalis-medius-d": [
+76,
+152
+],
+"sulcus-lateralis-ramus-anterior-d": [
+137,
+174
+],
+"sulcus-lateralis-ramus-ascendens-d": [
+129,
+161
+],
+"sulcus-lateralis-ramus-posterior-d": [
+132,
+174
+],
+"polus-occipitalis-d": [
+88,
+149
+],
+"polus-temporalis-d": [
+81,
+165
+],
+"sulcus-calcarinus-d": [
+127,
+176
+],
+"sulcus-centralis-d": [
+107,
+162
+],
+"sulcus-cinguli-ramus-marginalis-d": [
+127,
+176
+],
+"sulcus-circularis-insulae-pars-anterior-d": [
+132,
+174
+],
+"sulcus-circularis-insulae-pars-inferior-d": [
+148,
+191
+],
+"sulcus-circularis-insulae-pars-superior-d": [
+154,
+184
+],
+"sulcus-collateralis-transversus-anterior-d": [
+139,
+182
+],
+"sulcus-collateralis-transversus-posterior-d": [
+116,
+173
+],
+"sulcus-frontalis-inferior-d": [
+114,
+169
+],
+"sulcus-frontalis-medius-d": [
+108,
+170
+],
+"sulcus-frontalis-superior-d": [
+129,
+179
+],
+"sulcus-intermedius-primus-d": [
+138,
+176
+],
+"sulcus-intraparietalis-d": [
+128,
+181
+],
+"sulcus-lunatus-et-occipitalis-medius-d": [
+118,
+172
+],
+"sulcus-occipitalis-transversus-d": [
+120,
+165
+],
+"sulcus-occipitalis-anterior-d": [
+95,
+151
+],
+"sulcus-occipitotemporalis-d": [
+119,
+174
+],
+"sulcus-collateralis-d": [
+142,
+176
+],
+"sulcus-orbitalis-lateralis-d": [
+144,
+184
+],
+"sulcus-olfactorius-d": [
+125,
+176
+],
+"sulci-orbitales-d": [
+141,
+182
+],
+"sulcus-parietooccipitalis-d": [
+126,
+178
+],
+"sulcus-corporis-callosi-d": [
+145,
+179
+],
+"sulcus-postcentralis-d": [
+124,
+173
+],
+"sulcus-precentralis-pars-inferior-d": [
+115,
+162
+],
+"sulcus-precentralis-pars-superior-d": [
+126,
+174
+],
+"sulcus-suborbitalis-d": [
+165,
+190
+],
+"sulcus-subparietalis-d": [
+136,
+179
+],
+"sulcus-temporalis-inferior-d": [
+136,
+179
+],
+"sulcus-temporalis-superior-d": [
+102,
+170
+],
+"sulcus-temporalis-transversus-d": [
+113,
+150
+],
+"mesencephalon": [
+68,
+124
+],
+"pons": [
+26,
+76
+],
+"medulla-oblongata": [
+50,
+81
+],
+"nucleus-caudatus-s": [
+123,
+177
+],
+"putamen-s": [
+72,
+145
+],
+"nucleus-accumbens-s": [
+84,
+159
+],
+"globus-pallidus-lateralis-s": [
+26,
+43
+],
+"globus-pallidus-medialis-s": [
+26,
+51
+],
+"nucleus-caudatus-d": [
+132,
+198
+],
+"putamen-d": [
+71,
+140
+],
+"nucleus-accumbens-d": [
+61,
+161
+],
+"globus-pallidus-lateralis-d": [
+27,
+50
+],
+"globus-pallidus-medialis-d": [
+27,
+59
+],
+"ventriculus-lateralis-s": [
+20,
+20
+],
+"ventriculus-lateralis-d": [
+20,
+20
+],
+"ventriculus-tertius": [
+20,
+20
+],
+"ventriculus-quartus": [
+20,
+20
+],
+"lobuli-i-iv-cerebelli-s": [
+103,
+172
+],
+"lobuli-i-iv-cerebelli-d": [
+88,
+170
+],
+"lobulus-v-cerebelli-s": [
+103,
+176
+],
+"lobulus-v-cerebelli-d": [
+95,
+178
+],
+"lobulus-vi-cerebelli-s": [
+105,
+172
+],
+"lobulus-vi-cerebelli-v": [
+79,
+176
+],
+"lobulus-vi-cerebelli-d": [
+113,
+177
+],
+"lobulus-viia-crus-i-cerebelli-s": [
+68,
+148
+],
+"lobulus-viia-crus-i-cerebelli-v": [
+100,
+154
+],
+"lobulus-viia-crus-i-cerebelli-d": [
+89,
+167
+],
+"lobulus-viia-crus-ii-cerebelli-s": [
+101,
+183
+],
+"lobulus-viia-crus-ii-cerebelli-v": [
+112,
+162
+],
+"lobulus-viia-crus-ii-cerebelli-d": [
+113,
+181
+],
+"lobulus-viib-cerebelli-s": [
+141,
+201
+],
+"lobulus-viib-cerebelli-v": [
+134,
+183
+],
+"lobulus-viib-cerebelli-d": [
+135,
+188
+],
+"lobulus-viiia-cerebelli-s": [
+139,
+202
+],
+"lobulus-viiia-cerebelli-v": [
+137,
+184
+],
+"lobulus-viiia-cerebelli-d": [
+114,
+184
+],
+"lobulus-viiib-cerebelli-s": [
+139,
+204
+],
+"lobulus-viiib-cerebelli-v": [
+113,
+184
+],
+"lobulus-viiib-cerebelli-d": [
+94,
+183
+],
+"lobulus-ix-cerebelli-s": [
+129,
+191
+],
+"lobulus-ix-cerebelli-v": [
+123,
+189
+],
+"lobulus-ix-cerebelli-d": [
+105,
+180
+],
+"lobulus-x-cerebelli-s": [
+89,
+172
+],
+"lobulus-x-cerebelli-v": [
+86,
+166
+],
+"lobulus-x-cerebelli-d": [
+91,
+171
+],
+"corpus-medullare-cerebelli-arbor-vitae": [
+26,
+47
+],
+"nucleus-dentatus-s": [
+41,
+106
+],
+"nucleus-dentatus-d": [
+42,
+100
+],
+"hypothalamus-regio-tuberalis-d": [
+61,
+124
+],
+"hypothalamus-regio-mammillaris-s": [
+107,
+185
+],
+"hypothalamus-regio-mammillaris-d": [
+76,
+164
+],
+"tractus-mammillothalamicus-s": [
+95,
+119
+],
+"tractus-mammillothalamicus-d": [
+90,
+124
+],
+"nucleus-interstitialis-striae-terminalis-s": [
+120,
+176
+],
+"nucleus-interstitialis-striae-terminalis-d": [
+116,
+176
+],
+"zona-incerta-s": [
+113,
+142
+],
+"zona-incerta-d": [
+87,
+120
+],
+"nucleus-ventralis-posteromedialis-thalami-s": [
+128,
+159
+],
+"nucleus-ventralis-posteromedialis-thalami-d": [
+93,
+133
+],
+"area-pretectalis-s": [
+117,
+172
+],
+"area-pretectalis-d": [
+157,
+192
+],
+"nucleus-olivaris-inferior-s": [
+89,
+128
+],
+"nucleus-olivaris-inferior-d": [
+84,
+117
+],
+"nucleus-preopticus-medialis-d": [
+142,
+171
+],
+"nucleus-preopticus-medialis-s": [
+156,
+172
+],
+"nucleus-supraopticus-d": [
+112,
+157
+],
+"nucleus-supraopticus-s": [
+131,
+157
+],
+"nucleus-paraventricularis-hypothalami-d": [
+71,
+168
+],
+"nucleus-paraventricularis-hypothalami-s": [
+102,
+167
+],
+"area-hypothalamica-anterior-d": [
+117,
+142
+],
+"area-hypothalamica-anterior-s": [
+133,
+144
+],
+"nucleus-periventricularis-hypothalami-d": [
+27,
+148
+],
+"nucleus-periventricularis-hypothalami-s": [
+107,
+145
+],
+"nucleus-arcuatus-hypothalami-d": [
+110,
+139
+],
+"nucleus-arcuatus-hypothalami-s": [
+121,
+142
+],
+"nucleus-ventromedialis-hypothalami-d": [
+132,
+142
+],
+"nucleus-ventromedialis-hypothalami-s": [
+131,
+144
+],
+"nucleus-dorsomedialis-hypothalami-d": [
+157,
+178
+],
+"nucleus-dorsomedialis-hypothalami-s": [
+105,
+191
+],
+"area-hypothalamica-lateralis-d": [
+104,
+150
+],
+"area-hypothalamica-lateralis-s": [
+127,
+169
+],
+"nucleus-tuberomammillaris-d": [
+118,
+156
+],
+"nucleus-tuberomammillaris-s": [
+160,
+188
+],
+"nucleus-posterior-hypothalami-d": [
+142,
+183
+],
+"nucleus-posterior-hypothalami-s": [
+164,
+208
+],
+"corpus-mammillare-d": [
+79,
+114
+],
+"corpus-mammillare-s": [
+88,
+125
+],
+"stria-diagonalis-d": [
+74,
+162
+],
+"stria-diagonalis-s": [
+135,
+167
+],
+"nucleus-subthalamicus-s": [
+28,
+63
+],
+"nucleus-subthalamicus-d": [
+33,
+59
+],
+"substantia-nigra-s": [
+25,
+40
+],
+"substantia-nigra-d": [
+26,
+51
+],
+"nucleus-ruber-s": [
+27,
+40
+],
+"nucleus-ruber-d": [
+26,
+35
+],
+"area-tegmentalis-ventralis-s": [
+72,
+141
+],
+"area-tegmentalis-ventralis-d": [
+39,
+100
+],
+"nucleus-tegmentalis-pedunculopontinus-s": [
+81,
+145
+],
+"nucleus-tegmentalis-pedunculopontinus-d": [
+93,
+169
+],
+"claustrum-s": [
+77,
+111
+],
+"claustrum-d": [
+78,
+110
+],
+"colliculus-inferior-s": [
+147,
+181
+],
+"colliculus-inferior-d": [
+160,
+194
+],
+"colliculus-superior-s": [
+180,
+196
+],
+"colliculus-superior-d": [
+191,
+202
+],
+"habenula-s": [
+201,
+224
+],
+"habenula-d": [
+182,
+212
+],
+"nuclei-cholinergici-prosencephali-basalis-s": [
+50,
+133
+],
+"nuclei-cholinergici-prosencephali-basalis-d": [
+55,
+119
+],
+"fornix": [
+109,
+143
+],
+"commissura-anterior": [
+27,
+91
+],
+"commissura-posterior": [
+107,
+162
+],
+"nucleus-raphes-dorsalis": [
+198,
+209
+],
+"nucleus-raphes-medianus": [
+110,
+177
+],
+"substantia-grisea-centralis": [
+202,
+217
+],
+"nucleus-anteroventralis-thalami-s": [
+115,
+161
+],
+"nucleus-anteroventralis-thalami-d": [
+117,
+160
+],
+"nucleus-centralis-medialis-thalami-s": [
+103,
+140
+],
+"nucleus-centralis-medialis-thalami-d": [
+109,
+143
+],
+"nucleus-centralis-lateralis-thalami-s": [
+159,
+192
+],
+"nucleus-centralis-lateralis-thalami-d": [
+151,
+176
+],
+"nucleus-centromedianus-thalami-s": [
+141,
+171
+],
+"nucleus-centromedianus-thalami-d": [
+128,
+160
+],
+"nucleus-lateralis-dorsalis-thalami-d": [
+129,
+172
+],
+"corpus-geniculatum-laterale-s": [
+129,
+160
+],
+"corpus-geniculatum-laterale-d": [
+120,
+138
+],
+"nucleus-lateralis-posterior-thalami-s": [
+160,
+187
+],
+"nucleus-lateralis-posterior-thalami-d": [
+128,
+178
+],
+"nucleus-limitans-et-suprageniculatus-s": [
+105,
+171
+],
+"nucleus-limitans-et-suprageniculatus-d": [
+156,
+185
+],
+"nucleus-mediodorsalis-thalami-pars-lateralis-s": [
+144,
+177
+],
+"nucleus-mediodorsalis-thalami-pars-lateralis-d": [
+140,
+174
+],
+"nucleus-mediodorsalis-thalami-pars-medialis-s": [
+139,
+192
+],
+"nucleus-mediodorsalis-thalami-pars-medialis-d": [
+148,
+195
+],
+"corpus-geniculatum-mediale-s": [
+96,
+141
+],
+"corpus-geniculatum-mediale-d": [
+103,
+153
+],
+"nucleus-reuniens-thalami-d": [
+117,
+175
+],
+"nucleus-parafascicularis-thalami-s": [
+157,
+188
+],
+"nucleus-parafascicularis-thalami-d": [
+151,
+193
+],
+"nucleus-pulvinaris-anterior-s": [
+146,
+184
+],
+"nucleus-pulvinaris-anterior-d": [
+155,
+187
+],
+"nucleus-pulvinaris-inferior-s": [
+90,
+127
+],
+"nucleus-pulvinaris-inferior-d": [
+106,
+138
+],
+"nucleus-pulvinaris-lateralis-s": [
+128,
+172
+],
+"nucleus-pulvinaris-lateralis-d": [
+157,
+196
+],
+"nucleus-pulvinaris-medialis-s": [
+122,
+188
+],
+"nucleus-pulvinaris-medialis-d": [
+142,
+207
+],
+"nucleus-ventralis-anterior-thalami-s": [
+103,
+129
+],
+"nucleus-ventralis-anterior-thalami-d": [
+107,
+133
+],
+"nucleus-ventralis-lateralis-pars-anterior-s": [
+119,
+142
+],
+"nucleus-ventralis-lateralis-pars-anterior-d": [
+115,
+161
+],
+"nucleus-ventralis-lateralis-pars-posterior-s": [
+132,
+163
+],
+"nucleus-ventralis-lateralis-pars-posterior-d": [
+112,
+164
+],
+"nucleus-ventralis-posterolateralis-thalami-s": [
+120,
+161
+],
+"nucleus-ventralis-posterolateralis-thalami-d": [
+121,
+161
+],
+"parasubiculum-s": [
+100,
+176
+],
+"parasubiculum-d": [
+25,
+148
+],
+"area-transitionis-hippocampoamygdaloidea-s": [
+123,
+187
+],
+"area-transitionis-hippocampoamygdaloidea-d": [
+122,
+173
+],
+"fimbria-hippocampi-s": [
+91,
+131
+],
+"fimbria-hippocampi-d": [
+98,
+117
+],
+"cauda-hippocampi-s": [
+109,
+189
+],
+"cauda-hippocampi-d": [
+113,
+185
+],
+"presubiculum-s": [
+86,
+170
+],
+"presubiculum-d": [
+27,
+148
+],
+"subiculum-s": [
+99,
+166
+],
+"subiculum-d": [
+117,
+171
+],
+"cornu-ammonis-regio-i-s": [
+114,
+185
+],
+"cornu-ammonis-regio-i-d": [
+106,
+178
+],
+"cornu-ammonis-regio-ii-et-iii-s": [
+145,
+202
+],
+"cornu-ammonis-regio-ii-et-iii-d": [
+126,
+176
+],
+"cornu-ammonis-regio-iv-s": [
+165,
+184
+],
+"cornu-ammonis-regio-iv-d": [
+173,
+196
+],
+"gyrus-dentatus-s": [
+154,
+200
+],
+"gyrus-dentatus-d": [
+152,
+197
+],
+"nucleus-amygdalae-lateralis-s": [
+108,
+159
+],
+"nucleus-amygdalae-lateralis-d": [
+113,
+152
+],
+"nucleus-amygdalae-basalis-lateralis-s": [
+132,
+171
+],
+"nucleus-amygdalae-basalis-lateralis-d": [
+125,
+157
+],
+"nucleus-amygdalae-centralis-s": [
+145,
+168
+],
+"nucleus-amygdalae-centralis-d": [
+116,
+157
+],
+"nucleus-amygdalae-medialis-s": [
+166,
+199
+],
+"nucleus-amygdalae-medialis-d": [
+29,
+174
+],
+"nucleus-amygdalae-corticalis-d": [
+124,
+177
+],
+"nucleus-amygdalae-basalis-medialis-s": [
+143,
+186
+],
+"nucleus-amygdalae-basalis-medialis-d": [
+129,
+161
+],
+"area-transitionis-corticoamygdaloidea-s": [
+127,
+167
+],
+"area-transitionis-corticoamygdaloidea-d": [
+126,
+167
+],
+"area-amygdaloidea-anterior-s": [
+143,
+159
+],
+"area-amygdaloidea-anterior-d": [
+136,
+156
+],
+"nucleus-amygdalae-paralaminaris-s": [
+133,
+150
+],
+"nucleus-amygdalae-paralaminaris-d": [
+141,
+161
+],
+"plexus-choroideus-ventriculi-lateralis-s": [
+35,
+133
+],
+"plexus-choroideus-ventriculi-lateralis-d": [
+105,
+184
+],
+"chiasma-opticum": [
+25,
+44
+],
+"corpus-callosum-rostrum-et-genu": [
+55,
+72
+],
+"corpus-callosum-truncus-pars-anterior": [
+59,
+74
+],
+"corpus-callosum-truncus-pars-media": [
+57,
+80
+],
+"corpus-callosum-truncus-pars-posterior": [
+58,
+92
+],
+"corpus-callosum-splenium": [
+48,
+79
+],
+"nuclei-interpositi-s": [
+27,
+49
+],
+"nuclei-interpositi-d": [
+26,
+44
+],
+"nucleus-fastigii-s": [
+50,
+93
+],
+"nucleus-fastigii-d": [
+24,
+72
+],
+"septum-pellucidum": [
+113,
+148
+],
+"commissura-fornicis": [
+120,
+148
+],
+"stria-terminalis-d": [
+61,
+144
+],
+"stria-terminalis-s": [
+109,
+153
+],
+"stria-medullaris-thalami-d": [
+62,
+146
+],
+"stria-medullaris-thalami-s": [
+120,
+161
+],
+"nuclei-septales": [
+115,
+163
+],
+"glandula-pinealis": [
+23,
+226
+],
+"aqueductus-mesencephali": [
+19,
+21
+],
+"basis-pedunculi-d": [
+28,
+70
+],
+"basis-pedunculi-s": [
+26,
+56
+],
+"nucleus-nervi-oculomotorii-s": [
+144,
+192
+],
+"nucleus-nervi-oculomotorii-d": [
+145,
+194
+],
+"nucleus-nervi-abducentis-s": [
+101,
+106
+],
+"nucleus-nervi-abducentis-d": [
+101,
+109
+],
+"nucleus-nervi-facialis-s": [
+69,
+93
+],
+"nucleus-nervi-facialis-d": [
+73,
+91
+],
+"nuclei-vestibulares-s": [
+43,
+94
+],
+"nuclei-vestibulares-d": [
+57,
+118
+],
+"nucleus-cochlearis-anterior-d": [
+26,
+39
+],
+"nucleus-tractus-solitarii-s": [
+97,
+133
+],
+"nucleus-tractus-solitarii-d": [
+115,
+132
+],
+"nucleus-nervi-hypoglossi-s": [
+68,
+87
+],
+"nucleus-nervi-hypoglossi-d": [
+87,
+101
+],
+"tractus-opticus-d": [
+29,
+87
+],
+"tractus-opticus-s": [
+28,
+80
+],
+"nuclei-sensorii-nervi-trigemini-s": [
+44,
+88
+],
+"nuclei-sensorii-nervi-trigemini-d": [
+63,
+109
+],
+"nucleus-motorius-nervi-trigemini-s": [
+85,
+109
+],
+"nucleus-motorius-nervi-trigemini-d": [
+111,
+134
+],
+"corpus-callosum-massa-alba-s": [
+54,
+75
+],
+"corpus-callosum-massa-alba-d": [
+54,
+75
+],
+"forceps-minor-massa-alba-s": [
+63,
+84
+],
+"forceps-minor-massa-alba-d": [
+64,
+79
+],
+"forceps-major-massa-alba-s": [
+49,
+71
+],
+"forceps-major-massa-alba-d": [
+48,
+70
+],
+"tapetum-massa-alba-s": [
+65,
+113
+],
+"tapetum-massa-alba-d": [
+69,
+110
+],
+"capsula-interna-crus-anterius-massa-alba-s": [
+57,
+82
+],
+"capsula-interna-crus-anterius-massa-alba-d": [
+56,
+81
+],
+"capsula-interna-genu-massa-alba-s": [
+54,
+80
+],
+"capsula-interna-genu-massa-alba-d": [
+61,
+99
+],
+"capsula-interna-crus-posterius-massa-alba-s": [
+48,
+86
+],
+"capsula-interna-crus-posterius-massa-alba-d": [
+51,
+89
+],
+"capsula-interna-pars-retrolentiformis-massa-alba-s": [
+56,
+91
+],
+"capsula-interna-pars-retrolentiformis-massa-alba-d": [
+57,
+88
+],
+"capsula-externa-massa-alba-s": [
+65,
+87
+],
+"capsula-externa-massa-alba-d": [
+63,
+81
+],
+"capsula-extrema-massa-alba-s": [
+67,
+93
+],
+"capsula-extrema-massa-alba-d": [
+65,
+89
+],
+"corona-radiata-anterior-massa-alba-s": [
+64,
+84
+],
+"corona-radiata-anterior-massa-alba-d": [
+63,
+87
+],
+"corona-radiata-superior-massa-alba-s": [
+52,
+75
+],
+"corona-radiata-superior-massa-alba-d": [
+53,
+75
+],
+"corona-radiata-posterior-massa-alba-s": [
+58,
+81
+],
+"corona-radiata-posterior-massa-alba-d": [
+58,
+80
+],
+"cingulum-massa-alba-s": [
+59,
+75
+],
+"cingulum-massa-alba-d": [
+61,
+78
+],
+"fasciculus-longitudinalis-superior-et-arcuatus-massa-alba-s": [
+61,
+81
+],
+"fasciculus-longitudinalis-superior-et-arcuatus-massa-alba-d": [
+60,
+84
+],
+"fasciculus-uncinatus-massa-alba-s": [
+57,
+78
+],
+"fasciculus-uncinatus-massa-alba-d": [
+62,
+85
+],
+"stratum-sagittale-massa-alba-s": [
+50,
+80
+],
+"stratum-sagittale-massa-alba-d": [
+51,
+77
+],
+"centrum-semiovale-massa-alba-s": [
+64,
+87
+],
+"centrum-semiovale-massa-alba-d": [
+60,
+84
+],
+"substantia-alba-lobi-frontalis-massa-alba-s": [
+34,
+61
+],
+"substantia-alba-lobi-frontalis-massa-alba-d": [
+38,
+63
+],
+"substantia-alba-lobi-parietalis-massa-alba-s": [
+37,
+65
+],
+"substantia-alba-lobi-parietalis-massa-alba-d": [
+37,
+64
+],
+"substantia-alba-lobi-temporalis-massa-alba-s": [
+37,
+64
+],
+"substantia-alba-lobi-temporalis-massa-alba-d": [
+45,
+70
+],
+"substantia-alba-lobi-occipitalis-massa-alba-s": [
+26,
+56
+],
+"substantia-alba-lobi-occipitalis-massa-alba-d": [
+27,
+56
+],
+"substantia-alba-insulae-massa-alba-s": [
+54,
+71
+],
+"substantia-alba-insulae-massa-alba-d": [
+58,
+71
+],
+"substantia-alba-basalis-massa-alba-s": [
+71,
+115
+],
+"substantia-alba-basalis-massa-alba-d": [
+62,
+102
+],
+"nucleus-olivaris-superior-d": [
+53,
+60
+],
+"nucleus-gracilis-d": [
+56,
+80
+],
+"nucleus-cuneatus-d": [
+46,
+81
+],
+"nucleus-olivaris-superior-s": [
+45,
+61
+],
+"nucleus-gracilis-s": [
+52,
+83
+],
+"nucleus-cuneatus-s": [
+43,
+58
+],
+"nucleus-tegmentalis-laterodorsalis-s": [
+115,
+131
+],
+"nuclei-parabrachiales-s": [
+48,
+94
+],
+"formatio-reticularis-pontis-pars-oralis-s": [
+92,
+118
+],
+"formatio-reticularis-mesencephali-s": [
+113,
+168
+],
+"formatio-reticularis-pontis-pars-caudalis-s": [
+44,
+92
+],
+"formatio-reticularis-medullae-oblongatae-s": [
+62,
+84
+],
+"nucleus-tegmentalis-laterodorsalis-d": [
+118,
+146
+],
+"nuclei-parabrachiales-d": [
+71,
+140
+],
+"formatio-reticularis-pontis-pars-oralis-d": [
+102,
+127
+],
+"formatio-reticularis-mesencephali-d": [
+106,
+183
+],
+"formatio-reticularis-pontis-pars-caudalis-d": [
+50,
+93
+],
+"formatio-reticularis-medullae-oblongatae-d": [
+73,
+94
+],
+"nuclei-pontis-s": [
+45,
+76
+],
+"nuclei-pontis-d": [
+54,
+87
+],
+"nucleus-reticularis-thalami-s": [
+99,
+128
+],
+"nucleus-reticularis-thalami-d": [
+93,
+122
+],
+"lamina-medullaris-interna-thalami-s": [
+122,
+159
+],
+"columna-fornicis-s": [
+66,
+98
+],
+"lamina-medullaris-interna-thalami-d": [
+119,
+157
+],
+"columna-fornicis-d": [
+66,
+106
+],
+"substantia-perforata-anterior-s": [
+113,
+170
+],
+"substantia-perforata-anterior-d": [
+106,
+148
+]
+}
