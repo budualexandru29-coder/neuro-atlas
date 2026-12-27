@@ -18,6 +18,29 @@ def tesut(q,t,ct,pr=88,r=.35,dm=1.6,gol=True): # tesutul fara nume legat de stru
     if gol: q.L[q.in_&S&(gf(q.u,.6)<72)&(e(gf(q.u,.6)>=72)>.25)]=0
 def majoritar(q,m): # numele vecinului cu cea mai lunga margine comuna
     b=(e(~m)<=.3)&~m&(q.L>0)&~np.isin(q.L,nr('ventriculus.*|aquaeductus.*'));u,c=np.unique(q.L[b],return_counts=True);return u[c.argmax()]
+from skimage.segmentation import watershed
+# tractul optic (a saptesprezecea verificare): banda cenusie dintre fibrele pedunculului si amigdala, urmarita pe scanare intre chiasma si y = -7; inainte marginea de jos ramanea fara nume sau la peduncul, iar cea de sus urca in substanta de sub palid
+def tract(g,s,y0=-10.,y1=1.):
+    x=sorted((s*5.,s*23.));q=Cutie((x[0],y0,-21),(x[1],y1,-6.5),1.5);T=nr('tractus-opticus-'+g)[0];CH=nr('chiasma-opticum')[0]
+    I=gf(q.u,.8);S0=(q.L==T)|(q.L==CH);core=e(S0)>.7
+    m0=np.median(I[core&q.in_]);sd=np.median(np.abs(I[core&q.in_]-m0));return q,T,CH,I,S0,core,m0,sd
+def tract_optic(g,s,y0=-9.2,y1=.3):
+    q,T,CH,I,S0,core,m0,sd=tract(g,s,y0,y1);ys=q.ax[1];mm=np.array([np.median(I[:,j][core[:,j]]) if core[:,j].sum()>30 else np.nan for j in range(len(ys))]);ok=np.isfinite(mm);mm=np.interp(ys,ys[ok],mm[ok]);mm=gf(mm,5)[None,:,None]
+    J=gf(q.u,.6);G=np.sqrt(sum(np.gradient(gf(q.u,1.))[k]**2 for k in range(3)));A=np.where(core&(np.abs(I-mm)<9),1,0);far=e(~S0);A[(J>mm+20)|(J<80)|((far>1.9)&~S0)]=2;W_=watershed(G,A);K=(W_==1)&(J>82);r_=1.05 if g=='s' else .7;er=e(K)>r_;j,c=label(er);w=np.bincount(j.ravel());w[0]=0;K&=e(~(j==w.argmax()))<=r_+.15;K=gf(K.astype(np.float32),1.4)>.5;sd_=lambda m:np.clip(e(m)-e(~m),-3,3);So=gf((q.L==T).astype(np.float32),1.6)>.5;So1=So&(J<mm+18)&(J>84);wu=np.clip((-5.-q.Y)/.8,0,1);K=np.where(wu>0,(sd_(K)*(1-wu)+sd_(K|So1)*wu)>0,K);K=gf(K.astype(np.float32),1.2)>.5;
+    if g=='d': # nodul de pe fata de sus
+        b=(q.Y<-4.)&(q.Y>-7.8)&(q.X>12.5)&(q.Z>-12);er=e(K)>1.3;K=K&(~b|(e(~er)<=1.4));K=gf(K.astype(np.float32),1.2)>.5
+    w_=np.clip((q.Y+7.8)/1.,0,1)*np.clip((.2-q.Y)/.8,0,1);w_=w_*w_*(3-2*w_);K=np.where(w_>0,sd_(K)*w_+sd_(So|(q.L==CH))*(1-w_)>0,S0)&~((w_<1)&(q.L==CH));j,c=label(K);w=np.bincount(j.ravel());w[0]=0;K=j==w.argmax()
+    return q,T,K,S0
+def intrare(g,s): # tractul optic ajunge la corpul geniculat lateral
+    x=sorted((s*17.5,s*27.5));q=Cutie((x[0],-25,-11.2),(x[1],-19.5,-7),2.);T,LG,RT,RL=(nr(a+g)[0] for a in('tractus-opticus-','corpus-geniculatum-laterale-','nucleus-reticularis-thalami-','capsula-interna-pars-retrolentiformis-massa-alba-'));I=gf(q.u,.8)
+    core=(q.L==T)&(e(q.L==T)>.5);m=np.median(I[core]);cl=np.median(I[(q.L==LG)&(e(q.L==LG)>.6)]);jos=q.in_&(q.Z<-8.2);k=jos&(q.L==RT)&(q.Z<-8.4);q.L[k]=LG
+    dT,dL=e(q.L!=T),e(q.L!=LG);k=jos&(q.L==RL)&(dT+dL<2.4)&(I>m-14)&(e(gf(q.u,.8)>84)>.35);t=k&(I<(m+cl)/2);q.L[k]=LG;q.L[t]=T
+    for a,b in((T,LG),(LG,T)): j,c=label(q.L==a);w=np.bincount(j.ravel());w[0]=10**9;q.L[(w<120)[j]]=b
+    for a in(T,LG): f=gf((q.L==a).astype(np.float32),1.2)>.5;h=f&jos&np.isin(q.L,[T,LG,RL,RT]);q.L[h]=a
+    for a,b in((T,RL),(LG,RL)): # ce ramane subtire langa vase nu se ia
+        d=(q.L==a)&(q.L0!=a);er=e(q.L==a)>.55;d&=e(~er)>.75;q.L[d]=q.L0[d]
+    for a in(T,LG): j,c=label((q.L==a)&jos);w=np.bincount(j.ravel());w[0]=10**9;d=(w<150)[j]&(q.L0!=a);q.L[d]=q.L0[d]
+    print(g,'intensitati tract, geniculat',m,cl,'geniculat',round((q.L0==LG).sum()*H**3,1),'->',round((q.L==LG).sum()*H**3,1));return q,T,LG
 if __name__=='__main__':
     q=Cutie((-6,5.8,-15),(6,10,-2));tesut(q,'',nr('area-subcallosa-[sd]'),r=.7,dm=2.);q.gata('aria subcalosa')
     q=Cutie((13,-7,-51),(28,4,-42));tesut(q,'',nr('polus-temporalis-d|gyrus-parahippocampalis-d'),dm=2.2);q.gata('polul temporal drept')
@@ -79,6 +102,56 @@ if __name__=='__main__':
         q=Cutie(np.array(c0)-6.,np.array(c0)+6.,2.);j,c=label(q.L==nr(v)[0]);d=np.sqrt((q.X-c0[0])**2+(q.Y-c0[1])**2+(q.Z-c0[2])**2);dm=np.full(c+1,99.);np.minimum.at(dm,j.ravel(),d.ravel());dm[0]=99;w=np.bincount(j.ravel())*H**3;b=np.flatnonzero((dm<3)&(w<45))
         for t in b: m=j==t;q.L[m]=nr(nv[0])[0] if nv else majoritar(q,m)
         q.gata('insula '+str(c0)+' '+v)
+    for g,s in(('s',-1),('d',1)):
+        q,T,K,S0=tract_optic(g,s);CH=nr('chiasma-opticum')[0];z=q.in_&(q.Y>-7.9)&(q.Y<.3);n0=(q.L==T)&z&~K;q.L[(q.L==T)&z]=T;ix=edt((q.L==T)|(q.L==0)|K|(q.L==CH),return_distances=False,return_indices=True);q.L[n0]=q.L[tuple(ix)][n0];q.L[n0&(gf(q.u,.6)<84)]=0;q.L[K&z&(q.L!=CH)]=T;q.gata('tractul optic '+g)
+        # numele care treceau peste vasele si pia din fisura coroida, langa tract: pragul este la jumatatea dintre tesutul structurii si lichid
+        x=sorted((s*6.,s*24.));q=Cutie((x[0],-9,-18),(x[1],2,-8),1.5);J=gf(q.u,.9);G_=np.zeros(q.L.shape,bool)
+        for v in nr('(substantia-alba-basalis'+MA+'|substantia-perforata-anterior-|nucleus-amygdalae-(corticalis|medialis)-|area-transitionis-corticoamygdaloidea-|basis-pedunculi-)'+g):
+            k=q.L==v;c=k&(e(k)>.6)
+            if c.sum()>50: G_|=k&(J<.5*(np.median(J[c])+47))
+        j,c=label((q.L==0)&(J<75));w=np.bincount(j.ravel())*H**3;w[0]=0;LC=(w>25)[j];G_&=q.in_&(e(~LC)<2.2);j,c=label(G_|LC);b=np.unique(j[LC]);G_&=np.isin(j,b[b>0]);er=(e(G_|(q.L==0))>.3);G_&=e(~er)<=.45;q.L[G_]=0;q.gata('vase si pia langa tractul optic '+g)
+        q,*_=intrare(g,s);q.gata('intrarea in corpul geniculat lateral '+g)
+    # substanta alba bazala de sub palid: campul temporal nu trece medial de putamen, iar nucleul bazal medial al amigdalei se opreste sub ea; colturile de 1 mm se rotunjesc
+    for g,s in(('s',-1),('d',1)):
+        x=sorted((s*12.,s*26.5));q=Cutie((x[0],-9.5,-13),(x[1],2.,-5.5),2.);SB,ST,BM,AM=[nr(v+g)[0] for v in('substantia-alba-basalis'+MA,'substantia-alba-lobi-temporalis'+MA,'nucleus-amygdalae-basalis-medialis-','nucleus-amygdalae-medialis-')]
+        k=q.in_&(q.L==ST)&(q.Y>-7.)&(np.abs(q.X)<25.8);q.L[k]=SB;k=q.in_&(q.L==BM)&(q.Z>-8.4)&(q.Y>-6.6);q.L[k]=SB
+        for v in(BM,AM): j,c=label(q.L==v);w=np.bincount(j.ravel())*H**3;w[0]=99;q.L[(w<6.)[j]&q.in_]=SB
+        A=np.isin(q.L,(SB,BM,AM));f=[gf((q.L==v).astype(np.float32),.8/H) for v in(SB,BM,AM)];k=A&q.in_;v0=(q.L==AM).sum()
+        for w in np.arange(1,3.1,.1): # nucleul medial este mic: netezirea nu are voie sa-l micsoreze
+            z=np.argmax([f[0],f[1],w*f[2]],0);if_=((z==2)&k).sum()+((q.L==AM)&~k).sum()
+            if if_>=v0: break
+        q.L[k]=np.array((SB,BM,AM))[z][k];print('   nucleul medial',g,round(v0*H**3,1),'->',round(if_*H**3,1));q.gata('substanta bazala '+g)
+        # marginea cenusie a palidului lateral, intre el si capsula interna: foaia mai luminoasa decat capsula, de cel mult 1,8 mm, este a palidului, la fel in ambele parti; spre fata latimea scade treptat
+        x=sorted((s*17.,s*28.));q=Cutie((x[0],-15.5,-2.5),(x[1],-6,7.5),3.);GL=nr('globus-pallidus-lateralis-'+g)[0];CI=np.isin(q.L,nr('capsula-interna-[a-z-]*'+MA+g));J=gf(q.u,.7);dg=e(~(q.L==GL));al=np.median(J[CI&(dg>2.5)&(dg<5)&q.in_]);cr=np.percentile(J[CI&q.in_&(dg<1.5)&(q.Y<-9.5)],80);lat_=1.8*np.clip(((-6 if g=='d' else -11.5)-q.Y)/3.5,0,1) # stanga era deja buna in fata lui y = -11
+        k=q.in_&CI&(J>.5*(al+cr))&(dg<lat_);k=gf(k.astype(np.float32),1.5)>.5;k&=CI&q.in_&(dg<lat_);j,c=label(k|(q.L==GL));k&=j==np.bincount(j[q.L==GL]).argmax();q.L[k]=GL;k=gf((q.L==GL).astype(np.float32),2.)>.5;k&=q.in_&CI&(q.L!=GL)&(dg<lat_+.2);q.L[k]=GL;q.gata('marginea palidului lateral '+g)
+    # lama terminala: capetele laterale ramase fara nume si fasia de arie subcalosa de peste ea
+    q=Cutie((-7,2,-19),(6,8,-8),1.5);LT=nr('lamina-terminalis')[0];k=(q.L==nr('area-subcallosa-s')[0])&(np.abs(q.X)<3.4)&(q.Y<6.7)&(q.Z>-12.8)&(q.Z<-8.8);q.L[k]=np.where(gf(q.u,.5)[k]>85,LT,0)
+    ix=edt((q.L==0)|np.isin(q.L,nr('ventriculus.*|chiasma.*')),return_distances=False,return_indices=True)
+    for c in((-5,4,-16),(-4,5,-14),(3,5,-14)): k=(q.L==0)&(q.u>88)&(np.abs(q.X-c[0])<1.3)&(np.abs(q.Y-c[1])<1.3)&(np.abs(q.Z-c[2])<1.6)&(e(~np.isin(q.L,[LT,*nr('nucleus-.*|area-hypothalamica.*|hypothalamus.*|substantia-perforata.*')]))<.75);q.L[k]=q.L[tuple(ix)][k]
+    q.gata('capetele lamei terminale')
+    # pulvinarul inferior drept se opreste la pia, nu la jumatatea vasului; polul temporal: ultimul rest
+    q=Cutie((11,-32,-10),(21,-25.5,-3.5),2.);P=nr('nucleus-pulvinaris-inferior-d')[0];J=gf(q.u,.6);m_=np.median(J[(q.L==P)&(e(q.L==P)>1.5)]);k=q.in_&(q.L==P)&(J<.68*m_);j,c=label(k|(q.L==0));k&=j==np.bincount(j[q.L==0]).argmax();k&=e(~(q.L==0))<1.3;q.L[k]=0;f=gf((q.L==P).astype(np.float32),1.)>.5;k=q.in_&(q.L==P)&~f&(e(~(q.L==0))<.5);q.L[k]=0;q.gata('pulvinar inferior, pia')
+    q=Cutie((16.5,.5,-50),(24.5,8,-44),2.);tesut(q,'',nr('polus-temporalis-d'),r=.25,dm=3.);q.gata('polul temporal drept, rest')
+    # firimituri sub 1,5 mm3 de structuri ramase singure in lichid
+    from skimage.measure import label as et;q=Cutie((-31,-40,-30),(31,27,21),.4);tot=[];j=et(q.L.astype(np.int32),background=0,connectivity=1);w=np.bincount(j.ravel())*H**3;w[0]=99;sl_=find_objects(np.where((w<1.5)[j],j,0));NU=set(nr('ventriculus.*|aquaeductus.*|plexus.*|lamina-terminalis|nervus.*|nucleus-suprach.*|corpus-pineale|commissura.*|stria.*|tuber.*|infund.*|velum.*|taenia.*'))
+    for t in np.flatnonzero(w<1.5):
+        sl=sl_[t-1] if 0<t<=len(sl_) else None
+        if sl is None or any(a_.start<3 or a_.stop>n-3 for a_,n in zip(sl,q.L.shape)): continue
+        sl=tuple(slice(max(a_.start-4,0),a_.stop+4) for a_ in sl);m=j[sl]==t;v=q.L[sl][m][0];b=dil(m)&~m
+        if v not in NU and (q.L[sl][b]==0).mean()>.85: z=q.L[sl];C=np.where(dil(m,iterations=2),np.where(m,1,z+1),0).astype(np.uint16);k=len(R)//3;R['o%d'%k],R['C%d'%k],R['P%d'%k]=q.o+H*np.array([sl[2].start,sl[1].start,sl[0].start]),C,np.array([v]);tot.append((ID[v],round(w[t],2)));z[m]=0
+    N['RST_'].clear();N['RST_'].update(R);print('firimituri in lichid',len(tot),tot[:30])
+    # golurile fara nume (sub 5 mm3) din interiorul tesutului, unde fibrele dense sunt inchise la culoare: numele vecinului. Vasele raman fara nume
+    import types;q=Cutie((-31,-26,-22),(31,27,21),.4);j,c=label(q.L==0);w=np.bincount(j.ravel())*H**3;sl=find_objects(j);tot=[]
+    for t in np.flatnonzero((w>.05)&(w<5)):
+        if t==0: continue
+        s_=sl[t-1]
+        if any(a_.start<3 or a_.stop>n-3 for a_,n in zip(s_,q.L.shape)): continue
+        s_=tuple(slice(max(a_.start-8,0),a_.stop+8) for a_ in s_);m=j[s_]==t;u=q.u[s_]
+        b=dil(m,iterations=2)&~m
+        if np.median(u[m])<78 or np.median(u[m])<.72*np.median(u[b]) or np.isin(q.L[s_][dil(m)&~m],nr('ventriculus.*|aquaeductus.*|plexus.*')).any(): continue
+        p=types.SimpleNamespace(L=q.L[s_].copy(),L0=q.L0[s_].copy(),o=q.o+H*np.array([s_[2].start,s_[1].start,s_[0].start]));v=majoritar(p,m);p.L[m]=v;q.L[s_]=p.L;tot.append((round(w[t],2),ID[v]))
+        d=p.L!=p.L0;C=np.where(dil(d,iterations=2),p.L+1,0).astype(np.uint16);k=len(R)//3;R['o%d'%k],R['C%d'%k],R['P%d'%k]=p.o,C,np.unique(p.L0[d])
+    N['RST_'].clear();N['RST_'].update(R);print('goluri',len(tot),round(sum(a_ for a_,_ in tot),1),sorted(tot)[::-1][:14])
     # insulele mici (0,4 - 5 mm3) de substanta alba, campuri perizonale, claustru sau picior peduncular din mijlocul altei structuri iau numele vecinului
     import types;q=Cutie((-31,-26,-22),(31,27,21),.4);tot=0
     for v in nr('(basis-pedunculi|campi-perizonales|area-subcallosa|claustrum|capsula-(externa|extrema|interna-(genu|crus-posterius|pars-retrolentiformis))-massa-alba|fasciculus-uncinatus-massa-alba|substantia-alba-[a-z-]*|substantia-perforata-anterior|corpus-amygdaloideum|area-transitionis-corticoamygdaloidea)-[sd]'):

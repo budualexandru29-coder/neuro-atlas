@@ -109,7 +109,8 @@ def lamina(_):
     q=np.load(W+'out/lama_terminala.npz');m=np.pad(q['m'],4);o=q['o']-4*H;k=2;h=H/k;from scipy.ndimage import zoom;m,_=inchide(m.transpose(0,2,1),[o[1]+H*np.arange(m.shape[1])],hw=.42,r=1.2);m=m.transpose(0,2,1);m=e(e(~m)<=.6)>.6;f=gf(m.astype(np.float32),1.);F=zoom(f,k,order=1,grid_mode=True,mode='nearest');o1=o-H/2+h/2;B=gf(F,1.)>.36;j,c=label(B);w=np.bincount(j.ravel());w[0]=0;B=j==w.argmax();p=plasa(B,o1,h,.16,.03,5000);v=ap(T,np.asarray(p['v'],float));Q=np.linalg.inv(np.asarray(T)[:3,:3]);N_=np.asarray(p['n'],float)@Q;N_/=np.maximum(np.linalg.norm(N_,axis=1,keepdims=True),1e-9);t_=np.asarray(p['f'],np.int64)
     if (np.cross(v[t_[:,1]]-v[t_[:,0]],v[t_[:,2]]-v[t_[:,0]])*N_[t_[:,0]]).sum()<0: t_=t_[:,::-1]
     r=dict(src='E',key='LTE',side='m',ro='Lama terminală',la='Lamina terminalis',g='di',c='#d9bfa3',fid='S',vol=round(float(B.sum()*h**3)),nota='Foaia subțire de țesut care închide în față ventriculul III, de la comisura anterioară până la chiasma optică. Este locul unde s-a închis capătul din față al tubului neural. Aici se află organul vasculos, care simte osmolaritatea sângelui.',ao=None,v=v.astype(np.float32),f=t_,n=N_.astype(np.float32))
-    pickle.dump(dict(noi=[r]),open(W+'out/rep_zzzzzz_zec_lamina.pkl','wb'));return {},f'lama terminala {B.sum()*h**3:.1f} mm3, fete {len(t_)}'
+    f=W+'out/rep_zzzzzz_zec_lamina.pkl';rest=pickle.load(open(f,'rb'))['noi'][1:] if os.path.exists(f) else [];pickle.dump(dict(noi=[r]+rest),open(f,'wb')) # cenusiul periventricular ramane
+    return {},f'lama terminala {B.sum()*h**3:.1f} mm3, fete {len(t_)}'
 def ruleaza(t): return globals()[t[0]](t[1])
 GATA={}
 if __name__=='__main__':

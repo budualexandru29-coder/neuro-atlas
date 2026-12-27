@@ -12,12 +12,9 @@ ID={s['id']:i for i,s in enumerate(S)}
 ADA={'basis-pedunculi':5.,'pyramis':4.,'oliva':4.5,'lamina-tecti':4.5,'fossa-interp':2.6,'sulcus-basil':2.2,'decussatio':2.4,'tuberculum':2.4,'eminentia':1.8,'area-vest':2.,'colliculus-f':2.,'striae':1.3,'trigonum':1.2,'area-post':1.}
 ids=[i for i,s in enumerate(S) if s['g']=='bs'];mari=[ID[a] for a in('mesencephalon','pons','medulla-oblongata')];mici=[i for i in ids if i not in mari]
 import taieturi as _t;_ia=_t.ia
-def ia_(s,*k): # pedunculul are si o parte plina (pedunculi_forme.py), inchisa; fata de taietura se intinde numai pe marginea reliefului
-    r=_ia(s,*k)
-    if not s['id'].startswith('basis-pedunculi'): return r
-    from scipy.sparse.csgraph import connected_components as cc_
-    P,f=np.asarray(r[0]),np.asarray(r[1]);_,iq=np.unique(np.round(P,2),axis=0,return_inverse=True);iq=iq.ravel();fq=iq[f];n=iq.max()+1;_,c=cc_(sp.coo_matrix((np.ones(2*len(f)),(np.r_[fq[:,0],fq[:,1]],np.r_[fq[:,1],fq[:,2]])),(n,n)),directed=False)
-    e=np.sort(np.r_[fq[:,[0,1]],fq[:,[1,2]],fq[:,[2,0]]],1);ue,m=np.unique(e,axis=0,return_counts=True);nd=np.bincount(c[ue[:,0]],m==1,c.max()+1);cf=c[fq[:,0]];k=nd[cf]>8;print('relief',s['id'],'fete',int(k.sum()),'din',len(f));g,h=np.unique(f[k],return_inverse=True);return (P[g],h.reshape(-1,3),*[np.asarray(x)[g] if np.ndim(x) and len(x)==len(P) else x for x in r[2:]])
+def ia_(s,*k): # pedunculul este o forma plina, inchisa (cusatura.py); fata de taietura se intinde pe marginea reliefului lui de pe trunchi
+    if not s['id'].startswith('basis-pedunculi'): return _ia(s,*k)
+    import pickle;r=pickle.load(open(W+'out/relief_peduncul.pkl','rb'))[s['la'],'lr'[s['s']=='d']];return np.asarray(r['v'],float),np.asarray(r['f'],np.int64)
 _t.ia=ia_;V,F,L,B=bucati(ids);_t.ia=_ia
 u,iv=np.unique(np.round(V,2),axis=0,return_inverse=True);iv=iv.ravel();FU=iv[F];LF=L[F[:,0]];ok=(FU[:,0]!=FU[:,1])&(FU[:,1]!=FU[:,2])&(FU[:,0]!=FU[:,2]);FU=FU[ok];LF=LF[ok]
 def vecini(n,f): e=np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]];A=sp.csr_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(n,n));A.data[:]=1;return sp.diags(1/np.maximum(np.asarray(A.sum(1)).ravel(),1))@A

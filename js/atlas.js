@@ -280,6 +280,7 @@ function aduceTaietura(k) {
   }).catch(e => { delete TAI[k]; delete TAI.lista; console.warn('Fețele de tăietură nu s-au încărcat:', e.message); });
 }
 const PROFUND = new Set(['th', 'hy', 'di', 've', 'bg', 'hp', 'am']), plin = s => !!s.m && s.m.visible && (s._o ?? 1) > .7;
+const INCHIS = /^basis-pedunculi/; // piesele pline, închise de la sine: singure, nu au nevoie de față de tăietură
 function aplicaTaieturi(taie, ales) {
   for (const k in TAIAT) {
     const c = MIEZ[k] && S.get(MIEZ[k]), T = TAI[k], coaja = LISTA.filter(s => dosar(s) === k), da = coaja.filter(plin), lipsa = da.length && (da.length < coaja.length || k === 'ms' && !plin(S.get('medulla-oblongata')));
@@ -289,7 +290,7 @@ function aplicaTaieturi(taie, ales) {
     /* miezul este plin cât timp are scoarță în jur și nu a fost scos; atunci suprafața ondulată a substanței albe este înlocuită de fața tăieturii */
     const miez = !!((lipsa || deschis) && c && !separat('wm') && (st.iso ? st.iso.has(c.id) : !st.scoase.has(c.id)) && opac(c) > .7), are = s => !!s && (s === c ? miez : plin(s));
     if (miez && c.m) c.m.visible = false;
-    const f = T.m.map(() => []); if (lipsa || deschis) for (const p of T.p) if (p.med >= 0) { if (miez && (p.med || !profund)) f[(ales(p.b) ? 1 : 0) + 2 * p.fel].push([p, p.b]); } else { const a = are(p.a), b = are(p.b); if (a !== b) f[ales(a ? p.a : p.b) ? 1 : 0].push([p, a ? p.a : p.b]); }
+    const f = T.m.map(() => []); if (lipsa || deschis) for (const p of T.p) if (p.med >= 0) { if (miez && (p.med || !profund)) f[(ales(p.b) ? 1 : 0) + 2 * p.fel].push([p, p.b]); } else { const a = are(p.a), b = are(p.b), v = a ? p.a : p.b; if (a !== b && !INCHIS.test(v.id)) f[ales(v) ? 1 : 0].push([p, v]); }
     f.forEach((l, i) => {
       const m = T.m[i], ch = l.map(q => q[0].i).join(); m.visible = !!l.length; const pr = !!st.iso; if (m.material.transparent !== pr) { m.material.transparent = pr; m.material.forceSinglePass = true; m.material.needsUpdate = true; } m.renderOrder = pr ? 7 : 0; if (m.material.clippingPlanes !== taie) { m.material.clippingPlanes = taie; m.material.needsUpdate = true; }
       let n = 0; m.userData.tai = l.map(([p, s]) => ({s, pana: (n += p.n) / 3})); if (!l.length || m.userData.ch === ch) return; m.userData.ch = ch;
@@ -468,13 +469,29 @@ function aplica() {
    Nervul ales sau izolat apare întreg. */
 let PCT_TR = null;
 function scurteaza(s, mm) {
-  const g = s.m.geometry; if ((s.scurt || 0) === mm || !g.index && !s.idx) return; if (!mm) { g.setIndex(s.idx); s.scurt = 0; return; }
+  if ((s.scurt || 0) === mm) return; if (!mm) { s.m.geometry = s.geo; s.scurt = 0; return; }
+  const g = s.geo ??= s.m.geometry; if (!g.index) return; if (s.geoS) { s.m.geometry = s.geoS; s.scurt = mm; return; }
   const tr = ['mesencephalon', 'pons', 'medulla-oblongata'].map(i => S.get(i)?.m); if (tr.some(m => !m)) return; // se încearcă din nou când se încarcă trunchiul
   if (!PCT_TR) { const v = new Map(); tr.forEach(m => { const P = m.geometry.attributes.position.array; for (let i = 0; i < P.length; i += 3) v.set([P[i], P[i + 1], P[i + 2]].map(x => Math.round(x / 2.5)).join(), [P[i], P[i + 1], P[i + 2]]); }); PCT_TR = [...v.values()]; }
-  s.idx ??= g.index; const P = g.attributes.position.array, I = s.idx.array, ap = new Uint8Array(P.length / 3), J = [], L = (/^(nervus-(opticus|trigeminus)|tractus-opticus)/.test(s.id) ? 1.75 : 1) * mm, L2 = L * L;
-  for (let i = 0; i < ap.length; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; for (const q of PCT_TR) if ((q[0] - x) ** 2 + (q[1] - y) ** 2 + (q[2] - z) ** 2 < L2) { ap[i] = 1; break; } }
-  for (let i = 0; i < I.length; i += 3) if (ap[I[i]] || ap[I[i + 1]] || ap[I[i + 2]]) J.push(I[i], I[i + 1], I[i + 2]);
-  g.setIndex(new THREE.BufferAttribute(new I.constructor(J), 1)); s.scurt = mm;
+  const P = g.attributes.position.array, I = g.index.array, n = P.length / 3, D = new Float32Array(n), L = (/^(nervus-(opticus|trigeminus)|tractus-opticus)/.test(s.id) ? 1.75 : 1) * mm;
+  for (let i = 0; i < n; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; let m = 1e9; for (const q of PCT_TR) { const d = (q[0] - x) ** 2 + (q[1] - y) ** 2 + (q[2] - z) ** 2; if (d < m) m = d; } D[i] = Math.sqrt(m) - L; }
+  /* triunghiurile de pe margine se taie exact la distanța cerută, iar capătul se închide cu o față plană */
+  const J = [], nou = [], pus = new Map(), mar = [], pe = (a, b) => { if (a > b) [a, b] = [b, a]; const k = a * n + b; if (!pus.has(k)) { pus.set(k, n + nou.length); nou.push([a, b, D[a] / (D[a] - D[b])]); } return pus.get(k); };
+  for (let i = 0; i < I.length; i += 3) {
+    const t = [I[i], I[i + 1], I[i + 2]], c = t.filter(a => D[a] < 0).length; if (!c) continue; if (c === 3) { J.push(...t); continue; }
+    let k = t.findIndex(a => D[a] < 0 === (c === 1)); const a = t[k], b = t[(k + 1) % 3], d = t[(k + 2) % 3], p = pe(a, b), q = pe(a, d); if (c === 1) { J.push(a, p, q); mar.push([p, q]); } else { J.push(b, d, p, d, q, p); mar.push([q, p]); }
+  }
+  const loc = v => { const [a, b, t] = nou[v - n]; return [0, 1, 2].map(k => P[a * 3 + k] + t * (P[b * 3 + k] - P[a * 3 + k])); }, chei = new Map(), tata = [], rad = a => { while (tata[a] !== a) a = tata[a] = tata[tata[a]]; return a; }, nod = v => { const k = loc(v).map(x => Math.round(x * 50)).join(); if (!chei.has(k)) { chei.set(k, tata.length); tata.push(tata.length); } return chei.get(k); };
+  const seg = mar.map(([a, b]) => [a, b, nod(a), nod(b)]); seg.forEach(q => { tata[rad(q[2])] = rad(q[3]); }); const bucle = new Map(); seg.forEach(q => { const r = rad(q[2]); bucle.has(r) || bucle.set(r, []); bucle.get(r).push(q); });
+  const plus = []; // vârfurile fețelor de capăt: [punct, normală, vârful de la care iau restul]
+  for (const b of bucle.values()) { const Q = b.map(([a, d]) => [loc(a), loc(d), a]), c = [0, 1, 2].map(k => Q.reduce((x, q) => x + q[0][k] + q[1][k], 0) / 2 / Q.length), N = [0, 0, 0]; for (const [u, v] of Q) { const e = v.map((x, k) => x - c[k]), f = u.map((x, k) => x - c[k]); N[0] += e[1] * f[2] - e[2] * f[1]; N[1] += e[2] * f[0] - e[0] * f[2]; N[2] += e[0] * f[1] - e[1] * f[0]; } const l = Math.hypot(...N) || 1, nn = N.map(x => x / l), o = n + nou.length + plus.length; plus.push([c, nn, Q[0][2]]); Q.forEach(([u, v, a], i) => { plus.push([u, nn, a], [v, nn, a]); J.push(o, o + 2 + 2 * i, o + 1 + 2 * i); }); }
+  const h = new THREE.BufferGeometry(), M = n + nou.length + plus.length;
+  for (const [nume, a] of Object.entries(g.attributes)) {
+    const w = a.itemSize, A = a.array, B = new A.constructor(M * w), it = !(A instanceof Float32Array), nr = nume === 'normal' && it ? 127 : 1; B.set(A);
+    nou.forEach(([p, q, t], i) => { for (let k = 0; k < w; k++) { const x = A[p * w + k] + t * (A[q * w + k] - A[p * w + k]); B[(n + i) * w + k] = it ? Math.round(x) : x; } });
+    plus.forEach(([c, nn, v], i) => { for (let k = 0; k < w; k++) B[(n + nou.length + i) * w + k] = nume === 'position' ? c[k] : nume === 'normal' ? nn[k] * nr : B[v * w + k]; }); h.setAttribute(nume, new THREE.BufferAttribute(B, w, a.normalized));
+  }
+  h.setIndex(new THREE.BufferAttribute(M > 65535 ? new Uint32Array(J) : new Uint16Array(J), 1)); h.boundingBox = g.boundingBox; h.boundingSphere = g.boundingSphere; s.geoS = h; s.m.geometry = h; s.scurt = mm;
 }
 const raze = Array.from({length: 6}, () => new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color: '#74e6d3', transparent: true, opacity: .34, depthWrite: false, depthFunc: THREE.GreaterDepth, side: THREE.FrontSide})));
 raze.forEach(r => { r.matrixAutoUpdate = false; r.renderOrder = 60; r.visible = false; r.frustumCulled = false; scena.add(r); });
@@ -1070,7 +1087,8 @@ function surse() {
 <li>Nuclei talamici, hipocamp, amigdală: segmentare FreeSurfer 7.4.1 a șablonului ICBM 2009c, distribuită prin ${a('TemplateFlow', 'https://www.templateflow.org')}.</li>
 <li>Numele lobulilor cerebelului: ${a('SUIT', 'https://doi.org/10.1016/j.neuroimage.2006.05.056')}, Diedrichsen și colab. (CC BY-NC 3.0).</li>
 <li>Căi: ${a('atlasul HCP1065', 'https://doi.org/10.1038/s41467-022-32595-4')}, Yeh 2022 (CC BY-SA 4.0), din datele Human Connectome Project.</li>
-<li>Măduvă: ${a('PAM50', 'https://pubmed.ncbi.nlm.nih.gov/29061527/')}, De Leener și colab. 2018. Secțiunea transversală folosește contururile lui la 158 de niveluri.</li>
+<li>Măduvă: ${a('PAM50', 'https://pubmed.ncbi.nlm.nih.gov/29061527/')}, De Leener și colab. 2018. Secțiunea transversală folosește contururile lui la 158 de niveluri. Aria umflăturii lombare: ${a('Joo și colab. 2025', 'https://ir.ymlib.yonsei.ac.kr/handle/22282913/204654')} și ${a('Frostell și colab. 2016', 'https://doi.org/10.3389/fneur.2016.00238')}.</li>
+<li>Grosimea nervilor, măsurată la ecografie: ${a('Grusauskiene și colab. 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11241269')}, ${a('Bae și An 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8104199')} și ${a('2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9239665')}; facialul și cohlearul: ${a('Ozdemir și Kavak 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7387841')}. Diametrul carotidei interne: ${a('Baz și colab. 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8398484')}.</li>
 <li>Stelele din fundal: poziții și culori reale din jurul centrului galactic, catalogul XHIP / Hipparcos, prin ${a('d3-celestial', 'https://github.com/ofrohn/d3-celestial')}. Galaxia este un desen stilizat, iar muzica este compusă pentru acest atlas.</li>
 <li>Șablonul comun în care sunt aduse toate: ICBM 152 2009c, © 1993-2004 Louis Collins, McConnell Brain Imaging Centre, McGill University.</li></ul>
 <h3>Cât de sigur este fiecare lucru</h3><ul>${Object.values(PRECIZIE).map(p => `<li>${p[1]}</li>`).join('')}</ul>
@@ -1079,7 +1097,7 @@ function surse() {
 <li>În cornul temporal, lichidul se vede pe scanare ca o fantă foarte subțire, mai ales în dreapta. Forma ventriculului și a plexului coroid este acolo orientativă.</li>
 <li>Nucleii hipotalamusului vin din media a 990 de persoane și sunt potriviți la peretele ventriculului III. Forma lor este netezită, iar între ei este lăsat puțin spațiu ca să se distingă; țesutul transparent din jur este cel din creierul scanat. La RMN limitele dintre ei nu se văd toate direct, deci unele sunt deduse din repere. Aria preoptică laterală și eminența mediană nu sunt separate.</li>
 <li>Nucleii nervilor cranieni au poziție orientativă și formă simplificată. Nucleii senzitivi ai trigemenului apar ca o singură coloană.</li>
-<li>Nervii și vasele sunt redesenate ca tuburi continue, după linia mediană și grosimea din Z-Anatomy. Radicelele spinale, coada de cal, comunicanta anterioară și porțiunile de lângă trunchi ale nervilor III, IV, V și VI au fost refăcute după descrierea clasică, deci traseul lor exact este orientativ.</li>
+<li>Nervii și vasele sunt redesenate ca tuburi continue, după linia mediană din Z-Anatomy. Pentru nervii mari ai membrelor, plexul brahial, frenic, facial, cohlear, carotida internă, vertebrală și începutul arterelor cerebrale mijlocie și posterioară, grosimea este media publicată; la ramurile fără cifră publicată este orientativă. Radicelele spinale, coada de cal, comunicanta anterioară și porțiunile de lângă trunchi ale nervilor III, IV, V și VI au fost refăcute după descrierea clasică, deci traseul lor exact este orientativ.</li>
 <li>Structurile din masa de substanță albă (corp calos, capsule, coroana radiată, fascicule) nu au granițe vizibile la IRM. Limitele lor sunt calculate din densitatea fibrelor HCP1065 și din nucleii vecini ai aceluiași creier, deci sunt orientative. Fasciculele se întretaie în realitate, iar aici fiecare punct aparține celui dominant.</li>
 <li>Culorile naturale imită țesutul proaspăt și sunt alese, nu măsurate. Și culorile fibrelor sunt alese: galben-portocaliu pentru comisuri, albastru-violet pentru proiecție, verde pentru asociație, roz pentru sistemul limbic, roșu-cărămiziu pentru cerebel. Butonul cu paletă arată fiecare structură în culoarea ei.</li>
 <li>Arahnoida, pia mater și cisternele nu sunt modelate.</li>
@@ -1088,7 +1106,8 @@ function surse() {
 <li>Foliile cerebelului sunt reconstruite din lamele de substanță albă văzute la IRM și netezite de-a lungul lor. Șanțurile foarte fine dintre folii nu se văd toate.</li>
 <li>Scoarța și cerebelul aparțin unei singure persoane, deci forma șanțurilor diferă de la om la om. Limitele dintre arii sunt trasate automat și pot greși cu câțiva milimetri, mai ales la șanțurile mici.</li>
 <li>Partea de jos a bulbului a fost îndoită în piesa scanată și este completată după alt atlas. Subcâmpurile hipocampului și nucleii talamici vin dintr-un creier mediu și nu urmează perfect imaginea.</li>
-<li>În secțiunea prin măduvă, împărțirea tracturilor pe segmente (S, L, T, C), tractul spinocerebelos posterior, tractul Lissauer și cornul lateral sunt desenate schematic, după descrierea clasică. La om, ordinea pe segmente din tractul corticospinal lateral este discutată. Sub S1 forma este dedusă din ultimul nivel complet al șablonului.</li>
+<li>În secțiunea prin măduvă, împărțirea tracturilor pe segmente (S, L, T, C), tractul spinocerebelos posterior, tractul Lissauer și cornul lateral sunt desenate schematic, după descrierea clasică. La om, ordinea pe segmente din tractul corticospinal lateral este discutată. Sub S1 forma este dedusă din ultimul nivel complet al șablonului. Umflătura lombară era prea subțire în șablon (cel mult 40 mm²) și a fost adusă la aria măsurată la RMN, până la 59 mm².</li>
+<li>Volumele structurilor din encefal sunt măsurate în spațiul MNI, care este mai mare decât un creier obișnuit; cele ale măduvei sunt în milimetrii corpului.</li>
 <li>Corpul este al unui singur bărbat adult. Craniul, dura mater, sinusurile, arterele și nervii lui au fost deplasate și îndoite local, ca să se așeze pe creierul scanat, care este al altei persoane. Pe alocuri rămân atingeri de 2-4 mm, de pildă între osul sfenoid și polul temporal stâng.</li></ul>
 <p>Afișare: ${Math.round(R.domElement.width)} × ${Math.round(R.domElement.height)} pixeli, secțiunea ${!felie ? 'nu a fost deschisă încă' : simplu ? 'compusă de procesor (' + simplu.replace(/[<&]/g, ' ') + ')' : 'desenată de placa video'}.</p>
 <form method="dialog"><button>Închide</button></form>`; $('surse').showModal();

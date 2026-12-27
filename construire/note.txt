@@ -173,3 +173,5 @@ corpus-amygdaloideum|Leagă ce simți și ce vezi de emoție, mai ales de frică
 nucleus-ventralis-posteromedialis-thalami|Stația sensibilității feței, venită prin lemniscul trigeminal. Partea lui cea mai medială primește și gustul.
 nucleus-nervi-accessorii|Coloană de motoneuroni din cornul anterior al măduvei, de la decusația piramidelor până la segmentul C5. Inervează mușchii trapez și sternocleidomastoidian.
 vertebra-thoracica-t12|La nivelul ei umflătura lombosacrată a măduvei, care începe pe la T10, este cea mai groasă.
+substantia-alba-basalis-massa-alba|Țesutul de sub globul palid, între substanța perforată anterioară, tractul optic și hipotalamusul lateral (substanța numită „innominata”). Pe aici trec ansa lenticulară, dinspre globul palid spre talamus, și ansa pedunculară, dinspre amigdală și lobul temporal; printre fibre sunt neuronii colinergici ai nucleului bazal Meynert.
+pontes-grisei-caudolenticulares|Fâșii de substanță cenușie care trec prin capsula internă, mai ales prin brațul anterior, și leagă nucleul caudat de putamen: cele două formează împreună striatul, iar numele vine tocmai de la aceste dungi.
