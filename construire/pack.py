@@ -126,6 +126,18 @@ def aschii(R): # bucatelele desprinse (sub 12 mm2 si sub 4% din piesa) trec la v
 aschii(R)
 for r in R:
     if 'lines' not in r and (r['g'] in('di','nc','mg','er') or r['la'].startswith('Canalis centralis')): inchide(r)
+DET=abs(np.linalg.det(np.asarray(T)[:3,:3])) # corpul este la scara persoanei, volumele se dau in spatiul MNI, ca in sursele cu care se compara
+def volum(r): # volumul din fisa urmeaza forma aratata: corecturile de geometrie au schimbat unele forme fara sa schimbe si cifra
+    if r['g'] in('mw','ms','mg','ey','sv') or r['src'] in 'NKP': return # maduva, ochiul si scheletul sunt construite direct la scara lor, volumul ei este deja cel al formei
+    v,f=np.asarray(r['v'],float),np.asarray(r['f'],np.int64)
+    _,g=np.unique(np.round(v,3),axis=0,return_inverse=True);g=np.ravel(g)[f];e=np.sort(np.r_[g[:,[0,1]],g[:,[1,2]],g[:,[2,0]]],1);e=e[e[:,0]!=e[:,1]];c=np.unique(e,axis=0,return_counts=True)[1]
+    if (c%2).mean()>.005: return # suprafata deschisa: ramane volumul masurat pe harta
+    p=v[f]-v.mean(0);V=abs(np.einsum('ij,ij->i',p[:,0],np.cross(p[:,1],p[:,2])).sum())/6/DET
+    if abs(V/r['vol']-1)>(.03 if r.get('va') else .08): VOLN.append((r['la'],r['side'],r['g'],r['src'],round(r['vol']),round(V)));r.update(vol=V,va=1)
+VOLN=[]
+for r in R:
+    if r.get('vol') and 'lines' not in r: volum(r)
+print('volume dupa forma',len(VOLN),VOLN)
 tot=0
 for r in R:
     fn=r.get('fis') or FILE[r['g']];B=bufs.setdefault(fn,bytearray());sd=SIDE[r['side']]
@@ -302,7 +314,7 @@ def intreg(e):
         if re.search('arcuatus|ventromedialis|dorsomedialis|regio-tuberalis',i): return 'hy-tuberal'
         if re.search('lateralis|tuberomam',i): return 'hy-lateral'
         return 'hy' if re.match('hypothalamus-[sd]$',i) else 'hy-posterior'
-    if g=='di': return 'hy' if i=='hypothalamus' else 'hipofiza' if 'hypophysis' in i else 'subtalamus' if re.match('zona-inc|nucleus-subth',i) else 'epitalamus' if re.match('haben|stria-med|glandula',i) else 'diencefal'
+    if g=='di': return 'hy' if i=='hypothalamus' else 'hipofiza' if 'hypophysis' in i else 'subtalamus' if re.match('zona-inc|nucleus-subth|campi-periz',i) else 'epitalamus' if re.match('haben|stria-med|glandula',i) else 'diencefal'
     return g
 nod={a[0] for a in ARBORE}
 for e in S: e['in']=intreg(e);assert e['in'] in nod,e

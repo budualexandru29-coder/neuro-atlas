@@ -1,0 +1,11 @@
+# Panze de arahnoida, vase si plex coroid din cisternele cerebelului care purtau nume de lobuli (a cincisprezecea verificare): raman fara nume.
+# Tesut = semnal peste prag, fara fire si foite mai subtiri de 1,2 mm; se scoate numai ce tine de exterior si are cel putin 0,8 mm grosime. Iesire: out/panze.npz (o, m la 0,2 mm)
+import sys;import numpy as np,json,re;from scipy.ndimage import gaussian_filter as gf,label;import edt as E_
+W='/home/user/w/';H=.2;ID=['']+[s['id'] for s in json.load(open(W+'site/data/atlas.json'))['structuri']];OU=np.array([-98.05,-134.05,-72.05]);OA=np.array([-72,-107.5,-69.]);LOB=np.array([bool(re.match('lobul(us|i)-.*cerebelli',i)) for i in ID])
+V=np.load(sys.argv[1],mmap_mode='r');U=np.load(W+'ex/u200.npy',mmap_mode='r');a=np.round((np.array([-56,-98,-69])-OU)/H).astype(int);b=np.round((np.array([56,-24,4])-OU)/H).astype(int);o=OU+a*H;r=np.asarray(U[a[2]:b[2],a[1]:b[1],a[0]:b[0]]);d=lambda m:E_.edt(np.ascontiguousarray(m),parallel=4)*H
+ix=[np.round((o[i]+H*np.arange(r.shape[2-i])-OA[i])/.5).astype(int).clip(0,V.shape[2-i]-1) for i in range(3)];L=np.asarray(V)[np.ix_(ix[2],ix[1],ix[0])];s=gf(r,.5,output=np.float32);q=LOB[L]&(s>72);q4=q[::4,::4,::4].astype(np.float32);ref=gf(q4*s[::4,::4,::4],6)/np.maximum(gf(q4,6),1e-3);ref=np.where(gf(q4,6)>.01,ref,150.);from scipy.ndimage import zoom;ref=np.repeat(np.repeat(np.repeat(ref,4,0),4,1),4,2)[:s.shape[0],:s.shape[1],:s.shape[2]];pr=np.clip(47+.35*(ref-47),60,82);print('prag local',np.percentile(pr,[1,10,50,90]).round(1));B=s>pr;T=d(~(d(B)>.6))<=.62
+D=~T&LOB[L];X=D|(L==0);X=d(~(d(X)>.4))<=.42;D&=X;D=D&(d(~(d(D)>.4))<=.5) # numai scurgeri groase
+j,k=label(D|((L==0)&~T));e=np.unique(j[(L==0)&(j>0)]);ok=np.zeros(k+1,bool);ok[e]=True;ok[0]=False;D&=ok[j];j,k=label(D);c=np.bincount(j.ravel());c[0]=0;D=(c>125)[j];D|=~T&LOB[L]&(d(~D)<=1.2);X=LOB[L]&~D;X=X&~(d(~(d(X)>.5))<=.7);D|=X&~T&(d(~D)<=.8);j,k=label(D);print('scos mm3',round(D.sum()*H**3,1),'bucati',k)
+c=np.bincount(j.ravel())[1:]
+for q in np.argsort(-c)[:40]+1: w=np.argwhere(j==q);m=(w.mean(0)[::-1]*H+o).round(1);u,n=np.unique(L[j==q],return_counts=True);print(round(c[q-1]*H**3,1),m,((np.ptp(w,axis=0)+1)[::-1]*H).round(1),[(ID[i],round(k_*H**3,1)) for i,k_ in zip(u,n) if k_>60])
+np.savez_compressed(W+'out/panze.npz',o=o,m=D);np.save('/tmp/f/pz_L.npy',L)

@@ -6,7 +6,7 @@ from PIL import Image
 from multiprocessing import Pool
 from scipy.ndimage import distance_transform_edt as edt,label,gaussian_filter as gf,binary_dilation as dil
 D='/home/user/w/site/data/';q_=json.load(open(D+'irm.json'));X,Y,Z=q_['dim'];O=np.array(q_['org'],float);AX={'x':(1,2),'y':(0,2),'z':(0,1)};CUT=[[-72.,72.],[-108.,77.],[-70.,83.]]
-ID=['']+[s['id'] for s in json.load(open(D+'atlas.json'))['structuri']];FIN=np.array([bool(re.match(r'corpus-medullare|plexus|stria-|fornix|fimbria|lamina|pontes|ventric|aqued|tractus|nervus|arteri|vena|dura|canalis|septum|habenula|commissura|sulcus-medianus|substantia-grisea',i)) or not i for i in ID])
+ID=['']+[s['id'] for s in json.load(open(D+'atlas.json'))['structuri']];ID+=[n for n in('campi-perizonales-s','campi-perizonales-d') if n not in ID];FIN=np.array([bool(re.match(r'corpus-medullare|plexus|stria-|fornix|fimbria|lamina|pontes|ventric|aqued|tractus|nervus|arteri|vena|dura|canalis|septum|habenula|commissura|sulcus-medianus|substantia-grisea',i)) or not i for i in ID])
 SCO=np.array([bool(re.match(r'gyr|sulc|lobulus-par|cuneus|precun|polus|planum|area-subc|incis|operc|isthmus|limen',i)) for i in ID]);LOB=np.array([i.startswith(('substantia-alba-lobi','substantia-alba-insulae')) for i in ID]);ADC=np.array(['massa-alba' in i or i.startswith(('substantia-alba','pons','mesenc','medulla-ob','pedunc','corpus-med','basis-ped','nucleus-ruber','substantia-nigra')) for i in ID])
 LIC=np.array([not i or bool(re.match(r'ventric|aqued|canalis|plexus|recess|arteri|vena|dura|sinus|nervus',i)) for i in ID]);VEN=np.array([bool(re.match(r'ventric|aqued',i)) for i in ID]);INC=np.array([bool(re.match(r'substantia-alba-lobi|stratum-sag|forceps-major|globus|septum-pell',i)) for i in ID]) # INC: tesut inchis la culoare pe scanare
 PI=json.load(open('/home/user/w/scripts/prag_imagine.json'));KX=np.array([k in PI and (PI[k][0]>=40 or PI[k][1]>=110 or bool(re.match(r'gyr|sulc|lobul(us|i)-|polus|planum|(pre)?cuneus|insula',k)) and 'massa-alba' not in k) for k in ID]) # structuri al caror interior este mai luminos decat lichidul pe imaginea curatata (prag_imagine.py); gelul din jurul creierului are 85-125 pe scanarea bruta, dar pe imagine arata ca lichidul
@@ -16,19 +16,50 @@ UNC=np.array([bool(re.match(r'gyrus-(para|dent)|cornu-amm|subic|parasub|presub|a
 POL=np.array([bool(re.match(r'(gyrus|sulcus)-(et-sulcus-)?front',i)) for i in ID]) # la polul frontal scoarta are semnal slab
 PL=json.load(open('/home/user/w/scripts/prag_lichid.json'));PRL=np.array([80. if LIC[i] else np.clip(46+.6*(PL.get(k,100)-46),57,90) for i,k in enumerate(ID)]) # pragul de lichid: intre lichid (46) si partea cea mai inchisa a structurii (percentila 1 a interiorului ei)
 import mezencefal_nume as MZ
-MZH={k:v for k,v in np.load('/home/user/w/out/mezencefal_nume.npz').items() if k[:2] in('A_','B_','o_') or k[:3]=='fl_'} if os.path.exists('/home/user/w/out/mezencefal_nume.npz') else {} # piciorul si acoperisul mezencefalului, marginea laterala a talamusului, uncusul (mezencefal_nume.py)
+MZH={k:v for k,v in np.load('/home/user/w/out/mezencefal_nume.npz').items() if k[:2] in('A_','B_','C_','o_') or k[:3]=='fl_'} if os.path.exists('/home/user/w/out/mezencefal_nume.npz') else {} # piciorul si acoperisul mezencefalului, marginea laterala a talamusului, uncusul (mezencefal_nume.py)
 def mezencefal(l,c): # c = coordonatele MNI (x, y, z) ale liniilor, pe axele lui l; pune hartile de 0,2 mm peste etichete
     for g in 'sd' if MZH else '':
         o,A,fl,B=(MZH[k+'_'+g] for k in('o','A','fl','B'));ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<A.shape[2-e]) for e in range(3)]
         if not all(q.any() for q in ok): continue
-        k=np.ix_(*[ix[e][ok[e]] for e in(2,1,0)]);d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);u[d]=MZ.aplica(u[d],A[k],fl[k],B[k],g)
+        k=np.ix_(*[ix[e][ok[e]] for e in(2,1,0)]);d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);w_=MZ.aplica(u[d],A[k],fl[k],B[k],g)
+        if 'C_'+g in MZH: q=MZH['C_'+g][k];q=np.where(MZ.FIX[w_],0,q);w_=np.where(q==65535,0,np.where(q>0,q,w_)).astype(w_.dtype) # geniculati.py
+        u[d]=w_
     return l
 MBR=dict(np.load('/home/user/w/out/membrane.npz')) if os.path.exists('/home/user/w/out/membrane.npz') else {} # membrane.py
+VRF=dict(np.load('/home/user/w/out/varfuri.npz')) if os.path.exists('/home/user/w/out/varfuri.npz') else {};ALB_=np.array(['massa-alba' in i or i.startswith('pontes-grisei') for i in ID])
+CAP=np.array([i.startswith(('claustrum-','capsula-externa-massa','capsula-extrema-massa','substantia-alba-insulae-massa')) for i in ID]);CPS=dict(np.load('/home/user/w/out/capsule.npz')) if os.path.exists('/home/user/w/out/capsule.npz') else {}
+FOR_=dict(np.load('/home/user/w/out/forel.npz')) if os.path.exists('/home/user/w/out/forel.npz') else {}
+RST_=dict(np.load('/home/user/w/out/resturi.npz')) if os.path.exists('/home/user/w/out/resturi.npz') else {}
+PLD,PDC,CEN=(dict(np.load(f)) if os.path.exists(f) else {} for f in('/home/user/w/out/palid.npz','/home/user/w/out/pedunculi.npz','/home/user/w/out/cenusiu.npz'));PAL_=np.array(['massa-alba' in i or i.startswith(('pontes-grisei','globus-pallidus','nuclei-cholinergici-prosencephali-basalis')) for i in ID]);GP_=np.array([i.startswith('globus-pallidus') for i in ID]);RTT_=np.array([i.startswith('nucleus-reticularis-thalami') for i in ID]);PDA_=np.array(['massa-alba' in i or i.startswith(('basis-pedunculi','tractus-opticus','mesencephalon')) for i in ID]);GRP={s_['id']:s_['g'] for s_ in json.load(open('/home/user/w/site/data/atlas.json'))['structuri']};NFA=np.array([GRP.get(i,'di' if i else '') in('th','bg','di','bn','am','wm') and not i.startswith('pontes-grisei') for i in ID])
+CBL_=np.array([bool(re.match('lobul(us|i)-.*cerebelli',i)) for i in ID]);PZ=dict(np.load('/home/user/w/out/panze.npz')) if os.path.exists('/home/user/w/out/panze.npz') else {} # panze.py: cisternele cerebelului
 def membrane(l,c): # ca mezencefal: membranele de sub polul temporal drept si din fata lobulului VIIIB drept raman fara nume
     for j in range(len(MBR)//3):
         o,m,n_=MBR['o%d'%j],MBR['m%d'%j],int(MBR['n%d'%j]);ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<m.shape[2-e]) for e in range(3)]
         if not all(q.any() for q in ok): continue
         d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);k=u[d];k[m[np.ix_(*[ix[e][ok[e]] for e in(2,1,0)])]&(k==n_)]=0;u[d]=k
+    for g in 'sd' if VRF else '': # varfuri.py: varfurile putamenului (peste fibre) si marginea lui de jos (peste putamen)
+        o,m=VRF['o_p'+g],VRF['C_p'+g];ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<m.shape[2-e]) for e in range(3)]
+        if all(q.any() for q in ok): PU=ID.index('putamen-'+g);d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);k=u[d];q=m[np.ix_(*[ix[e][ok[e]] for e in(2,1,0)])];z=(q>0)&np.where(q==PU,ALB_[k],k==PU);k[z]=q[z];u[d]=k
+    for D_ in(PLD,PDC): # palid.py: globul palid trasat pe scanare (peste fibre; vechile lui margini trec la vecini); pedunculi.py: pedunculul, capsula interna si tractul optic la trecere
+        for g in 'sd' if D_ else '':
+            o,m=D_['o_'+g],D_['C_'+g];ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<m.shape[2-e]) for e in range(3)]
+            if not all(q.any() for q in ok): continue
+            d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);h=np.ix_(*[ix[e][ok[e]] for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);k=u[d];q=m[h];z=(q>0)&(np.where(GP_[q],PAL_[k],GP_[k]) if D_ is PLD else np.where(D_['I_'+g][h],PDA_[k]|RTT_[k],np.where(np.isin(q,D_['P_'+g][:3])|D_['S_'+g][h],PDA_[k],np.isin(k,D_['P_'+g][:3]))));k[z]=q[z];u[d]=k
+    for g in 'sd' if FOR_ else '': # forel.py: campurile lui Forel, intre talamus, zona incerta si nucleul rosu
+        o,m=FOR_['o_'+g],FOR_['C_'+g];ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<m.shape[2-e]) for e in range(3)]
+        if all(q.any() for q in ok): d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);k=u[d];q=m[np.ix_(*[ix[e][ok[e]] for e in(2,1,0)])];z=(q>0)&np.isin(k,FOR_['P']);k[z]=q[z];u[d]=k
+    for g in 'sd' if CPS else '': # capsule.py: claustrul, capsula externa, capsula extrema si substanta alba a insulei isi impart din nou aceiasi pixeli
+        o,m=CPS['o_'+g],CPS['C_'+g];ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<m.shape[2-e]) for e in range(3)]
+        if all(q.any() for q in ok): d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);k=u[d];q=m[np.ix_(*[ix[e][ok[e]] for e in(2,1,0)])];z=(q>0)&CAP[k];k[z]=q[z];u[d]=k
+    for j in range(len(CEN)//3): # cenusiu.py: bucati de tesut cenusiu care purtau nume de substanta alba
+        o,m=CEN['o%d'%j],CEN['C%d'%j];ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<m.shape[2-e]) for e in range(3)]
+        if all(q.any() for q in ok): d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);k=u[d];q=m[np.ix_(*[ix[e][ok[e]] for e in(2,1,0)])];z=(q>0)&ALB_[k];k[z]=q[z];u[d]=k
+    for j in range(len(RST_)//3): # resturi.py: resturi de nume departe de structura lor (capsula externa sub putamen, reticularul in spatele geniculatilor)
+        o,m=RST_['o%d'%j],RST_['C%d'%j];ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<m.shape[2-e]) for e in range(3)]
+        if all(q.any() for q in ok): d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);k=u[d];q=m[np.ix_(*[ix[e][ok[e]] for e in(2,1,0)])];z=(q>0)&np.isin(k,RST_['P%d'%j]);k[z]=q[z]-1;u[d]=k
+    if PZ:
+        o,m=PZ['o'],PZ['m'];ix=[np.round((np.atleast_1d(np.asarray(c[e],float))-o[e])/.2).astype(int) for e in range(3)];ok=[(ix[e]>=0)&(ix[e]<m.shape[2-e]) for e in range(3)]
+        if all(q.any() for q in ok): d=np.ix_(*[np.flatnonzero(ok[e]) for e in(2,1,0)]);u=l.reshape([len(q) for q in ok[::-1]]);k=u[d];k[m[np.ix_(*[ix[e][ok[e]] for e in(2,1,0)])]&CBL_[k]]=0;u[d]=k
     return l
 OU=(-98.05,-134.05,-72.05) # originea scanarii brute, 0,2 mm
 off=sorted(((a,b,c) for a in range(-3,4) for b in range(-3,4) for c in range(-3,4) if a*a+b*b+c*c<=9.5),key=lambda t:sum(q*q for q in t))
@@ -128,6 +159,12 @@ def una(t):
         for e_,sh in((0,1),(0,-1),(1,1),(1,-1)): z=np.roll(q,sh,e_);k_=(z>0)&(q!=z);np.add.at(n1,z[k_],1);k_&=(l>0)&~KX[l]&~LIC[l];np.add.at(n0,z[k_],1)
         ar=np.bincount(q.ravel());k_=(n0>=.95*n1)&(ar<=600)&(n1>0);k_[0]=False
         if k_.any(): t=k_[q];ix=edt(l==0,return_distances=False,return_indices=True);l[t]=l[tuple(ix)][t]
+    mic=np.zeros(l.shape,bool) # firimituri de cel mult 6 pixeli din nuclei si din substanta alba, cand aceeasi structura are o bucata mai mare in sectiune
+    for n_ in np.unique(l):
+        if n_==0 or not NFA[n_]: continue
+        yy_,xx_=np.nonzero(l==n_);k_=np.s_[yy_.min():yy_.max()+1,xx_.min():xx_.max()+1];q,j=label(l[k_]==n_)
+        if j>1: ar=np.bincount(q.ravel());ar[0]=0;mic[k_]|=((ar<=6)&(ar>0)&(ar.max()>=60))[q]
+    if mic.any(): ix=edt(mic,return_distances=False,return_indices=True);z=l[tuple(ix)];l[mic]=np.where(z>0,z,l)[mic]
     c,j=label(l==0) # goluri mici, fara nume, pe peretele ventriculilor
     if j>1:
         ar=np.bincount(c.ravel());mic_=(ar[c]<=40)&(c>0);d1=dil(mic_)&~mic_;ix=edt(~mic_,return_distances=False,return_indices=True)if mic_.any() else None

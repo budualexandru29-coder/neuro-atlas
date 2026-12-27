@@ -69,7 +69,7 @@ const REGULI = [
   [/^(nucleus-suprachiasmaticus|area-hypothalamica-lateralis|nucleus-tuberomammillaris)$/, hipotalamus({ [F + 'somn']: 'J' })],
   [/^nucleus-(supraopticus|paraventricularis)/, { t: nuc({ neuron: 'vegetativ', cul: '#d98fb4', spre: 'Axoni spre neurohipofiză', neuronNume: 'Neuron neurosecretor' }), c: N('vegetativ'), f: { [H + 'neuron']: [], [F + 'hipotalamus']: 0 } }],
   [/hypophysis$/, { f: { [F + 'hipotalamus']: 'P' } }], [/^glandula-pinealis$/, { f: {} }], [/^hypothalamus$/, hipotalamus({ [F + 'somn']: 'J' })], ['hy', hipotalamus({})],
-  [/^(habenula|zona-incerta)$/, { t: nuc(), c: N('proiectie'), f: { [H + 'neuron']: 'J', [F + 'integrare']: 'J' } }], [/^stria-medullaris/, { t: alba(), f: { [H + 'glia']: 0, [F + 'fibre']: fibra, [M + 'sm']: demiel } }],
+  [/^(habenula|zona-incerta)$/, { t: nuc(), c: N('proiectie'), f: { [H + 'neuron']: 'J', [F + 'integrare']: 'J' } }], [/^(stria-medullaris|campi-perizonales)/, { t: alba(), f: { [H + 'glia']: 0, [F + 'fibre']: fibra, [M + 'sm']: demiel } }],
   /* trunchiul */
   [/^substantia-nigra$/, { t: nig(), c: N('dopaminergic'), f: { [H + 'neuron']: [S('dopamina')], [F + 'nuclei-bazali']: { n: [nig(), N('dopaminergic'), S('dopamina'), ...R('d1')] }, [A + 'dopaminergic']: 0, [A + 'antiparkinsoniene']: { n: [nig({ boala: 'lewy' }), N('dopaminergic', { boala: 'lewy' }), 'J'] }, [M + 'neurodegenerare']: { n: [nig({ boala: 'lewy' }), N('dopaminergic', { boala: 'lewy' }), S('dopamina', { boala: 'denervare' })] }, [B + 'parkinson']: 0 } }],
   [/^area-tegmentalis-ventralis$/, { t: nig({ spre: 'Axoni spre nucleul accumbens', faze: releu }), c: N('dopaminergic'), f: { [H + 'neuron']: [S('dopamina')], [A + 'dopaminergic']: 'J', [A + 'excitante']: 'J', [A + 'antipsihotice']: 'J' } }],
