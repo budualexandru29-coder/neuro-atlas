@@ -131,7 +131,7 @@ if __name__=='__main__':
     q.gata('capetele lamei terminale')
     # pulvinarul inferior drept se opreste la pia, nu la jumatatea vasului; polul temporal: ultimul rest
     q=Cutie((11,-32,-10),(21,-25.5,-3.5),2.);P=nr('nucleus-pulvinaris-inferior-d')[0];J=gf(q.u,.6);m_=np.median(J[(q.L==P)&(e(q.L==P)>1.5)]);k=q.in_&(q.L==P)&(J<.68*m_);j,c=label(k|(q.L==0));k&=j==np.bincount(j[q.L==0]).argmax();k&=e(~(q.L==0))<1.3;q.L[k]=0;f=gf((q.L==P).astype(np.float32),1.)>.5;k=q.in_&(q.L==P)&~f&(e(~(q.L==0))<.5);q.L[k]=0;q.gata('pulvinar inferior, pia')
-    q=Cutie((16.5,.5,-50),(24.5,8,-44),2.);tesut(q,'',nr('polus-temporalis-d'),r=.25,dm=3.);q.gata('polul temporal drept, rest')
+    q=Cutie((16.5,.5,-50),(24.5,8,-44),2.);tesut(q,'',nr('polus-temporalis-d'),r=.25,dm=3.);B=q.L==nr('polus-temporalis-d')[0];k=B&(q.L0!=q.L)&~(e(~(e(B)>.55))<=.65);q.L[k]=q.L0[k];q.gata('polul temporal drept, rest') # foitele sub 1,1 mm sunt membrane sau vase, nu cortex
     # firimituri sub 1,5 mm3 de structuri ramase singure in lichid
     from skimage.measure import label as et;q=Cutie((-31,-40,-30),(31,27,21),.4);tot=[];j=et(q.L.astype(np.int32),background=0,connectivity=1);w=np.bincount(j.ravel())*H**3;w[0]=99;sl_=find_objects(np.where((w<1.5)[j],j,0));NU=set(nr('ventriculus.*|aquaeductus.*|plexus.*|lamina-terminalis|nervus.*|nucleus-suprach.*|corpus-pineale|commissura.*|stria.*|tuber.*|infund.*|velum.*|taenia.*'))
     for t in np.flatnonzero(w<1.5):
@@ -162,4 +162,17 @@ if __name__=='__main__':
             s_=tuple(slice(max(a.start-8,0),a.stop+8) for a in s_);p=types.SimpleNamespace(L=q.L[s_].copy(),L0=q.L0[s_].copy(),o=q.o+H*np.array([s_[2].start,s_[1].start,s_[0].start]));m=j[s_]==t;p.L[m]=majoritar(p,m);q.L[s_]=p.L;tot+=1
             d=p.L!=p.L0;C=np.where(dil(d,iterations=2),p.L+1,0).astype(np.uint16);k=len(R)//3;R['o%d'%k],R['C%d'%k],R['P%d'%k]=p.o,C,np.unique(p.L0[d])
     d=q.L!=q.L0;print('insule mici',tot,round(d.sum()*H**3,1),{(ID[a//4096]+' > '+ID[a%4096]).replace('massa-alba-',''):round(c*H**3,1) for a,c in zip(*np.unique(q.L0[d]*4096+q.L[d],return_counts=True)) if c*H**3>.8})
+    # faramele sub 2 mm3 din jurul lamei terminale si al amigdalei (patratele ramase de la grila de 0,5 mm sau tesut fara nume) iau numele vecinului; bucata mare a fiecarei structuri ramane
+    N['RST_'].clear();N['RST_'].update(R);q=Cutie((-28,-9,-17),(28,6.5,-3.5),.4);tot=0;I=gf(q.u,.6)
+    for v in np.unique(q.L):
+        if ID[v].startswith(('ventriculus','aquaeductus')): continue
+        j,c=label(q.L==v);w=np.bincount(j.ravel())*H**3;w[0]=0;mare_=w.argmax();sl=find_objects(j)
+        for t in range(1,c+1):
+            s_=sl[t-1]
+            if t==mare_ or w[t]>2 or any(a.start<3 or a.stop>n-3 for a,n in zip(s_,q.L.shape)): continue
+            if v==0 and I[s_][j[s_]==t].mean()<86: continue
+            s_=tuple(slice(max(a.start-6,0),a.stop+6) for a in s_);p=types.SimpleNamespace(L=q.L[s_].copy(),L0=q.L0[s_].copy());m=j[s_]==t;b=(e(~m)<=.3)&~m&(p.L>0)&~np.isin(p.L,nr('ventriculus.*|aquaeductus.*'))
+            if b.sum()<4: continue
+            p.L[m]=majoritar(p,m);q.L[s_]=p.L;tot+=1
+    print('farame',tot);q.gata('farame lama terminala si amigdala')
     np.savez_compressed(W+'out/resturi.npz',**R)

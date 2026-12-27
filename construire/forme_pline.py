@@ -51,13 +51,14 @@ def foi(l): # claustrul si capsulele de langa el: eticheta in locurile redesenat
     return F,t
 def palid(l): # o singura suprafata intre segmentul lateral si cel medial
     import neted as NT;h=NT.h;K=['Globus pallidus lateralis','Globus pallidus medialis'];Rr=[ultima(a,l,REP) for a in K];PP=[ap(Ti,np.asarray(r['v'],float)) for r in Rr];pc=np.concatenate(PP);o=pc.min(0)-5;n=np.ceil((pc.max(0)+5-o)/h).astype(int);n+=n%2;Mk=[NT.umple(p,np.asarray(r['f'],np.int64),o,n,h) for p,r in zip(PP,Rr)];com=(Mk[0]&Mk[1]).sum()*h**3;Mk[0]&=~Mk[1]
+    ax=[o[a]+h*(np.arange(n[a])+.5) for a in range(3)];sd='sd'['lr'.index(l)];L=etic(ax);ad=(L==ID.index('globus-pallidus-lateralis-'+sd))&~Mk[0]&~Mk[1];ad=NT.E(~(NT.E(ad)>.4))<=.5;ad&=~(NT.E(Mk[0]|Mk[1]|ad)<=0);Mk[0]|=ad;v_ad=ad.sum()*h**3 # marginea pe care sectiunile o au deja
     B=Mk[0]|Mk[1];B=NT.E(NT.E(~B)<=.6)>.6;j,c=label(B);w=np.bincount(j.ravel());w[0]=0;B=j==w.argmax();phi=NT.net(B,.45,1);nm=['globus-pallidus-lateralis','globus-pallidus-medialis'];O_,_,_,_=NT.parti(nm,[m&B for m in Mk],phi,.8,2,o,2);F={};Q=np.linalg.inv(np.asarray(T)[:3,:3])
     for a,i,r in zip(K,nm,Rr):
         m=O_[i];v=ap(T,np.asarray(m['v'],float));N_=np.asarray(m['n'],float)@Q;N_/=np.maximum(np.linalg.norm(N_,axis=1,keepdims=True),1e-9);t_=np.asarray(m['f'],np.int64)
         if (np.cross(v[t_[:,1]]-v[t_[:,0]],v[t_[:,2]]-v[t_[:,0]])*N_[t_[:,0]]).sum()<0: t_=t_[:,::-1]
         F[a,l]=dict(v=v.astype(np.float32),f=t_,n=N_.astype(np.float32),vol=round(float(m['vol'])),ao=np.asarray(r['ao'])[cKDTree(np.asarray(r['v'],float)).query(v)[1]])
         if r.get('dist') is not None: F[a,l]['dist']=np.asarray(m['d'],np.float32) if 'd' in m else np.asarray(r['dist'])[cKDTree(np.asarray(r['v'],float)).query(v)[1]]
-    return F,f'palid {l} comun inainte {com:.0f} mm3; '+str({a:(r.get("vol"),F[a,l]["vol"]) for a,r in zip(K,Rr)})
+    return F,f'palid {l} adaugat {v_ad:.0f} mm3, comun inainte {com:.0f} mm3; '+str({a:(r.get("vol"),F[a,l]["vol"]) for a,r in zip(K,Rr)})
 def in_hip(a,l,ax): # hotarele hipotalamusului: in spate capatul corpilor mamilari, lateral marginea palidului; corpul mamilar se opreste la capsula lui
     X=ax[0][None,None,:];Y=ax[1][None,:,None];Z=ax[2][:,None,None];k=(Y>-12.6-(Z+9)/8)&((np.abs(X)<9.5+.12*np.clip(Y+2,0,9)))
     if a=='Corpus mammillare': x=np.abs(X);k=k&((x<=2.6)|(((x-2.6)/2.75)**2+((Y+8.1)/3.6)**2+((Z+14.5)/3.)**2<=1))
@@ -92,8 +93,8 @@ def lipeste(t): # forma primeste numai bucatile care ii lipsesc in cutie; in res
 def eticheta(t): txt,x=PF.una(t);return ({x[0]:x[1]} if x else {}),txt
 def amigdala(l): # ca parti_forme.amigdala, dar nucleii cortical, medial si aria de tranzitie se iau din taieturi, iar ce a trecut la substanta bazala se scoate din contur
     import neted as NT;h=NT.h;sd='sd'['lr'.index(l)];S=[x for x in json.load(open(W+'site/data/atlas.json'))['structuri'] if x['g']=='am' and x['id'].endswith('-'+sd) and not x['id'].startswith('corpus')];Rr=[ultima(x['la'],l,REP) for x in S];Rw=ultima('Corpus amygdaloideum',l,REP);PP=[ap(Ti,np.asarray(r['v'],float)) for r in Rr+[Rw]];pc=np.concatenate(PP);o=pc.min(0)-6;n=np.ceil((pc.max(0)+6-o)/h).astype(int);n+=n%2;Mk=[NT.umple(p,np.asarray(r['f'],np.int64),o,n,h) for p,r in zip(PP,Rr+[Rw])];U0=np.logical_or.reduce(Mk);Mk=Mk[:-1]
-    ax=[o[a]+h*(np.arange(n[a])+.5) for a in range(3)];L=etic(ax);nn=[ID.index(x['id']) for x in S];ia=ID.index('corpus-amygdaloideum-'+sd);BZ=np.isin(L,[ID.index(i+sd) for i in('substantia-alba-basalis-massa-alba-','substantia-perforata-anterior-')]);BZ=NT.E(~(NT.E(BZ)>.3))<=.3;sc=U0&BZ&(ax[2][:,None,None]>-13);v0=[round(m.sum()*h**3) for m in Mk];ix=edt_ix(~np.isin(L,nn));Ln=L[tuple(ix)];cand=[k for k,x in enumerate(S) if re.match('nucleus-amygdalae-(corticalis|medialis)|area-transitionis-corticoam',x['id'])]
-    B=U0&~sc;B=NT.E(~(NT.E(B)>.6))<=.6;B=NT.E(NT.E(~B)<=.8)>.8;B&=~(NT.E(sc)>.1);j,c=label(B);w=np.bincount(j.ravel());w[0]=0;B=j==w.argmax();z=np.isin(Ln,[nn[k] for k in cand])|np.logical_or.reduce([Mk[k] for k in cand])
+    ax=[o[a]+h*(np.arange(n[a])+.5) for a in range(3)];L=etic(ax);nn=[ID.index(x['id']) for x in S];ia=ID.index('corpus-amygdaloideum-'+sd);BZ=np.isin(L,[ID.index(i+sd) for i in('substantia-alba-basalis-massa-alba-','substantia-perforata-anterior-')]);BZ=NT.E(~(NT.E(BZ)>.3))<=.3;sc=U0&BZ&(ax[2][:,None,None]>-13);md=L==ID.index('nucleus-amygdalae-medialis-'+sd);U0|=NT.E(~(NT.E(md)>.3))<=.35;v0=[round(m.sum()*h**3) for m in Mk];ix=edt_ix(~np.isin(L,nn));Ln=L[tuple(ix)];cand=[k for k,x in enumerate(S) if re.match('nucleus-amygdalae-(corticalis|medialis)|area-transitionis-corticoam',x['id'])]
+    B=U0&~sc;B=NT.E(~(NT.E(B)>.6))<=.6;B=NT.E(NT.E(~B)<=.8)>.8;B&=~(NT.E(sc)>.1)|md;j,c=label(B);w=np.bincount(j.ravel());w[0]=0;B=j==w.argmax();z=np.isin(Ln,[nn[k] for k in cand])|np.logical_or.reduce([Mk[k] for k in cand])
     for k in range(len(S)): Mk[k]=np.where(z,Ln==nn[k],Mk[k])&B
     phi=NT.net(B,.7,1);O_,_,_,_=NT.parti([x['id'] for x in S],Mk,phi,.8,3,o,3);O_['w']=NT.intreg(phi,o);F={};Q=np.linalg.inv(np.asarray(T)[:3,:3])
     for x,r in zip(S+[dict(id='w',la='Corpus amygdaloideum')],Rr+[Rw]):
@@ -116,7 +117,7 @@ GATA={}
 if __name__=='__main__':
     f=W+'out/'+REP+'.pkl';F=pickle.load(open(f,'rb')) if CE and os.path.exists(f) else {}
     J=[('lamina',0)]+[(a,l) for a in('perforata','reticular','retrolent','foi','palid','punti','crus','amigdala') for l in 'lr']+[('hip_intreg',0)]+[('hipotalamus',t) for t in [(a,l) for l in 'lr' for a in('Hypothalamus','Hypothalamus, regio mammillaris','Hypothalamus, regio tuberalis','Hypothalamus, regio supraoptica','Area hypothalamica lateralis','Nucleus posterior hypothalami','Corpus mammillare','Nucleus supraopticus')]]
-    J+=[('eticheta',(a+(MA if m else ''),l,b+(MA_ if m else '-')+'sd'['lr'.index(l)],cu)) for a,b,m,L_,cu in(('Substantia alba basalis','substantia-alba-basalis',1,'lr',None),('Fasciculus uncinatus','fasciculus-uncinatus',1,'r',(((20,3,-15),(37,22,-2)),))) for l in L_]+[('lipeste',('Nucleus caudatus',l,'nucleus-caudatus-'+g,((x0,4,-9),(x1,27,20)))) for l,g,x0,x1 in(('l','s',-26,-7),('r','d',7,26))]
+    J+=[('eticheta',(a+(MA if m else ''),l,b+(MA_ if m else '-')+'sd'['lr'.index(l)],cu)) for a,b,m,L_,cu in(('Substantia alba basalis','substantia-alba-basalis',1,'lr',None),('Corpus geniculatum laterale','corpus-geniculatum-laterale',0,'lr',None),('Tractus opticus','tractus-opticus',0,'lr',None),('Fasciculus uncinatus','fasciculus-uncinatus',1,'r',(((20,3,-15),(37,22,-2)),))) for l in L_]+[('lipeste',('Nucleus caudatus',l,'nucleus-caudatus-'+g,((x0,4,-9),(x1,27,20)))) for l,g,x0,x1 in(('l','s',-26,-7),('r','d',7,26))]
     with Pool(3) as p:
         for x,t in p.imap(ruleaza,[j for j in J if not CE or j[0] in CE]): print(t,flush=True);F.update(x)
     if not CE or 'cenusiu' in CE: print(cenusiu(0)[1],flush=True)

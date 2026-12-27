@@ -4,7 +4,7 @@
 # Ruleaza dupa forme_pline.py: python3 cusatura.py -> out/rep_zzzzzz_zk_cusatura.pkl
 import sys,pickle,numpy as np;sys.argv=['x','proba']
 from fibre_forme import ultima,W
-from common import ap,Ti
+from common import ap,Ti,T as T_MNI
 from scipy.spatial import cKDTree as KD
 import scipy.sparse as sp
 REP='rep_zzzzzz_zk_cusatura';PLINE='rep_zzzzzz_zeb_pedunculi';RAZA,SIG=3.5,1.1;SUS=.04
@@ -41,6 +41,23 @@ MEDIAL=([-21,-20.3,-19,-17.8,-16,-14],[130,122,109,97,91.5,92]) # marginea dinsp
 POST={'l':([-21.5,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11],[-32,-42,-48,-52,-52,-53,-57.5,-59,-58.5,-53.5,-46]),'r':([-21.5,-20.5,-19.5,-18.5,-17.5,-16.5,-15.5,-14.5,-13.5,-12],[-34,-40,-47,-53,-60,-68,-72,-66,-61,-50])} # marginea dinspre tegment
 def margini(r,l): # distantele, in mm, pana la marginea mediala si la cea posterioara (pozitive in peduncul)
     M=MV0(r);s=1 if l=='r' else -1;t=UNGHI(M[:,0]*s,M[:,1]);h=np.maximum(np.hypot(M[:,0]*s-10,M[:,1]+25),2)*np.pi/180;g=np.linspace(-23,-8,151);C=[np.convolve(np.pad(np.interp(g,*q),6,'edge'),np.ones(13)/13,'valid') for q in(MEDIAL,POST[l])];return (np.interp(M[:,2],g,C[0])-t)*h,(t-np.interp(M[:,2],g,C[1]))*h
+CUTA={'r':[(9,-9,-15.4),(10.3,-10.4,-16),(12.9,-12,-16),(15.1,-13.9,-15.9),(17,-16,-15.4)],'l':[(-10.4,-11.8,-15.1),(-12,-11.6,-14.5),(-14,-12.6,-14.6),(-16,-15.8,-15),(-17.5,-19,-15)]} # cuta dintre relief si partea de sus
+def netezeste_cuta(S,F,l,hp=.12,r=1.6): # in jurul cutei (3,4 mm) suprafata se umple: inchidere morfologica cu raza r pe grila hp, apoi varfurile se aseaza pe fata rezultata si se egalizeaza in lungul ei
+    from scipy.ndimage import distance_transform_edt as edt,gaussian_filter,map_coordinates
+    M=ap(Ti,S);L=np.array(CUTA[l],float);seg=np.concatenate([a+(b-a)*np.linspace(0,1,12)[:,None] for a,b in zip(L[:-1],L[1:])]);dl=KD(seg).query(M)[0];w=np.clip((3.4-dl)/1.9,0,1);w=w*w*(3-2*w)
+    lo=seg.min(0)-6.5;n=np.ceil((seg.max(0)+6.5-lo)/hp).astype(int);U=np.zeros(n+1,np.int16);T=(M[F]-lo)/hp # numar de infasurare pe coloane in lungul axei y
+    for a,b,c in T[((T[:,:,[0,2]].max(1)>0)&(T[:,:,[0,2]].min(1)<n[[0,2]])).all(1)]:
+        i=np.arange(max(0,int(np.ceil(min(a[0],b[0],c[0])))),min(n[0],int(max(a[0],b[0],c[0])))+1);k=np.arange(max(0,int(np.ceil(min(a[2],b[2],c[2])))),min(n[2],int(max(a[2],b[2],c[2])))+1)
+        de=(b[0]-a[0])*(c[2]-a[2])-(c[0]-a[0])*(b[2]-a[2])
+        if len(i)==0 or len(k)==0 or abs(de)<1e-12: continue
+        X,Z=np.meshgrid(i+1e-5,k+2e-5,indexing='ij');u=((X-a[0])*(c[2]-a[2])-(c[0]-a[0])*(Z-a[2]))/de;v=((b[0]-a[0])*(Z-a[2])-(X-a[0])*(b[2]-a[2]))/de;q=(u>=0)&(v>=0)&(u+v<1);y=a[1]+u*(b[1]-a[1])+v*(c[1]-a[1]);j=np.clip(np.ceil(y[q]),0,n[1]).astype(int);np.add.at(U,(X[q].astype(int),j,Z[q].astype(int)),int(np.sign(de)))
+    U=np.cumsum(U,1);I=U!=0;D=np.where(I,-edt(I),edt(~I))*hp;D=np.where(D>0,D-hp/2,D+hp/2);A=D<r;C=-edt(A)*hp+r;C=np.where(A,np.where(C>-3,C,D),D);C=np.minimum(C,D);C=gaussian_filter(C,.4/hp);gr=np.gradient(C,hp) # C: distanta cu semn fata de forma inchisa
+    cit=lambda x,V:map_coordinates(V,((x-lo)/hp).T,order=1,mode='nearest');m=w>0;P=M.copy();Q=vecini(len(S),F)
+    def pune(x):
+        for _ in range(4): g=np.c_[[cit(x,q) for q in gr]].T;x=x-cit(x,C)[:,None]*g/np.maximum((g*g).sum(1),.25)[:,None]
+        return x
+    for it in range(40): P[m]=(1-w[m,None])*M[m]+w[m,None]*pune((.4*P+.6*(Q@P))[m])
+    print('   cuta',l,'varfuri',m.sum(),'mutate cel mult %.2f mm'%np.linalg.norm(P-M,axis=1).max());return np.where(m[:,None],ap(T_MNI,P),S)
 if __name__=='__main__':
     ME,FO,PO=(('Mesencephalon','m'),('Fossa interpeduncularis','m'),('Pons','m'));Q={ME:dict(ultima(*ME,PLINE)),FO:dict(ultima(*FO,PLINE)),PO:dict(ultima(*PO,REP))};RV={}
     for l in 'lr':
@@ -60,9 +77,10 @@ if __name__=='__main__':
         for _ in range(220): D=np.where(lib[:,None],.985*(MV@D),D)
         S=S0+D;z=lib|(fix&~asc)
         for _ in range(12): Sn=.5*S+.5*(MV@S);h,d=afara(Sn,P,nr,tr);S=np.where((z&(tr.query(S)[0]<3.5))[:,None],Sn+((SUS-h).clip(0,.5)*(d<.8)*fix)[:,None]*nr[tr.query(Sn)[1]],S)
-        # dincolo de marginile pedunculului fata plina sta putin sub trunchi, ca linia dintre ele sa fie cea trasa, neteda
+        # dincolo de marginile pedunculului fata plina sta putin sub trunchi, ca linia dintre ele sa fie cea trasa, neteda; langa fosa coboara si unde fata ei se intoarce in lateral (altfel iese ca o muchie subtire)
         X_=np.concatenate([P]+[np.asarray(Q[t]['v'],float) for t in(ME,FO,PO)]);n_=np.concatenate([nr]+[(lambda a:a*np.sign((a*np.asarray(Q[t]['n'],float)).sum(1).mean()))(fata(np.asarray(Q[t]['v'],float),np.asarray(Q[t]['f'],np.int64))) for t in(ME,FO,PO)]);tx=KD(X_)
-        for _ in range(3): MS=MV0(S);gm,gp=margini(S,l);u=np.minimum(MS[:,2]-SANT(MS[:,0]*s_,MS[:,1]),np.where(MS[:,2]<-15.5,np.minimum(gm,gp),9));u=np.clip(u/.8,0,1);lim=-.3+(SUS+.3)*u*u*(3-2*u);h,d=afara(S,X_,n_,tx);S=S+(np.minimum(lim-h,0)*(d<1.2)*(u<1))[:,None]*n_[tx.query(S)[1]]
+        for _ in range(3): MS=MV0(S);gm,gp=margini(S,l);u=np.minimum(MS[:,2]-SANT(MS[:,0]*s_,MS[:,1]),np.where(MS[:,2]<-15.5,np.minimum(gm,gp),9));u=np.clip(u/.8,0,1);d_,j_=tr.query(S);u=np.where((gm<3.5)&(d_<1.5)&(MS[:,2]<-15),np.minimum(u,np.clip(((fata(S,F)*nr[j_]).sum(1)-.75)/.2,0,1)),u);lim=-.3+(SUS+.3)*u*u*(3-2*u);h,d=afara(S,X_,n_,tx);S=S+(np.minimum(lim-h,0)*(d<1.2)*(u<1))[:,None]*n_[tx.query(S)[1]]
+        S=netezeste_cuta(S,F,l)
         h,d=afara(P,S,fata(S,F),KD(S));ac=np.clip((.42-h-SUS)/.3,0,1)*np.clip((.9-np.sqrt(np.maximum(d*d-h*h,0)))/.3,0,1)*(d<3);MR=vecini(iq.max()+1,iq[Fr]);a_=np.zeros(iq.max()+1);a_[iq]=ac
         for _ in range(30): a_=.5*a_+.5*(MR@a_)
         T0=taie(R0,.97-a_[iq])

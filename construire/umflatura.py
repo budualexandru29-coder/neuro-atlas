@@ -32,11 +32,12 @@ def polar(sx,sy,maxim): # raza (prima sau ultima intersectie) a unor segmente [n
         if len(r): o[i]=r.max() if maxim else r.min()
     k=np.isfinite(o)
     return np.interp(TH,TH[k],o[k],period=2*np.pi) if k.any() else o
+DURA=None # forma de plecare a sacului (o pune grosimi.py)
 def tabel():
     import citire
     RC=[]
     for r in NIV: c=poli(r['c'])/100;c=np.r_[c,(c*[-1,1])[::-1]];d=np.roll(c,-1,0);RC.append(polar(np.c_[c[:,0],d[:,0]],np.c_[c[:,1],d[:,1]],True))
-    v,f=citire.ia(next(s for s in citire.S if s['id']=='dura-mater-spinalis'));y,x,a,_,_,_,_=local(v);YD=np.arange(1090,1262,4.);RD=[]
+    v,f=DURA or citire.ia(next(s for s in citire.S if s['id']=='dura-mater-spinalis'));y,x,a,_,_,_,_=local(v);YD=np.arange(1090,1262,4.);RD=[]
     for h in YD:
         d=y[f]-h;S=[]
         for i,j in((0,1),(1,2),(2,0)):

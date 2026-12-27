@@ -19,3 +19,14 @@ def raze(P,F,n,rmax=8.,it=3):
     for _ in range(it): # mediana vecinilor: ramificatiile si capetele nu strica raza
         r=np.array([np.median(r[np.r_[i,M.indices[M.indptr[i]:M.indptr[i+1]]]]) for i in range(len(P))])
     return r,M
+
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components as cc_
+def volcap(v,f): # volumul unui tub deschis la capete: fiecare capat se inchide cu un evantai spre centrul lui
+    P,i=sudat(np.asarray(v,float));F=i[np.asarray(f,np.int64)];F=F[(F[:,0]!=F[:,1])&(F[:,1]!=F[:,2])&(F[:,0]!=F[:,2])];e=np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]];n=len(P);k=e[:,0]*n+e[:,1];r=e[:,1]*n+e[:,0];b=e[~np.isin(k,r)]
+    c=P.mean(0);Q=P-c;V=np.einsum('ij,ij->i',Q[F[:,0]],np.cross(Q[F[:,1]],Q[F[:,2]])).sum()/6
+    if len(b):
+        u,iv=np.unique(b,return_inverse=True);iv=iv.reshape(-1,2);_,l=cc_(coo_matrix((np.ones(len(iv)),(iv[:,0],iv[:,1])),(len(u),)*2),False)
+        for t in range(l.max()+1): m=l[iv[:,0]]==t;o=Q[u[l==t]].mean(0);a,d=Q[b[m][:,0]],Q[b[m][:,1]];V+=np.einsum('ij,ij->i',np.broadcast_to(o,a.shape),np.cross(d,a)).sum()/6
+        return abs(V),l.max()+1
+    return abs(V),0

@@ -137,6 +137,12 @@ def volum(r): # volumul din fisa urmeaza forma aratata: corecturile de geometrie
 VOLN=[]
 for r in R:
     if r.get('vol') and 'lines' not in r: volum(r)
+import os
+if os.path.exists(W+'out/vol_etichete.json'): # structurile mici sau subtiri: volumul de pe sectiuni (vol_etichete.py), fiindca forma netezita iese mai mica
+    VE=json.load(open(W+'out/vol_etichete.json'))
+    for r in R:
+        i=slug(r['la'])+('-'+SIDE[r['side']] if SIDE[r['side']] else '')
+        if i in VE: r.update(vol=VE[i],va=1)
 print('volume dupa forma',len(VOLN),VOLN)
 tot=0
 for r in R:
@@ -149,7 +155,7 @@ for r in R:
         if (q[:,0]*np.cross(q[:,1],q[:,2])).sum()<0: r['f']=f[:,::-1]
     e=dict(id=i,ro=r['ro'],la=r['la'],s=sd,g=r['g'],src=r['src'],fid=r['fid'],c=r.get('c') or (r['g']=='cbl' and LOBC.get(r['key'])) or col(r,keyidx[r['g']][r['key']],0),f=fn,o=off)
     if r.get('nota'): e['n']=r['nota']
-    if r.get('vol'): e['vol']=round(r['vol'])
+    if r.get('vol'): e['vol']=round(r['vol'],1) if r['vol']<3 else round(r['vol'])
     if r.get('vol') and r.get('va'): e['va']=1
     if i=='hypothalamus' or i.startswith('hypothalamus-regio-'): e['asc']=1
     if 'lines' in r:

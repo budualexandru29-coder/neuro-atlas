@@ -1,13 +1,14 @@
 # Grosimi publicate pentru nervi, artere si umflatura lombara a maduvei (a saptesprezecea verificare). Traseele raman ale formelor de dinainte; se schimba numai raza, pe directia normalei.
 #   Nervi (arie medie la ecografie; media dintre studiile cu mai multe valori): Grusauskiene 2024, Diagnostics 14:1373 (125 persoane); Bae si An 2021, Medicine 100:e25812 si 2022, Medicine 101:e29842 (cate 107);
-#     trunchiurile si radacinile plexului brahial: Won 2012, Muscle Nerve (PMID 23055312); axilarul: 2,9 mm2 (Muscle Nerve 2019, mus.26480); frenicul: 0,54 mm2 (PMC10378953); obturatorul: latime la disectie, PMC12134726;
-#     nervul cohlear si facialul in conductul auditiv: Ozdemir si Kavak, PMC7387841. Ramurile fara cifra publicata (fasciculele plexului, plantarii, radacinile sciaticului si femuralului): suma ariilor se pastreaza la ramificatii.
-#   Artere: carotida interna pe segmente, Baz 2021, Medicina 57:832; M1, P1, vertebrala V4: PMC12372574; vertebrala la gat: Folia Morphol 64377; P2: 1,75 mm.
+#     trunchiurile si radacinile plexului brahial: Won 2012, Muscle Nerve (PMID 23055312); axilarul: 2,9 mm2 (Muscle Nerve 2019, mus.26480); frenicul: 0,54 mm2 (Bedewi 2023, PMC10378953); sciaticul: 52,7 mm2 in santul fesier (Chen 2018, PMC6029205); obturatorul: latime la disectie (Prabhu 2025, PMC12134726);
+#     nervul cohlear si facialul in conductul auditiv: Özdemir si Kavak, PMC7387841. Ramurile fara cifra publicata (fasciculele plexului, plantarii, radacinile sciaticului si femuralului): suma ariilor se pastreaza la ramificatii.
+#   Artere: carotida interna pe segmente, Baz 2021, Medicina 57:832; bazilara 3,6 - 3,2 - 3,1 mm: J NeuroIntervent Surg 5:597; M1, P1, vertebrala V4: Victorino 2025, PMC12372574; vertebrala la gat: Spasojevic 2020, Folia Morphol 64377; P2: 1,75 mm.
+# A optsprezecea verificare: nervii din bucati si carotida interna devin un singur tub (relant, maturat); ramificatiile se subtiaza lin (IMB); capetele se inchid rotunjit (capac); sacul dural si radacinile: sac.py.
 #   Maduva: umflatura.py. Ruleaza ultimul, inaintea lui pack.py: python3 grosimi.py -> out/rep_zzzzzz_zl_grosimi.pkl si site/data/maduva-sectiuni.json
 import sys,json,re,pickle,numpy as np;sys.argv=['x','proba']
 import os,glob
 W='/home/user/w/'
-from raze_nervi import sudat,normale,vecini,raze
+from raze_nervi import sudat,normale,vecini,raze,volcap
 import scipy.sparse as sp
 from scipy.spatial import cKDTree as KD
 from scipy.sparse.csgraph import connected_components as cc,dijkstra
@@ -18,31 +19,68 @@ def trunchi(d,a,b): # trunchiul plexului: se ingusteaza lin spre radacini (a) si
     def f(c,r,l): x=np.abs(c[:,0]);u,w=x-x.min(),x.max()-x;return np.minimum(np.interp(u,[0,1.5,9],[a,a,d]),np.interp(w,[0,1.5,9],[b,b,d]))
     return f
 def unde(f,g): return lambda c,r,l:np.where(g(c,r,l),f(c,r,l),np.nan) # in rest forma ramane
+def obturator(c,r,l): # radacinile L2, L3 si L4 (suma ariilor da trunchiul), apoi trunchiul de 2,84 mm dupa ce s-au unit toate
+    y=c[:,1];t=np.full(len(c),1.64)
+    for k in np.unique(l):
+        m=l==k
+        if y[m].min()<870: t[m]=np.interp(y[m],[861,938,965],[2.84,2.84,1.7])
+        elif y[m].max()-y[m].min()>70: t[m]=np.interp(y[m],[950,975,992],[2.3,2.3,1.64])
+    return t
+def oculomotor(c,r,l): # de la jumatatea cisternei pana la fisura orbitala: se subtiaza lin, fara treapta dintre cele doua bucati din sablon
+    x,y,z=np.abs(c[:,0]),c[:,1],c[:,2];t=np.full(len(c),np.nan)
+    for k in np.unique(l):
+        m=l==k
+        if m.sum()>250 and 6<z[m].min()<12: t[m]=np.interp(z[m],[8,14,22,30,36],[1.95,1.85,1.6,1.35,1.])
+    return t
 def femural(c,r,l):
     x=np.abs(c[:,0]);y=c[:,1];t=np.interp(y,[640,750,800,870,965,985,1017,1062],[1.2,2.,2.6,6.1,6.1,4.6,3.4,2.7]);co={k:(y[l==k].min(),y[l==k].max(),x[l==k].max()) for k in np.unique(l)}
     for k,(a,b,m) in co.items():
         if b-a<60: t[l==k]=2.7 if a>1050 else 3.4
     return t
-def sciatic(c,r,l): y=c[:,1];t=np.full(len(c),np.nan);j=y<750;t[j]=np.maximum(np.interp(y[j],[539,565,750],[6.8,8.13,8.13]),2*r[j]);j=(r<1.3)&(y>897);t[j]=3.2;return t
+def sciatic(c,r,l): # trunchiul: 52,7 mm2 in santul fesier (Chen 2018), 51,9 deasupra genunchiului (Bae si An 2022)
+    y=c[:,1];t=np.interp(y,[539,565,860,881,899,912],[6.8,8.13,8.19,6.6,4.5,3.2]);t[l!=np.bincount(l).argmax()]=3.2;return t # radacinile: 3,2 mm fiecare; trunchiul creste pe masura ce intra ele
 def radacini(c,r,l):
     t=np.full(len(c),np.nan);x=np.abs(c[:,0]);o=[k for k in np.unique(l) if (l==k).sum()>200 and x[l==k].max()>50];o.sort(key=lambda k:-np.median(c[(l==k)&(x<20),1])) # C5 ... T1, de sus in jos
     for k,d in zip(o,(2.7,3.4,3.65,3.7,2.2)): m=l==k;t[m]=d*np.interp(x[m],[13,20],[.85,1])
-    m=np.isin(l,[k for k in np.unique(l) if x[l==k].min()>45]);t[m]=3.65;return t
+    return t
 def vag(c,r,l): y=c[:,1];return np.where((r>.5)&(y>1195)&(y<1562),np.interp(y,[1195,1225,1545,1562],[2*.6,1.67,1.67,1.2]),np.nan)
-def carotida(c,r,l): # de-a lungul axului: bulb, C1 mijloc, inaintea canalului, C2-C5; de la C6 ramane cum era
-    A=KD(c).sparse_distance_matrix(KD(c),1.6).tocsr();y=c[:,1];s0=np.flatnonzero((y>1536)&(y<1541))[0];s=dijkstra(A,indices=s0);s=np.where(np.isfinite(s),s,0)*np.where(y<1538,-1,1);t=np.interp(s,[-38,-28,-12,0,28,34,52,64,80,92],[7.6,7.,5.4,4.85,4.67,4.53,4.33,4.27,4.15,3.2]);t=np.where(y<1512,np.nan,np.maximum(t,2*r));t[(r<1.)&(y<1532)]=np.nan
-    global SC;SC=s;return t
+def axa_carotidei(P,F): # linia centrala, de la bulb pana la impartirea in cerebrala anterioara si medie; bucatile suprapuse din sablon se unesc
+    n=normale(P,F);r,M=raze(P,F,n);l=cc(M,False)[1];c=P-n*r[:,None];q=np.bincount(l);a=q.argmax();y0=np.array([P[l==k][:,1].min() for k in range(len(q))]);b=y0.argmin();I=np.flatnonzero(l==a);J=np.flatnonzero(l==b)
+    W_=M.tocoo();D=sp.coo_matrix((np.linalg.norm(P[W_.row]-P[W_.col],axis=1),(W_.row,W_.col)),M.shape).tocsr();s=dijkstra(D,indices=I[P[I][:,1].argmin()])[I]
+    bin=lambda K,h,pas:np.array([c[K][np.abs(h-x)<pas].mean(0) for x in np.arange(h.min()+pas,h.max()-pas/2,pas) if (np.abs(h-x)<pas).any()])
+    A=bin(J,P[J][:,1],2.);A=A[A[:,1]<1517];B=bin(I,s,2.);B=B[2:];sf=c[(l!=a)&(l!=b)&(P[:,1]>1590)];v=P[(l!=a)&(l!=b)&(P[:,1]>1590)].mean(0) if len(sf) else B[-1]+(B[-1]-B[-2])
+    X=np.r_[A,B[:-1],[(B[-1]+v)/2,v]];t=np.r_[0,np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=1))];from scipy.interpolate import splprep,splev
+    tk,_=splprep(X.T,u=t,s=len(X)*.06);u=np.linspace(0,t[-1],int(t[-1]/1.2));return np.array(splev(u,tk)).T
+def maturat(X,d,lat=20): # tub cu sectiune rotunda in jurul axei X, cu diametrul d(s), inchis rotunjit la capete
+    s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=1))];T=np.gradient(X,s,axis=0);T/=np.linalg.norm(T,axis=1)[:,None];R=d(s,X)/2;u=np.cross(T[0],[1.,0,0]);u/=np.linalg.norm(u);V=[];fi=np.arange(lat)/lat*2*np.pi
+    for k in range(len(X)):
+        u=u-T[k]*(u@T[k]);u/=np.linalg.norm(u);w=np.cross(T[k],u);V.append(X[k]+R[k]*(np.cos(fi)[:,None]*u+np.sin(fi)[:,None]*w))
+    V=np.concatenate(V);a=np.arange(len(X)-1)[:,None]*lat+np.arange(lat);b=np.arange(len(X)-1)[:,None]*lat+(np.arange(lat)+1)%lat;F=np.r_[np.c_[a.ravel(),b.ravel(),b.ravel()+lat],np.c_[a.ravel(),b.ravel()+lat,a.ravel()+lat]];return capac(V,F)
+def capac(P,F): # fiecare capat deschis se inchide cu o bolta rotunjita
+    e=np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]];n=len(P);k=e[:,0]*n+e[:,1];q=e[:,1]*n+e[:,0];b=e[~np.isin(k,q)]
+    if not len(b): return P,F
+    u,iv=np.unique(b,return_inverse=True);iv=iv.reshape(-1,2);_,l=cc(sp.coo_matrix((np.ones(len(iv)),(iv[:,0],iv[:,1])),(len(u),)*2),False);V=[P];G=[F];N=n;M=vecini(P,F)
+    for t in range(l.max()+1):
+        B=b[l[iv[:,0]]==t];w=np.unique(B);o=P[w].mean(0);R=P[w]-o;rho=np.linalg.norm(R,axis=1).mean();ax=np.linalg.svd(R)[2][2];vz=np.unique(np.concatenate([M.indices[M.indptr[x]:M.indptr[x+1]] for x in w]));vz=vz[~np.isin(vz,w)]
+        if len(vz) and ax@(P[vz].mean(0)-o)>0: ax=-ax
+        prev={x:x for x in w}
+        for g in (25,50,72): h=np.radians(g);nou=o+R*np.cos(h)+ax*rho*.85*np.sin(h);V.append(nou);cur={x:N+j for j,x in enumerate(w)};N+=len(w);G.append(np.array([f for x,y in B for f in ((prev[y],prev[x],cur[x]),(prev[y],cur[x],cur[y]))]));prev=cur
+        V.append((o+ax*rho*.85)[None]);G.append(np.array([(prev[y],prev[x],N) for x,y in B]));N+=1
+    return np.concatenate(V),np.concatenate(G)
+def d_carotida(s,X): # diametrul de-a lungul axului: bulb, C1 mijloc, inaintea canalului, C2-C5, C6, C7; spre capat se ingusteaza lin pana la marimea cerebralei medii
+    m=X[:,1]<1560;k=s[m][np.abs(X[m][:,1]-1538).argmin()];L_=s[-1]-k
+    return np.interp(s-k,[-52,-38,-28,-12,0,28,34,52,64,80,L_-9,L_],[7.6,7.6,7.,5.4,4.85,4.67,4.53,4.33,4.27,4.15,3.5,2.9])
 NERVI={
  'nervus-ischiadicus':sciatic,'nervus-femoralis':femural,
  'nervus-tibialis':Y((543,D_(24.5)),(420,5.2),(330,4.6),(250,D_(12.97)),(90,D_(11.3)),(57,3.4)),'nervus-fibularis-communis':Y((541,D_(8.1)),(430,3.5),(385,3.5)),
- 'nervus-fibularis-superficialis':k_(D_(2.15)),'nervus-fibularis-profundus':k_(D_(2.09)),'nervus-suralis':Y((411,D_(2.43)),(90,D_(2.43)),(40,1.)),'ramus-communicans-suralis-nervi-fibularis-communis':k_(1.2),
+ 'nervus-fibularis-superficialis':k_(D_(2.15)),'nervus-fibularis-profundus':k_(D_(2.09)),'nervus-suralis':Y((411,1.35),(364,1.35),(345,D_(2.43)),(90,D_(2.43)),(40,1.)),'ramus-communicans-suralis-nervi-fibularis-communis':k_(1.2),
  'nervus-plantaris-medialis':Y((57,2.4),(28,1.6)),'nervus-plantaris-lateralis':Y((57,2.1),(28,1.5)),
  'nervus-cutaneus-femoris-lateralis':unde(Y((1036,D_(3.01)),(930,D_(3.01)),(850,.95)),lambda c,r,l:c[:,1]>850),
- 'nervus-obturatorius':unde(Y((998,2.84),(861,2.84)),lambda c,r,l:(np.abs(c[:,0])>38)&(c[:,1]<1000)),'ramus-anterior-nervi-obturatorii':unde(Y((848,2.19),(740,1.6),(640,.95)),lambda c,r,l:c[:,1]>640),
+ 'nervus-obturatorius':obturator,'nervus-oculomotorius-iii':oculomotor,'nervus-cutaneus-surae-medialis':Y((541,1.25),(411,1.3)),'ramus-anterior-nervi-obturatorii':unde(Y((848,2.19),(740,1.6),(640,.95)),lambda c,r,l:c[:,1]>640),
  'nervus-medianus':lambda c,r,l:np.where(l==l[c[:,1].argmin()],np.interp(c[:,1],[836,850,960,1095,1230,1354],[3.,D_(8.5),D_(5.65),D_(7.2),D_(8.7),D_(9.9)]),2.4),
  'nervus-ulnaris':Y((1382,D_(6.9)),(1230,D_(5.7)),(1095,D_(6.65)),(980,D_(4.9)),(883,D_(4.8))),'nervus-radialis':Y((1380,D_(7.)),(1230,D_(5.3)),(1092,D_(6.))),
  'ramus-superficialis-nervi-radialis':k_(D_(1.85)),'ramus-profundus-nervi-radialis':unde(Y((1092,D_(2.02)),(1000,D_(2.02)),(900,.95)),lambda c,r,l:c[:,1]>900),
- 'nervus-musculocutaneus':unde(k_(D_(3.81)),lambda c,r,l:r>.55),'nervus-cutaneus-antebrachii-lateralis':lambda c,r,l:np.interp(c[:,1],[c[:,1].min(),c[:,1].max()-60,c[:,1].max()],[1.1,D_(3.28),D_(3.28)]),
+ 'nervus-musculocutaneus':Y((1300,D_(3.81)),(1200,D_(3.81)),(1092,D_(3.28))),'nervus-cutaneus-antebrachii-lateralis':lambda c,r,l:np.interp(c[:,1],[c[:,1].min(),c[:,1].max()-60,c[:,1].max()],[1.1,D_(3.28),D_(3.28)]),
  'nervus-cutaneus-antebrachii-medialis':k_(D_(3.3)),'nervus-axillaris':unde(k_(D_(2.9)),lambda c,r,l:l==np.bincount(l).argmax()),'nervus-suprascapularis':unde(Y((1454,D_(1.9)),(1390,D_(1.9)),(1350,1.1)),lambda c,r,l:c[:,1]>1350),
  'nervus-vagus-x':vag,'nervus-phrenicus':lambda c,r,l:np.minimum(D_(.54),2*r),
  'radices-plexus-brachialis':radacini,'truncus-superior-plexus-brachialis':trunchi(D_(16.7),3.6,3.3),'truncus-medius-plexus-brachialis':trunchi(D_(14.01),3.65,3.1),'truncus-inferior-plexus-brachialis':trunchi(D_(13.75),3.8,3.),
@@ -60,7 +98,7 @@ def cisterna(d,lung): # trunchiul din cisterna si din conduct; radicelele de la 
         return t
     return f
 NERVI.update({'nervus-vestibulocochlearis-viii':cisterna(D_(1.06+1.54),25),'nervus-facialis-vii':cisterna(D_(.75),35),'nervus-cochlearis':k_(D_(1.06))})
-ARTERE={'arteria-cerebri-posterior':posterioara,'arteria-carotis-interna':carotida,'arteria-cerebri-media-pars-sphenoidalis':k_(2.64),'arteria-vertebralis':unde(k_(3.2),lambda c,r,l:l==np.bincount(l).argmax())}
+ARTERE={'arteria-basilaris':lambda c,r,l:2*r-2*np.interp((c[:,1]-c[:,1].min())/np.ptp(c[:,1]),[0,.75,.9,1],[1.42,1.42,1.32,1.2])+np.interp((c[:,1]-c[:,1].min())/np.ptp(c[:,1]),[0,.5,1],[3.6,3.2,3.1]),'arteria-cerebri-posterior':posterioara,'arteria-carotis-interna':None,'arteria-cerebri-media-pars-sphenoidalis':k_(2.64),'arteria-vertebralis':unde(k_(3.2),lambda c,r,l:l==np.bincount(l).argmax())}
 _R=None;_B0={}
 def ultima(la,l,pana): # ultima varianta a formei: baza, apoi corecturile in ordinea lor (numele se compara fara paranteze inchise, ca in pack.py)
     global _R
@@ -82,9 +120,9 @@ def bucla(P,F): # o impartire Loop: inelele cu 6-8 colturi devin rotunde
     return np.r_[V,E],np.r_[np.c_[F[:,0],a,c],np.c_[F[:,1],b_,a],np.c_[F[:,2],c,b_],np.c_[a,b_,c]]
 def plasa(la,l):
     r=ultima(la,l,REP);v=np.asarray(r['v'],float);f=np.asarray(r['f'],np.int64);P,i=sudat(v);F=i[f];F=F[(F[:,0]!=F[:,1])&(F[:,1]!=F[:,2])&(F[:,0]!=F[:,2])];return P,F
-def largeste(P,F,tinta):
+def largeste(P,F,tinta,impart=True):
     n=normale(P,F);r,M=raze(P,F,n);T=tinta(P-n*r[:,None],r,cc(M,False)[1]);k=np.nanmedian(np.where(np.isfinite(T),T/(2*r),np.nan))
-    if k>1.35 and len(P)<6000: P,F=bucla(P,F);n=normale(P,F);r,M=raze(P,F,n);T=tinta(P-n*r[:,None],r,cc(M,False)[1])
+    if impart and (k>1.35 or len(P)<200) and len(P)<6000: P,F=bucla(P,F);n=normale(P,F);r,M=raze(P,F,n);T=tinta(P-n*r[:,None],r,cc(M,False)[1])
     d=np.where(np.isfinite(T),T/2-r,0);S=sp.diags(1/np.maximum(np.asarray(M.sum(1)).ravel(),1))@M
     for _ in range(4): d=.5*d+.5*(S@d)
     Q=P+n*d[:,None];return Q,F,k,np.isfinite(T)
@@ -93,7 +131,7 @@ def scrie(P,F,msk): u,iv=np.unique(F,return_inverse=True);P=P[u];F=iv.reshape(-1
 OCOL={'ramus-anterior-nervi-obturatorii':'os-coxae','nervus-tibialis':'ossa-pedis|tibia|arteria.*','nervus-plantaris-medialis':'ossa-pedis','nervus-fibularis-profundus':'ossa-pedis|tibia|fibula','ramus-superficialis-nervi-radialis':'radius',
  'nervus-vestibulocochlearis-viii':'nervus-facialis-vii','arteria-cerebri-posterior':'mesencephalon|basis-pedunculi|pons|nervus-oculomotorius-iii|nervus-trochlearis-iv|gyrus-parahippocampalis',
  'nervus-axillaris':'scapula|humerus','arteria-vertebralis':'atlas|os-occipitale|pons|medulla-oblongata|vena-vertebralis|plexus-cervicalis-rami-ventrales|vertebra-cerv.*|axis','radices-plexus-brachialis':'costae.*|arteria-vertebralis|vertebra-cerv.*','nervus-ischiadicus':'os-coxae|os-sacrum|femur','nervus-femoralis':'os-coxae|femur'}
-OCOL2=[*OCOL.items(),('arteria-vertebralis','radices-plexus-brachialis|ganglia-spinalia|atlas|os-occipitale|medulla-oblongata|pons|vertebra-cerv.*|axis')]
+OCOL2=[*OCOL.items(),('arteria-basilaris','pons|sulcus-basilaris|os-occipitale|os-sphenoidale'),('divisio-anterior-trunci-medii-plexus-brachialis','clavicula'),('arteria-vertebralis','radices-plexus-brachialis|ganglia-spinalia|atlas|os-occipitale|medulla-oblongata|pons|vertebra-cerv.*|axis')]
 def tinta_ocol(rx,sd,O):
     B=[]
     for j,s in ST.items():
@@ -103,12 +141,12 @@ def tinta_ocol(rx,sd,O):
             else: P,F=plasa(s['la'],L.get(s['s'],'m'))
             n=normale(P,F);c=np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]]);B.append((KD(np.r_[P,P[F].mean(1)]),np.r_[n,c/np.linalg.norm(c,axis=1).clip(1e-9)[:,None]]))
     return B
-def ocoleste(P,F,msk,B,raza=2.6,lin=5.,it=6):
+def ocoleste(P,F,msk,B,raza=2.6,lin=5.,it=6,adm=9.): # adm: o adancime mai mare decat vasul insusi inseamna doar marginea deschisa a unei fete, nu patrundere
     tot=np.zeros_like(P);ad0=0
     for q in range(it+1):
         V=np.zeros_like(P);A=np.zeros(len(P))
         for t,n in B:
-            d,j=t.query(P,k=4,distance_upper_bound=3.5);ok=np.isfinite(d).all(1);jj=np.where(np.isfinite(d),j,0);w=((P[:,None]-t.data[jj])*n[jj]).sum(2);s=np.where(ok&(w<0).all(1),-w.max(1),0);k=(s>A)&msk;A[k]=s[k];V[k]=(n[jj[:,0]]*s[:,None])[k]
+            d,j=t.query(P,k=4,distance_upper_bound=3.5);ok=np.isfinite(d).all(1);jj=np.where(np.isfinite(d),j,0);w=((P[:,None]-t.data[jj])*n[jj]).sum(2);s=np.where(ok&(w<0).all(1),-w.max(1),0);s=np.where(s>adm,0,s);k=(s>A)&msk;A[k]=s[k];V[k]=(n[jj[:,0]]*s[:,None])[k]
         if q==0: ad0=A.max()
         if q==it or A.max()<.12: break
         k=np.flatnonzero(A>.05);t=KD(P[k]);W_=np.zeros(len(P));U=np.zeros_like(P);nb=t.query_ball_point(P,3*lin)
@@ -116,22 +154,93 @@ def ocoleste(P,F,msk,B,raza=2.6,lin=5.,it=6):
             if b: b=np.array(b);dd=np.linalg.norm(P[a]-P[k[b]],axis=1);g=np.exp(-.5*(np.maximum(dd-raza,0)/lin)**2)*A[k[b]];m=g.argmax();U[a]=(V[k[b]]*(g/np.maximum(A[k[b]],1e-9)*A[k[b]])[:,None]).sum(0)/max(g.sum(),1e-9);U[a]*=g[m]/max(np.linalg.norm(U[a]),1e-9)
         P=P+U;tot+=U
     return P,ad0,A.max(),np.linalg.norm(tot,axis=1).max()
+# Ramificatiile: trunchiul se ingusteaza lin pana la d (cat cere suma ariilor ramurilor), iar ramurile pornesc aproape de d si se subtiaza pe cativa milimetri; locul e dat pe partea stanga
+IMB=[('nervus-ischiadicus',['nervus-tibialis','nervus-fibularis-communis'],(77,541,-40),6.2),('nervus-tibialis',['nervus-plantaris-medialis','nervus-plantaris-lateralis'],(57.5,58,-55.5),2.9),
+ ('nervus-fibularis-communis',['nervus-fibularis-superficialis','nervus-fibularis-profundus'],(123,385,-46.5),2.35),('nervus-fibularis-superficialis',['nervus-cutaneus-dorsalis-medialis-pedis','nervus-cutaneus-dorsalis-intermedius-pedis'],(105,95,-32),1.25),
+ ('nervus-fibularis-profundus',['rami-digitales-dorsales-nervi-fibularis-profundi'],(77,44,56),1.15),('nervus-plantaris-medialis',['rami-digitales-plantares-communes-nervi-plantaris-medialis'],(67,30.5,24),1.15),('nervus-plantaris-medialis',['rami-digitales-plantares-communes-nervi-plantaris-medialis'],(77,26,24.5),1.1),
+ ('nervus-plantaris-lateralis',['rami-digitales-plantares-communes-nervi-plantaris-lateralis'],(95.5,22.5,3),1.15),('nervus-medianus',['rami-digitales-palmares-communes-nervi-mediani'],(263.5,835.5,34),1.9),('nervus-ulnaris',['ramus-dorsalis-nervi-ulnaris','ramus-superficialis-nervi-ulnaris'],(237,883.5,19),1.6),
+ ('nervus-radialis',['ramus-superficialis-nervi-radialis','ramus-profundus-nervi-radialis'],(234,1092,-16),2.3),('ramus-superficialis-nervi-radialis',['rami-digitales-dorsales-nervi-radialis'],(279,823.5,13),1.1),('ramus-superficialis-nervi-radialis',['rami-digitales-dorsales-nervi-radialis'],(298,833.5,22),1.1),
+ ('nervus-cutaneus-antebrachii-medialis',['ramus-anterior-nervi-cutanei-medialis-antebrachii','ramus-posterior-nervi-cutanei-medialis-antebrachii'],(189,1164,-17),1.35),('nervus-obturatorius',['ramus-anterior-nervi-obturatorii','ramus-posterior-nervi-obturatorii'],(40,861.5,14.5),2.4),
+ ('fasciculus-lateralis-plexus-brachialis',['nervus-musculocutaneus','nervus-medianus'],(131,1379,-14),3.1),('fasciculus-posterior-plexus-brachialis',['nervus-radialis','nervus-axillaris'],(121.5,1379,-26),3.4)]
+def cu_imbinari(i,sd,f):
+    J=[(np.array(p,float)*[-1 if sd=='d' else 1,1,1],d,True) for a,b,p,d in IMB if a==i]+[(np.array(p,float)*[-1 if sd=='d' else 1,1,1],.87*d,False) for a,b,p,d in IMB if i in b]
+    if not J: return f
+    def g(c,r,l):
+        t=np.asarray(f(c,r,l),float) if f else np.full(len(c),np.nan)
+        for p,d,tr in J:
+            D=np.linalg.norm(c-p,axis=1);z=(D>4)&(D<16);t0=np.where(np.isfinite(t),t,np.median(2*r[z]) if z.any() else 2*r);dif=np.abs(np.median(t0[z])-d) if z.any() else .5;lung=(10*dif+5) if tr else (9*dif+4);w=np.clip(1-D/lung,0,1);w=w*w*(3-2*w);k=D<lung;t[k]=(t0+(d-t0)*w)[k]
+        return t
+    return g
+def curbat(P,F): # impartire in patru care pastreaza varfurile vechi si rotunjeste fetele dintre ele (triunghiuri PN)
+    n=normale(P,F);e=np.sort(np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]],1);u,iv=np.unique(e,axis=0,return_inverse=True);iv=iv.ravel();a,b=u.T;d=P[b]-P[a];E=(P[a]+P[b])/2+((d*n[b]).sum(1)[:,None]*n[b]-(d*n[a]).sum(1)[:,None]*n[a])/8;N=len(P);m=len(F);x,y,z=N+iv[:m],N+iv[m:2*m],N+iv[2*m:]
+    return np.r_[P,E],np.r_[np.c_[F[:,0],x,z],np.c_[F[:,1],y,x],np.c_[F[:,2],z,y],np.c_[x,y,z]]
+LANT={'nervus-ischiadicus','nervus-obturatorius','nervus-femoralis','nervus-medianus','nervus-musculocutaneus','nervus-cutaneus-antebrachii-medialis','radices-plexus-brachialis','truncus-inferior-plexus-brachialis'} # nervi facuti in sablon din bucati puse cap la cap
+def relant(P,F,tinta,sari=None): # bucatile care se continua se leaga intr-un singur tub, cu axa si cu diametrul netede; bucatile foarte scurte de la imbinari dispar in el
+    n=normale(P,F);r,M=raze(P,F,n);l=cc(M,False)[1];c=P-n*r[:,None];t=tinta(c,r,l);t=np.where(np.isfinite(t),t,2*r);dir_=lambda X,e:(lambda v:v/np.linalg.norm(v))(X[0]-X[min(3,len(X)-1)] if e==0 else X[-1]-X[max(-4,-len(X))]);W_=M.tocoo();D=sp.coo_matrix((np.linalg.norm(P[W_.row]-P[W_.col],axis=1),(W_.row,W_.col)),M.shape).tocsr();B=[]
+    for q in np.unique(l):
+        J=np.flatnonzero(l==q);d=dijkstra(D,indices=J[0])[J];a=J[d.argmax()];d=dijkstra(D,indices=a)[J];m=d.max()
+        if m<7: continue
+        X=[];T=[]
+        for x in np.arange(1.2,m-.6,1.8):
+            k=np.abs(d-x)<1.1
+            if k.sum()>=3: X.append(c[J][k].mean(0));T.append(np.median(t[J][k]))
+        for e in (0,-1): # inelele de la capat (la nervii lungi sunt rare) intra si ele in axa
+            v=dir_(X,-e);h=(c[J]-X[e])@v;h[np.linalg.norm(c[J]-X[e],axis=1)>14]=-9;g=h.max();k=h>g-.7
+            if g>.5 and k.sum()>=3: Z=c[J][k].mean(0);X=[Z,*X] if e==0 else [*X,Z];T=[np.median(t[J][k]),*T] if e==0 else [*T,np.median(t[J][k])]
+        B.append([np.array(X),np.array(T)])
+    while True: # cele mai apropiate capete, care se continua unul pe altul
+        best=None
+        for i in range(len(B)):
+            for j in range(i+1,len(B)):
+                for a in (0,1):
+                    for b in (0,1):
+                        x,y=B[i][0][-a],B[j][0][-b];g=np.linalg.norm(x-y);co=-dir_(B[i][0],a)@dir_(B[j][0],b)
+                        if g<max(4.5,1.3*max(B[i][1][-a],B[j][1][-b])) and co>.35 and (best is None or g-3*co<best[0]): best=(g-3*co,i,j,a,b)
+        if best is None: break
+        _,i,j,a,b=best;X,T=B[i];Y_,U=B[j]
+        if a==0: X,T=X[::-1],T[::-1]
+        if b==1: Y_,U=Y_[::-1],U[::-1]
+        while len(X)>3 and len(Y_)>3 and (Y_[0]-X[-1])@dir_(X[:-1],1)<1.: X,T=X[:-1],T[:-1];Y_,U=Y_[1:],U[1:]
+        B[i]=[np.r_[X,Y_],np.r_[T,U]];del B[j]
+    from scipy.interpolate import splprep,splev
+    from scipy.ndimage import gaussian_filter1d
+    V=[];G=[];N=0
+    for X,T in B:
+        if sari and np.ptp(X[:,1])>100: # langa imbinarea latita din sablon axa vine din mijlocul sectiunilor orizontale
+            from sac import sectiune
+            k=(X[:,1]<sari[0])|(X[:,1]>sari[1]);h=np.arange(sari[0]+1,sari[1],3.);Fm=F[l[F[:,0]]==np.bincount(l).argmax()];Z=np.array([(lambda g:[(g[:,:,0].min()+g[:,:,0].max())/2,q,(g[:,:,1].min()+g[:,:,1].max())/2])(sectiune(P,Fm,q)) for q in h]);X=np.r_[X[k],Z];T=np.r_[T[k],tinta(Z,np.ones(len(Z)),np.zeros(len(Z),int))];o=np.argsort(X[:,1]);X,T=X[o],T[o]
+        s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=1))];k=np.r_[True,np.diff(s)>.05];X,T,s=X[k],T[k],s[k];tk,_=splprep(X.T,u=s,s=len(X)*.04);u=np.linspace(0,s[-1],max(4,int(s[-1]/1.7)));Z=np.array(splev(u,tk)).T;Tu=gaussian_filter1d(np.interp(u,s,T),5./(u[1]-u[0]),mode='nearest')
+        v,f=maturat(Z,lambda a,b:Tu,14);V.append(v);G.append(f+N);N+=len(v)
+    return np.concatenate(V),np.concatenate(G),len(B)
+def origine(P,F,msk,sd): # originea vertebralei din subclavie: fara nodul din sablon, cu acelasi diametru ca restul
+    P,F,j=(lambda p,j:(p,j[np.asarray(F,int)],j))(*sudat(P));m_=np.zeros(len(P),bool);m_[j]=msk;msk=m_;l=cc(vecini(P,F),False)[1];q=np.bincount(l).argmax();F=F[l[F[:,0]]==q];A,E=(np.array(x) for x in (([-37.6,1426.,-4.],[-41.4,1418.7,-.9]) if sd=='d' else ([35.9,1428.3,-4.4],[40.6,1420.7,1.6])));a=E-A;h=np.linalg.norm(a);a/=h;A=A-2.*a;h+=2.
+    x=P-A;t=x@a;R=x-t[:,None]*a;r=np.linalg.norm(R,axis=1);k=(l==q)&(t>0)&(r<9);w=np.clip(t/2.2,0,1)[:,None];t2=np.minimum(t,h);rn=np.where(t<h,1.6,np.minimum(r,1.6));Q=A+t2[:,None]*a+R*(rn/np.maximum(r,1e-6))[:,None];P=np.where(k[:,None],P*(1-w)+Q*w,P);return P,F,msk
 def una(a):
-    i,sd=a;s=ST[i+'-'+sd];P,F=plasa(s['la'],L[sd]);q=len(P);P,F,k,msk=largeste(P,F,{**NERVI,**ARTERE}[i]);return (s['la'],L[sd]),scrie(P,F,msk),f'{i}-{sd} {q}->{len(P)} raza x{k:.2f}'
+    i,sd=a;s=ST[i+'-'+sd] if sd else ST[i];P,F=plasa(s['la'],L[sd]);q=len(P)
+    if i=='arteria-carotis-interna': P,F=maturat(axa_carotidei(P,F),d_carotida);return (s['la'],L[sd]),scrie(P,F,np.ones(len(P),bool)),f'{i}-{sd} {q}->{len(P)} maturata'
+    f={**NERVI,**ARTERE}.get(i);fin=f is None
+    if i in LANT: P,F,k=relant(P,F,cu_imbinari(i,sd,f),(848,903) if i=='nervus-ischiadicus' else None);return (s['la'],L[sd]),scrie(P,F,P[:,1]<890 if i=='nervus-ischiadicus' else np.ones(len(P),bool)),f'{i}-{sd} {q}->{len(P)} legat in {k} tuburi'
+    if fin: P,F=curbat(P,F)
+    P,F,k,msk=largeste(P,F,cu_imbinari(i,sd,f),not fin);
+    if i=='arteria-vertebralis': P,F,msk=origine(P,F,msk,sd)
+    n0=len(P);P,F=capac(P,F);msk=np.r_[msk,msk[KD(P[:n0]).query(P[n0:])[1]]] if len(P)>n0 else msk;return (s['la'],L[sd]),scrie(P,F,msk),f'{i}-{sd} {q}->{len(P)} raza x{k:.2f}'
+RAMURI=sorted({x for a,b,p,d in IMB for x in b}-set(NERVI))
 if __name__=='__main__':
     from multiprocessing import Pool
-    ST={s['id']:s for s in json.load(open(W+'site/data/atlas.json'))['structuri']};O={};L={'s':'l','d':'r'}
+    ST={s['id']:s for s in json.load(open(W+'site/data/atlas.json'))['structuri']};O={};L={'s':'l','d':'r','':'m'}
     try: ultima('x','l',REP) # se incarca o singura data, inainte de impartire
     except KeyError: pass
     with Pool(4) as p:
-        for k,m,t in p.imap_unordered(una,[(i,sd) for i in {**NERVI,**ARTERE} for sd in 'sd']): O[k]=m;print(t,flush=True)
-    from collections import defaultdict
+        for k,m,t in p.imap_unordered(una,[(i,sd) for i in [*NERVI,*ARTERE,*RAMURI] for sd in (('',) if i=='arteria-basilaris' else 'sd')]): O[k]=m;print(t,flush=True)
+    for sd,g in (('s',1),('d',-1)): # radacina C6 trece in spatele arterei vertebrale (in sablon treceau una prin alta)
+        for i,dz,lat in (('radices-plexus-brachialis',-2.2,4.5),('arteria-vertebralis',1.4,6.)): m=O[(ST[i+'-'+sd]['la'],L[sd])];v=np.asarray(m['v'],float);w=np.exp(-.5*(((v-[21.3*g,1469.5,-15.8])/lat)**2).sum(1));v[:,2]+=dz*np.minimum(1.25*w,1);m['v']=v.astype(np.float32);m['n']=normale(v,m['f']).astype(np.float32)
     for i,rx in OCOL2:
-        for sd in 'sd':
-            k=(ST[i+'-'+sd]['la'],L[sd]);m=O[k];fin=i in('arteria-cerebri-posterior','nervus-facialis-vii','nervus-vestibulocochlearis-viii')
-            P,a,b,c=ocoleste(np.asarray(m['v'],float),m['f'],m['msk'],tinta_ocol(rx,sd,{(q[0].replace(')',''),q[1]):v for q,v in O.items()}),*((1.,2.5) if fin else ()));m['v']=P.astype(np.float32);m['n']=normale(P,m['f']).astype(np.float32);print('ocol',i,sd,'patrundere %.1f -> %.1f mm, mutat cel mult %.1f'%(a,b,c),flush=True)
+        for sd in (('',) if i=='arteria-basilaris' else 'sd'):
+            k=(ST[i+'-'+sd if sd else i]['la'],L[sd]);m=O[k];fin=i in('arteria-cerebri-posterior','nervus-facialis-vii','nervus-vestibulocochlearis-viii','divisio-anterior-trunci-medii-plexus-brachialis')
+            P,a,b,c=ocoleste(np.asarray(m['v'],float),m['f'],m['msk'],tinta_ocol(rx,sd,{(q[0].replace(')',''),q[1]):v for q,v in O.items()}),*((1.,2.5,6,1.5) if fin else ()));m['v']=P.astype(np.float32);m['n']=normale(P,m['f']).astype(np.float32);print('ocol',i,sd,'patrundere %.1f -> %.1f mm, mutat cel mult %.1f'%(a,b,c),flush=True)
     # umflatura lombara: maduva, canalul, radacinile, coada de cal, ligamentele, arterele spinale si sacul dural
     import umflatura as U
+    q=ultima('Dura mater spinalis','m',REP);U.DURA=(np.asarray(q['v'],float),np.asarray(q['f'],np.int64))
     vl=lambda P,F:abs(np.einsum('ij,ij->i',P[F[:,0]],np.cross(P[F[:,1]],P[F[:,2]])).sum()/6)
     for j,s_ in ST.items():
         if not (s_['f']=='maduva' or re.match('canalis-centralis|dura-mater-spinalis|radices-(anteriores|posteriores)-nervorum|cauda-equina$|arteria-spinalis|ligamentum-denticulatum',j)): continue
@@ -141,8 +250,13 @@ if __name__=='__main__':
         O[k]=dict(v=q.astype(np.float32),f=f,n=n.astype(np.float32),ao=r.get('ao') if r.get('ao') is not None else np.ones(len(v),np.float32))
         if s_.get('vol'):
             V0,V1=vl(v,f),vl(q,f)
-            if s_['g']=='ms': h=np.linspace(v[:,1].min(),v[:,1].max(),40);a_=np.interp(h,U.YN[U._o],U.AN[U._o]);V0,V1=a_.sum(),(a_*U.K(h)**2).sum() # segmentele nu au capace: aria sectiunii, adunata pe inaltime
             b=[float(x) for x in (r.get('vol'),(_B0.get((k[0].replace(')',''),k[1])) or {}).get('vol')) if x];O[k]['vol']=float((b[0] if b else V0)*V1/V0);print('volum',j,'%.0f -> %.0f'%(b[0] if b else V0,O[k]['vol']))
+    for j,s_ in ST.items(): # segmentele: volumul formei aratate, la toate la fel, nu cel din sablon
+        if j.startswith('segmentum-medullae-spinalis'): k=(s_['la'],L.get(s_['s'],'m'));r=O.get(k) or {q:x for q,x in ultima(*k,REP).items() if q in('v','f','n','ao')};V,n=volcap(r['v'],r['f']);O[k]={**r,'vol':V};print('segment',j[27:],s_.get('vol'),'->',round(V),n)
+    # sacul dural, tecile si traseul radacinilor prin ele, ligamentul dintat
+    import sac
+    kc=lambda j:(ST[j]['la'],L.get(ST[j]['s'],'m'));ia_=lambda j:(lambda m:(np.asarray(m['v'],float),np.asarray(m['f'],np.int64)))(O.get(kc(j)) or ultima(*kc(j),REP));B=[(t,n) for t,n in tinta_ocol('vertebra.*|atlas|axis|os-sacrum|os-coccygis|disc.*','m',{(a.replace(')',''),b):m for (a,b),m in O.items()})]
+    for j,(v,f) in sac.aplica(ia_,list(ST),sac.adancime(B))[0].items(): O[kc(j)]=dict(v=v.astype(np.float32),f=f.astype(np.int32),n=normale(v,f).astype(np.float32),ao=np.ones(len(v),np.float32))
     json.dump(U.niveluri(),open(W+'site/data/maduva-sectiuni.json','w'),separators=(',',':'))
     for m in O.values(): m.pop('msk',None)
     pickle.dump(O,open(W+'out/'+REP+'.pkl','wb'));print(len(O),'forme')
