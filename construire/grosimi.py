@@ -174,9 +174,9 @@ def ocol_xi(X): # cat se muta in spate nervul accesor in dreptul arterei vertebr
     return np.minimum(1.15*np.exp(-.5*(((X-[13.3,1572.8,-25.])/[3.6,4.5,5.])**2).sum(1)),1)[:,None]*[0,0,-3.75]
 def tub_xi(v,f,g): # radacina craniana a accesorului: de la fata bulbului spre gaura jugulara, tub cu inele dese (in sablon sunt la 1-7 mm) pe aceeasi linie si cu aceeasi grosime, mutat cu ocol_xi
     import sac;P=v*[g,1,1];F=f if g>0 else f[:,::-1];Q=P[P[:,0]>7.2];c=cc(sp.csr_matrix(KD(Q).sparse_distance_matrix(KD(Q),.55)),False)[1];X=[Q[c==q] for q in np.unique(c)];X=sorted((x for x in X if len(x)>=6),key=lambda x:x[:,0].mean());R=np.array([np.linalg.norm(x-x.mean(0),axis=1).max() for x in X]);X=np.array([x.mean(0) for x in X])
-    Y_=sac.lin_(X,70);t=np.interp(Y_[:,0],X[:,0],R);Y_=Y_+ocol_xi(Y_)*np.clip((Y_[:,:1]-7.5)/2.5,0,1)
+    Y_=sac.lin_(X,70);t=np.interp(Y_[:,0],X[:,0],R);Y_=Y_+ocol_xi(Y_)*np.clip((Y_[:,:1]-8.5)/2.3,0,1)
     for _ in range(4): Y_[1:-1]=(Y_[:-2]+2*Y_[1:-1]+Y_[2:])/4
-    V,G=sac.tub(Y_,t,t,10);k=(P[F][:,:,0]<8.4).all(1);u,iv=np.unique(F[k],return_inverse=True);print('radacina craniana XI',len(X),'inele');V=np.r_[P[u],V]*[g,1,1];G=np.r_[iv.reshape(-1,3),G+len(u)];return V,G if g>0 else G[:,::-1]
+    t[:5]*=[.7,.78,.86,.93,.98];V,G=sac.tub(Y_,t,t,10);q=(P[:,0]>7.9)&(P[:,0]<8.4);P[q]=X[1]+.8*(P[q]-X[1]);k=(P[F][:,:,0]<8.4).all(1);u,iv=np.unique(F[k],return_inverse=True);print('radacina craniana XI',len(X),'inele');V=np.r_[P[u],V]*[g,1,1];G=np.r_[iv.reshape(-1,3),G+len(u)];return V,G if g>0 else G[:,::-1]
 def ansa_c1c2(v,f,g): # ansa dintre ramurile ventrale C1 si C2: un singur arc neted, in spatele carotidei interne (in sablon, cele doua capete se intalneau in colt, in peretele ei)
     import sac;from scipy.interpolate import PchipInterpolator as pc
     P=v*[g,1,1];F=f if g>0 else f[:,::-1];n=normale(P,F);r,M=raze(P,F,n);c=P-n*r[:,None];l=cc(M,False)[1];W=M.tocoo();D=sp.coo_matrix((np.linalg.norm(P[W.row]-P[W.col],axis=1),(W.row,W.col)),M.shape).tocsr();sc=np.zeros(len(P),bool);B=[]

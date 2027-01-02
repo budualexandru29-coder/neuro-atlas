@@ -292,7 +292,7 @@ def aplica(ia_,ids,os_=None): # ia_(id) -> varfuri, fete; os_(puncte) -> cat int
         i='nervus-accessorius-xi-'+sd;P,F_=curata(*ia_(i));P=P*[sg,1,1];pl=[];Vm=[]
         for J,d,X,s,r in linii(P,F_):
             if not(X[:,1].min()<1561 and X[:,1].min()>1535 and X[:,1].max()<1573.5 and np.abs(X[:,0]).max()<18): pl.append(J)
-        J=np.sort(np.concatenate(pl));nou=np.full(len(P),-1);nou[J]=np.arange(len(J));F1=nou[F_[(nou[F_]>=0).all(1)]];V=[P[J]];FF=[F1];N=len(J)
+        J=np.sort(np.concatenate(pl));nou=np.full(len(P),-1);nou[J]=np.arange(len(J));F1=nou[F_[(nou[F_]>=0).all(1)]][:,::sg];V=[P[J]];FF=[F1];N=len(J)
         oc=lambda X:X+np.minimum(1.15*np.exp(-.5*(((X-[13.3,1572.8,-25.])/[3.6,4.5,5.])**2).sum(1)),1)[:,None]*[0,0,-3.75] # ca radacina craniana (ocol_xi in grosimi.py)
         h=np.arange(1489.,1547,3.);an_=np.full(len(h),-.34);X=K.din(h,an_,K.cit(C,h,an_)+.62*S3((h-1486)/9)+.1);X=np.r_[X,[[8.6,1551.5,-31.7],[9.9,1557.,-31.7],[11.4,1563.,-31.],[13.4,1567.2,-29.7],[15.4,1569.7,-27.8],[16.4,1570.9,-25.3],[17.3,1571.,-23.55],[18.7,1570.6,-22.85]]]
         X=oc(lin_(X,60));r=np.interp(X[:,1],[1489,1500,1530,1550],[.16,.27,.38,.43])*np.clip(.55+np.arange(len(X))[::-1]*.09,0,1);v,f=tub(X,r,r,9);V.append(v);FF.append(f+N);N+=len(v)
