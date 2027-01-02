@@ -1,12 +1,14 @@
 # Sacul dural, tecile radacinilor si traseul radacinilor prin ele (a optsprezecea verificare). Chemat de grosimi.py dupa umflatura lombara.
 #   Peretele sacului ramane cel de dinainte (Z-Anatomy, prelungit pana la S2 in rep_zx_maduva.py), fara cutele din fata si fara ingustarea de la conul medular.
-#   Latimea, unde sablonul iesea sub limitele normale: la gat dupa Kato 2012 (Eur Spine J 21:1499, 1211 oameni: arie 150-205 mm2, diametru sagital 9,6-11,8 mm), la L4-S1 dupa Iwahashi 2016 (PLoS ONE 11:e0160002).
+#   Latimea, unde sablonul iesea sub limitele normale: la gat dupa Kato 2012 (Eur Spine J 21:1499, 1211 oameni: arie 150-205 mm2, diametru sagital 9,6-11,8 mm), la L4-L5 dupa Iwahashi 2016 (PLoS ONE 11:e0160002; studiul masoara de la L1-L2 la L4-L5), continuata treptat la L5-S1.
 #   Sus, sacul se largeste si se prinde pe marginea gaurii occipitale. Primul ganglion spinal din atlas este C2 (sirul: C2-C8, T1-T12, L1-L5, S1-S5); C1 are doar radicele anterioare.
 #   Radicelele pleaca de pe maduva din acelasi loc, coboara prin spatiul subarahnoidian si ies toate prin teaca de la nivelul lor, pana la ganglion.
 import numpy as np
 from scipy.ndimage import gaussian_filter1d as gf,median_filter,grey_closing
 from scipy.sparse.csgraph import connected_components as cc
 from raze_nervi import sudat,normale,vecini
+from scipy.spatial import cKDTree as KD
+from scipy.interpolate import PchipInterpolator as pc_
 from umflatura import polar,TH
 NT=len(TH)-1
 def curata(v,f): P,j=sudat(np.asarray(v,float));F=j[np.asarray(f,np.int64)];F=F[(F[:,0]!=F[:,1])&(F[:,1]!=F[:,2])&(F[:,0]!=F[:,2])];return P,F
@@ -21,7 +23,7 @@ class Cil: # coordonate cilindrice in jurul axei sacului: inaltime y, unghi (0 =
     def din(s,y,t,r): return np.c_[r*np.cos(t),y,s.zc(y)+r*np.sin(t)]
     def cit(s,T,y,t):
         i=np.clip(np.interp(y,s.Y,np.arange(len(s.Y))),0,len(s.Y)-1.001);t=(t+np.pi)%(2*np.pi)-np.pi;j=np.interp(t,TH,np.arange(NT+1)).clip(0,NT-.001);a,b=i.astype(int),j.astype(int);u,w=i-a,j-b
-        return (T[a,b]*(1-w)+T[a,b+1]*w)*(1-u)+(T[a+1,b]*(1-w)+T[a+1,b+1]*w)*u
+        h=np.asarray(y,float);return ((T[a,b]*(1-w)+T[a,b+1]*w)*(1-u)+(T[a+1,b]*(1-w)+T[a+1,b+1]*w)*u)*np.where(h<s.Y[0],capat(h)/capat(s.Y[0]),1.) # sub ultimul rand sacul se inchide (y 938)
 SUS=1559. # ultimul rand al sacului, la gaura occipitala
 def gaura(z): return 1554.4+.139*(z+48.5) # planul gaurii occipitale (basion y 1560, z -6; opisthion y 1554, z -48)
 def tabele(dura,cord,sus=None):
@@ -140,6 +142,8 @@ def aplica(ia_,ids,os_=None): # ia_(id) -> varfuri, fete; os_(puncte) -> cat int
             out['ganglia-spinalia-'+sd]=(P,F_)
         G=np.array([P[l==t].mean(0) for t in range(l.max()+1)]);GA[sd]=G[np.argsort(-G[:,1])]
     P,F_=curata(*ia_('cauda-equina'));LC=linii(P,F_);par=[];fas={} # firele cozii de cal: fiecare de la maduva pana la ganglionul lui
+    for i,(J,d,X,sf,r) in enumerate(LC): # L5 din dreapta: in sablon cele patru fire sunt lipite intr-o singura bucata, din care linia centrala scotea doua; se iau cele din stanga, in oglinda
+        if len(J)>1400: LC=LC[:i]+[(J_.copy(),d_,X_*[-1,1,1],s_,r_) for J_,d_,X_,s_,r_ in LC if len(J_)>700 and X_[0][0]*X[0][0]<0 and np.abs(X_[:,0]).max()>40 and abs(X_[np.abs(X_[:,0]).argmax()][1]-X[np.abs(X[:,0]).argmax()][1])<4]+LC[i+1:];print('L5 dreapta: fire in oglinda',len(LC));break
     for J,d,X,s,r in LC:
         sg=1 if np.median(X[:,0])>0 else -1
         if X[:,1].max()<1000: continue
@@ -238,14 +242,19 @@ def aplica(ia_,ids,os_=None): # ia_(id) -> varfuri, fete; os_(puncte) -> cat int
                 w=a_*[sg,1,1];e=np.linalg.norm(w-n['G'],axis=1).argmin();w=w[:e+1];y,t,ra=K.spre(w);i0=np.flatnonzero(ra<K.cit(R,y,t))
                 if len(i0) and len(w)-i0[-1]>3 and w[0][1]>n['y']+15: w=w[i0[-1]:];c=np.r_[0,np.cumsum(np.linalg.norm(np.diff(w,axis=0),axis=1))];noi.setdefault((sg,k),[]).append(np.array([np.interp(np.linspace(0,c[-1],24),c,w[:,q_]) for q_ in range(3)]).T);break
         cai.append((J,X_,r,sg))
-    for (sg,k),q in noi.items(): n=NV['s' if sg>0 else 'd'][k];Xv=n['X'];X=np.mean(q,0);c=np.r_[0,np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=1))];w=S3((c-7)/9)[:,None];X=X*(1-w)+w*Xv[np.linalg.norm(X[:,None]-Xv,axis=2).argmin(1)];n['X'],n['E'],n['y'],n['a']=axa(X,n['G']);n['M']=n['X'][0];ad=os_(teaca(n)[0]).max() if os_ else 0;print('teaca refacuta pe fire','s' if sg>0 else 'd',k,len(q),'fire; in os %.1f'%ad)
-    i_=next(i for i,(J,X_,r,sg) in enumerate(cai) if id(J) not in dep and X_[:,1].max()>1000);J,fi,r_f,_=cai[i_];fi=fi[np.argsort(-fi[:,1])];fi=np.r_[[[0,1106.6,K.zc(1106.6)]],fi[fi[:,1]<1099]];cai[i_]=(J,lin_(fi,int(np.ptp(fi[:,1])/2.)),r_f,1);nou=[] # filum terminale pleaca din varful conului
+    # la S4, teaca sta putin mai in spate in canalul sacrat (y 900-920), ca radacina S5 sa incapa intre ea si corpul vertebrei
+    for (sg,k),q in noi.items(): n=NV['s' if sg>0 else 'd'][k];Xv=n['X'];X=np.mean(q,0);c=np.r_[0,np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=1))];w=S3((c-7)/9)[:,None];X=X*(1-w)+w*Xv[np.linalg.norm(X[:,None]-Xv,axis=2).argmin(1)];n['X'],n['E'],n['y'],n['a']=axa(X,n['G']);n['X'][:,2]-=1.9*np.exp(-.5*((n['X'][:,1]-909.5)/5.5)**2)*S3((n['X'][:,1]-897)/6)*(k==27);n['M']=n['X'][0];ad=os_(teaca(n)[0]).max() if os_ else 0;print('teaca refacuta pe fire','s' if sg>0 else 'd',k,len(q),'fire; in os %.1f'%ad)
+    i_=next(i for i,(J,X_,r,sg) in enumerate(cai) if id(J) not in dep and X_[:,1].max()>1000);J,fi,r_f,_=cai[i_];fi=fi[np.argsort(-fi[:,1])];k=(fi[:,1]>943)|(fi[:,1]<906);fi[:,2]=pc_(fi[k,1][::-1],fi[k,2][::-1])(fi[:,1]);fi=np.r_[[[0,1106.6,K.zc(1106.6)]],fi[fi[:,1]<1099]];cai[i_]=(J,lin_(fi,int(np.ptp(fi[:,1])/2.)),r_f,1);nou=[] # filum terminale pleaca din varful conului
     for J,X_,r,sg in cai:
         if X_[:,1].max()<1000:
             X_=X_[np.argsort(-X_[:,1])]
             if abs(X_[0][0])>5: continue # bucata de la S1, dincolo de ganglion: este ramura anterioara, adica radacina sciaticului
             q=fi[(fi[:,1]>X_[0][1]+9)&(fi[:,1]<1088)]+[sg*(r+.55),0,.25];h=np.array([1108.6,1104.,1098.]);z0=K.zc(h);X_=lin_(np.r_[np.c_[sg*np.array([.3,.75,1.05]),h,z0+[0,.05,.15]],q[::6],X_],int((1108.6-X_[-1][1])/2.4)) # radacina S5 incepea in sablon sub sac: urca pe langa filum pana la conul medular
-            w=X_*[sg,1,1];y,t,ra=K.spre(w);m=(y>942)&(y<1098);w[m]=K.din(y,t,np.minimum(ra,np.maximum(K.cit(R,y,t)-r-.15,0)))[m];X_=w*[sg,1,1]
+            w=X_*[sg,1,1];y,t,ra=K.spre(w);m=(y>942)&(y<1098);w[m]=K.din(y,t,np.minimum(ra,np.maximum(K.cit(R,y,t)-r-.15,0)))[m]
+            n=NV['s' if sg>0 else 'd'][27];o=np.argsort(n['X'][:,1]);u_=S3((w[:,1]-901)/6)*S3((943-w[:,1])/5) # sub sac trece prin fata tecii S4, nu prin ea
+            for it in range(12):
+                zf=np.interp(w[:,1],n['X'][o,1],n['X'][o,2])+n['b']*1.25+r+.2;w[:,2]+=np.maximum(zf-w[:,2],0)*u_;w[1:-1]+=.3*((w[:-2]+w[2:])/2-w[1:-1])
+            X_=w*[sg,1,1]
         nou.append((J,X_,r,sg))
     cai=nou
     for J,X_,r,sg in cai:
@@ -284,8 +293,9 @@ def aplica(ia_,ids,os_=None): # ia_(id) -> varfuri, fete; os_(puncte) -> cat int
         for J,d,X,s,r in linii(P,F_):
             if not(X[:,1].min()<1561 and X[:,1].min()>1535 and X[:,1].max()<1573.5 and np.abs(X[:,0]).max()<18): pl.append(J)
         J=np.sort(np.concatenate(pl));nou=np.full(len(P),-1);nou[J]=np.arange(len(J));F1=nou[F_[(nou[F_]>=0).all(1)]];V=[P[J]];FF=[F1];N=len(J)
-        h=np.arange(1489.,1547,3.);an_=np.full(len(h),-.34);X=K.din(h,an_,K.cit(C,h,an_)+.62*S3((h-1486)/9)+.1);X=np.r_[X,[[8.6,1551.5,-31.7],[9.9,1557.,-31.7],[11.4,1563.,-31.],[13.4,1567.2,-29.7],[15.4,1569.7,-27.8],[16.3,1571.2,-25.3],[16.4,1571.6,-23.7]]]
-        X=lin_(X,60);v,f=tub(X,np.interp(X[:,1],[1489,1500,1530,1550],[.16,.27,.38,.43]),np.interp(X[:,1],[1489,1500,1530,1550],[.16,.27,.38,.43]),9);V.append(v);FF.append(f+N);N+=len(v)
+        oc=lambda X:X+np.minimum(1.15*np.exp(-.5*(((X-[13.3,1572.8,-25.])/[3.6,4.5,5.])**2).sum(1)),1)[:,None]*[0,0,-3.75] # ca radacina craniana (ocol_xi in grosimi.py)
+        h=np.arange(1489.,1547,3.);an_=np.full(len(h),-.34);X=K.din(h,an_,K.cit(C,h,an_)+.62*S3((h-1486)/9)+.1);X=np.r_[X,[[8.6,1551.5,-31.7],[9.9,1557.,-31.7],[11.4,1563.,-31.],[13.4,1567.2,-29.7],[15.4,1569.7,-27.8],[16.4,1570.9,-25.3],[17.3,1571.,-23.55],[18.7,1570.6,-22.85]]]
+        X=oc(lin_(X,60));r=np.interp(X[:,1],[1489,1500,1530,1550],[.16,.27,.38,.43])*np.clip(.55+np.arange(len(X))[::-1]*.09,0,1);v,f=tub(X,r,r,9);V.append(v);FF.append(f+N);N+=len(v)
         for h in (1496,1503,1510,1517,1524.5,1532,1539,1545,1550.5,1555): # radicelele C5-C1, de pe fata laterala a maduvei
             k=np.abs(X[:,1]-(h+3.4)).argmin();E=X[k];a=np.array([-.52]);A=K.din(np.array([h]),a,K.cit(C,np.array([h]),a)-.3)[0];Z=np.array([A,A*.45+E*.55+[.12,-.5,0],E]);Z=lin_(Z,7);v,f=tub(Z,np.linspace(.14,.2,7),np.linspace(.14,.2,7),6);V.append(v);FF.append(f+N);N+=len(v)
         V=np.concatenate(V)*[sg,1,1];FF=np.concatenate(FF);out[i]=(V,FF if sg>0 else FF[:,::-1])
@@ -302,5 +312,10 @@ def aplica(ia_,ids,os_=None): # ia_(id) -> varfuri, fete; os_(puncte) -> cat int
         V.append(K.din(np.full(n,h),an,r))
     V=np.concatenate(V);m=len(yy);i=np.arange(m-1)[:,None]*n;j=np.arange(n)[None];q=(j+1)%n;F_=np.r_[np.stack([i+j,i+n+q,i+q],-1).reshape(-1,3),np.stack([i+j,i+n+j,i+n+q],-1).reshape(-1,3)];V=np.r_[V,[[0,yy[0]-.03,K.zc(yy[0])]]];F_=np.r_[F_,np.c_[np.full(n,len(V)-1),j[0],q[0]]];A=[V];B=[F_];N=len(V);nr=[normale(V,F_)]
     for sd in 'sd':
-        for x in NV[sd]: v,f=teaca(x);A.append(v);B.append(f+N);N+=len(v)
+        Pg,Fg=out.get('ganglia-spinalia-'+sd) or ia_('ganglia-spinalia-'+sd);tg=KD(Pg);ng=normale(Pg,Fg)
+        for x in NV[sd]:
+            v,f=teaca(x);m_=20 if x['k']>20 else 16
+            for _ in range(3): # gura tecii se inchide pe ganglion
+                q=v[-m_:];j=tg.query(q)[1];e=-ng[j]*np.maximum(((q-Pg[j])*ng[j]).sum(1)+.05,0)[:,None];v[-m_:]+=e;v[-2*m_:-m_]+=.45*e
+            A.append(v);B.append(f+N);N+=len(v)
     out['dura-mater-spinalis']=(np.concatenate(A),np.concatenate(B));return out,dict(K=K,R=R,R0=R0,C=C,NV=NV)

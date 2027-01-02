@@ -170,6 +170,23 @@ def indeseste(P,F,msk,lung=1.8): # muchiile lungi se impart in doua, ca traseul 
             G+=[(a,b,c)] if x<0 else [(a,x,c),(x,b,c)] if y<0 else [(x,b,y),(a,x,y),(a,y,c)] if z<0 else [(a,x,z),(x,b,y),(z,y,c),(x,y,z)]
         F=np.array(G,np.int64)
     return P,F,msk
+def ocol_xi(X): # cat se muta in spate nervul accesor in dreptul arterei vertebrale (coordonate de pe stanga)
+    return np.minimum(1.15*np.exp(-.5*(((X-[13.3,1572.8,-25.])/[3.6,4.5,5.])**2).sum(1)),1)[:,None]*[0,0,-3.75]
+def tub_xi(v,f,g): # radacina craniana a accesorului: de la fata bulbului spre gaura jugulara, tub cu inele dese (in sablon sunt la 1-7 mm) pe aceeasi linie si cu aceeasi grosime, mutat cu ocol_xi
+    import sac;P=v*[g,1,1];F=f if g>0 else f[:,::-1];Q=P[P[:,0]>7.2];c=cc(sp.csr_matrix(KD(Q).sparse_distance_matrix(KD(Q),.55)),False)[1];X=[Q[c==q] for q in np.unique(c)];X=sorted((x for x in X if len(x)>=6),key=lambda x:x[:,0].mean());R=np.array([np.linalg.norm(x-x.mean(0),axis=1).max() for x in X]);X=np.array([x.mean(0) for x in X])
+    Y_=sac.lin_(X,70);t=np.interp(Y_[:,0],X[:,0],R);Y_=Y_+ocol_xi(Y_)*np.clip((Y_[:,:1]-7.5)/2.5,0,1)
+    for _ in range(4): Y_[1:-1]=(Y_[:-2]+2*Y_[1:-1]+Y_[2:])/4
+    V,G=sac.tub(Y_,t,t,10);k=(P[F][:,:,0]<8.4).all(1);u,iv=np.unique(F[k],return_inverse=True);print('radacina craniana XI',len(X),'inele');V=np.r_[P[u],V]*[g,1,1];G=np.r_[iv.reshape(-1,3),G+len(u)];return V,G if g>0 else G[:,::-1]
+def ansa_c1c2(v,f,g): # ansa dintre ramurile ventrale C1 si C2: un singur arc neted, in spatele carotidei interne (in sablon, cele doua capete se intalneau in colt, in peretele ei)
+    import sac;from scipy.interpolate import PchipInterpolator as pc
+    P=v*[g,1,1];F=f if g>0 else f[:,::-1];n=normale(P,F);r,M=raze(P,F,n);c=P-n*r[:,None];l=cc(M,False)[1];W=M.tocoo();D=sp.coo_matrix((np.linalg.norm(P[W.row]-P[W.col],axis=1),(W.row,W.col)),M.shape).tocsr();sc=np.zeros(len(P),bool);B=[]
+    for q in np.unique(l[np.linalg.norm(P-[29.5,1541.5,2.],axis=1)<3.]):
+        J=np.flatnonzero(l==q);d=dijkstra(D,indices=J[P[J][:,2].argmax()])[J];ta,x=(13.6,[18.5,17,15.5,14,12.5]) if P[J][:,1].max()>1545 else (12,[17,15.5,14,12.5,11]);sc[J[d<ta]]=1;fz=np.clip((ta+3-d)/3,0,1);P[J]-=n[J]*(r[J]*.16*fz*fz*(3-2*fz))[:,None];B.append((P[J][:,1].max(),np.array([c[J][abs(d-h)<.8].mean(0) for h in x]),np.array([np.median(r[J][abs(d-h)<.8]) for h in x])))
+    (_,A,a),(_,C,b)=sorted(B,key=lambda x:-x[0]);assert len(B)==2
+    X=np.r_[A,[[29.,1545.3,-4.6],[28.6,1543.2,-2.5],[28.7,1541.1,-2.2],[29.5,1539.2,-3.4]],C[::-1]];h=np.r_[0,np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=1))];R=pc(np.r_[h[:5],h[-5:]],np.r_[a,b[::-1]]);X=sac.lin_(X,60)
+    for _ in range(4): X[1:-1]=(X[:-2]+2*X[1:-1]+X[2:])/4
+    e=np.r_[0,np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=1))];t=R(e*h[-1]/e[-1])*1.03;k=np.array([.86,.92,.97]);t[:3]*=k;t[-3:]*=k[::-1];V,G=sac.tub(X,t,t,14)
+    k=~sc[F].any(1);u,iv=np.unique(F[k],return_inverse=True);V=np.r_[P[u],V]*[g,1,1];G=np.r_[iv.reshape(-1,3),G+len(u)];print('ansa C1-C2','%.1f'%X[:,2].max(),'raza %.2f-%.2f'%(t.min(),t.max()));return V,G if g>0 else G[:,::-1]
 # Ramificatiile: trunchiul se ingusteaza lin pana la d (cat cere suma ariilor ramurilor), iar ramurile pornesc aproape de d si se subtiaza pe cativa milimetri; locul e dat pe partea stanga
 IMB=[('nervus-ischiadicus',['nervus-tibialis','nervus-fibularis-communis'],(77,541,-40),6.2),('nervus-tibialis',['nervus-plantaris-medialis','nervus-plantaris-lateralis'],(57.5,58,-55.5),2.9),
  ('nervus-fibularis-communis',['nervus-fibularis-superficialis','nervus-fibularis-profundus'],(123,385,-46.5),2.35),('nervus-fibularis-superficialis',['nervus-cutaneus-dorsalis-medialis-pedis','nervus-cutaneus-dorsalis-intermedius-pedis'],(105,95,-32),1.25),
@@ -259,11 +276,15 @@ if __name__=='__main__':
         for k,m,t in p.imap_unordered(una,[(i,sd) for i in [*NERVI,*ARTERE,*RAMURI] for sd in (('',) if i=='arteria-basilaris' else 'sd')]): O[k]=m;print(t,flush=True)
     for sd,g in (('s',1),('d',-1)): # radacina C6 trece in spatele arterei vertebrale (in sablon treceau una prin alta)
         for i,dz,lat in (('radices-plexus-brachialis',-2.2,4.5),('arteria-vertebralis',1.4,6.)): m=O[(ST[i+'-'+sd]['la'],L[sd])];v=np.asarray(m['v'],float);w=np.exp(-.5*(((v-[21.3*g,1469.5,-15.8])/lat)**2).sum(1));v[:,2]+=dz*np.minimum(1.25*w,1);m['v']=v.astype(np.float32);m['n']=normale(v,m['f']).astype(np.float32)
-    for sd,g in (('s',1),('d',-1)): # ramurile C3 si C4 trec prin spatele arterei vertebrale, iar ansa dintre C1 si C2 pe langa ea
+    for sd,g in (('s',1),('d',-1)): # ramurile C3 si C4 trec prin spatele arterei vertebrale, iar ansa dintre C1 si C2 pe langa ea si prin spatele carotidei interne
         k=(ST['plexus-cervicalis-rami-ventrales-'+sd]['la'],L[sd]);r=ultima(*k,REP);v=np.asarray(r['v'],float).copy();ar=O[(ST['arteria-vertebralis-'+sd]['la'],L[sd])];w=np.asarray(ar['v'],float)
-        for q,dr,da,lat in (([19.6,1516.6,-14.7],[.1,0,-1.5],[0,0,.6],3.3),([18.5,1502.2,-13.1],[.1,0,-1.25],[0,0,.45],3.3),([28.4,1548.3,-12.9],[-.4,.2,.45],[0,0,0],5.)):
+        for q,dr,da,lat in (([19.6,1516.6,-14.7],[.1,0,-1.5],[0,0,.6],3.3),([18.5,1502.2,-13.1],[.1,0,-1.25],[0,0,.45],3.3),([28.4,1548.3,-12.9],[-.4,.2,.45],[0,0,0],5.),([32.7,1533.,-4.9],[-.4,0,-.4],[0,0,0],2.6)):
             for x,dx in((v,dr),(w,da)): x+=np.minimum(1.2*np.exp(-.5*(((x-np.array(q)*[g,1,1])/lat)**2).sum(1)),1)[:,None]*np.array(dx)*[g,1,1]
-        f=np.asarray(r['f'],np.int64);O[k]={**{a:b for a,b in r.items() if a in('ao','vol')},'v':v.astype(np.float32),'f':f,'n':normale(v,f).astype(np.float32),'msk':np.ones(len(v),bool)};ar['v']=w.astype(np.float32);ar['n']=normale(w,ar['f']).astype(np.float32)
+        f=np.asarray(r['f'],np.int64);v,f=ansa_c1c2(v,f,g);O[k]={'v':v.astype(np.float32),'f':f,'n':normale(v,f).astype(np.float32),'msk':np.ones(len(v),bool)};ar['v']=w.astype(np.float32);ar['n']=normale(w,ar['f']).astype(np.float32)
+    for sd,g in (('s',1),('d',-1)): # hipoglosul trece pe langa ramura C1 (de la care primeste fibre), nu prin ea
+        k=(ST['nervus-hypoglossus-xii-'+sd]['la'],L[sd]);r=ultima(*k,REP);v=np.asarray(r['v'],float).copy();v+=np.minimum(1.2*np.exp(-.5*(((v-[30.5*g,1546.8,-6.4])/5.)**2).sum(1)),1)[:,None]*[(.55 if g>0 else .85)*g,0,.2];O[k]={**r,'v':v.astype(np.float32),'n':normale(v,r['f']).astype(np.float32),'msk':np.ones(len(v),bool)}
+    for sd,g in (('s',1),('d',-1)): # radacina craniana a accesorului ocoleste artera vertebrala prin spate (in sablon trecea prin ea); radacina spinala, facuta in sac.py, face la fel
+        k=(ST['nervus-accessorius-xi-'+sd]['la'],L[sd]);r=ultima(*k,REP);v=np.asarray(r['v'],float);f=np.asarray(r['f'],np.int64);l=cc(vecini(v,f),False)[1];q=l==l[np.linalg.norm(v-[13.5*g,1572.6,-25.],axis=1).argmin()];h=q[f[:,0]];u,iv=np.unique(f[h],return_inverse=True);p,t=tub_xi(v[u],iv.reshape(-1,3),g);w=np.flatnonzero(~q);n_=np.full(len(v),-1);n_[w]=np.arange(len(w));v=np.r_[v[w],p];f=np.r_[n_[f[~h]],t+len(w)];O[k]={'v':v.astype(np.float32),'f':f,'n':normale(v,f).astype(np.float32),'msk':np.ones(len(v),bool)}
     for i,rx in OCOL2:
         for sd in (('',) if i=='arteria-basilaris' else 'sd'):
             k=(ST[i+'-'+sd if sd else i]['la'],L[sd]);m=O[k];fin=i in('arteria-cerebri-posterior','nervus-facialis-vii','nervus-vestibulocochlearis-viii','divisio-anterior-trunci-medii-plexus-brachialis')
